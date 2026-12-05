@@ -4,7 +4,7 @@ import type { CountryRegistryEntry } from '../types';
  * Visa Convention — Canonical Country Registry
  * 
  * Central source of truth reconciling all 51 destination countries across:
- * 1. Study Abroad Directory (36 published, 3 draft)
+ * 1. Study Abroad Directory (37 published, 2 draft)
  * 2. Tourist Visa Supported Destinations (27 destinations from client poster)
  * 3. Work Visa Supported Destinations (14 distinct countries from client poster)
  * 
@@ -832,10 +832,6 @@ const rawCountryRegistry: CountryRegistryEntry[] = [
     },
     services: { study: true, tourist: false, work: false },
   },
-
-  // ----------------------------------------------------
-  // Draft Study Destinations (Preserved for Future Release)
-  // ----------------------------------------------------
   {
     id: 'country-lithuania',
     name: 'Lithuania',
@@ -846,13 +842,17 @@ const rawCountryRegistry: CountryRegistryEntry[] = [
       src: '/assets/images/destinations/lithuania.jpg',
       alt: 'Vilnius Old Town rooftops and baroque churches, Lithuania',
       objectPosition: 'center 35%',
-      license: 'Public Domain / Open Editorial',
-      approved: false,
+      license: 'CC BY-SA 4.0 — Wikimedia Commons',
+      approved: true,
     },
-    services: { study: false, tourist: false, work: false },
+    services: { study: true, tourist: false, work: false },
     isSchengen: true,
-    notes: 'Internal draft record for future Baltic admissions rollout.',
+    notes: 'Published European Union Study Abroad destination with 11 guided institutions.',
   },
+
+  // ----------------------------------------------------
+  // Draft Study Destinations (Preserved for Future Release)
+  // ----------------------------------------------------
   {
     id: 'country-moldova',
     name: 'Moldova',

@@ -33,8 +33,10 @@ interface RawUniversityRecord {
 }
 
 function normalizeUniversity(raw: RawUniversityRecord): University {
-  const studyLevels = (raw.studyLevels || ['Bachelors', 'Masters']) as StudyLevel[];
-  const subjectAreas = raw.subjectAreas || raw.popularDisciplines || ['General Studies'];
+  const studyLevels = (Array.isArray(raw.studyLevels) ? raw.studyLevels : ['Bachelors', 'Masters']) as StudyLevel[];
+  const subjectAreas = Array.isArray(raw.subjectAreas)
+    ? raw.subjectAreas
+    : (raw.popularDisciplines || ['General Studies']);
   const relationshipStatus: UniversityRelationship = 'listed_for_guidance';
   const publicationStatus = (raw.publicationStatus === 'draft' ? 'draft' : 'published') as PublicationStatus;
 

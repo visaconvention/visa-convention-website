@@ -1,8 +1,8 @@
 {
   "$schema": "./countries-schema.json",
   "version": "1.0.0",
-  "lastUpdated": "2026-11-09",
-  "totalPublished": 36,
+  "lastUpdated": "2026-12-05",
+  "totalPublished": 37,
   "countries": [
     {
       "id": "country-canada",
@@ -3933,14 +3933,21 @@
         }
       ],
       "relatedUniversityIds": [
-        "uni-lithuanian-university-of-health-sciences",
         "uni-vilnius-university",
         "uni-kaunas-university-of-technology",
-        "uni-vilnius-gediminas-technical-university"
+        "uni-vilnius-gediminas-technical-university",
+        "uni-vytautas-magnus-university",
+        "uni-mykolas-romeris-university",
+        "uni-lithuanian-university-of-health-sciences",
+        "uni-klaipeda-university",
+        "uni-ism-university-of-management-and-economics",
+        "uni-kazimieras-simonavicius-university",
+        "uni-lcc-international-university",
+        "uni-smk-college-of-applied-sciences"
       ],
       "featured": false,
       "active": true,
-      "publicationStatus": "draft",
+      "publicationStatus": "published",
       "sourceLinks": [
         {
           "label": "Official Study in Lithuania Portal",
@@ -3951,10 +3958,11 @@
           "url": "https://www.migracija.lt"
         }
       ],
-      "lastReviewed": "2026-11-10",
+      "lastReviewed": "2026-12-05",
       "cardImage": "/assets/images/destinations/lithuania.jpg",
-      "cardImageAlt": "Lithuania destination landmark",
-      "flagSvg": "/assets/flags/lt.svg"
+      "cardImageAlt": "Vilnius Old Town rooftops and baroque churches, Lithuania",
+      "flagSvg": "/assets/flags/lt.svg",
+      "imageObjectPosition": "center 35%"
     },
     {
       "id": "country-azerbaijan",

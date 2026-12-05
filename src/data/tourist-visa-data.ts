@@ -1,4 +1,11 @@
-import type { ApplicantCategory, TouristDestination, FAQItem } from '../types';
+import type {
+  ApplicantCategory,
+  TouristDestination,
+  TouristRegionEntry,
+  TouristRegionGroup,
+  TouristRegionId,
+  FAQItem,
+} from '../types';
 
 /**
  * Visa Convention — Tourist & Visitor Visa Service Data
@@ -547,3 +554,184 @@ export const touristFaqs: FAQItem[] = [
     answer: 'For Schengen visas, applications can be submitted up to 6 months before your scheduled travel date, and no later than 15 calendar days prior. For the UK and Canada, applying 6 to 12 weeks in advance is recommended. For the United States, appointment wait times vary by consulate; planning several months in advance is essential.',
   },
 ];
+
+/**
+ * Tourist Visa Regional Directory Specification
+ * Exact five regions, headings, display names, and alphabetical ordering
+ * scoped exclusively to Tourist Visa.
+ */
+const CANONICAL_COUNTRY_ALIASES: Record<string, string> = {
+  'Russia (transcontinental)': 'Russia',
+  'United Arab Emirates (Dubai, Abu Dhabi)': 'United Arab Emirates',
+  Czechia: 'Czech Republic',
+};
+
+const SEARCH_SYNONYMS: Record<string, string[]> = {
+  'United Arab Emirates (Dubai, Abu Dhabi)': ['united arab emirates', 'uae', 'dubai', 'abu dhabi'],
+  'United States': ['united states', 'usa', 'us'],
+  'United Kingdom': ['united kingdom', 'uk', 'britain'],
+  Czechia: ['czechia', 'czech republic'],
+  'Russia (transcontinental)': ['russia', 'transcontinental'],
+};
+
+const REGION_DISPLAY_SPEC: ReadonlyArray<{
+  id: TouristRegionId;
+  name: 'Asia' | 'Europe' | 'North America' | 'South America' | 'Oceania';
+  labels: readonly string[];
+}> = [
+  {
+    id: 'asia',
+    name: 'Asia',
+    labels: [
+      'Afghanistan',
+      'Armenia',
+      'Azerbaijan',
+      'Bahrain',
+      'Bangladesh',
+      'Bhutan',
+      'Brunei',
+      'Cambodia',
+      'China',
+      'Cyprus',
+      'Georgia',
+      'Indonesia',
+      'Iran',
+      'Iraq',
+      'Israel',
+      'Japan',
+      'Jordan',
+      'Kazakhstan',
+      'Kuwait',
+      'Kyrgyzstan',
+      'Laos',
+      'Malaysia',
+      'Maldives',
+      'Mongolia',
+      'Myanmar',
+      'Nepal',
+      'North Korea',
+      'Oman',
+      'Philippines',
+      'Qatar',
+      'Russia',
+      'Saudi Arabia',
+      'Singapore',
+      'South Korea',
+      'Sri Lanka',
+      'Syria',
+      'Tajikistan',
+      'Thailand',
+      'Turkey',
+      'Turkmenistan',
+      'United Arab Emirates (Dubai, Abu Dhabi)',
+      'Uzbekistan',
+      'Vietnam',
+      'Yemen',
+    ],
+  },
+  {
+    id: 'europe',
+    name: 'Europe',
+    labels: [
+      'Albania',
+      'Andorra',
+      'Austria',
+      'Belarus',
+      'Belgium',
+      'Bosnia and Herzegovina',
+      'Bulgaria',
+      'Croatia',
+      'Czechia',
+      'Denmark',
+      'Estonia',
+      'Finland',
+      'France',
+      'Germany',
+      'Greece',
+      'Hungary',
+      'Iceland',
+      'Ireland',
+      'Italy',
+      'Latvia',
+      'Liechtenstein',
+      'Lithuania',
+      'Luxembourg',
+      'Malta',
+      'Moldova',
+      'Monaco',
+      'Montenegro',
+      'Netherlands',
+      'North Macedonia',
+      'Norway',
+      'Poland',
+      'Portugal',
+      'Romania',
+      'Russia (transcontinental)',
+      'San Marino',
+      'Serbia',
+      'Slovakia',
+      'Slovenia',
+      'Spain',
+      'Sweden',
+      'Switzerland',
+      'Ukraine',
+      'United Kingdom',
+      'Vatican City',
+    ],
+  },
+  {
+    id: 'north-america',
+    name: 'North America',
+    labels: ['Canada', 'Mexico', 'United States'],
+  },
+  {
+    id: 'south-america',
+    name: 'South America',
+    labels: ['Brazil', 'Argentina', 'Colombia', 'Peru'],
+  },
+  {
+    id: 'oceania',
+    name: 'Oceania',
+    labels: ['Australia', 'New Zealand'],
+  },
+];
+
+const DETAILED_TOURIST_SLUGS = new Set(touristDestinations.map((d) => d.slug));
+
+/**
+ * Builds the five Tourist Visa regional groups while preserving canonical
+ * identifiers from shared country records without altering shared files.
+ */
+export function buildTouristRegionGroups(
+  knownCountries: ReadonlyArray<{ name: string; slug: string }>
+): TouristRegionGroup[] {
+  const byLowerName = new Map(knownCountries.map((c) => [c.name.toLowerCase(), c]));
+
+  return REGION_DISPLAY_SPEC.map((region) => {
+    const entries: TouristRegionEntry[] = region.labels.map((displayName) => {
+      const canonicalName = CANONICAL_COUNTRY_ALIASES[displayName] || displayName;
+      const registryMatch = byLowerName.get(canonicalName.toLowerCase());
+      const countrySlug = registryMatch?.slug;
+      const terms = new Set<string>([
+        displayName.toLowerCase(),
+        canonicalName.toLowerCase(),
+        ...(countrySlug ? [countrySlug] : []),
+        ...(SEARCH_SYNONYMS[displayName] || []),
+      ]);
+
+      return {
+        displayName,
+        canonicalName,
+        countrySlug,
+        searchTerms: Array.from(terms).join(' '),
+        hasTouristDetails: Boolean(countrySlug && DETAILED_TOURIST_SLUGS.has(countrySlug)),
+      };
+    });
+
+    return {
+      id: region.id,
+      name: region.name,
+      entries,
+    };
+  });
+}

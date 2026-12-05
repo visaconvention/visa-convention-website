@@ -78,7 +78,7 @@ data.countries.forEach((c, idx) => {
 
 console.log(`\nValidation complete. Checked ${data.countries.length} records.`);
 if (errorCount === 0) {
-  console.log('✅ ALL 36 COUNTRIES PASSED SCHEMA INTEGRITY CHECKS!');
+  console.log(`✅ ALL ${data.countries.length} COUNTRIES PASSED SCHEMA INTEGRITY CHECKS!`);
 } else {
   console.error(`❌ FOUND ${errorCount} SCHEMA VIOLATIONS!`);
   process.exit(1);

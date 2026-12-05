@@ -269,6 +269,25 @@ export interface Testimonial {
 }
 
 /**
+ * First-Person Client Review Model (Homepage & Verified Outcomes)
+ */
+export type ClientReviewPlacement = 'homepage' | 'outcomes';
+export type ClientReviewServiceFilter = 'study' | 'tourist' | 'work';
+
+export interface ClientReview {
+  id: string;
+  author: string;
+  destination: string;
+  service: string;
+  serviceCategory: ClientReviewServiceFilter;
+  hometown?: string;
+  fullText: string;
+  homepageExcerpt?: string;
+  placement: ClientReviewPlacement;
+  displayOrder: number;
+}
+
+/**
  * Navigation Item Model
  */
 export interface NavItem {
@@ -424,6 +443,22 @@ export interface TouristDestination {
   stayDuration: string;
   keyRequirementsOverview: string;
   highlightNotice?: string;
+}
+
+export type TouristRegionId = 'asia' | 'europe' | 'north-america' | 'south-america' | 'oceania';
+
+export interface TouristRegionEntry {
+  displayName: string;
+  canonicalName: string;
+  countrySlug?: string;
+  searchTerms: string;
+  hasTouristDetails: boolean;
+}
+
+export interface TouristRegionGroup {
+  id: TouristRegionId;
+  name: 'Asia' | 'Europe' | 'North America' | 'South America' | 'Oceania';
+  entries: TouristRegionEntry[];
 }
 
 /**

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "totalRecords": 1022,
+  "totalRecords": 1029,
   "detailedProfilesCount": 10,
   "universities": [
     {
@@ -18949,6 +18949,362 @@
         "Science",
         "Technology"
       ]
+    },
+    {
+      "id": "uni-vilnius-university",
+      "name": "Vilnius University (VU)",
+      "slug": "vilnius-university",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Vilnius",
+      "officialWebsite": "https://www.vu.lt/en/",
+      "institutionType": "Flagship Public Research University",
+      "studyLevels": [
+        "Doctorate",
+        "Masters",
+        "Bachelors"
+      ],
+      "subjectAreas": [
+        "Doctoral Research",
+        "Physical Sciences",
+        "Humanities",
+        "Medicine",
+        "Informatics"
+      ],
+      "courses": [
+        "PhD Physics",
+        "PhD Computer Science",
+        "PhD Medicine",
+        "Master Programs"
+      ],
+      "admissionInformation": "Master's degree or equivalent, research project proposal, publication record and supervisor alignment.",
+      "tuitionInformation": "State-funded doctoral assistantships available with monthly researcher scholarships.",
+      "scholarshipInformation": "Lithuanian state research scholarships and tuition remission.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [
+        {
+          "label": "Official Portal",
+          "url": "https://www.vu.lt/en/"
+        }
+      ],
+      "lastReviewed": "2026-11-10"
+    },
+    {
+      "id": "uni-kaunas-university-of-technology",
+      "name": "Kaunas University of Technology (KTU)",
+      "slug": "kaunas-university-of-technology",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Kaunas",
+      "officialWebsite": "https://en.ktu.edu/",
+      "institutionType": "Public Research Technical University",
+      "studyLevels": [
+        "Doctorate",
+        "Masters"
+      ],
+      "subjectAreas": [
+        "Doctoral Research",
+        "Engineering",
+        "Technology",
+        "Informatics"
+      ],
+      "courses": [
+        "PhD Materials Engineering",
+        "PhD Informatics",
+        "PhD Chemical Engineering"
+      ],
+      "admissionInformation": "Master's degree in engineering/sciences, academic recommendation, research outline.",
+      "tuitionInformation": "Funded PhD positions offering tuition remission and research grant stipends.",
+      "scholarshipInformation": "Funded research assistantships.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [
+        {
+          "label": "Official Portal",
+          "url": "https://en.ktu.edu/"
+        }
+      ],
+      "lastReviewed": "2026-11-10"
+    },
+    {
+      "id": "uni-vilnius-gediminas-technical-university",
+      "name": "Vilnius Gediminas Technical University (VILNIUS TECH)",
+      "slug": "vilnius-gediminas-technical-university",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Vilnius",
+      "officialWebsite": "https://vilniustech.lt/index.php?lang=2",
+      "institutionType": "Public Technical Research University",
+      "studyLevels": [
+        "Doctorate",
+        "Masters"
+      ],
+      "subjectAreas": [
+        "Doctoral Research",
+        "Civil Engineering",
+        "Aviation",
+        "Environmental Engineering"
+      ],
+      "courses": [
+        "PhD Civil Engineering",
+        "PhD Transport Engineering",
+        "PhD Environmental Sciences"
+      ],
+      "admissionInformation": "Recognized Master's qualification, certified research proposal and academic advisor consent.",
+      "tuitionInformation": "Eligible for institutional doctoral fellowships and Erasmus+ mobility grants.",
+      "scholarshipInformation": "Doctoral research fellowships.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [
+        {
+          "label": "Official Portal",
+          "url": "https://vilniustech.lt/"
+        }
+      ],
+      "lastReviewed": "2026-11-10"
+    },
+    {
+      "id": "uni-vytautas-magnus-university",
+      "name": "Vytautas Magnus University (VMU)",
+      "slug": "vytautas-magnus-university",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Kaunas",
+      "campusLocations": [
+        "Kaunas"
+      ],
+      "officialWebsite": "",
+      "institutionType": "Accredited Higher Education Institution",
+      "studyLevels": [],
+      "subjectAreas": [],
+      "courses": [],
+      "admissionInformation": "Independent admissions guidance provided in accordance with institutional intake requirements.",
+      "tuitionInformation": "Varies by program",
+      "scholarshipInformation": "Merit and need-based institutional scholarships evaluated during application.",
+      "description": "Higher education institution in Kaunas, Lithuania listed for independent academic admissions and study visa guidance through Visa Convention.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [],
+      "lastReviewed": "2026-12-05"
+    },
+    {
+      "id": "uni-mykolas-romeris-university",
+      "name": "Mykolas Romeris University (MRU)",
+      "slug": "mykolas-romeris-university",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Vilnius, Kaunas",
+      "campusLocations": [
+        "Vilnius",
+        "Kaunas"
+      ],
+      "officialWebsite": "",
+      "institutionType": "Accredited Higher Education Institution",
+      "studyLevels": [],
+      "subjectAreas": [],
+      "courses": [],
+      "admissionInformation": "Independent admissions guidance provided in accordance with institutional intake requirements.",
+      "tuitionInformation": "Varies by program",
+      "scholarshipInformation": "Merit and need-based institutional scholarships evaluated during application.",
+      "description": "Higher education institution in Vilnius, Kaunas, Lithuania listed for independent academic admissions and study visa guidance through Visa Convention.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [],
+      "lastReviewed": "2026-12-05"
+    },
+    {
+      "id": "uni-lithuanian-university-of-health-sciences",
+      "name": "Lithuanian University of Health Sciences (LSMU)",
+      "slug": "lithuanian-university-of-health-sciences",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Kaunas",
+      "officialWebsite": "https://lsmu.lt/en/",
+      "institutionType": "Public Medical & Health University",
+      "studyLevels": [
+        "MBBS",
+        "Masters",
+        "Doctorate"
+      ],
+      "subjectAreas": [
+        "Medicine",
+        "Veterinary Medicine",
+        "Pharmacy",
+        "Public Health"
+      ],
+      "courses": [
+        "General Medicine (MD/MBBS)",
+        "Odontology",
+        "Pharmacy"
+      ],
+      "admissionInformation": "Recognized secondary diploma with strong marks in Biology and Chemistry, institutional entrance examination.",
+      "tuitionInformation": "Advisory medical tuition: €12,500 – €13,500 / year.",
+      "scholarshipInformation": "Lithuanian state and university merit scholarships.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [
+        {
+          "label": "Official Portal",
+          "url": "https://lsmu.lt/en/"
+        }
+      ],
+      "lastReviewed": "2026-11-10"
+    },
+    {
+      "id": "uni-klaipeda-university",
+      "name": "Klaipėda University (KU)",
+      "slug": "klaipeda-university",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Klaipėda",
+      "campusLocations": [
+        "Klaipėda"
+      ],
+      "officialWebsite": "",
+      "institutionType": "Accredited Higher Education Institution",
+      "studyLevels": [],
+      "subjectAreas": [],
+      "courses": [],
+      "admissionInformation": "Independent admissions guidance provided in accordance with institutional intake requirements.",
+      "tuitionInformation": "Varies by program",
+      "scholarshipInformation": "Merit and need-based institutional scholarships evaluated during application.",
+      "description": "Higher education institution in Klaipėda, Lithuania listed for independent academic admissions and study visa guidance through Visa Convention.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [],
+      "lastReviewed": "2026-12-05"
+    },
+    {
+      "id": "uni-ism-university-of-management-and-economics",
+      "name": "ISM University of Management and Economics",
+      "slug": "ism-university-of-management-and-economics",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Vilnius",
+      "campusLocations": [
+        "Vilnius"
+      ],
+      "officialWebsite": "",
+      "institutionType": "Accredited Higher Education Institution",
+      "studyLevels": [],
+      "subjectAreas": [],
+      "courses": [],
+      "admissionInformation": "Independent admissions guidance provided in accordance with institutional intake requirements.",
+      "tuitionInformation": "Varies by program",
+      "scholarshipInformation": "Merit and need-based institutional scholarships evaluated during application.",
+      "description": "Higher education institution in Vilnius, Lithuania listed for independent academic admissions and study visa guidance through Visa Convention.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [],
+      "lastReviewed": "2026-12-05"
+    },
+    {
+      "id": "uni-kazimieras-simonavicius-university",
+      "name": "Kazimieras Simonavičius University (KSU)",
+      "slug": "kazimieras-simonavicius-university",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Vilnius",
+      "campusLocations": [
+        "Vilnius"
+      ],
+      "officialWebsite": "",
+      "institutionType": "Accredited Higher Education Institution",
+      "studyLevels": [],
+      "subjectAreas": [],
+      "courses": [],
+      "admissionInformation": "Independent admissions guidance provided in accordance with institutional intake requirements.",
+      "tuitionInformation": "Varies by program",
+      "scholarshipInformation": "Merit and need-based institutional scholarships evaluated during application.",
+      "description": "Higher education institution in Vilnius, Lithuania listed for independent academic admissions and study visa guidance through Visa Convention.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [],
+      "lastReviewed": "2026-12-05"
+    },
+    {
+      "id": "uni-lcc-international-university",
+      "name": "LCC International University",
+      "slug": "lcc-international-university",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Klaipėda",
+      "campusLocations": [
+        "Klaipėda"
+      ],
+      "officialWebsite": "",
+      "institutionType": "Accredited Higher Education Institution",
+      "studyLevels": [],
+      "subjectAreas": [],
+      "courses": [],
+      "admissionInformation": "Independent admissions guidance provided in accordance with institutional intake requirements.",
+      "tuitionInformation": "Varies by program",
+      "scholarshipInformation": "Merit and need-based institutional scholarships evaluated during application.",
+      "description": "Higher education institution in Klaipėda, Lithuania listed for independent academic admissions and study visa guidance through Visa Convention.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [],
+      "lastReviewed": "2026-12-05"
+    },
+    {
+      "id": "uni-smk-college-of-applied-sciences",
+      "name": "SMK College of Applied Sciences",
+      "slug": "smk-college-of-applied-sciences",
+      "countryId": "country-lithuania",
+      "countrySlug": "lithuania",
+      "countryName": "Lithuania",
+      "city": "Vilnius, Kaunas, Klaipėda",
+      "campusLocations": [
+        "Vilnius",
+        "Kaunas",
+        "Klaipėda"
+      ],
+      "officialWebsite": "",
+      "institutionType": "Accredited Higher Education Institution",
+      "studyLevels": [],
+      "subjectAreas": [],
+      "courses": [],
+      "admissionInformation": "Independent admissions guidance provided in accordance with institutional intake requirements.",
+      "tuitionInformation": "Varies by program",
+      "scholarshipInformation": "Merit and need-based institutional scholarships evaluated during application.",
+      "description": "Higher education institution in Vilnius, Kaunas, Klaipėda, Lithuania listed for independent academic admissions and study visa guidance through Visa Convention.",
+      "featured": false,
+      "relationshipStatus": "listed_for_guidance",
+      "publicationStatus": "published",
+      "hasDetailedProfile": false,
+      "sourceLinks": [],
+      "lastReviewed": "2026-12-05"
     },
     {
       "id": "uni-iscte-executive-education",
@@ -40726,47 +41082,6 @@
       "lastReviewed": "2026-11-10"
     },
     {
-      "id": "uni-lithuanian-university-of-health-sciences",
-      "name": "Lithuanian University of Health Sciences (LSMU)",
-      "slug": "lithuanian-university-of-health-sciences",
-      "countryId": "country-lithuania",
-      "countrySlug": "lithuania",
-      "countryName": "Lithuania",
-      "city": "Kaunas",
-      "officialWebsite": "https://lsmu.lt/en/",
-      "institutionType": "Public Medical & Health University",
-      "studyLevels": [
-        "MBBS",
-        "Masters",
-        "Doctorate"
-      ],
-      "subjectAreas": [
-        "Medicine",
-        "Veterinary Medicine",
-        "Pharmacy",
-        "Public Health"
-      ],
-      "courses": [
-        "General Medicine (MD/MBBS)",
-        "Odontology",
-        "Pharmacy"
-      ],
-      "admissionInformation": "Recognized secondary diploma with strong marks in Biology and Chemistry, institutional entrance examination.",
-      "tuitionInformation": "Advisory medical tuition: €12,500 – €13,500 / year.",
-      "scholarshipInformation": "Lithuanian state and university merit scholarships.",
-      "featured": false,
-      "relationshipStatus": "listed_for_guidance",
-      "publicationStatus": "published",
-      "hasDetailedProfile": false,
-      "sourceLinks": [
-        {
-          "label": "Official Portal",
-          "url": "https://lsmu.lt/en/"
-        }
-      ],
-      "lastReviewed": "2026-11-10"
-    },
-    {
       "id": "uni-azerbaijan-medical-university",
       "name": "AZERBAIJAN MEDICAL University",
       "slug": "azerbaijan-medical-university",
@@ -40801,129 +41116,6 @@
         {
           "label": "Official Portal",
           "url": "https://amu.edu.az/en"
-        }
-      ],
-      "lastReviewed": "2026-11-10"
-    },
-    {
-      "id": "uni-vilnius-university",
-      "name": "Vilnius University (VU)",
-      "slug": "vilnius-university",
-      "countryId": "country-lithuania",
-      "countrySlug": "lithuania",
-      "countryName": "Lithuania",
-      "city": "Vilnius",
-      "officialWebsite": "https://www.vu.lt/en/",
-      "institutionType": "Flagship Public Research University",
-      "studyLevels": [
-        "Doctorate",
-        "Masters",
-        "Bachelors"
-      ],
-      "subjectAreas": [
-        "Doctoral Research",
-        "Physical Sciences",
-        "Humanities",
-        "Medicine",
-        "Informatics"
-      ],
-      "courses": [
-        "PhD Physics",
-        "PhD Computer Science",
-        "PhD Medicine",
-        "Master Programs"
-      ],
-      "admissionInformation": "Master's degree or equivalent, research project proposal, publication record and supervisor alignment.",
-      "tuitionInformation": "State-funded doctoral assistantships available with monthly researcher scholarships.",
-      "scholarshipInformation": "Lithuanian state research scholarships and tuition remission.",
-      "featured": false,
-      "relationshipStatus": "listed_for_guidance",
-      "publicationStatus": "published",
-      "hasDetailedProfile": false,
-      "sourceLinks": [
-        {
-          "label": "Official Portal",
-          "url": "https://www.vu.lt/en/"
-        }
-      ],
-      "lastReviewed": "2026-11-10"
-    },
-    {
-      "id": "uni-kaunas-university-of-technology",
-      "name": "Kaunas University of Technology (KTU)",
-      "slug": "kaunas-university-of-technology",
-      "countryId": "country-lithuania",
-      "countrySlug": "lithuania",
-      "countryName": "Lithuania",
-      "city": "Kaunas",
-      "officialWebsite": "https://en.ktu.edu/",
-      "institutionType": "Public Research Technical University",
-      "studyLevels": [
-        "Doctorate",
-        "Masters"
-      ],
-      "subjectAreas": [
-        "Doctoral Research",
-        "Engineering",
-        "Technology",
-        "Informatics"
-      ],
-      "courses": [
-        "PhD Materials Engineering",
-        "PhD Informatics",
-        "PhD Chemical Engineering"
-      ],
-      "admissionInformation": "Master's degree in engineering/sciences, academic recommendation, research outline.",
-      "tuitionInformation": "Funded PhD positions offering tuition remission and research grant stipends.",
-      "scholarshipInformation": "Funded research assistantships.",
-      "featured": false,
-      "relationshipStatus": "listed_for_guidance",
-      "publicationStatus": "published",
-      "hasDetailedProfile": false,
-      "sourceLinks": [
-        {
-          "label": "Official Portal",
-          "url": "https://en.ktu.edu/"
-        }
-      ],
-      "lastReviewed": "2026-11-10"
-    },
-    {
-      "id": "uni-vilnius-gediminas-technical-university",
-      "name": "Vilnius Gediminas Technical University (Vilnius Tech)",
-      "slug": "vilnius-gediminas-technical-university",
-      "countryId": "country-lithuania",
-      "countrySlug": "lithuania",
-      "countryName": "Lithuania",
-      "city": "Vilnius",
-      "officialWebsite": "https://vilniustech.lt/index.php?lang=2",
-      "institutionType": "Public Technical Research University",
-      "studyLevels": [
-        "Doctorate",
-        "Masters"
-      ],
-      "subjectAreas": [
-        "Doctoral Research",
-        "Civil Engineering",
-        "Aviation",
-        "Environmental Engineering"
-      ],
-      "courses": [
-        "PhD Civil Engineering",
-        "PhD Transport Engineering",
-        "PhD Environmental Sciences"
-      ],
-      "admissionInformation": "Recognized Master's qualification, certified research proposal and academic advisor consent.",
-      "tuitionInformation": "Eligible for institutional doctoral fellowships and Erasmus+ mobility grants.",
-      "scholarshipInformation": "Doctoral research fellowships.",
-      "featured": false,
-      "relationshipStatus": "listed_for_guidance",
-      "publicationStatus": "published",
-      "hasDetailedProfile": false,
-      "sourceLinks": [
-        {
-          "label": "Official Portal",
-          "url": "https://vilniustech.lt/"
         }
       ],
       "lastReviewed": "2026-11-10"

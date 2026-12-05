@@ -14,7 +14,7 @@ const europeCountries = allCountries.filter(
 
 <BaseLayout
   title="Study in Europe — European University Admissions & Student Visas | Visa Convention"
-  description="Explore higher education across 25 European countries. Independent advisory for public universities in Germany, UK, Ireland, France, Italy, and NMC-compliant medical programs."
+  description={`Explore higher education across ${europeCountries.length} European countries. Independent advisory for public universities in Germany, UK, Ireland, France, Italy, and NMC-compliant medical programs.`}
 >
   <!-- Breadcrumbs -->
   <div class="site-container page-header-gap pb-2 sm:pb-3">
@@ -31,18 +31,18 @@ const europeCountries = allCountries.filter(
     <div class="site-container">
       <div class="max-w-3xl text-left">
         <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-[1.1] mb-3 text-balance">
-          Study in Europe: <span class="text-brand-red">25 Supported Nations</span>
+          Study in Europe: <span class="text-brand-red">{europeCountries.length} Supported Nations</span>
         </h1>
 
         <p class="text-base sm:text-lg text-brand-muted leading-relaxed mb-6 max-w-[64ch]">
-          Comprehensive guidance for admissions across 25 European destinations. From tuition-free public universities in Germany to world-renowned research institutions in the United Kingdom, Ireland, and accredited medical faculties across Europe.
+          Comprehensive guidance for admissions across {europeCountries.length} European destinations. From tuition-free public universities in Germany to world-renowned research institutions in the United Kingdom, Ireland, and accredited medical faculties across Europe.
         </p>
 
         <!-- Key Pillars Grid -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2">
           <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-brand-border shadow-2xs">
             <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Destinations</span>
-            <span class="text-lg sm:text-xl font-black text-brand-navy">25 Nations</span>
+            <span class="text-lg sm:text-xl font-black text-brand-navy">{europeCountries.length} Nations</span>
           </div>
           <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-brand-border shadow-2xs">
             <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Tuition</span>

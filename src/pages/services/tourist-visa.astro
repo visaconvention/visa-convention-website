@@ -2,25 +2,34 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import EnquiryForm from '../../components/forms/EnquiryForm.astro';
-import CountryCard from '../../components/countries/CountryCard.astro';
 import EmptyState from '../../components/common/EmptyState.astro';
-import { touristDestinations } from '../../data/tourist-visa-data';
+import { touristDestinations, buildTouristRegionGroups } from '../../data/tourist-visa-data';
+import { countryRegistry } from '../../data/country-registry';
 
 const pageTitle = 'Tourist & Visitor Visa Assistance — Visa Convention Hanumangarh';
-const pageDescription = 'Documentation guidance for Schengen, UK, US, Canada, Australia, and UAE tourist visas. Verified itineraries, consular requirements, and biometric scheduling.';
+const pageDescription = 'Explore tourist destinations across Asia, Europe, North America, South America, and Oceania, review listed consular dossier guidance, and submit an assessment enquiry.';
 
-// Format destination items with official flag paths for CountryCard
+// Format detailed tourist destinations with official flag paths (preserving vetted 27-country details)
 const destinations = touristDestinations.map((d) => ({
   ...d,
   flagSvg: `/assets/flags/${(d.flagCode || d.slug).toLowerCase()}.svg`,
 }));
 
-const groupCounts = {
-  all: destinations.length,
-  schengen: destinations.filter((d) => d.group === 'schengen').length,
-  individual: destinations.filter((d) => d.group === 'individual').length,
-  uae: destinations.filter((d) => d.group === 'uae').length,
-};
+// Build Tourist Visa regional groups using canonical identifiers from countryRegistry (read-only)
+const regionGroups = buildTouristRegionGroups(countryRegistry);
+
+const regionNameBySlug = Object.fromEntries(
+  regionGroups.flatMap((group) =>
+    group.entries
+      .filter((entry) => entry.countrySlug)
+      .map((entry) => [entry.countrySlug as string, group.name])
+  )
+);
+
+const totalDisplayedEntries = regionGroups.reduce((sum, group) => sum + group.entries.length, 0);
+const distinctCountryCount = new Set(
+  regionGroups.flatMap((group) => group.entries.map((entry) => entry.canonicalName))
+).size;
 ---
 
 <BaseLayout
@@ -50,24 +59,24 @@ const groupCounts = {
             Meticulous Documentation & Itinerary Planning for Global Leisure & Family Visits
           </p>
           <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6 font-normal">
-            Explore 27 global destinations, review documentation tailored to your travel plans, and request expert filing assistance. From Schengen holidays and UK family visits to US and Canadian visitor visas, we structure consular dossiers with zero ambiguity and strict evidentiary truth.
+            Explore destinations organized across five world regions, review consular dossier guidance where listed, and request expert filing assistance. From Schengen holidays and UK family visits to US and Canadian visitor visas, we structure consular dossiers with zero ambiguity and strict evidentiary truth.
           </p>
 
           <!-- Streamlined Quick Jump Navigation -->
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <a
               href="#destinations"
-              class="px-3 py-1.5 rounded-xl bg-white border border-brand-border text-xs font-bold text-brand-navy hover:border-brand-blue hover:text-brand-blue shadow-2xs transition-all flex items-center gap-1.5"
+              class="px-3 py-1.5 rounded-xl bg-white border border-brand-border text-xs font-bold text-brand-navy hover:border-brand-blue hover:text-brand-blue shadow-2xs transition-all flex items-center gap-1.5 min-h-[44px]"
             >
-              <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-              <span>Destinations ({destinations.length})</span>
+              <span class="w-2 h-2 rounded-full bg-brand-blue" aria-hidden="true"></span>
+              <span>Destinations by Region ({distinctCountryCount})</span>
             </a>
             <a
               href="#enquiry"
-              class="btn-primary text-xs py-1.5 px-3.5 shadow-sm inline-flex items-center gap-1.5"
+              class="btn-primary text-xs py-1.5 px-3.5 !min-h-[44px] shadow-sm inline-flex items-center gap-1.5"
             >
               <span>Request Assessment</span>
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
@@ -94,130 +103,114 @@ const groupCounts = {
   <!-- Main Two-Column Directory & Assessment Section -->
   <section class="py-8 sm:py-10 max-w-[1240px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 min-[1100px]:grid-cols-12 gap-5 lg:gap-6 items-start">
-      <!-- Left Column (~70%): Choose Your Destination, Filters, Country Grid & Destination Info -->
-      <div class="min-[1100px]:col-span-8 space-y-5" id="destinations">
+      <!-- Left Column (~70%): Choose Your Destination, Filters, Regional Lists & Details -->
+      <div class="min-[1100px]:col-span-8 space-y-5 min-w-0" id="destinations">
         <!-- Section Header -->
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight mb-1.5">
             Choose Your Destination
           </h2>
           <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-            Explore all {destinations.length} approved tourist destinations. Select a country to review consular requirements and automatically apply it to your assessment request.
+            Browse {distinctCountryCount} distinct destinations grouped by region ({totalDisplayedEntries} regional entries, with Russia listed in Asia and Europe). Select any interactive country to apply it to the assessment form and view listed documentation notes where available.
           </p>
         </div>
 
-        <!-- Search & Filter Controls -->
+        <!-- Search & Region Filter Controls -->
         <div class="space-y-3">
           <!-- Live Search Bar -->
           <div class="relative w-full">
             <label for="tourist-search-input" class="sr-only">Search destination country by name</label>
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-brand-muted">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
             <input
               type="text"
               id="tourist-search-input"
-              placeholder="Search destination country (e.g. Canada, Germany, UAE, UK)..."
-              class="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-brand-border bg-white text-sm text-brand-navy placeholder:text-brand-muted focus:outline-hidden focus:ring-2 focus:ring-brand-blue shadow-2xs transition-all"
+              placeholder="Search destination country (e.g. Canada, Germany, Russia, UAE, Thailand)..."
+              class="w-full pl-10 pr-10 py-2.5 sm:py-3 rounded-xl border border-brand-border bg-white text-sm text-brand-navy placeholder:text-brand-muted focus:outline-hidden focus:ring-2 focus:ring-brand-blue shadow-2xs transition-all"
             />
+            <button
+              type="button"
+              id="tourist-search-clear"
+              class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-brand-muted hover:text-brand-navy cursor-pointer"
+              aria-label="Clear destination search"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </div>
 
-          <!-- Group Filter Pills -->
-          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="tourist-group-filters">
+          <!-- Region Filter Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="tourist-group-filters" role="group" aria-label="Filter destinations by region">
             <button
               type="button"
               data-group="all"
-              class="tourist-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-brand-navy text-white shadow-2xs cursor-pointer"
+              aria-pressed="true"
+              class="tourist-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-brand-navy text-white border border-brand-navy shadow-2xs cursor-pointer min-h-[36px]"
             >
-              All Destinations ({groupCounts.all})
+              All Regions ({totalDisplayedEntries})
             </button>
-            <button
-              type="button"
-              data-group="schengen"
-              class="tourist-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white border border-brand-border text-brand-navy hover:border-brand-navy shadow-2xs cursor-pointer"
-            >
-              Schengen Area ({groupCounts.schengen})
-            </button>
-            <button
-              type="button"
-              data-group="individual"
-              class="tourist-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white border border-brand-border text-brand-navy hover:border-brand-navy shadow-2xs cursor-pointer"
-            >
-              Other International ({groupCounts.individual})
-            </button>
-            <button
-              type="button"
-              data-group="uae"
-              class="tourist-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white border border-brand-border text-brand-navy hover:border-brand-navy shadow-2xs cursor-pointer"
-            >
-              United Arab Emirates ({groupCounts.uae})
-            </button>
+            {regionGroups.map((region) => (
+              <button
+                type="button"
+                data-group={region.id}
+                aria-pressed="false"
+                class="tourist-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white border border-brand-border text-brand-navy hover:border-brand-navy shadow-2xs cursor-pointer min-h-[36px]"
+              >
+                {region.name} ({region.entries.length})
+              </button>
+            ))}
           </div>
         </div>
 
         <!-- Results Count Header -->
-        <div class="flex items-center justify-between pb-2 border-b border-brand-border/70">
-          <span class="text-xs text-brand-muted">
-            Showing <strong id="tourist-visible-count" class="text-brand-navy">{destinations.length}</strong> destination(s)
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-brand-border/70">
+          <span class="text-xs text-brand-muted" aria-live="polite">
+            Showing <strong id="tourist-visible-count" class="text-brand-navy">{totalDisplayedEntries}</strong> regional entries across <strong id="tourist-visible-regions" class="text-brand-navy">{regionGroups.length}</strong> region(s)
           </span>
           <span class="text-[11px] text-brand-muted hidden sm:inline">
-            Tap a tile to reveal consular requirements & apply to form
+            Highlighted countries open enquiry selection directly
           </span>
         </div>
 
-        <!-- Empty State Container -->
-        <div id="tourist-empty-state" class="hidden my-4">
-          <EmptyState
-            title="No Tourist Destinations Found"
-            description="No tourist destinations match your query. We provide documentation assistance for major destinations globally."
-            actionLabel="Reset Search"
-            actionHref="javascript:void(0)"
-          />
+        <!-- Selection Confirmation Strip (Shown for interactive selections that don't have a dossier details card) -->
+        <div
+          id="tourist-selection-banner"
+          class="hidden p-3.5 sm:p-4 rounded-2xl bg-[#EAF4FF] border border-brand-blue/30 flex flex-wrap items-center justify-between gap-3"
+          role="status"
+          aria-live="polite"
+        >
+          <div class="text-xs sm:text-sm text-brand-navy">
+            <span class="font-bold">Selected destination:</span>
+            <span id="tourist-selection-name" class="font-extrabold text-brand-blue ml-1"></span>
+            <span class="text-brand-muted ml-1">— pre-selected in the assessment form.</span>
+          </div>
+          <a
+            href="#enquiry"
+            class="btn-primary text-xs py-2 px-3.5 !min-h-[38px] shadow-2xs inline-flex items-center gap-1.5 shrink-0"
+          >
+            <span>Proceed to Assessment</span>
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
 
-        <!-- Country Cards Grid (3-4 cards per row desktop, 3 tablet, 2 mobile) -->
-        <div class="grid grid-cols-2 md:grid-cols-3 min-[1100px]:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3 items-stretch" id="tourist-countries-grid">
-          {destinations.map((dest) => (
-            <div
-              class="tourist-card-wrapper"
-              data-name={dest.name.toLowerCase()}
-              data-slug={dest.slug}
-              data-group={dest.group}
-            >
-              <CountryCard
-                as="button"
-                country={{
-                  name: dest.name,
-                  slug: dest.slug,
-                  flagSvg: dest.flagSvg,
-                }}
-                class="tourist-country-btn"
-                dataAttrs={{
-                  'data-dest-slug': dest.slug,
-                  'data-dest-name': dest.name,
-                  'data-dest-group': dest.group,
-                }}
-              />
-            </div>
-          ))}
-        </div>
-
-        <!-- Interactive Destination Details Panel (Revealed on click) -->
-        <div id="tourist-details-panel" class="hidden mt-4 p-5 rounded-2xl bg-white border border-brand-border shadow-md">
+        <!-- Interactive Destination Details Panel (Revealed on click for destinations with detailed consular records) -->
+        <div id="tourist-details-panel" class="hidden p-5 rounded-2xl bg-white border border-brand-border shadow-md">
           <div class="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-brand-border/70">
             <div class="flex items-center gap-2.5 min-w-0">
-              <img id="detail-flag" src="" alt="" class="w-8 h-5.5 rounded object-cover border border-slate-200" />
-              <div>
-                <h3 id="detail-title" class="text-base sm:text-lg font-bold text-brand-navy leading-snug"></h3>
+              <img id="detail-flag" src="" alt="" class="w-8 h-5.5 rounded object-cover border border-slate-200 shrink-0" />
+              <div class="min-w-0">
+                <h3 id="detail-title" class="text-base sm:text-lg font-bold text-brand-navy leading-snug break-words"></h3>
                 <span id="detail-group" class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-blue bg-blue-50 px-2 py-0.5 rounded border border-blue-100 mt-0.5"></span>
               </div>
             </div>
             <button
               type="button"
               id="close-details-btn"
-              class="text-xs font-bold text-brand-muted hover:text-brand-navy p-1 px-2 rounded-lg border border-brand-border hover:bg-slate-50 transition-colors"
+              class="text-xs font-bold text-brand-muted hover:text-brand-navy p-1 px-2.5 rounded-lg border border-brand-border hover:bg-slate-50 transition-colors cursor-pointer shrink-0 min-h-[36px]"
               aria-label="Close destination details"
             >
               ✕
@@ -254,9 +247,95 @@ const groupCounts = {
               class="btn-primary text-xs py-2 px-4 shadow-2xs inline-flex items-center gap-1.5"
             >
               <span>Proceed to Assessment</span>
-              <span>↓</span>
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
+        </div>
+
+        <!-- Empty State Container -->
+        <div id="tourist-empty-state" class="hidden my-4">
+          <EmptyState
+            title="No Tourist Destinations Found"
+            description="No listed destinations match your current search or region filter. Clear your search or select All Regions to browse every destination."
+            actionLabel="Reset Search"
+            actionHref="#destinations"
+          />
+        </div>
+
+        <!-- Grouped Five-Region Semantic Directory -->
+        <div id="tourist-regions-container" class="space-y-5">
+          {regionGroups.map((region) => (
+            <section
+              class="tourist-region-section rounded-2xl bg-white border border-brand-border p-4 sm:p-5 shadow-2xs"
+              data-region-section={region.id}
+              aria-labelledby={`region-heading-${region.id}`}
+            >
+              <div class="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-brand-border/80">
+                <h3
+                  id={`region-heading-${region.id}`}
+                  class="text-base sm:text-lg font-extrabold text-brand-navy tracking-tight"
+                >
+                  {region.name}
+                </h3>
+                <span
+                  class="tourist-region-count px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-bg text-brand-muted border border-brand-border shrink-0"
+                  data-total-count={region.entries.length}
+                >
+                  {region.entries.length}
+                </span>
+              </div>
+
+              <ul
+                class="tourist-region-list grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 items-stretch list-none p-0 m-0"
+                aria-labelledby={`region-heading-${region.id}`}
+              >
+                {region.entries.map((entry) => {
+                  const isInteractive = Boolean(entry.countrySlug);
+                  return (
+                    <li
+                      class="tourist-entry-item min-w-0 flex"
+                      data-display-name={entry.displayName}
+                      data-canonical-name={entry.canonicalName}
+                      data-country-slug={entry.countrySlug || ''}
+                      data-region={region.id}
+                      data-search-terms={entry.searchTerms}
+                      data-interactive={isInteractive ? 'true' : 'false'}
+                    >
+                      {isInteractive ? (
+                        <button
+                          type="button"
+                          class="tourist-country-btn group w-full min-h-[44px] px-3 py-2 rounded-xl border border-brand-border bg-brand-bg/35 hover:bg-[#EAF4FF] hover:border-brand-navy active:scale-[0.99] transition-all duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue text-left flex items-center justify-between gap-2 cursor-pointer"
+                          data-dest-slug={entry.countrySlug}
+                          data-dest-name={entry.canonicalName}
+                          data-display-name={entry.displayName}
+                          data-region-id={region.id}
+                          data-region-name={region.name}
+                          aria-pressed="false"
+                        >
+                          <span class="tourist-entry-label text-xs sm:text-sm font-semibold text-brand-navy group-hover:text-brand-blue leading-snug break-words whitespace-normal min-w-0">
+                            {entry.displayName}
+                          </span>
+                          <svg
+                            class="w-3.5 h-3.5 text-brand-blue/70 group-hover:text-brand-blue group-hover:translate-x-0.5 transition-transform duration-150 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            aria-hidden="true"
+                          >
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M9 5l7 7-7 7" />
+                          </svg>
+                        </button>
+                      ) : (
+                        <span class="tourist-entry-label w-full min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-normal text-slate-700 leading-snug break-words whitespace-normal flex items-center">
+                          {entry.displayName}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
         </div>
       </div>
 
@@ -275,14 +354,21 @@ const groupCounts = {
   </section>
 </BaseLayout>
 
-<script is:inline define:vars={{ destinations }}>
-  document.addEventListener('DOMContentLoaded', () => {
+<script is:inline define:vars={{ destinations, regionNameBySlug }}>
+  function initTouristVisaDirectory() {
     const searchInput = document.getElementById('tourist-search-input');
+    const searchClearBtn = document.getElementById('tourist-search-clear');
     const groupButtons = document.querySelectorAll('.tourist-group-btn');
-    const cards = document.querySelectorAll('.tourist-card-wrapper');
+    const regionSections = document.querySelectorAll('.tourist-region-section');
     const visibleCountEl = document.getElementById('tourist-visible-count');
+    const visibleRegionsEl = document.getElementById('tourist-visible-regions');
     const emptyState = document.getElementById('tourist-empty-state');
-    const countriesGrid = document.getElementById('tourist-countries-grid');
+    const regionsContainer = document.getElementById('tourist-regions-container');
+    const resetEmptyBtn = emptyState ? emptyState.querySelector('a, button') : null;
+
+    // Selection Confirmation Banner Elements
+    const selectionBanner = document.getElementById('tourist-selection-banner');
+    const selectionNameEl = document.getElementById('tourist-selection-name');
 
     // Details Panel Elements
     const detailsPanel = document.getElementById('tourist-details-panel');
@@ -296,32 +382,158 @@ const groupCounts = {
     const detailNotice = document.getElementById('detail-notice');
     const closeDetailsBtn = document.getElementById('close-details-btn');
 
+    const serviceSelect = document.getElementById('form-service');
     const countrySelect = document.getElementById('form-country');
     const contextBanner = document.getElementById('enquiry-context-banner');
     const contextBannerText = document.getElementById('context-banner-text');
+    const clearContextBtn = document.getElementById('clear-context-btn');
 
     let currentGroup = 'all';
     let currentQuery = '';
 
     function filterDestinations() {
-      let count = 0;
-      cards.forEach((card) => {
-        const name = card.getAttribute('data-name') || '';
-        const group = card.getAttribute('data-group') || '';
-        const matchesQuery = !currentQuery || name.includes(currentQuery);
-        const matchesGroup = currentGroup === 'all' || group === currentGroup;
+      let totalVisibleEntries = 0;
+      let visibleRegionCount = 0;
 
-        if (matchesQuery && matchesGroup) {
-          card.classList.remove('hidden');
-          count++;
-        } else {
-          card.classList.add('hidden');
+      if (searchClearBtn) {
+        searchClearBtn.classList.toggle('hidden', currentQuery.length === 0);
+      }
+
+      regionSections.forEach((section) => {
+        const regionId = section.getAttribute('data-region-section') || '';
+        const matchesRegionFilter = currentGroup === 'all' || regionId === currentGroup;
+        const itemsInRegion = section.querySelectorAll('.tourist-entry-item');
+        const regionCountBadge = section.querySelector('.tourist-region-count');
+        const totalInRegion = regionCountBadge ? regionCountBadge.getAttribute('data-total-count') : String(itemsInRegion.length);
+
+        let regionVisibleCount = 0;
+
+        itemsInRegion.forEach((item) => {
+          const searchTerms = item.getAttribute('data-search-terms') || '';
+          const matchesQuery = !currentQuery || searchTerms.includes(currentQuery);
+
+          if (matchesRegionFilter && matchesQuery) {
+            item.classList.remove('hidden');
+            regionVisibleCount++;
+            totalVisibleEntries++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        const showRegion = matchesRegionFilter && regionVisibleCount > 0;
+        section.classList.toggle('hidden', !showRegion);
+
+        if (showRegion) {
+          visibleRegionCount++;
+        }
+
+        if (regionCountBadge) {
+          regionCountBadge.textContent =
+            !currentQuery ? totalInRegion : `${regionVisibleCount} of ${totalInRegion}`;
         }
       });
 
-      if (visibleCountEl) visibleCountEl.textContent = count;
-      if (emptyState) emptyState.classList.toggle('hidden', count > 0);
-      if (countriesGrid) countriesGrid.classList.toggle('hidden', count === 0);
+      if (visibleCountEl) visibleCountEl.textContent = String(totalVisibleEntries);
+      if (visibleRegionsEl) visibleRegionsEl.textContent = String(visibleRegionCount);
+      if (emptyState) emptyState.classList.toggle('hidden', totalVisibleEntries > 0);
+      if (regionsContainer) regionsContainer.classList.toggle('hidden', totalVisibleEntries === 0);
+    }
+
+    function setActiveButtonState(activeSlug) {
+      const countryButtons = document.querySelectorAll('.tourist-country-btn');
+      countryButtons.forEach((btn) => {
+        const isMatch = Boolean(activeSlug) && btn.getAttribute('data-dest-slug') === activeSlug;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        btn.classList.toggle('bg-[#EAF4FF]', isMatch);
+        btn.classList.toggle('border-brand-navy', isMatch);
+        btn.classList.toggle('ring-2', isMatch);
+        btn.classList.toggle('ring-brand-blue/30', isMatch);
+        btn.classList.toggle('bg-brand-bg/35', !isMatch);
+        btn.classList.toggle('border-brand-border', !isMatch);
+      });
+    }
+
+    function applyDestinationSelection(slug, canonicalName) {
+      setActiveButtonState(slug);
+
+      // Ensure service category remains set to tourist-visa (e.g. after clearing pre-selection)
+      if (serviceSelect && serviceSelect.value !== 'tourist-visa') {
+        serviceSelect.value = 'tourist-visa';
+        serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      // Sync with enquiry form dropdown
+      if (countrySelect && slug) {
+        countrySelect.value = slug;
+        countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      if (contextBanner && contextBannerText && canonicalName) {
+        contextBannerText.textContent = `Enquiring for: TOURIST VISA • ${canonicalName.toUpperCase()}`;
+        contextBanner.classList.remove('hidden');
+      }
+
+      // Check for detailed tourist destination data
+      const detailed = destinations.find((d) => d.slug === slug);
+
+      if (detailed) {
+        if (selectionBanner) selectionBanner.classList.add('hidden');
+
+        if (detailFlag) {
+          detailFlag.src = detailed.flagSvg;
+          detailFlag.alt = `Flag of ${detailed.name}`;
+        }
+        if (detailTitle) detailTitle.textContent = detailed.name;
+        if (detailGroup) {
+          const regionLabel = regionNameBySlug[detailed.slug] || '';
+          const groupLabel = detailed.group === 'schengen' ? 'Schengen Area' : '';
+          detailGroup.textContent = [regionLabel, groupLabel].filter(Boolean).join(' • ') || detailed.group.toUpperCase();
+        }
+        if (detailStream) detailStream.textContent = detailed.visaStream || 'Tourist / Visitor Visa';
+        if (detailStay) detailStay.textContent = detailed.stayDuration || 'Per consular grant';
+        if (detailRequirements) {
+          detailRequirements.textContent = detailed.keyRequirementsOverview || 'Standard consular documentation required.';
+        }
+
+        if (detailed.highlightNotice) {
+          if (detailNotice) detailNotice.textContent = detailed.highlightNotice;
+          if (detailNoticeBox) detailNoticeBox.classList.remove('hidden');
+        } else {
+          if (detailNoticeBox) detailNoticeBox.classList.add('hidden');
+        }
+
+        if (detailsPanel) {
+          detailsPanel.classList.remove('hidden');
+          detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } else {
+        // Hide stale details card when selecting a country without Tourist Visa detail data
+        if (detailsPanel) detailsPanel.classList.add('hidden');
+
+        if (selectionBanner && selectionNameEl && canonicalName) {
+          selectionNameEl.textContent = canonicalName;
+          selectionBanner.classList.remove('hidden');
+          selectionBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+
+    function resetFilters() {
+      currentQuery = '';
+      currentGroup = 'all';
+      if (searchInput) searchInput.value = '';
+      groupButtons.forEach((b) => {
+        const isAll = b.getAttribute('data-group') === 'all';
+        b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        b.classList.toggle('bg-brand-navy', isAll);
+        b.classList.toggle('text-white', isAll);
+        b.classList.toggle('border-brand-navy', isAll);
+        b.classList.toggle('bg-white', !isAll);
+        b.classList.toggle('text-brand-navy', !isAll);
+        b.classList.toggle('border-brand-border', !isAll);
+      });
+      filterDestinations();
     }
 
     // Search input listener
@@ -332,15 +544,35 @@ const groupCounts = {
       });
     }
 
-    // Group filter buttons listener
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        currentQuery = '';
+        filterDestinations();
+      });
+    }
+
+    if (resetEmptyBtn) {
+      resetEmptyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        resetFilters();
+      });
+    }
+
+    // Region filter buttons listener
     groupButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         groupButtons.forEach((b) => {
-          b.classList.remove('bg-brand-navy', 'text-white');
-          b.classList.add('bg-white', 'text-brand-navy');
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('bg-brand-navy', 'text-white', 'border-brand-navy');
+          b.classList.add('bg-white', 'text-brand-navy', 'border-brand-border');
         });
-        btn.classList.remove('bg-white', 'text-brand-navy');
-        btn.classList.add('bg-brand-navy', 'text-white');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.remove('bg-white', 'text-brand-navy', 'border-brand-border');
+        btn.classList.add('bg-brand-navy', 'text-white', 'border-brand-navy');
 
         currentGroup = btn.getAttribute('data-group') || 'all';
         filterDestinations();
@@ -359,50 +591,36 @@ const groupCounts = {
     countryButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const slug = btn.getAttribute('data-dest-slug');
-        const dest = destinations.find((d) => d.slug === slug);
-        if (!dest) return;
-
-        // Populate details panel
-        if (detailFlag) {
-          detailFlag.src = dest.flagSvg;
-          detailFlag.alt = `Flag of ${dest.name}`;
-        }
-        if (detailTitle) detailTitle.textContent = dest.name;
-        if (detailGroup) {
-          const groupLabels = {
-            schengen: 'Schengen Area',
-            individual: 'Other International',
-            uae: 'United Arab Emirates',
-          };
-          detailGroup.textContent = groupLabels[dest.group] || dest.group.toUpperCase();
-        }
-        if (detailStream) detailStream.textContent = dest.visaStream || 'Tourist / Visitor Visa';
-        if (detailStay) detailStay.textContent = dest.stayDuration || 'Per consular grant';
-        if (detailRequirements) detailRequirements.textContent = dest.keyRequirementsOverview || 'Standard consular documentation required.';
-
-        if (dest.highlightNotice) {
-          if (detailNotice) detailNotice.textContent = dest.highlightNotice;
-          if (detailNoticeBox) detailNoticeBox.classList.remove('hidden');
-        } else {
-          if (detailNoticeBox) detailNoticeBox.classList.add('hidden');
-        }
-
-        if (detailsPanel) {
-          detailsPanel.classList.remove('hidden');
-          detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        // Sync with enquiry form
-        if (countrySelect && dest.slug) {
-          countrySelect.value = dest.slug;
-          countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-
-        if (contextBanner && contextBannerText) {
-          contextBannerText.textContent = `Enquiring for: TOURIST VISA • ${dest.name.toUpperCase()}`;
-          contextBanner.classList.remove('hidden');
-        }
+        const canonicalName = btn.getAttribute('data-dest-name');
+        if (!slug || !canonicalName) return;
+        applyDestinationSelection(slug, canonicalName);
       });
     });
-  });
+
+    // Keep button active state synced if the dropdown is changed manually or cleared
+    if (countrySelect) {
+      countrySelect.addEventListener('change', () => {
+        const val = countrySelect.value;
+        setActiveButtonState(val || '');
+        if (!val) {
+          if (selectionBanner) selectionBanner.classList.add('hidden');
+          if (detailsPanel) detailsPanel.classList.add('hidden');
+        }
+      });
+    }
+
+    if (clearContextBtn) {
+      clearContextBtn.addEventListener('click', () => {
+        setActiveButtonState('');
+        if (selectionBanner) selectionBanner.classList.add('hidden');
+        if (detailsPanel) detailsPanel.classList.add('hidden');
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTouristVisaDirectory);
+  } else {
+    initTouristVisaDirectory();
+  }
 </script>
