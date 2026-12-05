@@ -221,7 +221,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
               Universities for Application Guidance
             </h2>
             <p class="text-xs text-brand-muted mb-6 leading-relaxed">
-              <strong>Integrity Notice:</strong> The following institutions represent accredited universities for which Visa Convention provides independent admissions guidance and student visa support. Listings do not imply an official partnership, affiliation, institutional agreement, or endorsement.
+              <strong>Integrity Notice:</strong> The following institutions are included in our directory for independent admissions guidance and student visa support. Applicants should verify statutory accreditation directly on official portals; listings do not imply formal partnerships, affiliations, institutional agreements, or endorsements.
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -407,9 +407,22 @@ const pageDescription = isDetailed && detailed?.metaDescription
           <EnquiryForm
             selectedService={service.slug}
             title={`Enquire: ${service.title}`}
-            subtitle="Submit your details for a factual, confidential preliminary evaluation by our counselors."
+            subtitle="Submit your details for a factual preliminary eligibility evaluation by our counsellors."
             singleColumn={true}
           />
+
+          <!-- Form Collection & Later Documentation Disclosure -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-brand-border text-xs text-brand-muted space-y-2 leading-relaxed">
+            <h4 class="font-bold text-brand-navy text-xs uppercase tracking-wider">
+              What This Form Collects vs. Later Documents
+            </h4>
+            <p>
+              <strong>Collected now:</strong> Only your selected service, name, phone/WhatsApp number, and optional email, destination, or message so a counsellor can reach you.
+            </p>
+            <p>
+              <strong>Requested later (never online here):</strong> Academic transcripts/mark sheets, test scorecards, passport copy, or financial proofs—reviewed in confidence only during one-to-one counselling.
+            </p>
+          </div>
 
           <!-- Direct Office Contact Card -->
           <div class="p-6 rounded-2xl bg-white border border-brand-border shadow-2xs space-y-4">
@@ -444,7 +457,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
                 <svg class="w-4 h-4 text-brand-navy flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span>Monday – Saturday: 9:30 AM – 6:30 PM</span>
+                <span>{siteConfig.businessHours}</span>
               </div>
             </div>
           </div>

@@ -27,6 +27,16 @@ interface Props {
 const { university } = Astro.props;
 const country = getCountryBySlug(university.countrySlug);
 
+const normalizedSources = (
+  Array.isArray(university.sourceLinks) && university.sourceLinks.length > 0
+    ? university.sourceLinks.map((link) =>
+        typeof link === 'object' ? link : { label: `${university.name} Official Reference`, url: link }
+      )
+    : university.officialWebsite
+      ? [{ label: `${university.name} Official Portal`, url: university.officialWebsite }]
+      : []
+);
+
 // Related institutions from the same country (excluding this one)
 const relatedInCountry = getUniversitiesByCountrySlug(university.countrySlug)
   .filter((u) => u.id !== university.id)
@@ -94,7 +104,7 @@ const jsonLd = {
           )}
           
           <span class="px-3 py-1 text-xs font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-            {university.institutionType || 'Accredited University'}
+            {university.institutionType || 'Higher Education Institution'}
           </span>
 
 
@@ -111,7 +121,7 @@ const jsonLd = {
         </h1>
 
         <p class="text-base sm:text-lg text-brand-muted leading-relaxed font-normal mb-8">
-          {university.description || `Comprehensive student admissions counseling, eligibility pre-screening, and visa paperwork preparation for ${university.name}.`}
+          {university.description || `Comprehensive student admissions counselling, eligibility pre-screening, and visa paperwork preparation for ${university.name}.`}
         </p>
 
         <!-- Action Links -->
@@ -173,7 +183,7 @@ const jsonLd = {
             </div>
             <div>
               <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Estimated Tuition Range</span>
-              <span class="font-semibold text-emerald-700">{university.tuitionInformation || university.averageTuition || 'Contact for schedule'}</span>
+              <span class="font-semibold text-emerald-700">{university.averageTuition || university.tuitionInformation || 'Contact for schedule'}</span>
             </div>
             <div>
               <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Scholarship Consideration</span>
@@ -189,7 +199,7 @@ const jsonLd = {
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
             </svg>
-            <span>Study Levels & Degree Programs</span>
+            <span>Study Levels & Degree Programmes</span>
           </h2>
           
           <div class="mb-5">
@@ -197,7 +207,7 @@ const jsonLd = {
             <div class="flex flex-wrap gap-2">
               {university.studyLevels.map((level) => (
                 <span class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-bg text-brand-navy border border-brand-border">
-                  {level} Programs
+                  {level} Programmes
                 </span>
               ))}
             </div>
@@ -244,7 +254,7 @@ const jsonLd = {
           </p>
 
           <div class="bg-amber-50/60 rounded-xl p-4 border border-amber-200/60 text-xs text-amber-900 leading-relaxed">
-            <strong class="font-bold">Standard Counseling Note:</strong> Academic cutoffs, IELTS/TOEFL requirements, and portfolio prerequisites fluctuate based on applicant pool competitiveness. Visa Convention coordinates pre-screening directly with university requirements.
+            <strong class="font-bold">Standard Counselling Note:</strong> Academic cutoffs, IELTS/TOEFL requirements, and portfolio prerequisites fluctuate based on applicant pool competitiveness. Visa Convention coordinates pre-screening directly with university requirements.
           </div>
         </div>
 
@@ -260,19 +270,40 @@ const jsonLd = {
 
             {university.tuitionInformation && (
               <div class="mb-4">
-                <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Advisory Tuition Range</span>
-                <p class="text-sm font-semibold text-emerald-800 bg-emerald-50/60 border border-emerald-200 rounded-lg p-3">
+                <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Advisory Tuition & Fee Schedule</span>
+                <p class="text-sm font-semibold text-emerald-800 bg-emerald-50/60 border border-emerald-200 rounded-lg p-3 leading-relaxed">
                   {university.tuitionInformation}
                 </p>
               </div>
             )}
 
             {university.scholarshipInformation && (
-              <div>
+              <div class="mb-4">
                 <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Scholarship & Grant Opportunities</span>
                 <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
                   {university.scholarshipInformation}
                 </p>
+              </div>
+            )}
+
+            {normalizedSources.length > 0 && (
+              <div class="pt-3 border-t border-brand-border/70">
+                <span class="block text-[11px] font-bold text-brand-navy uppercase tracking-wider mb-2">
+                  Official Sources (Reviewed {university.lastReviewed})
+                </span>
+                <div class="flex flex-wrap gap-2">
+                  {normalizedSources.map((src) => (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-bg text-brand-blue hover:text-brand-red border border-brand-border transition-colors"
+                    >
+                      <span>{src.label}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
               </div>
             )}
           </div>
@@ -297,7 +328,7 @@ const jsonLd = {
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-5 h-5 rounded-full bg-brand-bg text-brand-blue flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">3</span>
-              <span><strong>Offer Acceptance & Fee Remittance:</strong> Guiding tuition deposit payments through verified authorized banking channels.</span>
+              <span><strong>Offer Acceptance & Fee Remittance:</strong> Guiding tuition deposit payments through official institutional banking channels.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-5 h-5 rounded-full bg-brand-bg text-brand-blue flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">4</span>
@@ -320,7 +351,7 @@ const jsonLd = {
             selectedService="study-visa"
             selectedUniversity={university.name}
             title={`Apply to ${university.name}`}
-            subtitle={`Connect with our Hanumangarh counseling office for verified eligibility screening and admission steps for ${university.name}.`}
+            subtitle={`Connect with our Hanumangarh counselling office for preliminary eligibility screening and admission steps for ${university.name}.`}
           />
         </div>
       </aside>
@@ -361,7 +392,7 @@ const jsonLd = {
   <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <ConsultationCTA
       title={`Plan Your Application to ${university.name}`}
-      subtitle="Our counselors evaluate international applicant requirements, intake calendars, and student visa compliance. Schedule your personalized counseling session today."
+      subtitle="Our counsellors evaluate international applicant requirements, intake calendars, and student visa compliance. Schedule your personalised counselling session today."
       primaryBtnText="Book Consultation Session"
       primaryBtnHref={`/contact/?service=study-visa&country=${university.countrySlug}&institution=${encodeURIComponent(university.name)}`}
     />
@@ -373,11 +404,19 @@ const jsonLd = {
         const raw = sessionStorage.getItem('vc_uni_dir_return');
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed.url === 'string' && parsed.url.startsWith('/universities/')) {
+          if (
+            parsed &&
+            typeof parsed.url === 'string' &&
+            (parsed.url.startsWith('/universities/') || parsed.url.startsWith('/study-abroad/'))
+          ) {
             const backLink = document.getElementById('back-to-results-link');
             const backLabel = document.getElementById('back-to-results-label');
             if (backLink) backLink.setAttribute('href', parsed.url);
-            if (backLabel) backLabel.textContent = 'Back to Search Results';
+            if (backLabel) {
+              backLabel.textContent = parsed.url.startsWith('/study-abroad/')
+                ? 'Back to Country Guide'
+                : 'Back to Search Results';
+            }
           }
         }
       } catch {}

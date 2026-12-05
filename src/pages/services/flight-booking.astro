@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
+import ResponsivePicture from '../../components/common/ResponsivePicture.astro';
 
 // SEO Metadata
 const pageTitle = 'Flight Booking & Reservation Assistance — Visa Convention';
@@ -70,11 +71,14 @@ const pageDescription = 'Choose between Dummy Tickets for visa itinerary plannin
         <!-- Right: Clean Aviation Photography -->
         <div class="lg:col-span-5">
           <div class="relative rounded-3xl overflow-hidden border border-brand-border shadow-card bg-brand-bg aspect-video">
-            <img
-              src="/assets/images/flight-hero-aviation.jpg"
+            <ResponsivePicture
+              basePath="/assets/images/opt/flight-hero-aviation"
+              widths={[640, 960, 1280]}
+              fallbackWidth={960}
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 600px, calc(100vw - 32px)"
               alt="Commercial passenger aircraft wing above sunset clouds seen from cabin window"
-              width="1200"
-              height="675"
+              width={1376}
+              height={768}
               class="w-full h-full object-cover"
               loading="eager"
               fetchpriority="high"

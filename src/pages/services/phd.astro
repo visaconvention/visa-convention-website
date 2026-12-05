@@ -4,12 +4,13 @@ import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import EnquiryForm from '../../components/forms/EnquiryForm.astro';
 import CountryCard from '../../components/countries/CountryCard.astro';
 import { detailedServicesData } from '../../data/detailed-services';
+import ResponsivePicture from '../../components/common/ResponsivePicture.astro';
 
 const phdService = detailedServicesData['phd'];
 if (!phdService) throw new Error('Detailed service data not found for phd');
 
 const pageTitle = 'PhD Abroad Guidance — Latvia, Lithuania & Portugal | Visa Convention';
-const pageDescription = 'Specialized doctoral research proposal and admissions guidance for 7 approved universities in Latvia, Lithuania, and Portugal.';
+const pageDescription = 'Specialised doctoral research proposal and admissions guidance for 7 universities in Latvia, Lithuania, and Portugal.';
 
 // Strictly approved PhD destinations (3 countries with SVG flags)
 const approvedCountries = [
@@ -107,7 +108,7 @@ const approvedUniversities = [
             Doctoral Research Guidance in Latvia, Lithuania & Portugal
           </p>
           <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
-            Specialized documentation assistance, research statement structuring, and academic supervisor outreach for doctoral candidates targeting recognized institutions across Latvia, Lithuania, and Portugal.
+            Specialised documentation assistance, research statement structuring, and academic supervisor outreach for doctoral candidates targeting recognised institutions across Latvia, Lithuania, and Portugal.
           </p>
 
           <!-- CTA Buttons -->
@@ -136,11 +137,14 @@ const approvedUniversities = [
         <!-- Hero Image -->
         <div class="lg:col-span-5">
           <div class="relative rounded-3xl overflow-hidden border border-brand-border shadow-card bg-brand-bg aspect-video">
-            <img
-              src="/assets/images/phd-research.jpg"
+            <ResponsivePicture
+              basePath="/assets/images/opt/phd-research"
+              widths={[640, 960, 1280]}
+              fallbackWidth={960}
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 600px, calc(100vw - 32px)"
               alt="Doctoral scholar studying research notes in a university library"
-              width="1200"
-              height="675"
+              width={1376}
+              height={768}
               class="w-full h-full object-cover object-left"
               loading="eager"
               fetchpriority="high"
@@ -159,7 +163,7 @@ const approvedUniversities = [
         <!-- Section Header -->
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
-            Doctoral Universities Guided
+            Universities for doctoral study
           </h2>
           <p class="text-xs sm:text-sm text-brand-muted mt-1">
             Select a destination country to display doctoral institutions across Latvia, Lithuania, and Portugal ({approvedUniversities.length} universities across 3 countries). Listing indicates application guidance scope, not institutional affiliation.

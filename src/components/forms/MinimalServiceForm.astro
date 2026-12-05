@@ -140,7 +140,7 @@ const whatsappNumber = siteConfig.whatsappNumber;
       />
       <div>
         <label for={`${formId}-consent`} class="text-xs text-brand-muted leading-relaxed cursor-pointer select-none">
-          I consent to being contacted by Visa Convention regarding this service inquiry. My information will remain strictly confidential. <span class="text-brand-red">*</span>
+          I consent to being contacted by Visa Convention regarding this service enquiry. My enquiry details will be handled in accordance with your Privacy Policy. <span class="text-brand-red">*</span>
         </label>
         <p id={`${formId}-consent-error`} class="hidden text-xs text-brand-red font-medium mt-0.5">
           Consent is required to proceed.
@@ -162,7 +162,7 @@ const whatsappNumber = siteConfig.whatsappNumber;
         </svg>
       </button>
       <p class="text-center text-[11px] text-brand-subtle mt-2">
-        Zero spam. Strict client privacy. Transparent guidance.
+        Zero spam. Handled in line with our Privacy Policy. Transparent guidance.
       </p>
     </div>
   </form>
@@ -356,7 +356,7 @@ const whatsappNumber = siteConfig.whatsappNumber;
           const leadId = result.leadId || `VC-SRV-${Date.now().toString().slice(-6)}`;
           if (successRef) successRef.textContent = `Reference ID: ${leadId}`;
           if (waConfirmLink) {
-            const waMsg = `Hello Visa Convention, I just submitted an inquiry for ${serviceName} (Ref: ${leadId}). Could you please share the next steps?`;
+            const waMsg = `Hello Visa Convention, I just submitted an enquiry for ${serviceName} (Ref: ${leadId}). Could you please share the next steps?`;
             waConfirmLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
           }
 

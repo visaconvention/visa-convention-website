@@ -1,5 +1,13 @@
 import type { University, StudyLevel, UniversityRelationship, PublicationStatus } from '../types';
 import rawDataset from '../../client-content/universities/universities.json';
+import {
+  DEFAULT_INSTITUTION_TYPE,
+  formatDefaultDescription,
+  isBoilerplateDescription,
+  normalizeInstitutionType,
+} from '../utils/university-index-shared';
+
+export const COUNTRY_UNI_PAGE_SIZE = 12;
 
 interface RawUniversityRecord {
   id: string;
@@ -49,12 +57,12 @@ function normalizeUniversity(raw: RawUniversityRecord): University {
     countryName: raw.countryName,
     city: raw.city || 'Campus Location Provided on Request',
     officialWebsite: raw.officialWebsite || undefined,
-    institutionType: raw.institutionType || 'Accredited Higher Education Institution',
+    institutionType: normalizeInstitutionType(raw.institutionType) || DEFAULT_INSTITUTION_TYPE,
     studyLevels,
     subjectAreas,
     courses: Array.isArray(raw.courses) ? raw.courses : [],
     admissionInformation: raw.admissionInformation || 'Independent admissions guidance provided in accordance with institutional intake requirements.',
-    tuitionInformation: raw.tuitionInformation || raw.averageTuition || 'Tuition varies by program and faculty.',
+    tuitionInformation: raw.tuitionInformation || raw.averageTuition || 'Tuition varies by programme and faculty.',
     scholarshipInformation: raw.scholarshipInformation || 'Merit and need-based institutional scholarships evaluated during application.',
     featured: Boolean(raw.featured),
     relationshipStatus,
@@ -65,8 +73,10 @@ function normalizeUniversity(raw: RawUniversityRecord): University {
     publicationStatus,
     hasDetailedProfile: Boolean(raw.hasDetailedProfile),
     worldRanking: raw.worldRanking || undefined,
-    averageTuition: raw.averageTuition || raw.tuitionInformation || 'Varies by program',
-    description: raw.description || `Accredited institution in ${raw.countryName} eligible for student visa application guidance through Visa Convention.`,
+    averageTuition: raw.averageTuition || raw.tuitionInformation || 'Varies by programme',
+    description: !isBoilerplateDescription(raw.description)
+      ? (raw.description as string)
+      : formatDefaultDescription(raw.name, raw.countryName),
     popularDisciplines: subjectAreas,
     campusLocations: raw.campusLocations || (raw.city ? [raw.city] : []),
   };

@@ -1,0 +1,981 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../common/Breadcrumbs.astro';
+import EnquiryForm from '../forms/EnquiryForm.astro';
+import UniversityCard from '../universities/UniversityCard.astro';
+import ConsultationCTA from '../common/ConsultationCTA.astro';
+import { getRelatedCountries } from '../../data/countries';
+import { getUniversitiesByCountrySlug, COUNTRY_UNI_PAGE_SIZE } from '../../data/universities';
+import type { Country } from '../../types';
+
+interface Props {
+  country: Country;
+  currentPage?: number;
+}
+
+const { country, currentPage = 1 } = Astro.props;
+
+const allUniversities = getUniversitiesByCountrySlug(country.slug);
+const totalUniversities = allUniversities.length;
+const totalPages = Math.max(1, Math.ceil(totalUniversities / COUNTRY_UNI_PAGE_SIZE));
+const safePage = Math.min(Math.max(1, currentPage), totalPages);
+const startIndex = (safePage - 1) * COUNTRY_UNI_PAGE_SIZE;
+const endIndex = Math.min(startIndex + COUNTRY_UNI_PAGE_SIZE, totalUniversities);
+const pageUniversities = allUniversities.slice(startIndex, endIndex);
+const showPagination = totalUniversities > COUNTRY_UNI_PAGE_SIZE;
+
+const distinctCountryLevels = Array.from(
+  new Set(allUniversities.flatMap((u) => u.studyLevels))
+).sort();
+
+function pageUrl(pageNum: number): string {
+  return pageNum <= 1
+    ? `/study-abroad/${country.slug}/#universities`
+    : `/study-abroad/${country.slug}/page/${pageNum}/#universities`;
+}
+
+function getPageWindow(current: number, total: number): Array<number | '...'> {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, idx) => idx + 1);
+  }
+  const pages = new Set<number>([1, total, current - 1, current, current + 1]);
+  const sorted = Array.from(pages).filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+  const result: Array<number | '...'> = [];
+  for (let i = 0; i < sorted.length; i++) {
+    if (i > 0 && sorted[i] - sorted[i - 1] > 1) {
+      result.push('...');
+    }
+    result.push(sorted[i]);
+  }
+  return result;
+}
+
+const pageWindow = getPageWindow(safePage, totalPages);
+
+// Related destination countries in the same region
+const relatedCountries = getRelatedCountries(country, 3);
+
+// Friendly flag representation
+const flagCode = country.flagCode || country.flagSvg?.split('/').pop()?.replace('.svg', '') || country.isoCode || 'GL';
+
+// Admission guidance helper
+const admissionOverview = typeof country.admissionGuidance === 'object' && country.admissionGuidance !== null
+  ? country.admissionGuidance.overview
+  : typeof country.admissionGuidance === 'string'
+    ? country.admissionGuidance
+    : '';
+
+const generalRequirements = typeof country.admissionGuidance === 'object' && country.admissionGuidance !== null && Array.isArray(country.admissionGuidance.generalRequirements)
+  ? country.admissionGuidance.generalRequirements
+  : [];
+
+const intakePeriods = typeof country.admissionGuidance === 'object' && country.admissionGuidance !== null && Array.isArray(country.admissionGuidance.intakePeriods)
+  ? country.admissionGuidance.intakePeriods
+  : country.intakes || [];
+
+const languageRequirements = typeof country.admissionGuidance === 'object' && country.admissionGuidance !== null && country.admissionGuidance.languageRequirements
+  ? country.admissionGuidance.languageRequirements
+  : '';
+
+// Visa guidance helper
+const visaType = typeof country.visaGuidance === 'object' && country.visaGuidance !== null && country.visaGuidance.visaType
+  ? country.visaGuidance.visaType
+  : 'National Student Visa';
+
+const visaOverview = typeof country.visaGuidance === 'object' && country.visaGuidance !== null
+  ? country.visaGuidance.overview
+  : typeof country.visaGuidance === 'string'
+    ? country.visaGuidance
+    : country.visaGuidanceSummary;
+
+const visaKeyRequirements = typeof country.visaGuidance === 'object' && country.visaGuidance !== null && Array.isArray(country.visaGuidance.keyRequirements)
+  ? country.visaGuidance.keyRequirements
+  : [];
+
+const visaProcessingTime = typeof country.visaGuidance === 'object' && country.visaGuidance !== null && country.visaGuidance.processingTime
+  ? country.visaGuidance.processingTime
+  : '';
+
+const visaWorkRights = typeof country.visaGuidance === 'object' && country.visaGuidance !== null && country.visaGuidance.workRights
+  ? country.visaGuidance.workRights
+  : country.workRights;
+
+// Cost & scholarship helper
+const normalizedSources = Array.isArray(country.sourceLinks)
+  ? country.sourceLinks.map((link) =>
+      typeof link === 'object' ? link : { label: 'Official Government Portal', url: link }
+    )
+  : [];
+
+const defaultSource = normalizedSources[0];
+
+const tuitionSource =
+  (typeof country.costInformation === 'object' &&
+    country.costInformation !== null &&
+    country.costInformation.tuitionSource) ||
+  defaultSource;
+
+const livingCostSource =
+  (typeof country.costInformation === 'object' &&
+    country.costInformation !== null &&
+    country.costInformation.livingCostSource) ||
+  defaultSource;
+
+const workRightsSource =
+  (typeof country.visaGuidance === 'object' &&
+    country.visaGuidance !== null &&
+    country.visaGuidance.workRightsSource) ||
+  defaultSource;
+
+const costNotes = typeof country.costInformation === 'object' && country.costInformation !== null && country.costInformation.notes
+  ? country.costInformation.notes
+  : '';
+
+const scholarshipOverview = typeof country.scholarshipInformation === 'object' && country.scholarshipInformation !== null && country.scholarshipInformation.overview
+  ? country.scholarshipInformation.overview
+  : '';
+
+const scholarshipOpportunities = typeof country.scholarshipInformation === 'object' && country.scholarshipInformation !== null && Array.isArray(country.scholarshipInformation.opportunities)
+  ? country.scholarshipInformation.opportunities
+  : [];
+
+const hasScholarshipInfo = Boolean(
+  (typeof country.scholarshipInformation === 'object' && country.scholarshipInformation !== null && country.scholarshipInformation.available) ||
+  scholarshipOverview.length > 0
+);
+
+// Primary destination photograph
+const heroImageSrc = country.cardImage || country.heroImage || `/assets/images/destinations/${country.slug}.jpg`;
+const heroImageAlt = country.cardImageAlt || `${country.name} study destination and landmark`;
+const objectPos = country.imageObjectPosition || 'center 35%';
+
+const pageTitle = safePage > 1
+  ? `Study in ${country.name} — Institutions Page ${safePage} | Visa Convention`
+  : `Study in ${country.name} — Admissions, Universities & Visa Guidance | Visa Convention`;
+const canonicalPath = safePage > 1
+  ? `/study-abroad/${country.slug}/page/${safePage}/`
+  : `/study-abroad/${country.slug}/`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={country.shortDescription || country.shortSummary}
+  canonicalUrl={canonicalPath}
+>
+  <!-- 1. Breadcrumbs -->
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Study Abroad', href: '/study-abroad/' },
+        { label: `Study in ${country.name}`, href: `/study-abroad/${country.slug}/`, current: safePage === 1 },
+        ...(safePage > 1 ? [{ label: `Page ${safePage}`, href: canonicalPath, current: true }] : []),
+      ]}
+    />
+  </div>
+
+  <!-- 2. Clean Hero Section -->
+  <section class="pt-3 sm:pt-4 lg:pt-5 pb-8 sm:pb-12 bg-gradient-to-b from-white to-brand-bg border-b border-brand-border">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 text-left">
+          <!-- Sovereign Flag + Country Heading -->
+          <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-4 flex items-center gap-3">
+            <span class="w-8 h-6 sm:w-10 sm:h-7.5 rounded overflow-hidden shadow-2xs border border-slate-200/90 bg-slate-50 inline-flex items-center justify-center shrink-0">
+              <img
+                src={country.flagSvg || `/assets/flags/${flagCode.toLowerCase()}.svg`}
+                alt={`Flag of ${country.name}`}
+                width="40"
+                height="30"
+                class="w-full h-full object-cover"
+                loading="eager"
+              />
+            </span>
+            <span>Study in {country.name}</span>
+          </h1>
+
+          <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed mb-6 font-normal">
+            {country.shortDescription || country.shortSummary}
+          </p>
+
+          <!-- Action CTAs -->
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#enquiry" class="btn-primary inline-flex items-center gap-2">
+              <span>Book Free Assessment for {country.name}</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#universities" class="btn-secondary inline-flex items-center gap-2">
+              <span>Explore Guided Universities</span>
+              <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Destination Landmark Photographic Visual -->
+        <div class="lg:col-span-5 w-full">
+          <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-brand-border shadow-card bg-white">
+            <img
+              src={heroImageSrc}
+              alt={heroImageAlt}
+              width="800"
+              height="600"
+              class="w-full h-full object-cover"
+              style={`object-position: ${objectPos};`}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Universities Discovery Section (Bounded Static Pagination + Interactive Country Search) -->
+  <section id="universities" class="py-8 sm:py-10 bg-brand-bg/50 border-b border-brand-border" data-university-directory>
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
+          Explore Universities in {country.name}
+        </h2>
+        <a href={`/universities/?country=${country.slug}`} class="text-xs font-bold text-brand-red hover:underline inline-flex items-center gap-1 self-start sm:self-auto">
+          <span>Filter Full Catalogue to {country.name} →</span>
+        </a>
+      </div>
+
+      <p class="text-xs text-brand-muted mb-5 leading-relaxed">
+        <strong>Advisory Notice:</strong> The institutions below are included in our directory for academic admissions guidance, documentation review, and student visa assistance. Applicants should verify current statutory accreditation and course recognition directly on host-country higher education registers; listing does not imply formal partnership or official endorsement.
+      </p>
+
+      {totalUniversities > 0 ? (
+        <div class="space-y-4">
+          {showPagination && (
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-white p-3 rounded-xl border border-brand-border shadow-2xs">
+              <div class="relative flex-1 min-w-0">
+                <label for="country-uni-search" class="sr-only">Filter institutions in {country.name}</label>
+                <input
+                  id="country-uni-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder={`Search ${totalUniversities} listed institutions in ${country.name} by name, city, or subject...`}
+                  class="w-full min-h-[44px] pl-3 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-brand-border bg-brand-bg/40 text-brand-navy placeholder:text-brand-subtle focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue"
+                />
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label for="country-uni-level" class="sr-only">Filter by study level</label>
+                <select
+                  id="country-uni-level"
+                  class="min-h-[44px] px-3 py-2 text-xs font-semibold rounded-lg border border-brand-border bg-white text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                >
+                  <option value="all">All Study Levels</option>
+                  {distinctCountryLevels.map((lvl) => (
+                    <option value={lvl.toLowerCase()}>{lvl}</option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  id="country-uni-reset"
+                  class="hidden min-h-[44px] px-3 py-2 text-xs font-bold text-brand-red bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 cursor-pointer"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-brand-muted">
+            <p id="country-uni-count" class="font-medium text-brand-navy" aria-live="polite">
+              {showPagination
+                ? `Showing ${startIndex + 1}–${endIndex} of ${totalUniversities} listed institutions in ${country.name} (Page ${safePage} of ${totalPages})`
+                : `Showing all ${totalUniversities} listed institutions in ${country.name}`}
+            </p>
+          </div>
+
+          <div
+            id="country-uni-grid"
+            class="grid grid-cols-1 md:grid-cols-2 min-[1200px]:grid-cols-3 gap-2.5 sm:gap-3 items-start"
+            data-delegated-accordion="true"
+            data-country-slug={country.slug}
+            data-country-name={country.name}
+            data-country-continent={(country.continent || '').toLowerCase()}
+            data-total-count={totalUniversities}
+            data-current-page={safePage}
+            data-total-pages={totalPages}
+            data-page-size={COUNTRY_UNI_PAGE_SIZE}
+          >
+            {pageUniversities.map((uni) => (
+              <UniversityCard university={uni} />
+            ))}
+          </div>
+
+          <div id="country-uni-empty" class="hidden p-6 rounded-xl bg-white border border-brand-border text-center text-xs sm:text-sm text-brand-muted space-y-2">
+            <p class="font-bold text-brand-navy">No matching institutions found in {country.name}.</p>
+            <button
+              type="button"
+              id="country-uni-empty-reset"
+              class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold cursor-pointer hover:bg-brand-navy-dark"
+            >
+              Show All {totalUniversities} Institutions
+            </button>
+          </div>
+
+          {showPagination && (
+            <nav
+              id="country-uni-pagination"
+              aria-label={`Pagination for ${country.name} universities`}
+              class="pt-4 mt-2 border-t border-brand-border flex flex-wrap items-center justify-between gap-3"
+            >
+              {safePage > 1 ? (
+                <a
+                  href={pageUrl(safePage - 1)}
+                  rel="prev"
+                  class="min-h-[44px] px-3.5 py-2 rounded-lg border border-brand-border bg-white text-xs font-bold text-brand-navy hover:border-brand-navy inline-flex items-center gap-1.5"
+                >
+                  <span aria-hidden="true">←</span>
+                  <span>Previous</span>
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  class="min-h-[44px] px-3.5 py-2 rounded-lg border border-brand-border/60 bg-slate-50 text-xs font-semibold text-brand-subtle opacity-60 inline-flex items-center gap-1.5"
+                >
+                  <span aria-hidden="true">←</span>
+                  <span>Previous</span>
+                </span>
+              )}
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                {pageWindow.map((item) =>
+                  item === '...' ? (
+                    <span class="px-1.5 text-xs text-brand-subtle" aria-hidden="true">…</span>
+                  ) : item === safePage ? (
+                    <span
+                      aria-current="page"
+                      class="min-w-[38px] min-h-[38px] px-2.5 rounded-lg bg-brand-navy text-white text-xs font-bold inline-flex items-center justify-center shadow-2xs"
+                    >
+                      {item}
+                    </span>
+                  ) : (
+                    <a
+                      href={pageUrl(item)}
+                      class="min-w-[38px] min-h-[38px] px-2.5 rounded-lg border border-brand-border bg-white text-brand-navy hover:border-brand-navy text-xs font-bold inline-flex items-center justify-center"
+                    >
+                      {item}
+                    </a>
+                  )
+                )}
+              </div>
+
+              {safePage < totalPages ? (
+                <a
+                  href={pageUrl(safePage + 1)}
+                  rel="next"
+                  class="min-h-[44px] px-3.5 py-2 rounded-lg border border-brand-border bg-white text-xs font-bold text-brand-navy hover:border-brand-navy inline-flex items-center gap-1.5"
+                >
+                  <span>Next</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  class="min-h-[44px] px-3.5 py-2 rounded-lg border border-brand-border/60 bg-slate-50 text-xs font-semibold text-brand-subtle opacity-60 inline-flex items-center gap-1.5"
+                >
+                  <span>Next</span>
+                  <span aria-hidden="true">→</span>
+                </span>
+              )}
+            </nav>
+          )}
+        </div>
+      ) : (
+        <div class="p-5 rounded-xl bg-white border border-brand-border text-xs sm:text-sm text-brand-muted space-y-2">
+          <p class="font-medium text-brand-navy">
+            Broad Institutional Access in {country.name}:
+          </p>
+          <p class="leading-relaxed">
+            Visa Convention counsels and processes applications for public universities, technical institutes, and colleges across {country.name}. Our advisors evaluate your academic profile and budget to shortlist suitable institutions.
+          </p>
+          <div class="pt-1">
+            <a href="#enquiry" class="font-bold text-brand-red hover:underline">
+              Request custom university shortlist for {country.name} →
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 4. Main Content & Form Grid -->
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="grid grid-cols-1 min-[1100px]:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <!-- Left Column: Essential Admission, Financial & Visa Information -->
+      <div class="min-[1100px]:col-span-8 space-y-10">
+
+        <!-- Available Study Pathways -->
+        {country.studyLevels && country.studyLevels.length > 0 && (
+          <section>
+            <h2 class="text-xl sm:text-2xl font-bold text-brand-navy mb-4">
+              Available Study Pathways in {country.name}
+            </h2>
+            <div class="flex flex-wrap gap-2.5">
+              {country.studyLevels.map((level) => (
+                <div class="px-4 py-2 rounded-xl bg-white border border-brand-border text-xs font-bold text-brand-navy shadow-2xs flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+                  <span>{level}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Admission Guidance -->
+        {admissionOverview && (
+          <section>
+            <h2 class="text-xl sm:text-2xl font-bold text-brand-navy mb-4">
+              Admission Requirements & Intake Deadlines
+            </h2>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border border-brand-border shadow-2xs space-y-4">
+              <p class="text-xs sm:text-sm text-brand-text leading-relaxed">
+                {admissionOverview}
+              </p>
+
+              {generalRequirements.length > 0 && (
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">
+                    General Entry Checklist:
+                  </h3>
+                  <ul class="space-y-2 text-xs text-brand-muted">
+                    {generalRequirements.map((req) => (
+                      <li class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span>{req}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {intakePeriods.length > 0 && (
+                <div class="pt-3 border-t border-brand-border">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">
+                    Major Intake Periods:
+                  </h3>
+                  <div class="flex flex-wrap gap-2">
+                    {intakePeriods.map((intake) => (
+                      <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        {intake}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {languageRequirements && (
+                <div class="pt-3 border-t border-brand-border text-xs text-brand-muted">
+                  <strong class="font-bold text-brand-navy block mb-1">Language Benchmark:</strong>
+                  <span>{languageRequirements}</span>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        <!-- Cost and Scholarship Information -->
+        <section>
+          <h2 class="text-xl sm:text-2xl font-bold text-brand-navy mb-4">
+            Estimated Tuition & Living Expenses
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-2xs flex flex-col justify-between gap-3">
+              <div>
+                <span class="text-3xs font-bold uppercase tracking-wider text-brand-subtle block mb-1">
+                  Tuition Fee Indicator
+                </span>
+                <span class="text-lg font-black text-brand-navy block mb-2">
+                  {country.estimatedTuitionRange}
+                </span>
+                <p class="text-xs text-brand-muted leading-relaxed">
+                  Varies by institution tier, faculty, and degree level. STEM and Medical programmes typically sit in the upper band.
+                </p>
+              </div>
+              {tuitionSource && (
+                <div class="pt-2.5 border-t border-brand-border/70 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <a
+                    href={tuitionSource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 font-semibold text-brand-blue hover:text-brand-red hover:underline"
+                  >
+                    <span>Source: {tuitionSource.label}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <span class="text-brand-subtle">Reviewed {country.lastReviewed}</span>
+                </div>
+              )}
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-2xs flex flex-col justify-between gap-3">
+              <div>
+                <span class="text-3xs font-bold uppercase tracking-wider text-brand-subtle block mb-1">
+                  Estimated Living Costs
+                </span>
+                <span class="text-lg font-black text-brand-navy block mb-2">
+                  {country.estimatedLivingCost}
+                </span>
+                <p class="text-xs text-brand-muted leading-relaxed">
+                  Covers student housing, meals, transport, and personal expenses subject to regional differences.
+                </p>
+              </div>
+              {livingCostSource && (
+                <div class="pt-2.5 border-t border-brand-border/70 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <a
+                    href={livingCostSource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 font-semibold text-brand-blue hover:text-brand-red hover:underline"
+                  >
+                    <span>Source: {livingCostSource.label}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <span class="text-brand-subtle">Reviewed {country.lastReviewed}</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {costNotes && (
+            <p class="text-xs text-brand-muted italic mb-4">
+              Note: {costNotes}
+            </p>
+          )}
+
+          {hasScholarshipInfo && (
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border border-brand-border shadow-2xs space-y-3">
+              <h3 class="text-sm font-bold text-brand-navy">
+                Scholarship Opportunities in {country.name}
+              </h3>
+              <p class="text-xs text-brand-muted leading-relaxed">
+                {scholarshipOverview}
+              </p>
+              {scholarshipOpportunities.length > 0 && (
+                <ul class="space-y-1.5 text-xs text-brand-navy font-medium">
+                  {scholarshipOpportunities.map((opp) => (
+                    <li class="flex items-center gap-2">
+                      <span class="text-brand-red font-bold">•</span>
+                      <span>{opp}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </section>
+
+        <!-- Visa Guidance with Official Source References -->
+        <section>
+          <h2 class="text-xl sm:text-2xl font-bold text-brand-navy mb-4">
+            Visa Procedures & Regulatory Guidance
+          </h2>
+
+          <div class="p-5 sm:p-6 rounded-2xl bg-white border border-brand-border shadow-2xs space-y-4">
+            <div>
+              <span class="px-2.5 py-1 text-3xs font-bold uppercase tracking-wider rounded-md bg-brand-bg text-brand-blue border border-brand-blue/20 mb-2 inline-block">
+                {visaType}
+              </span>
+              <p class="text-xs sm:text-sm text-brand-text leading-relaxed">
+                {visaOverview}
+              </p>
+            </div>
+
+            {visaKeyRequirements.length > 0 && (
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">
+                  Core Visa Documentation Requirements:
+                </h3>
+                <ul class="space-y-2 text-xs text-brand-muted">
+                  {visaKeyRequirements.map((req) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-brand-blue font-bold">•</span>
+                      <span>{req}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {visaWorkRights && (
+              <div class="pt-3 border-t border-brand-border text-xs text-brand-muted space-y-2">
+                <strong class="font-bold text-brand-navy block">Work Rights During & After Study:</strong>
+                <p class="leading-relaxed">{visaWorkRights}</p>
+                {workRightsSource && (
+                  <p class="text-[11px]">
+                    <a
+                      href={workRightsSource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 font-semibold text-brand-blue hover:text-brand-red hover:underline"
+                    >
+                      <span>Official Source: {workRightsSource.label}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <span class="text-brand-subtle ml-2">(Reviewed {country.lastReviewed})</span>
+                  </p>
+                )}
+              </div>
+            )}
+
+            {visaProcessingTime && (
+              <div class="pt-3 border-t border-brand-border text-xs text-brand-muted">
+                <strong class="font-bold text-brand-navy block mb-1">Indicative Processing Timeline:</strong>
+                <span>{visaProcessingTime}</span>
+                <span class="block text-[11px] text-brand-subtle mt-1">
+                  Timelines vary by consulate volume; confirm current estimates via the official portals below (reviewed {country.lastReviewed}).
+                </span>
+              </div>
+            )}
+
+            {country.sourceLinks && country.sourceLinks.length > 0 && (
+              <div class="pt-3 border-t border-brand-border">
+                <strong class="font-bold text-brand-navy text-xs block mb-2">Official Government References:</strong>
+                <div class="flex flex-wrap gap-2">
+                  {country.sourceLinks.map((link) => {
+                    const label = typeof link === 'object' ? link.label : 'Official Government Portal';
+                    const url = typeof link === 'object' ? link.url : link;
+                    return (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-bg text-brand-blue hover:text-brand-red border border-brand-border transition-colors"
+                      >
+                        <span>{label}</span>
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <!-- Mandatory Consular Disclaimer -->
+          <div class="mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 text-amber-900 text-xs sm:text-sm leading-relaxed">
+            <strong class="font-bold block mb-1">Official Consular Disclaimer:</strong>
+            {country.sourceDisclaimer}
+          </div>
+        </section>
+
+        <!-- How Visa Convention Assists -->
+        {country.servicesAvailable && country.servicesAvailable.length > 0 && (
+          <section>
+            <h2 class="text-xl sm:text-2xl font-bold text-brand-navy mb-4">
+              How Visa Convention Assists Your {country.name} Application
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              {country.servicesAvailable.map((srv, idx) => (
+                <div class="p-3.5 sm:p-4 rounded-xl bg-white border border-brand-border shadow-2xs flex items-center gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-brand-bg text-brand-blue flex items-center justify-center font-bold text-xs flex-shrink-0">
+                    0{idx + 1}
+                  </div>
+                  <span class="text-xs sm:text-sm font-semibold text-brand-navy">{srv}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Compare Alternative Study Destinations -->
+        {relatedCountries.length > 0 && (
+          <section class="pt-6 border-t border-brand-border">
+            <h2 class="text-lg sm:text-xl font-bold text-brand-navy mb-4">
+              Compare Alternative Study Destinations
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {relatedCountries.map((rel) => (
+                <div class="p-3.5 rounded-xl bg-white border border-brand-border shadow-2xs flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center gap-2 mb-2">
+                      <div class="w-6 h-4.5 rounded overflow-hidden shadow-2xs border border-slate-200/90 bg-slate-50 flex items-center justify-center shrink-0">
+                        <img
+                          src={rel.flagSvg || `/assets/flags/${(rel.flagCode || rel.isoCode || 'gl').toLowerCase()}.svg`}
+                          alt={`Flag of ${rel.name}`}
+                          width="24"
+                          height="18"
+                          class="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                      <span class="text-3xs font-bold uppercase text-brand-subtle block">{rel.continent}</span>
+                    </div>
+                    <h3 class="font-bold text-brand-navy text-sm mb-1">{rel.name}</h3>
+                    <p class="text-xs text-brand-muted line-clamp-2 leading-relaxed mb-3">
+                      {rel.shortDescription || rel.shortSummary}
+                    </p>
+                  </div>
+                  <a
+                    href={`/study-abroad/${rel.slug}/`}
+                    class="text-xs font-bold text-brand-blue hover:text-brand-red flex items-center gap-1 transition-colors"
+                  >
+                    <span>View Guide</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+      </div>
+
+      <!-- Right Column: Sticky Consultation Form & Office Info -->
+      <div class="min-[1100px]:col-span-4" id="enquiry">
+        <div class="sticky top-28 space-y-6">
+          <EnquiryForm
+            selectedCountry={country.slug}
+            selectedService="study-visa"
+            title={`Apply for ${country.name}`}
+            subtitle="Submit your details for a factual eligibility evaluation by our counsellors."
+            singleColumn={true}
+          />
+
+          <!-- Fast Regional Support Box -->
+          <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-2xs text-xs text-brand-muted space-y-2.5">
+            <h4 class="font-bold text-brand-navy text-sm">
+              In-Person Counselling in Hanumangarh
+            </h4>
+            <p class="leading-relaxed">
+              Visit our office for a personalised profile assessment. Bring your academic transcripts, IELTS/PTE scorecards (if completed), and passport for immediate evaluation.
+            </p>
+            <div class="pt-2 border-t border-brand-border flex items-center justify-between">
+              <span class="font-semibold text-brand-navy">Monday – Saturday: 9:30 AM – 6:30 PM IST (Sunday Closed)</span>
+              <a href="/contact/" class="font-bold text-brand-red hover:underline">
+                Directions →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sitewide Consultation Banner -->
+  <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12">
+    <ConsultationCTA
+      title={`Plan Your Education in ${country.name} with Confidence`}
+      subtitle="Speak with experienced education advisors who understand foreign university admissions, visa compliance, and financial planning."
+    />
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    fetchUniIndex,
+    buildUniversityCardElement,
+    bindUniversityGridInteractions,
+    restoreUniversityReturnState,
+    type HydratedCompactUni,
+  } from '../../utils/university-card-dom';
+
+  function setupCountryUniversityDirectory() {
+    const gridEl = document.getElementById('country-uni-grid');
+    if (!gridEl) return;
+
+    bindUniversityGridInteractions(gridEl);
+    restoreUniversityReturnState(gridEl);
+
+    const searchInput = document.getElementById('country-uni-search') as HTMLInputElement | null;
+    const levelSelect = document.getElementById('country-uni-level') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('country-uni-reset') as HTMLButtonElement | null;
+    const emptyResetBtn = document.getElementById('country-uni-empty-reset') as HTMLButtonElement | null;
+    const emptyBox = document.getElementById('country-uni-empty');
+    const countLabel = document.getElementById('country-uni-count');
+    const paginationNav = document.getElementById('country-uni-pagination');
+
+    if (!searchInput && !levelSelect) return;
+    if (gridEl.dataset.vcCountryFilterBound === 'true') return;
+    gridEl.dataset.vcCountryFilterBound = 'true';
+
+    const countrySlug = gridEl.getAttribute('data-country-slug') || '';
+    const countryName = gridEl.getAttribute('data-country-name') || '';
+    const countryContinent = gridEl.getAttribute('data-country-continent') || '';
+    const pageSize = parseInt(gridEl.getAttribute('data-page-size') || '12', 10);
+    const ssrPage = parseInt(gridEl.getAttribute('data-current-page') || '1', 10);
+    const totalSSRCount = parseInt(gridEl.getAttribute('data-total-count') || '0', 10);
+    const ssrTotalPages = parseInt(gridEl.getAttribute('data-total-pages') || '1', 10);
+
+    const initialGridHtml = gridEl.innerHTML;
+    const initialCountText = countLabel?.textContent || '';
+    const initialPaginationHtml = paginationNav?.innerHTML || '';
+
+    let countryUnis: HydratedCompactUni[] | null = null;
+    let filteredPage = 1;
+
+    async function ensureCountryUnis(): Promise<HydratedCompactUni[]> {
+      if (countryUnis) return countryUnis;
+      const metaMap = { [countrySlug]: { name: countryName, continent: countryContinent } };
+      const all = await fetchUniIndex(metaMap);
+      countryUnis = all.filter((u) => u.cs.toLowerCase() === countrySlug.toLowerCase());
+      return countryUnis;
+    }
+
+    function renderJsPagination(totalCount: number) {
+      if (!paginationNav) return;
+      const totalPages = Math.ceil(totalCount / pageSize) || 1;
+      if (totalPages <= 1) {
+        paginationNav.classList.add('hidden');
+        return;
+      }
+      paginationNav.classList.remove('hidden');
+      paginationNav.innerHTML = '';
+
+      const makeBtn = (label: string, targetPage: number, disabled = false, active = false) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.disabled = disabled;
+        b.className = active
+          ? 'min-w-[38px] min-h-[38px] px-2.5 rounded-lg bg-brand-navy text-white text-xs font-bold cursor-default'
+          : 'min-h-[38px] px-3 rounded-lg border border-brand-border bg-white text-brand-navy hover:border-brand-navy text-xs font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
+        if (!disabled && !active) {
+          b.addEventListener('click', () => {
+            filteredPage = targetPage;
+            void runFilter(false);
+            gridEl?.scrollIntoView({ behavior: 'auto', block: 'start' });
+          });
+        }
+        return b;
+      };
+
+      paginationNav.appendChild(makeBtn('← Previous', filteredPage - 1, filteredPage <= 1));
+
+      const pagesWrap = document.createElement('div');
+      pagesWrap.className = 'flex flex-wrap items-center gap-1.5';
+      const start = Math.max(1, filteredPage - 2);
+      const end = Math.min(totalPages, start + 4);
+      for (let p = start; p <= end; p++) {
+        pagesWrap.appendChild(makeBtn(String(p), p, false, p === filteredPage));
+      }
+      paginationNav.appendChild(pagesWrap);
+      paginationNav.appendChild(makeBtn('Next →', filteredPage + 1, filteredPage >= totalPages));
+    }
+
+    function restoreSSRDefault(clearUrl = true) {
+      gridEl!.innerHTML = initialGridHtml;
+      if (countLabel) countLabel.textContent = initialCountText;
+      if (paginationNav) {
+        paginationNav.innerHTML = initialPaginationHtml;
+        paginationNav.classList.toggle('hidden', totalSSRCount <= pageSize);
+      }
+      emptyBox?.classList.add('hidden');
+      resetBtn?.classList.add('hidden');
+      if (clearUrl && window.location.search) {
+        window.history.replaceState({}, '', `${window.location.pathname}${window.location.hash}`);
+      }
+    }
+
+    async function runFilter(resetToFirstPage = true) {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const lvl = (levelSelect?.value || 'all').toLowerCase();
+
+      const hasActiveFilter = Boolean(q || lvl !== 'all');
+      resetBtn?.classList.toggle('hidden', !hasActiveFilter);
+
+      if (!hasActiveFilter) {
+        restoreSSRDefault(true);
+        return;
+      }
+
+      if (resetToFirstPage) filteredPage = 1;
+
+      const list = await ensureCountryUnis();
+      const matches = list.filter((u) => {
+        const matchesQ =
+          !q ||
+          u.n.toLowerCase().includes(q) ||
+          u.ct.toLowerCase().includes(q) ||
+          u.sb.some((s) => s.toLowerCase().includes(q));
+        const matchesL = lvl === 'all' || u.lv.some((l) => l.toLowerCase().includes(lvl));
+        return matchesQ && matchesL;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
+      if (filteredPage > totalPages) filteredPage = totalPages;
+
+      const startIdx = (filteredPage - 1) * pageSize;
+      const slice = matches.slice(startIdx, startIdx + pageSize);
+      const activeLevelText =
+        lvl !== 'all' && levelSelect?.selectedOptions?.[0]
+          ? levelSelect.selectedOptions[0].textContent?.trim() || lvl
+          : '';
+
+      const frag = document.createDocumentFragment();
+      for (const uni of slice) {
+        frag.appendChild(buildUniversityCardElement(uni, activeLevelText));
+      }
+      gridEl!.replaceChildren(frag);
+
+      if (emptyBox) emptyBox.classList.toggle('hidden', matches.length > 0);
+      if (countLabel) {
+        if (matches.length === 0) {
+          countLabel.textContent = `0 matching institutions in ${countryName} (out of ${totalSSRCount})`;
+        } else {
+          countLabel.textContent = `Showing ${startIdx + 1}–${startIdx + slice.length} of ${matches.length} matching institutions in ${countryName} (out of ${totalSSRCount})`;
+        }
+      }
+
+      renderJsPagination(matches.length);
+
+      const nextParams = new URLSearchParams();
+      if (q) nextParams.set('q', (searchInput?.value || '').trim());
+      if (lvl !== 'all') nextParams.set('level', lvl);
+      if (filteredPage > 1) nextParams.set('p', String(filteredPage));
+      const newSearch = nextParams.toString() ? `?${nextParams.toString()}` : '';
+      window.history.replaceState({}, '', `${window.location.pathname}${newSearch}`);
+    }
+
+    searchInput?.addEventListener('input', () => void runFilter(true));
+    levelSelect?.addEventListener('change', () => void runFilter(true));
+
+    const handleReset = () => {
+      if (searchInput) searchInput.value = '';
+      if (levelSelect) levelSelect.value = 'all';
+      filteredPage = 1;
+      restoreSSRDefault(true);
+    };
+
+    resetBtn?.addEventListener('click', handleReset);
+    emptyResetBtn?.addEventListener('click', () => {
+      handleReset();
+      searchInput?.focus();
+    });
+
+    // Hydrate from URL query params only when user navigated/returned with active filter params
+    const initialParams = new URLSearchParams(window.location.search);
+    const qParam = initialParams.get('q');
+    const lvlParam = initialParams.get('level');
+    const pParam = parseInt(initialParams.get('p') || '1', 10);
+    if (qParam || (lvlParam && lvlParam !== 'all')) {
+      if (searchInput && qParam) searchInput.value = qParam;
+      if (levelSelect && lvlParam) levelSelect.value = lvlParam.toLowerCase();
+      filteredPage = Number.isFinite(pParam) && pParam > 0 ? pParam : 1;
+      void runFilter(false).then(() => restoreUniversityReturnState(gridEl));
+    } else if (ssrPage > ssrTotalPages) {
+      restoreSSRDefault(false);
+    }
+  }
+
+  setupCountryUniversityDirectory();
+  document.addEventListener('astro:page-load', setupCountryUniversityDirectory);
+</script>

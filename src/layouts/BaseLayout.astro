@@ -75,10 +75,8 @@ const localBusinessSchema = getLocalBusinessSchema();
       }
     </style>
 
-    <!-- Google Fonts Preconnect & Font Loading (Plus Jakarta Sans & JetBrains Mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Self-Hosted Primary Font Preload (zero external font blocking) -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -217,7 +215,7 @@ const localBusinessSchema = getLocalBusinessSchema();
             el.classList.add('vc-revealed');
             window.setTimeout(() => {
               el.classList.remove('vc-revealed');
-            }, 260);
+            }, 200);
           }
         };
 
@@ -248,7 +246,7 @@ const localBusinessSchema = getLocalBusinessSchema();
           revealTargets.forEach((el) => {
             const rect = el.getBoundingClientRect();
             const docTop = rect.top + window.scrollY;
-            const isAtOrAboveFold = rect.top < window.innerHeight * 0.95;
+            const isAtOrAboveFold = rect.top < window.innerHeight * 1.1;
             const isAtOrAboveAnchor = anchorBottom >= 0 && docTop <= anchorBottom + window.innerHeight * 0.5;
 
             if (isAtOrAboveFold || isAtOrAboveAnchor) {

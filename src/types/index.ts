@@ -33,7 +33,9 @@ export interface BreadcrumbItem {
 
 export interface CountryCostInformation {
   tuitionRange?: string;
+  tuitionSource?: CountrySourceLink;
   livingCostRange?: string;
+  livingCostSource?: CountrySourceLink;
   currency?: string;
   notes?: string;
 }
@@ -58,6 +60,7 @@ export interface CountryVisaGuidance {
   keyRequirements?: string[];
   processingTime?: string;
   workRights?: string;
+  workRightsSource?: CountrySourceLink;
   disclaimer?: string;
 }
 

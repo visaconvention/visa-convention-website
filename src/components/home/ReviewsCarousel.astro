@@ -20,7 +20,7 @@ function getStarCount(rating?: number): number {
 <section
   id="reviews-section"
   class="py-12 sm:py-16 bg-white border-t border-brand-border relative overflow-hidden reveal-on-scroll"
-  aria-label="Client Reviews and Verified Outcomes"
+  aria-label="Client Reviews and Outcomes"
 >
   <div class="site-container">
     <!-- Section Heading & Controls Header -->
@@ -28,10 +28,10 @@ function getStarCount(rating?: number): number {
       <div>
         <div class="inline-flex items-center gap-2 px-3.5 py-1 mb-2.5 text-xs font-bold tracking-wider uppercase rounded-full bg-brand-bg text-brand-blue border border-brand-blue/20 shadow-2xs">
           <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse" aria-hidden="true"></span>
-          <span>Verified Client Outcomes</span>
+          <span>Client Testimonials & Outcomes</span>
         </div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy tracking-tight leading-tight text-balance">
-          Real Journeys, Verified Approvals
+          Client Journeys & Shared Outcomes
         </h2>
       </div>
 
@@ -140,7 +140,8 @@ function getStarCount(rating?: number): number {
                         width="18"
                         height="13"
                         class="w-[18px] h-[13px] rounded-[2px] object-cover shrink-0 border border-slate-300/70"
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <span class="font-bold text-brand-navy">{review.destinationCountry}</span>
                     </span>
@@ -177,8 +178,8 @@ function getStarCount(rating?: number): number {
                   </div>
 
                   {review.verified && (
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-                      ✓ Verified
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-brand-navy border border-brand-border shrink-0">
+                      Client Review
                     </span>
                   )}
                 </div>

@@ -132,7 +132,7 @@ export default async function handler(req, res) {
       if (!name || name.length < 2 || !hasValidPhone(phone) || !service) {
         return res.status(422).json({
           success: false,
-          message: 'Please provide your full name, a valid phone number, and an interested service.',
+          message: 'Please provide your full name, a valid phone number, and your requested service.',
         });
       }
 
@@ -204,13 +204,13 @@ export default async function handler(req, res) {
       }
     }
 
-    console.log(`[Advisory Desk] Recorded inquiry ${leadId} (${submissionType})`);
+    console.log(`[Advisory Desk] Recorded enquiry ${leadId} (${submissionType})`);
 
     return res.status(200).json({
       success: true,
       leadId,
       service: sanitizedLead.service,
-      message: 'Assessment request delivered successfully to Visa Convention counseling desk.',
+      message: 'Assessment request delivered successfully to the Visa Convention counselling desk.',
     });
   } catch {
     console.error('[Enquiry API] Server exception occurred.');

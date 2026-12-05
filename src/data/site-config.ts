@@ -4,7 +4,7 @@ export const siteConfig = {
   name: 'Visa Convention',
   legalName: 'Visa Convention',
   tagline: 'Premier Visa, Higher Education Abroad & Travel Consultancy',
-  shortDescription: 'Professional study visa counseling, MBBS/PhD admissions abroad, tourist/work visa facilitation, and flight reservation assistance based in Hanumangarh, Rajasthan.',
+  shortDescription: 'Professional study visa counselling, MBBS/PhD admissions abroad, tourist/work visa facilitation, and flight reservation assistance based in Hanumangarh, Rajasthan.',
   domain: 'https://visaconvention.com',
   city: 'Hanumangarh Junction',
   state: 'Rajasthan',
@@ -124,7 +124,7 @@ export const siteConfig = {
         {
           label: 'Company Registration Assistance',
           href: '/services/company-registration/',
-          description: 'Incorporation records & GST filing for business travelers',
+          description: 'Incorporation records & GST filing for business travellers',
         },
         {
           label: 'Police Clearance Certificate (PCC)',
@@ -134,7 +134,7 @@ export const siteConfig = {
         {
           label: 'Document Apostille',
           href: '/services/document-apostille/',
-          description: 'Ministry of External Affairs (MEA) apostille & legalizations',
+          description: 'Ministry of External Affairs (MEA) apostille & legalisations',
         },
         {
           label: 'Document Translation',
@@ -147,7 +147,7 @@ export const siteConfig = {
       label: 'About',
       href: '/about/',
       children: [
-        { label: 'Our Story & Office', href: '/about/', description: 'Hanumangarh advisory center & counseling ethics' },
+        { label: 'Our Story & Office', href: '/about/', description: 'Hanumangarh advisory centre & counselling ethics' },
         { label: 'Verified Outcomes', href: '/success-stories/', description: 'Authentic student outcomes & privacy protection' },
       ],
     },

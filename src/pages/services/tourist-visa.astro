@@ -5,6 +5,7 @@ import EnquiryForm from '../../components/forms/EnquiryForm.astro';
 import EmptyState from '../../components/common/EmptyState.astro';
 import { touristDestinations, buildTouristRegionGroups } from '../../data/tourist-visa-data';
 import { countryRegistry } from '../../data/country-registry';
+import ResponsivePicture from '../../components/common/ResponsivePicture.astro';
 
 const pageTitle = 'Tourist & Visitor Visa Assistance — Visa Convention Hanumangarh';
 const pageDescription = 'Explore tourist destinations across Asia, Europe, North America, South America, and Oceania, review listed consular dossier guidance, and submit an assessment enquiry.';
@@ -85,11 +86,14 @@ const distinctCountryCount = new Set(
 
         <div class="lg:col-span-5">
           <div class="relative rounded-3xl overflow-hidden border border-brand-border shadow-card bg-brand-bg aspect-video">
-            <img
-              src="/assets/images/hero-landmarks.jpg"
+            <ResponsivePicture
+              basePath="/assets/images/opt/hero-landmarks"
+              widths={[640, 960, 1280]}
+              fallbackWidth={960}
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 600px, calc(100vw - 32px)"
               alt="International tourist destinations and world landmarks at sunset"
-              width="1200"
-              height="900"
+              width={1200}
+              height={896}
               class="w-full h-full object-cover object-center"
               loading="eager"
               fetchpriority="high"

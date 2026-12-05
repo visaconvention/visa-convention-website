@@ -1,0 +1,36 @@
+---
+import CountryDestinationView from '../../../../components/countries/CountryDestinationView.astro';
+import { getPublishedCountries } from '../../../../data/countries';
+import { getUniversitiesByCountrySlug, COUNTRY_UNI_PAGE_SIZE } from '../../../../data/universities';
+import type { Country } from '../../../../types';
+
+export async function getStaticPaths() {
+  const countries = getPublishedCountries();
+  const paths: Array<{
+    params: { country: string; page: string };
+    props: { country: Country; currentPage: number };
+  }> = [];
+
+  for (const country of countries) {
+    const count = getUniversitiesByCountrySlug(country.slug).length;
+    const totalPages = Math.ceil(count / COUNTRY_UNI_PAGE_SIZE);
+    for (let page = 2; page <= totalPages; page++) {
+      paths.push({
+        params: { country: country.slug, page: String(page) },
+        props: { country, currentPage: page },
+      });
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  country: Country;
+  currentPage: number;
+}
+
+const { country, currentPage } = Astro.props;
+---
+
+<CountryDestinationView country={country} currentPage={currentPage} />

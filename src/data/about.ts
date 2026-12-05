@@ -10,7 +10,7 @@ export const aboutData = {
   hero: {
     badge: 'About Visa Convention',
     title: 'Integrity, Precision & Truth in International Education',
-    subtitle: 'Headquartered in Hanumangarh, Rajasthan, Visa Convention was founded to bring transparent, ethical, and high-caliber visa advisory to regional students and families. We replace deceptive marketing and empty promises with factual profile screening, rigorous consular documentation, and personalized counseling.',
+    subtitle: 'Headquartered in Hanumangarh, Rajasthan, Visa Convention was founded to bring transparent, ethical, and high-calibre visa advisory to regional students and families. We replace deceptive marketing and empty promises with factual profile screening, rigorous consular documentation, and personalised counselling.',
   },
 
   story: {
@@ -26,18 +26,18 @@ export const aboutData = {
       },
       {
         title: 'Independent Institutional Guidance',
-        description: `Independent application guidance covering ${publishedUniversitiesCount.toLocaleString('en-US')} listed universities across ${directoryCountriesCount} countries without implied institutional endorsements.`,
+        description: `Independent application guidance covering ${publishedUniversitiesCount.toLocaleString('en-IN')} listed universities across ${directoryCountriesCount} countries without implied institutional endorsements.`,
       },
       {
         title: 'Transparent Remittances',
-        description: 'Tuition fees, consular charges, and travel expenses processed exclusively through authorized banking channels.',
+        description: 'Tuition fees, consular charges, and travel expenses processed exclusively through authorised banking channels.',
       },
     ],
   },
 
   whyChooseUs: {
     title: 'Why Families Choose Visa Convention',
-    subtitle: 'Meaningful, verified standards that protect your international ambitions and legal standing.',
+    subtitle: 'Transparent, ethical working practices designed to protect your application standing.',
     points: [
       {
         title: 'Zero Visa Guarantees & Consular Integrity',
@@ -45,18 +45,18 @@ export const aboutData = {
       },
       {
         title: 'End-to-End Documentation Discipline',
-        description: 'From university application portals and APS certifications to apostille legalizations and flight holds, our step-by-step verification minimizes avoidable clerical rejections and embassy queries.',
+        description: 'From university application portals and APS certifications to apostille legalisations and flight holds, our step-by-step verification minimises avoidable clerical rejections and embassy queries.',
       },
       {
         title: 'Local Accountability with Global Reach',
-        description: 'Clients work directly with an accessible, physical consultancy in Hanumangarh Junction rather than distant call centers, supported by comprehensive country guides and official embassy resources.',
+        description: 'Clients work directly with an accessible, physical consultancy in Hanumangarh Junction rather than distant call centres, supported by comprehensive country guides and official embassy resources.',
       },
     ],
   },
 
   physicalOffice: {
-    title: 'Our Physical Advisory Center in Hanumangarh',
-    subtitle: 'Trust begins with accountability. We operate a permanent, fully equipped consultation center welcoming walk-in students, parents, and working professionals across Northern Rajasthan.',
+    title: 'Our Physical Advisory Centre in Hanumangarh',
+    subtitle: 'Trust begins with accountability. We operate a permanent, fully equipped consultation centre welcoming walk-in students, parents, and working professionals across Northern Rajasthan.',
     address: siteConfig.officeAddress,
     addressLines: siteConfig.addressLines,
     businessHours: siteConfig.businessHours,

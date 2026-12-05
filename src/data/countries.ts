@@ -7,7 +7,7 @@ function normalizeCountry(raw: any): Country {
     ? raw.costInformation.tuitionRange || 'Advisory Fee Structure'
     : typeof raw.costInformation === 'string'
       ? raw.costInformation
-      : 'Varies by Program';
+      : 'Varies by Programme';
 
   const livingRange = typeof raw.costInformation === 'object' && raw.costInformation !== null
     ? raw.costInformation.livingCostRange || 'Subject to Location'

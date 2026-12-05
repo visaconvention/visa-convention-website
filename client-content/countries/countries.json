@@ -12,15 +12,15 @@
       "continent": "North America",
       "heroImage": "/assets/images/destinations/canada-hero.webp",
       "shortDescription": "Globally ranked research universities, structured Post-Graduation Work Permit (PGWP) pathways, and multicultural student communities.",
-      "introduction": "Canada is recognized worldwide as a premier study destination, renowned for academic rigor across both research-intensive universities and applied technical colleges. Canadian degrees carry global prestige, supported by structured pathways for post-graduation employment and high qualities of living.",
+      "introduction": "Canada is recognised worldwide as a premier study destination, renowned for academic rigour across both research-intensive universities and applied technical colleges. Canadian degrees carry global prestige, supported by structured pathways for post-graduation employment and high standards of living.",
       "whyStudyHere": [
-        "Globally recognized universities and applied polytechnic institutes offering world-class STEM and business degrees.",
-        "Structured Post-Graduation Work Permit (PGWP) eligibility up to 3 years depending on program duration.",
+        "Globally recognised universities and applied polytechnic institutes offering world-class STEM and business degrees.",
+        "Structured Post-Graduation Work Permit (PGWP) eligibility up to 3 years depending on programme duration and eligibility.",
         "Safe, welcoming, and culturally diverse student environments with comprehensive international student protection frameworks.",
-        "Co-op work terms integrated into academic curriculums enabling hands-on industry experience."
+        "Co-op work terms integrated into academic curricula enabling hands-on industry experience."
       ],
       "educationSystem": {
-        "overview": "Canadian higher education consists of federally recognized degree-granting universities and polytechnic colleges. Universities offer Bachelor's, Master's, and Doctoral programs with strong research foundations, while colleges provide career-focused Post-Graduate Diplomas and Applied Degrees.",
+        "overview": "Canadian higher education consists of provincially and territorially recognised degree-granting universities and polytechnic colleges. Universities offer Bachelor's, Master's, and Doctoral programmes with strong research foundations, while colleges provide career-focused Post-Graduate Diplomas and Applied Degrees.",
         "keyPoints": [
           "Provincial regulation ensures high academic standards across all Designated Learning Institutions (DLIs).",
           "Two main terms per year (Fall and Winter) plus an optional Summer semester.",
@@ -35,7 +35,7 @@
         "Diploma / Vocational"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require authentic academic records, recognized English or French proficiency scores, Statement of Purpose (SOP), and academic recommendation letters.",
+        "overview": "Admissions require authentic academic records, recognised English or French proficiency scores, Statement of Purpose (SOP), and academic recommendation letters.",
         "generalRequirements": [
           "Minimum 60%–70%+ in previous educational qualification (10+2 for UG; Bachelor’s for PG).",
           "Valid IELTS Academic (6.0–6.5 min), PTE Academic (58–65 min), or TOEFL iBT.",
@@ -46,30 +46,42 @@
           "Winter (January) - Secondary",
           "Summer (May) - Selective"
         ],
-        "languageRequirements": "IELTS Academic overall 6.5 with no band under 6.0 (or equivalent in PTE/TOEFL) for most direct degree programs."
+        "languageRequirements": "IELTS Academic overall 6.5 with no band under 6.0 (or equivalent in PTE/TOEFL) for most direct degree programmes."
       },
       "visaGuidance": {
         "visaType": "Canadian Study Permit (IRCC)",
-        "overview": "International students require a Study Permit issued by Immigration, Refugees and Citizenship Canada (IRCC). Recent reforms require a Provincial Attestation Letter (PAL) issued through the provincial government alongside the university acceptance letter.",
+        "overview": "International students require a Study Permit issued by Immigration, Refugees and Citizenship Canada (IRCC). Most post-secondary applicants also require a Provincial Attestation Letter (PAL) or Territorial Attestation Letter (TAL) alongside their university acceptance letter.",
         "keyRequirements": [
-          "Official Letter of Acceptance (LOA) from an accredited Designated Learning Institution (DLI).",
-          "Provincial Attestation Letter (PAL) from the provincial education ministry.",
-          "Guaranteed Investment Certificate (GIC) from an authorized Canadian financial institution.",
-          "Immigration medical examination and clean biometric records."
+          "Official Letter of Acceptance (LOA) from a recognised Designated Learning Institution (DLI).",
+          "Provincial Attestation Letter (PAL) or Territorial Attestation Letter (TAL), unless exempt under IRCC rules.",
+          "Proof of financial support covering first-year tuition, travel, and at least CAD 23,448 / year living expenses outside Quebec for one applicant (effective 1 September 2026).",
+          "Immigration medical examination and biometric records."
         ],
         "processingTime": "6 to 12 weeks depending on seasonal consular volumes.",
-        "workRights": "Eligible students may work off-campus up to 20–24 hours per week during regular academic sessions and full-time during official scheduled breaks.",
+        "workRights": "Under current IRCC rules (effective November 2024), eligible full-time students at a Designated Learning Institution (DLI) who meet study permit conditions may work off campus up to 24 hours per week during regular school terms/semesters and unlimited hours during officially scheduled school breaks.",
+        "workRightsSource": {
+          "label": "IRCC — Work Off Campus as an International Student",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html"
+        },
         "disclaimer": "Study permit issuance is the exclusive authority of IRCC visa officers. Visa Convention facilitates honest, diligent documentation without guaranteeing embassy outcomes."
       },
       "costInformation": {
         "tuitionRange": "CAD 18,000 – CAD 38,000 / year",
-        "livingCostRange": "CAD 20,635 / year (official IRCC baseline)",
+        "tuitionSource": {
+          "label": "EduCanada — Study Costs & Programme Fees",
+          "url": "https://www.educanada.ca/study-etudes/costs-couts.aspx?lang=eng"
+        },
+        "livingCostRange": "CAD 23,448 / year (IRCC minimum outside Quebec, eff. 1 Sep 2026)",
+        "livingCostSource": {
+          "label": "IRCC — Proof of Financial Support (Updated 1 Sep 2026)",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
+        },
         "currency": "CAD",
-        "notes": "Tuition varies by institution ranking and discipline. Engineering, Medicine, and Management typically occupy the higher bracket."
+        "notes": "Tuition varies by institution tier, province, and discipline (Engineering, Medicine, and Management typically occupy the higher bracket). Separate from tuition and transport, IRCC requires at least CAD 23,448 per year for living expenses for one student outside Quebec as of 1 September 2026 (previously CAD 22,895 for 1 January 2025–31 August 2026); Quebec sets a separate MIFI threshold."
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Institutional entrance scholarships range from CAD 2,000 to CAD 15,000 based on prior academic merit and early application.",
+        "overview": "Canadian institutions offer competitive entrance merit awards and graduate research funding. Eligibility criteria, current award values, and application deadlines are set individually by each university.",
         "opportunities": [
           "University of Toronto International Scholar Award",
           "UBC International Major Entrance Scholarship (IMES)",
@@ -79,24 +91,24 @@
       },
       "servicesAvailable": [
         "Academic Profile Assessment & Backlog Review",
-        "Course & Institution Shortlisting across 140+ DLIs",
+        "Course & Institution Shortlisting across Recognised DLIs",
         "SOP & Recommendation Letter Review",
-        "GIC Financial Proof & Bank Loan Guidance",
-        "IRCC Study Permit & PAL Filing Support",
+        "Financial Proof, GIC & Bank Loan Documentation Guidance",
+        "IRCC Study Permit & PAL/TAL Filing Support",
         "Pre-Departure Briefing & Student Baggage Ticketing"
       ],
       "faqs": [
         {
           "question": "What is a Provincial Attestation Letter (PAL) in Canada?",
-          "answer": "A PAL is an official verification letter issued by the Canadian province where your chosen institution is located, confirming your study permit spot under national federal caps. It is mandatory for most post-secondary study permit applications."
+          "answer": "A PAL (or Territorial Attestation Letter, TAL) is an official verification letter issued by the Canadian province or territory where your chosen institution is located, confirming your study permit allocation under federal intake caps. It is required for most post-secondary study permit applications unless an IRCC exemption applies."
         },
         {
           "question": "Can I bring my spouse with me while studying in Canada?",
-          "answer": "Under current IRCC regulations, spouses of students enrolled in master's and doctoral degree programs, as well as select professional degree programs, are eligible to apply for an open work permit."
+          "answer": "Under IRCC regulations, open work permit eligibility for spouses of international students is restricted to Master's, doctoral, and specified professional or eligible programmes as updated by IRCC."
         },
         {
           "question": "How long can I work in Canada after graduating?",
-          "answer": "Graduates of eligible programs at recognized DLIs can receive a Post-Graduation Work Permit (PGWP) for up to 3 years, depending on the length of their study program."
+          "answer": "Graduates of eligible programmes at PGWP-eligible DLIs may receive a Post-Graduation Work Permit (PGWP): Master's degrees of 8 months or longer can qualify for a 3-year PGWP, while other eligible programmes generally align with programme length (up to 3 years for programmes of 2 years or more). Current field-of-study and language requirements apply per IRCC rules."
         }
       ],
       "relatedUniversityIds": [
@@ -108,15 +120,19 @@
       "publicationStatus": "published",
       "sourceLinks": [
         {
-          "label": "IRCC Official Study in Canada Portal",
-          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html"
+          "label": "IRCC — Study in Canada & Work Rules",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html"
         },
         {
-          "label": "EduCanada Official Government Directory",
+          "label": "IRCC — Proof of Financial Support",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
+        },
+        {
+          "label": "EduCanada Official Government Portal",
           "url": "https://www.educanada.ca"
         }
       ],
-      "lastReviewed": "2026-11-09",
+      "lastReviewed": "2026-12-05",
       "cardImage": "/assets/images/destinations/canada.jpg",
       "cardImageAlt": "Vancouver cityscape with mountains and university campuses, Canada",
       "imageObjectPosition": "center",
@@ -130,7 +146,7 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/uk-hero.webp",
       "shortDescription": "Historic Russell Group research universities, intensive 1-year Master’s degrees, and the 2-year post-study Graduate Route.",
-      "introduction": "The United Kingdom represents one of the world's most distinguished higher education ecosystems. Home to four of the world's top ten universities, the UK offers academically intensive 1-year Master's programs that substantially reduce tuition and living expenses while maintaining rigorous global standards.",
+      "introduction": "The United Kingdom represents one of the world's most distinguished higher education ecosystems. Home to four of the world's top ten universities, the UK offers academically intensive 1-year Master's programmes that substantially reduce tuition and living expenses while maintaining rigorous global standards.",
       "whyStudyHere": [
         "Globally renowned degrees from prestigious Russell Group institutions and modern industry-aligned polytechnics.",
         "Cost and time-efficient 1-year Master's degree format, allowing faster entry into the global workforce.",
@@ -142,7 +158,7 @@
         "keyPoints": [
           "Undergraduate degrees typically span 3 years (4 years in Scotland).",
           "Taught Master's degrees are completed in 12 intensive calendar months.",
-          "Qualifications are globally recognized under the Framework for Higher Education Qualifications (FHEQ)."
+          "Qualifications are globally recognised under the Framework for Higher Education Qualifications (FHEQ)."
         ],
         "structure": "Undergraduate (3 years), Master’s (1 year), Doctorate PhD (3–4 years)"
       },
@@ -154,7 +170,7 @@
       "admissionGuidance": {
         "overview": "Applications for undergraduate degrees are processed through UCAS, while postgraduate applications are submitted directly to the university's admissions portal.",
         "generalRequirements": [
-          "Undergraduate: Minimum 65%–75%+ in 10+2 from recognized state or central boards (CBSE/ICSE).",
+          "Undergraduate: Minimum 65%–75%+ in 10+2 from recognised state or central boards (CBSE/ICSE).",
           "Postgraduate: Minimum 55%–65%+ in Bachelor’s degree.",
           "English language waiver possible for select universities with 70%+ in Class XII English."
         ],
@@ -185,7 +201,7 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "UK universities offer substantial Vice-Chancellor and Dean’s entrance merit scholarships between £2,000 and £8,000 deducted directly from tuition fees.",
+        "overview": "UK universities and UK government schemes (such as Chevening and Commonwealth programmes) offer merit and need-based tuition awards. Current values and criteria vary by intake and institution.",
         "opportunities": [
           "Chevening Scholarships (Full government funding)",
           "Commonwealth Shared Scholarships",
@@ -203,8 +219,8 @@
       ],
       "faqs": [
         {
-          "question": "Is the 1-year UK Master's recognized in India and globally?",
-          "answer": "Yes. The 1-year Master's degree from recognized UK universities is formally recognized by the Association of Indian Universities (AIU) and globally across employers and doctoral programs."
+          "question": "Is the 1-year UK Master's recognised in India and globally?",
+          "answer": "Yes. The 1-year Master's degree from recognised UK universities is formally recognised by the Association of Indian Universities (AIU) and globally across employers and doctoral programmes."
         },
         {
           "question": "Can I get a UK Student Visa without IELTS?",
@@ -212,7 +228,7 @@
         },
         {
           "question": "How does the 2-Year Graduate Route work?",
-          "answer": "Upon successfully completing your degree in the UK, you can apply for the Graduate Route, granting you 2 years (3 years for doctoral graduates) of unrestricted work authorization in the UK."
+          "answer": "Upon successfully completing your degree in the UK, you can apply for the Graduate Route, granting you 2 years (3 years for doctoral graduates) of unrestricted work authorisation in the UK."
         }
       ],
       "relatedUniversityIds": [
@@ -248,7 +264,7 @@
       "shortDescription": "Group of Eight research faculties, generous post-study work rights, high minimum wage, and sunny multicultural lifestyle.",
       "introduction": "Australia consistently ranks among the most attractive international study destinations. Boasting 7 of the world's top 100 universities, Australia combines world-leading academic research with practical vocational training, strong student welfare safeguards under the ESOS Act, and extensive post-study work rights.",
       "whyStudyHere": [
-        "World-class Group of Eight (Go8) research universities recognized globally for scientific breakthroughs.",
+        "World-class Group of Eight (Go8) research universities recognised globally for scientific breakthroughs.",
         "Strong consumer and educational protection under the Education Services for Overseas Students (ESOS) legislative framework.",
         "Generous Temporary Graduate Visa (Subclass 485) allowing post-study work in dynamic economic sectors.",
         "High minimum wage and regulated student work rights helping offset daily living expenses."
@@ -289,7 +305,7 @@
           "Electronic Confirmation of Enrolment (eCoE) from a CRICOS-registered provider.",
           "Compliance with the Genuine Student (GS) assessment criteria.",
           "Overseas Student Health Cover (OSHC) for the entire visa validity.",
-          "Verified liquid funds held in approved bank accounts covering tuition, living expenses, and travel."
+          "Documented liquid funds held in acceptable financial accounts covering tuition, living expenses, and travel."
         ],
         "processingTime": "4 to 8 weeks depending on visa assessment level.",
         "workRights": "Students may work up to 48 hours per fortnight during study terms and unlimited hours during scheduled vacations.",
@@ -303,13 +319,13 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Australian universities offer 15% to 30% international tuition fee reductions automatically assessed upon admission application.",
+        "overview": "Australian universities publish institutional merit bursaries alongside Australian Government awards (such as Australia Awards). Award amounts and conditions must be confirmed per institution and intake.",
         "opportunities": [
           "Destination Australia Scholarships (for regional campuses)",
           "Australia Awards (Government-funded fellowships)",
           "University Global Excellence Scholarships"
         ],
-        "notes": "Early applicants are prioritized for high-tier bursaries."
+        "notes": "Early applicants are prioritised for high-tier bursaries."
       },
       "servicesAvailable": [
         "Group of Eight & CRICOS Course Selection",
@@ -360,7 +376,7 @@
       "continent": "North America",
       "heroImage": "/assets/images/destinations/usa-hero.webp",
       "shortDescription": "World’s largest higher education ecosystem, Ivy League institutions, and up to 3-year STEM OPT practical training.",
-      "introduction": "The United States is the premier global hub for cutting-edge scientific research, technological innovation, and entrepreneurship. With over 4,000 accredited colleges and universities, the US higher education system offers unparalleled academic flexibility, generous research assistantships, and up to 3 years of Optional Practical Training (STEM OPT).",
+      "introduction": "The United States is the premier global hub for cutting-edge scientific research, technological innovation, and entrepreneurship. With over 4,000 degree-granting colleges and universities, the US higher education system offers unparalleled academic flexibility, generous research assistantships, and up to 3 years of Optional Practical Training (STEM OPT).",
       "whyStudyHere": [
         "Home to more top 100 global universities than any other nation in the world.",
         "Unrivaled research expenditure and laboratory infrastructure in Artificial Intelligence, Biotechnology, and Aerospace.",
@@ -382,7 +398,7 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Holistic evaluation reviewing academic GPA, standardized scores (SAT/ACT for UG, GRE/GMAT where required), Letters of Recommendation (LOR), and personal essays.",
+        "overview": "Holistic evaluation reviewing academic GPA, standardised scores (SAT/ACT for UG, GRE/GMAT where required), Letters of Recommendation (LOR), and personal essays.",
         "generalRequirements": [
           "Minimum 65%–75%+ or 3.0+ GPA equivalent on a 4.0 scale.",
           "English proficiency: TOEFL iBT (80–100+), IELTS Academic (6.5–7.0+), or Duolingo (115–130+).",
@@ -401,7 +417,7 @@
           "Official Form I-20 issued by an SEVP-certified institution.",
           "SEVIS I-901 fee payment receipt.",
           "Completed DS-160 online visa application form.",
-          "In-person interview at US Consulate demonstrating non-immigrant intent and verified financial resources."
+          "In-person interview at US Consulate demonstrating non-immigrant intent and financial resource documentation."
         ],
         "processingTime": "Interview appointment wait times vary by consular post (New Delhi, Mumbai, Chennai, Hyderabad, Kolkata).",
         "workRights": "On-campus employment allowed up to 20 hours per week during academic terms; off-campus practical training through CPT and OPT.",
@@ -433,11 +449,11 @@
       "faqs": [
         {
           "question": "What is STEM OPT in the United States?",
-          "answer": "Optional Practical Training (OPT) allows F-1 students to work in their field of study for 12 months. Graduates with qualifying STEM degrees are eligible for a 24-month extension, giving a total of 36 months (3 years) of US work authorization."
+          "answer": "Optional Practical Training (OPT) allows F-1 students to work in their field of study for 12 months. Graduates with qualifying STEM degrees are eligible for a 24-month extension, giving a total of 36 months (3 years) of US work authorisation."
         },
         {
           "question": "Is the GRE mandatory for MS in the USA?",
-          "answer": "Many top US universities have made the GRE optional or waived it entirely for multiple engineering, computer science, and business analytics programs. Our advisors match your profile with both test-required and test-waived options."
+          "answer": "Many top US universities have made the GRE optional or waived it entirely for multiple engineering, computer science, and business analytics programmes. Our advisors match your profile with both test-required and test-waived options."
         }
       ],
       "relatedUniversityIds": [],
@@ -467,20 +483,20 @@
       "flagCode": "DE",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/germany-hero.webp",
-      "shortDescription": "Tuition-free public universities, Europe’s industrial leader, world-class engineering, and 18-month job search visa.",
-      "introduction": "Germany is Europe's economic and technological powerhouse, renowned globally for tuition-free education at public universities. With state-of-the-art laboratory infrastructure, strong dual-study programs, and high demand for STEM graduates, Germany offers an unparalleled return on investment for international scholars.",
+      "shortDescription": "Public technical & research universities (state & institutional non-EU tuition exceptions apply), mandatory semester contribution, and 18-month jobseeker permit.",
+      "introduction": "Germany is Europe's leading industrial and research economy, offering internationally respected engineering, computer science, and STEM degrees. While many public universities do not charge general tuition fees for Bachelor's and consecutive Master's programmes, important regional and institutional exceptions apply for non-EU students (such as Baden-Württemberg and TUM in Bavaria), and all enrolled students pay a mandatory semester contribution (Semesterbeitrag).",
       "whyStudyHere": [
-        "Virtually zero tuition fees at world-ranked public universities (only modest semester contributions of €150–€350).",
-        "Home to the elite TU9 consortium of technical universities renowned for engineering, computer science, and automotive design.",
-        "18-Month Post-Study Job Seeker Visa allowing graduates to secure permanent employment leading to the EU Blue Card.",
-        "High standard of living, affordable public transit, and unrestricted travel across 29 Schengen member states."
+        "Most public universities charge zero tuition for Bachelor's and consecutive Master's degrees, though exceptions apply to non-EU students in Baden-Württemberg (€1,500/semester) and selected Bavarian universities such as TUM.",
+        "Home to the TU9 consortium of technical universities renowned for engineering, computer science, and automotive research.",
+        "Up to an 18-month post-study residence permit to seek qualified employment leading to an EU Blue Card.",
+        "High standard of living, mandatory semester contribution (typically €70–€430/semester, distinct from tuition), and Schengen mobility."
       ],
       "educationSystem": {
         "overview": "Higher education includes Technical Universities (TU) focused on theoretical research and Universities of Applied Sciences (Fachhochschulen / UAS) focused on practical industry training.",
         "keyPoints": [
           "Bologna framework with Bachelor's (3 to 3.5 years) and Master's (1.5 to 2 years).",
           "Mandatory APS (Akademische Prüfstelle) verification certificate required for all Indian degree holders.",
-          "Over 2,000 international degree programs taught entirely in English."
+          "Over 2,000 international degree programmes taught wholly or partly in English."
         ],
         "structure": "Undergraduate (3–3.5 years), Master’s (1.5–2 years), Doctorate (3–4 years)"
       },
@@ -494,47 +510,59 @@
         "generalRequirements": [
           "Mandatory APS verification certificate issued by the German Embassy in New Delhi.",
           "Minimum 70%+ (or German GPA 2.5 or better) in relevant Bachelor’s degree.",
-          "English proficiency: IELTS Academic 6.5+ or TOEFL iBT 90+ for English-medium programs.",
-          "Basic German (A1/A2) recommended for daily living, though not mandatory for English-taught programs."
+          "English proficiency: IELTS Academic 6.5+ or TOEFL iBT 90+ for English-medium programmes.",
+          "Basic German (A1/A2) recommended for daily living, though not mandatory for English-taught programmes."
         ],
         "intakePeriods": [
           "Winter Semester (September/October) - Main",
           "Summer Semester (March/April) - Secondary"
         ],
-        "languageRequirements": "IELTS Academic 6.5 (or TOEFL 90) for English programs; TestDaF/DSH for German-medium programs."
+        "languageRequirements": "IELTS Academic 6.5 (or TOEFL 90) for English programmes; TestDaF/DSH for German-medium programmes."
       },
       "visaGuidance": {
         "visaType": "National Visa for Study (Type D - German Embassy New Delhi/VFS)",
-        "overview": "Applicants require an official university admission letter (or formal entrance exam invitation), valid APS certificate, and an authorized Blocked Account (Sperrkonto).",
+        "overview": "Applicants require an official university admission letter (or formal entrance exam invitation), valid APS certificate, and an authorised Blocked Account (Sperrkonto).",
         "keyRequirements": [
-          "Official admission letter from a recognized German university.",
+          "Official admission letter from a recognised German university.",
           "Valid APS verification certificate.",
-          "Proof of financial resources via an approved German Blocked Account (€11,904 / year benchmark).",
+          "Proof of financial resources via an approved German Blocked Account (€11,904 / year benchmark; €992/month since 1 January 2025).",
           "Statutory or private health insurance valid in Germany."
         ],
         "processingTime": "4 to 8 weeks following biometric submission at VFS Global.",
-        "workRights": "International students may work 140 full days or 280 half days per calendar year.",
+        "workRights": "Non-EU international students may work up to 140 full days or 280 half days per calendar year (with flexible 20 hrs/week term calculation; academic assistant / HiWi roles may exceed this cap with Foreigners' Office notification). Post-study jobseeker residence permit: up to 18 months.",
+        "workRightsSource": {
+          "label": "DAAD — Side Jobs & Career Planning in Germany",
+          "url": "https://www.daad.de/en/studying-in-germany/work-career/side-jobs/"
+        },
         "disclaimer": "Visa approval is determined exclusively by the German missions in India and local Ausländerbehörde (Foreigners Authority)."
       },
       "costInformation": {
-        "tuitionRange": "€0 – €3,000 / year (Public Universities are Tuition-Free)",
-        "livingCostRange": "€11,904 / year (mandated Blocked Account baseline)",
+        "tuitionRange": "€0 – €12,000 / year (State & institutional exceptions apply; private higher)",
+        "tuitionSource": {
+          "label": "DAAD — Financing Your Studies in Germany",
+          "url": "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
+        },
+        "livingCostRange": "€11,904 / year (€992 / month Blocked Account minimum)",
+        "livingCostSource": {
+          "label": "DAAD — Blocked Account & Living Costs (eff. Jan 2025)",
+          "url": "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
+        },
         "currency": "EUR",
-        "notes": "Public universities charge only nominal semester administrative fees (€150–€350) which include unlimited regional public transport passes."
+        "notes": "Tuition vs. semester contribution: Most public universities charge €0 tuition for Bachelor's and consecutive Master's degrees, except Baden-Württemberg (€1,500/semester for non-EU students, PhD exempt), individual Bavarian institutions such as TUM (non-EU BSc €2,000–€3,000/sem and MSc €4,000–€6,000/sem from WS 2024/25; rising from WS 2027/28), and non-consecutive Master's/private degrees. Separately from tuition, ALL students must pay a mandatory semester contribution (Semesterbeitrag, typically €70–€430/semester) covering student services/admin; regional transit inclusion varies by university."
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Because tuition is already free at public universities, scholarships primarily fund monthly living stipends.",
+        "overview": "Where public programmes charge no tuition, scholarships generally support living expenses; at fee-charging programmes, awards or partial waivers may apply. Confirm current stipend terms directly with DAAD or the university.",
         "opportunities": [
           "DAAD Scholarships (Deutscher Akademischer Austauschdienst)",
-          "Deutschlandstipendium (€300 / month)",
+          "Deutschlandstipendium (confirm current statutory monthly rate)",
           "Heinrich Böll and Konrad-Adenauer Fellowships"
         ],
         "notes": "DAAD scholarships require strong academic and research credentials."
       },
       "servicesAvailable": [
         "APS Certificate Documentation Review & Verification Guidance",
-        "Public & TU9 University Program Shortlisting",
+        "Public & TU9 University Programme Shortlisting",
         "Uni-Assist & Direct University Application Filing",
         "German Blocked Account (Coracle/Expatrio/Fintiba) Coordination",
         "German National Visa Dossier Audit & VFS Appointment Scheduling",
@@ -542,8 +570,8 @@
       ],
       "faqs": [
         {
-          "question": "Is education really free in Germany for Indian students?",
-          "answer": "Yes. All public universities in 15 out of 16 German federal states charge zero tuition fees for both domestic and international students. You only pay a small semester fee of €150–€350 that covers administrative costs and gives you free public transit."
+          "question": "Are all public universities in Germany free for Indian students?",
+          "answer": "Not universally. While most German federal states charge no tuition for standard Bachelor's and consecutive Master's degrees at public universities, Baden-Württemberg charges non-EU citizens €1,500 per semester (doctoral candidates exempt), and Bavaria allows public universities to set non-EU tuition—for instance, Technical University of Munich (TUM) charges €2,000–€3,000/semester for Bachelor's and €4,000–€6,000/semester for Master's for newly enrolled non-EU students. Furthermore, separate from tuition, every student must pay a mandatory semester contribution (Semesterbeitrag, typically €70–€430 per semester)."
         },
         {
           "question": "What is an APS certificate and why is it mandatory?",
@@ -558,15 +586,23 @@
       "publicationStatus": "published",
       "sourceLinks": [
         {
-          "label": "DAAD Official German Higher Education Directory",
-          "url": "https://www.daad.de"
+          "label": "DAAD — Finances, Tuition Exceptions & Semester Contribution",
+          "url": "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
+        },
+        {
+          "label": "DAAD — Working in Germany as an International Student",
+          "url": "https://www.daad.de/en/studying-in-germany/work-career/side-jobs/"
+        },
+        {
+          "label": "TUM Official Tuition Fees Schedule (Non-EU)",
+          "url": "https://www.tum.de/en/studies/fees/tuition"
         },
         {
           "label": "German Missions in India Student Visa Information",
           "url": "https://india.diplo.de"
         }
       ],
-      "lastReviewed": "2026-11-09",
+      "lastReviewed": "2026-12-05",
       "cardImage": "/assets/images/destinations/germany.jpg",
       "cardImageAlt": "Historic German architecture and premier research university campus, Germany",
       "imageObjectPosition": "center",
@@ -584,7 +620,7 @@
       "whyStudyHere": [
         "European headquarters for Google, Apple, Meta, Microsoft, Pfizer, and 9 of the top 10 global ICT leaders.",
         "Native English-speaking environment combined with full European Union student mobility.",
-        "2-Year Third Level Graduate Scheme granting Master’s graduates unrestricted post-study work authorization.",
+        "2-Year Third Level Graduate Scheme granting Master’s graduates unrestricted post-study work authorisation.",
         "High employability with top graduate starting salaries across software development, data science, and finance."
       ],
       "educationSystem": {
@@ -610,15 +646,15 @@
         ],
         "intakePeriods": [
           "Autumn (September) - Primary Intake",
-          "Spring (January) - Selected Postgraduate Programs"
+          "Spring (January) - Selected Postgraduate Programmes"
         ],
         "languageRequirements": "IELTS 6.5 (min 6.0 bands) or PTE 63 overall."
       },
       "visaGuidance": {
         "visaType": "Irish Study Visa (AVATS Online Filing)",
-        "overview": "Non-EEA students require an Irish Long Stay 'D' Study Visa applied through the AVATS system and verified via VFS Global.",
+        "overview": "Non-EEA students require an Irish Long Stay 'D' Study Visa applied through the AVATS system and submitted through VFS Global.",
         "keyRequirements": [
-          "Full unconditional acceptance letter from a recognized Irish educational institution.",
+          "Full unconditional acceptance letter from a recognised Irish educational institution.",
           "Evidence that tuition fees have been paid in full (or minimum €6,000 if fee is higher).",
           "Verifiable liquid funds of at least €10,000 for living expenses plus immediate access to funding for subsequent years.",
           "Private medical insurance valid for 12 months."
@@ -635,10 +671,10 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Government of Ireland International Education Scholarships offer €10,000 living stipend plus full tuition fee waiver.",
+        "overview": "Irish higher education institutions and the Government of Ireland International Education Scholarships (GOI-IES) offer competitive merit awards; confirm current stipend and fee-waiver terms on official portals.",
         "opportunities": [
           "Government of Ireland International Education Scholarships (GOI-IES)",
-          "Institutional Global Excellence Awards (€2,000 to €5,000 fee discount)",
+          "Institutional Global Excellence Merit Awards (check official university portals)",
           "Trinity College Dublin Postgraduate Merit Awards"
         ],
         "notes": "Merit-based scholarships evaluated on academic distinction."
@@ -653,7 +689,7 @@
       "faqs": [
         {
           "question": "How long can I work in Ireland after completing my Master's?",
-          "answer": "Under the Third Level Graduate Scheme (Stamp 1G), graduates of NFQ Level 9 Master's programs are granted 24 months (2 years) of full-time work authorization in Ireland."
+          "answer": "Under the Third Level Graduate Scheme (Stamp 1G), graduates of NFQ Level 9 Master's programmes are granted 24 months (2 years) of full-time work authorisation in Ireland."
         },
         {
           "question": "Why is Ireland called the Silicon Valley of Europe?",
@@ -690,15 +726,15 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/france-hero.webp",
       "shortDescription": "World-leading business schools, prestigious engineering Grandes Écoles, state housing subsidies (CAF), and 5-year post-study alumni visas.",
-      "introduction": "France is a global leader in international business management, luxury branding, aerospace engineering, and culinary arts. With heavily subsidized tuition at state universities and globally accredited triple-crown business schools, France offers a 5-year post-study Schengen visitor visa for Master's alumni.",
+      "introduction": "France is a global leader in international business management, luxury branding, aerospace engineering, and culinary arts. With subsidised tuition at public state universities and business schools holding triple-crown (AACSB, AMBA, EQUIS) credentials, France offers a 5-year post-study Schengen visitor visa for Master's alumni.",
       "whyStudyHere": [
-        "Over 1,700 academic degree programs taught entirely in English without requiring French language fluency for admission.",
+        "Over 1,700 academic degree programmes taught entirely in English without requiring French language fluency for admission.",
         "Generous French Government housing subsidies (CAF) reimbursing up to 30%–40% of international students' monthly rent.",
         "5-Year Short-Stay Schengen circulation visa granted to Indian students graduating with a Master's degree from France.",
         "Triple-accredited (AACSB, AMBA, EQUIS) business schools consistently ranked among the world's top 10 by the Financial Times."
       ],
       "educationSystem": {
-        "overview": "Higher education is divided into public research universities and specialized Grandes Écoles offering elite master’s programs in engineering and management.",
+        "overview": "Higher education is divided into public research universities and specialised Grandes Écoles offering elite master’s programmes in engineering and management.",
         "keyPoints": [
           "Undergraduate Licence (3 years), Master (2 years), Doctorat (3 years).",
           "Mandatory Études en France (Campus France) pre-consular interview procedure.",
@@ -720,16 +756,16 @@
         ],
         "intakePeriods": [
           "Autumn (September/October) - Main",
-          "Spring (January/February) - Selected Business Programs"
+          "Spring (January/February) - Selected Business Programmes"
         ],
-        "languageRequirements": "IELTS 6.0–6.5 or MOI certificate from recognized Indian university."
+        "languageRequirements": "IELTS 6.0–6.5 or MOI certificate from recognised Indian university."
       },
       "visaGuidance": {
         "visaType": "Long-Stay Student Visa (VLS-TS)",
         "overview": "Indian students must complete the Campus France academic interview followed by VFS biometrics for the VLS-TS visa.",
         "keyRequirements": [
           "Campus France NOC / Attestation of acceptance.",
-          "Official university enrollment certificate.",
+          "Official university enrolment certificate.",
           "Proof of financial resources of at least €615 per month for one academic year (€7,380 minimum).",
           "Proof of accommodation for the first 3 months in France."
         ],
@@ -745,10 +781,10 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Charpak Scholarship programs offer tuition waivers, monthly living stipends of €700, and free visa fee waivers.",
+        "overview": "French government schemes (such as Charpak and Eiffel Excellence programmes) and French institutions offer competitive merit awards; check official Campus France notices for current award terms.",
         "opportunities": [
           "Charpak Master’s Scholarship",
-          "Eiffel Excellence Scholarship Program",
+          "Eiffel Excellence Scholarship Programme",
           "French Embassy India Co-Financed Fellowships"
         ],
         "notes": "Applications open annually between December and March."
@@ -763,7 +799,7 @@
       "faqs": [
         {
           "question": "Can I study in France in English without knowing French?",
-          "answer": "Yes. France offers over 1,700 degree programs taught 100% in English, particularly in business, management, data analytics, and engineering."
+          "answer": "Yes. France offers over 1,700 degree programmes taught 100% in English, particularly in business, management, data analytics, and engineering."
         },
         {
           "question": "What is the 5-year post-study visa benefit for France graduates?",
@@ -803,7 +839,7 @@
         "All 8 state universities rank among the top 3% of universities globally according to QS rankings.",
         "Up to 3-year Post-Study Work Visa (PSWV) for degree graduates.",
         "Safest and most peaceful English-speaking country according to the Global Peace Index.",
-        "Practical, industry-led learning with small class sizes and personalized faculty mentorship."
+        "Practical, industry-led learning with small class sizes and personalised faculty mentorship."
       ],
       "educationSystem": {
         "overview": "Governed by the New Zealand Qualifications Authority (NZQA), spanning 8 public research universities and Te Pūkenga (New Zealand Institute of Skills and Technology).",
@@ -821,7 +857,7 @@
         "Diploma / Vocational"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, English language scores, and verified identity documents.",
+        "overview": "Admissions require certified academic transcripts, English language scores, and certified identity documents.",
         "generalRequirements": [
           "Undergraduate: Minimum 65%+ in 10+2.",
           "Postgraduate: Minimum 60%+ in Bachelor’s degree.",
@@ -831,7 +867,7 @@
           "Semester 1 (February) - Main",
           "Semester 2 (July) - Secondary"
         ],
-        "languageRequirements": "IELTS 6.0 for UG; 6.5 for Master's programs."
+        "languageRequirements": "IELTS 6.0 for UG; 6.5 for Master's programmes."
       },
       "visaGuidance": {
         "visaType": "Fee Paying Student Visa",
@@ -850,7 +886,7 @@
         "tuitionRange": "NZD 22,000 – NZD 38,000 / year",
         "livingCostRange": "NZD 20,000 / year (INZ baseline)",
         "currency": "NZD",
-        "notes": "International PhD students pay the subsidized domestic tuition fee rate (approx NZD 7,000–9,000/year)."
+        "notes": "International PhD students pay the subsidised domestic tuition fee rate (approx NZD 7,000–9,000/year)."
       },
       "scholarshipInformation": {
         "available": true,
@@ -906,10 +942,10 @@
       "flagCode": "UZ",
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/uzbekistan-hero.webp",
-      "shortDescription": "Premier government medical universities, 5+1 year NMC compliant MBBS programs, operational Indian mess, and affordable fees.",
-      "introduction": "Uzbekistan has emerged as the premier destination for Indian medical aspirants seeking high-quality, government-accredited MBBS education. Fully compliant with National Medical Commission (NMC) Foreign Medical Graduate Licentiate (FMGL) regulations, Uzbek state universities offer 100% English-medium instruction, high clinical patient volume, and authentic Indian dining facilities.",
+      "shortDescription": "Government medical universities with 5+1 year MBBS programmes; confirm current WDOMS listing, NMC FMGL 2021 criteria, hostel dining, and published fee schedules before enrolling.",
+      "introduction": "Uzbekistan is a study destination for Indian medical aspirants exploring state medical universities with English-medium MBBS options. Applicants must confirm each university and intake against the World Directory of Medical Schools (WDOMS) and published NMC FMGL Regulations, 2021 on https://www.nmc.org.in before applying.",
       "whyStudyHere": [
-        "100% compliant with NMC FMGL 2021 regulations (54 months coursework + 12 months clinical internship at the same institution).",
+        "Degree structures follow a 54-month academic plus 12-month internship format; applicants must confirm full alignment with current NMC FMGL 2021 rules per university.",
         "Government medical universities listed in the World Directory of Medical Schools (WDOMS).",
         "Highly affordable total package (tuition + hostel) ranging between INR 15 Lakhs to 20 Lakhs for the complete course.",
         "Dedicated on-campus Indian student hostels with operational Indian messes preparing vegetarian and non-vegetarian food."
@@ -917,7 +953,7 @@
       "educationSystem": {
         "overview": "Medical education in Uzbekistan follows the European credit system (ECTS) under the Ministry of Higher Education and Ministry of Health.",
         "keyPoints": [
-          "MD Physician program (equivalent to MBBS in India) spanning 5.5 to 6 years.",
+          "MD Physician programme (equivalent to MBBS in India) spanning 5.5 to 6 years.",
           "Clinical rotations conducted in government multi-profile clinical hospitals.",
           "Continuous FMGE / NExT screening exam preparation integrated into clinical semesters."
         ],
@@ -928,7 +964,7 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Direct admissions for NEET-qualified Indian students based on 10+2 marksheet and NEET scorecard.",
+        "overview": "Application guidance for NEET-qualified Indian students based on 10+2 academic records and valid NEET scorecard.",
         "generalRequirements": [
           "Minimum 50% aggregate in Physics, Chemistry, and Biology (PCB) in 10+2 (40% for SC/ST/OBC).",
           "Mandatory NEET-UG qualification scorecard.",
@@ -944,8 +980,8 @@
         "overview": "Admissions office procures formal Ministry of Foreign Affairs (MFA) visa telex invitation, followed by student visa stamping.",
         "keyRequirements": [
           "Valid passport with at least 18 months validity remaining.",
-          "Original apostilled 10+2 marksheet and passing certificate via MEA India.",
-          "Authorized medical fitness certificate including HIV negative report.",
+          "Original apostilled 10+2 mark sheet and passing certificate via MEA India.",
+          "Authorised medical fitness certificate including HIV negative report.",
           "Official Ministry invitation telex."
         ],
         "processingTime": "2 to 3 weeks.",
@@ -960,22 +996,22 @@
       },
       "scholarshipInformation": {
         "available": false,
-        "overview": "Because government tuition fees are already heavily subsidized, foreign medical students are not eligible for government fee reductions.",
+        "overview": "Because government tuition fees are already heavily subsidised, foreign medical students are not eligible for government fee reductions.",
         "opportunities": [],
         "notes": "Merit awards offered internally by universities for top clinical performers."
       },
       "servicesAvailable": [
         "NEET & PCB Eligibility Verification",
         "Direct University Admission Letter Procurement (TSMU, SSMU, Bukhara)",
-        "MEA Document Apostille & Legalization Guidance",
+        "MEA Document Apostille & Legalisation Guidance",
         "Ministry of Foreign Affairs Visa Invitation Processing",
         "Group Flight Departure from Delhi/Jaipur with Escort",
-        "Hostel Room Allotment & Indian Mess Enrollment Support"
+        "Hostel Room Allotment & Indian Mess Enrolment Support"
       ],
       "faqs": [
         {
-          "question": "Is MBBS in Uzbekistan recognized by the National Medical Commission (NMC)?",
-          "answer": "Yes. The medical universities we guide in Uzbekistan comply strictly with NMC Foreign Medical Graduate Licentiate (FMGL) Regulations 2021, featuring a 54-month academic course taught in English followed by a 12-month clinical internship at the same institution."
+          "question": "Is MBBS in Uzbekistan recognised by the National Medical Commission (NMC)?",
+          "answer": "Suitability depends on the specific university, intake, and prevailing rules. Applicants must personally verify their intended institution in WDOMS and against the NMC FMGL Regulations, 2021 (https://www.nmc.org.in) before enrolling, as licensing rules require 54 months study plus a 12-month internship at the same institution in English alongside clearing NExT."
         },
         {
           "question": "Is Indian food available in Uzbekistan medical universities?",
@@ -1010,10 +1046,10 @@
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/kazakhstan-hero.webp",
       "shortDescription": "Established government medical universities, modern hospital networks, English-medium MBBS, and affordable living costs.",
-      "introduction": "Kazakhstan is one of Central Asia's most prominent destinations for medical education, home to prestigious state academies like Kazakh National Medical University (KazNMU). Offering modern simulation centers, high clinical bed-to-student ratios, and compliance with global medical directories (WDOMS, FAIMER, NMC), Kazakhstan provides an excellent medical pathway.",
+      "introduction": "Kazakhstan is one of Central Asia's most prominent destinations for medical education, home to prestigious state academies like Kazakh National Medical University (KazNMU). Offering modern simulation centres, high clinical bed-to-student ratios, and public medical programmes listed in global directories (check specific institutional status on WDOMS, FAIMER, and NMC portals per intake).",
       "whyStudyHere": [
         "Top-tier government medical universities with century-long histories of physician training.",
-        "100% English-medium curriculum meeting NMC Foreign Medical Graduate Licentiate requirements.",
+        "English-medium medical curriculum available (confirm current NMC FMGL 2021 criteria directly with university & NMC notices).",
         "Extensive clinical exposure in multi-specialty affiliated state hospitals.",
         "Direct international flights connecting Delhi to Almaty in just 3.5 hours."
       ],
@@ -1022,7 +1058,7 @@
         "keyPoints": [
           "5+1 year medical education structure (54 months coursework + 12 months internship).",
           "Clinical teaching in internal medicine, surgery, pediatrics, and obstetrics.",
-          "Graduates receive the MD Physician degree, recognized globally."
+          "Graduates receive the MD Physician degree, recognised globally."
         ],
         "structure": "General Medicine MD (5 years academic + 1 year internship)"
       },
@@ -1048,7 +1084,7 @@
         "keyRequirements": [
           "Official Migration Service visa support invitation number.",
           "Original passport with 18+ months validity.",
-          "Apostilled educational marksheets and certificates.",
+          "Apostilled educational mark sheets and certificates.",
           "Medical fitness certificate."
         ],
         "processingTime": "2 to 3 weeks.",
@@ -1063,7 +1099,7 @@
       },
       "scholarshipInformation": {
         "available": false,
-        "overview": "Subsidized government fee structure applies to all international admissions.",
+        "overview": "Subsidised government fee structure applies to all international admissions.",
         "opportunities": [],
         "notes": "Academic performance awards granted by institutional boards."
       },
@@ -1076,8 +1112,8 @@
       ],
       "faqs": [
         {
-          "question": "How long is the MBBS program in Kazakhstan?",
-          "answer": "The program duration is 5 years of academic and clinical training plus a mandatory 1-year rotating internship, fulfilling the NMC requirement of 54 months minimum coursework plus 12 months clinical internship."
+          "question": "How long is the MBBS programme in Kazakhstan?",
+          "answer": "The programme spans 5 years of academic/clinical study plus a 1-year internship; applicants must verify current NMC FMGL 2021 compatibility and clinical licensing details per university before admission."
         }
       ],
       "relatedUniversityIds": [],
@@ -1110,9 +1146,9 @@
       "shortDescription": "Established medical faculties training Indian doctors for over 30 years, low tuition fees, and direct flights from India.",
       "introduction": "Kyrgyzstan has been a trusted medical education hub for Indian students for over three decades. State universities such as Osh State University feature experienced English-speaking faculty, modern anatomical laboratories, established Indian student messes, and transparent tuition structures.",
       "whyStudyHere": [
-        "Over 30 years of experience training Indian doctors with thousands of practicing alumni across India.",
+        "Over 30 years of experience training Indian doctors with thousands of practising alumni across India.",
         "Very economical tuition fees and living costs, making MBBS accessible to middle-income families.",
-        "100% English-medium curriculum designed in alignment with NMC screening requirements.",
+        "English-medium medical instruction options (check current NMC screening and FMGL 2021 eligibility for your selected faculty).",
         "Convenient travel connectivity with direct flights from Delhi to Bishkek."
       ],
       "educationSystem": {
@@ -1128,11 +1164,11 @@
         "Undergraduate"
       ],
       "admissionGuidance": {
-        "overview": "Direct admissions for NEET-qualified students based on 10+2 marks.",
+        "overview": "Application guidance for NEET-qualified students based on 10+2 academic criteria and institutional prerequisites.",
         "generalRequirements": [
           "50% marks in PCB in 10+2.",
           "Qualified NEET-UG scorecard.",
-          "Apostilled passport and marksheets."
+          "Apostilled passport and mark sheets."
         ],
         "intakePeriods": [
           "Autumn (September/October)"
@@ -1159,21 +1195,21 @@
       },
       "scholarshipInformation": {
         "available": false,
-        "overview": "Fees are already heavily subsidized.",
+        "overview": "Fees are already heavily subsidised.",
         "opportunities": [],
         "notes": ""
       },
       "servicesAvailable": [
         "NEET Eligibility Audit",
-        "Direct Admission Letter Procurement (Osh State, Jalal-Abad)",
+        "Institutional Admission Application Support (Osh State, Jalal-Abad)",
         "Apostille & Document Translation",
         "Student Visa Clearance & Escorted Departure",
         "Hostel Room Allocation & Indian Mess Registration"
       ],
       "faqs": [
         {
-          "question": "Is Osh State University recognized in India?",
-          "answer": "Yes, Osh State University is a government university listed in the World Directory of Medical Schools (WDOMS) and guided in compliance with NMC regulations."
+          "question": "Is Osh State University recognised in India?",
+          "answer": "Applicants should verify Osh State University’s current WDOMS entry (https://www.wdoms.org) and review latest NMC FMGL Regulations, 2021 (https://www.nmc.org.in) prior to enrolment; we assist students in reviewing published eligibility criteria."
         }
       ],
       "relatedUniversityIds": [],
@@ -1199,12 +1235,12 @@
       "flagCode": "RU",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/russia-hero.webp",
-      "shortDescription": "Century-old government medical academies, advanced clinical infrastructure, and globally recognized medical degrees.",
-      "introduction": "Russia has a century-long tradition of world-class medical and engineering education. State medical academies such as Kazan Federal University and Ural State Medical University offer advanced clinical diagnostic equipment, vast hospital bed networks, and degrees recognized by medical councils worldwide.",
+      "shortDescription": "Century-old government medical academies, advanced clinical infrastructure, and globally recognised medical degrees.",
+      "introduction": "Russia has a century-long tradition of world-class medical and engineering education. State medical academies such as Kazan Federal University and Ural State Medical University offer advanced clinical diagnostic equipment, vast hospital bed networks, and degrees recognised by medical councils worldwide.",
       "whyStudyHere": [
-        "Centuries-old medical faculties with advanced anatomical simulation centers and vast clinical hospitals.",
-        "Degrees recognized worldwide by WHO, NMC, ECFMG (USA), and General Medical Council (UK).",
-        "English-medium instruction with subsidized government fee structures.",
+        "Centuries-old medical faculties with advanced anatomical simulation centres and vast clinical hospitals.",
+        "Medical degrees require host-country recognition and clearing destination licensing exams (such as NMC NExT in India, USMLE/ECFMG, or GMC UKMLA/PLAB); verify institutional listing per intake.",
+        "English-medium instruction with subsidised government fee structures.",
         "Rich cultural heritage, modern campus facilities, and well-equipped student hostels."
       ],
       "educationSystem": {
@@ -1240,11 +1276,11 @@
           "Official electronic MVD invitation letter.",
           "Valid passport with at least 18 months validity.",
           "HIV test certificate valid for 3 months.",
-          "Original apostilled marksheets."
+          "Original apostilled mark sheets."
         ],
         "processingTime": "3 to 4 weeks.",
         "workRights": "Students may work part-time in accordance with Russian migration laws.",
-        "disclaimer": "Practicing medicine in India requires clearing the mandatory NExT exam."
+        "disclaimer": "Practising medicine in India requires clearing the mandatory NExT exam."
       },
       "costInformation": {
         "tuitionRange": "USD 3,500 – USD 6,000 / year",
@@ -1256,21 +1292,21 @@
         "available": true,
         "overview": "Russian Government Quota Scholarships provide full tuition fee coverage for select academic streams.",
         "opportunities": [
-          "Russian Government Quota Scholarship Program"
+          "Russian Government Quota Scholarship Programme"
         ],
         "notes": "Competitive application via Open Doors Olympiad or Rossotrudnichestvo."
       },
       "servicesAvailable": [
         "NEET Scorecard & PCB Verification",
         "Direct University Admission & MVD Invitation Processing",
-        "Apostille & Notarized Russian Translation",
+        "Apostille & Notarised Russian Translation",
         "Russian Student Visa Filing & Medical Support",
         "Escorted Group Flight & Hostel Accommodation Setup"
       ],
       "faqs": [
         {
-          "question": "Is Russian medical degree recognized in India?",
-          "answer": "Yes, graduates of recognized Russian state medical academies are eligible to sit for India's NExT / FMGE licensing exam, as well as USMLE and PLAB."
+          "question": "Is Russian medical degree recognised in India?",
+          "answer": "Yes, graduates of recognised Russian state medical academies are eligible to sit for India's NExT / FMGE licensing exam, as well as USMLE and PLAB."
         }
       ],
       "relatedUniversityIds": [],
@@ -1301,15 +1337,15 @@
       "whyStudyHere": [
         "Public university tuition fees indexed to family income (€500 to €3,000 per year).",
         "Regional DSU scholarships offering full tuition waivers and up to €7,000 annual living stipends.",
-        "Leading global programs in Automotive Engineering (Ferrari/Lamborghini partnerships), Fashion, and Architecture.",
+        "Leading global programmes in Automotive Engineering (Ferrari/Lamborghini partnerships), Fashion, and Architecture.",
         "Unrestricted travel across 29 Schengen countries and a 1-year post-study job search permit."
       ],
       "educationSystem": {
         "overview": "Follows the European Bologna process: Laurea (Bachelor's - 3 years), Laurea Magistrale (Master's - 2 years), and Dottorato di Ricerca (PhD - 3 years).",
         "keyPoints": [
           "Crediti Formativi Universitari (CFU) credit system equivalent to ECTS.",
-          "Pre-enrollment required through the official Universitaly portal.",
-          "Over 500 English-taught master's programs across public universities."
+          "Pre-enrolment required through the official Universitaly portal.",
+          "Over 500 English-taught master's programmes across public universities."
         ],
         "structure": "Laurea (3 years), Laurea Magistrale (2 years), Dottorato (3 years)"
       },
@@ -1319,7 +1355,7 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admission involves direct university evaluation followed by official pre-enrollment on Universitaly.",
+        "overview": "Admission involves direct university evaluation followed by official pre-enrolment on Universitaly.",
         "generalRequirements": [
           "Undergraduate: Minimum 12 years of formal schooling with 65%+ in 10+2.",
           "Postgraduate: Relevant Bachelor's degree (15 or 16 years of education) with 60%+.",
@@ -1332,9 +1368,9 @@
       },
       "visaGuidance": {
         "visaType": "National Visa for Study (Type D - Italian Embassy/Consulate)",
-        "overview": "Requires Universitaly pre-enrollment validation, Declaration of Value (DOV) or CIMEA comparability certificate, and proof of funds.",
+        "overview": "Requires Universitaly pre-enrolment validation, Declaration of Value (DOV) or CIMEA comparability certificate, and proof of funds.",
         "keyRequirements": [
-          "Universitaly pre-enrollment summary validated by the university.",
+          "Universitaly pre-enrolment summary validated by the university.",
           "CIMEA Statement of Comparability and Verification (or Embassy DOV).",
           "Financial proof of at least €6,000 per academic year in personal or sponsor bank account.",
           "Proof of accommodation and international health insurance."
@@ -1351,7 +1387,7 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Regional government DSU scholarships provide full tuition fee waivers, free university canteen meals, and up to €7,000 cash living allowance.",
+        "overview": "Regional Italian student support agencies (DSU) and MAECI schemes offer need- and merit-based awards; exact thresholds and allowances are published annually by regional authorities.",
         "opportunities": [
           "Regional DSU Scholarships (Lombardy, Lazio, Emilia Romagna, Tuscany)",
           "Italian Government MAECI Scholarships",
@@ -1360,8 +1396,8 @@
         "notes": "DSU scholarships are awarded based on validated family income criteria."
       },
       "servicesAvailable": [
-        "Public University & Politecnico Program Matching",
-        "Universitaly Pre-Enrollment & CIMEA Certificate Processing",
+        "Public University & Politecnico Programme Matching",
+        "Universitaly Pre-Enrolment & CIMEA Certificate Processing",
         "DSU Regional Scholarship Documentation Guidance",
         "Italian National Study Visa Dossier Preparation",
         "Permesso di Soggiorno (Residence Permit) Guidance"
@@ -1402,7 +1438,7 @@
       "shortDescription": "Leading European business faculties (IE, ESADE, IESE), affordable living costs, rich cultural life, and 1-year stay-back visa.",
       "introduction": "Spain is a top European education destination, home to three of the world's most prestigious business schools (IE, ESADE, IESE). With public universities charging modest tuition fees and an attractive 1-year post-study job search visa, Spain combines academic excellence with Mediterranean quality of life.",
       "whyStudyHere": [
-        "Home to top-ranked global MBA and business faculties recognized worldwide by corporate employers.",
+        "Home to top-ranked global MBA and business faculties recognised worldwide by corporate employers.",
         "Affordable living costs compared to northern Europe, with vibrant, safe cities like Madrid, Barcelona, and Valencia.",
         "1-Year post-study job search residence permit allowing graduates to transition into professional employment.",
         "Gateway to the Spanish-speaking world with over 500 million speakers globally."
@@ -1411,7 +1447,7 @@
         "overview": "Follows the European Higher Education Area (EHEA) framework with Grado (4 years) and Máster (1 to 2 years).",
         "keyPoints": [
           "ECTS credit modular curriculum.",
-          "Over 800 master’s programs taught in English.",
+          "Over 800 master’s programmes taught in English.",
           "Both public research universities and private elite business schools."
         ],
         "structure": "Grado (4 years), Máster (1–2 years), Doctorado (3 years)"
@@ -1430,15 +1466,15 @@
         ],
         "intakePeriods": [
           "Fall (September/October) - Main",
-          "Spring (January/February) - Selected Business Programs"
+          "Spring (January/February) - Selected Business Programmes"
         ],
-        "languageRequirements": "IELTS 6.0–6.5 for English programs."
+        "languageRequirements": "IELTS 6.0–6.5 for English programmes."
       },
       "visaGuidance": {
         "visaType": "National Visa for Studies (Type D - Spanish Consulate)",
-        "overview": "Requires admission letter from an accredited center, medical certificate, police clearance (PCC), and financial proof.",
+        "overview": "Requires an admission letter from an authorised higher education centre, medical certificate, police clearance (PCC), and financial proof.",
         "keyRequirements": [
-          "Official letter of admission to a full-time recognized program.",
+          "Official letter of admission to a full-time recognised programme.",
           "Proof of financial resources of at least 100% of the IPREM (€600/month = €7,200/year).",
           "Apostilled Police Clearance Certificate (PCC) and medical fitness certificate.",
           "Comprehensive health insurance with zero co-payment."
@@ -1455,7 +1491,7 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Spanish Ministry of Education grants and institutional merit scholarships offering 20% to 50% tuition reductions.",
+        "overview": "Spanish universities and government agencies (such as Fundación Carolina and Ministry schemes) publish competitive scholarships; current award percentages and rules vary by institution.",
         "opportunities": [
           "Fundación Carolina Scholarships (for select disciplines)",
           "Institutional Dean’s Scholarships (IE, ESADE, EADA)",
@@ -1503,11 +1539,11 @@
       "flagCode": "NL",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/netherlands-hero.webp",
-      "shortDescription": "Over 2,100 English-taught programs, 1-year Orientation Year (Zoekjaar) work visa, and Europe's innovation hub.",
-      "introduction": "The Netherlands is Europe's pioneering destination for English-taught higher education, offering over 2,100 university programs in English. Renowned for problem-based learning, high graduate employability, and the 1-year 'Orientation Year' (Zoekjaar) work visa, the Netherlands provides an extraordinary gateway into European industry.",
+      "shortDescription": "Over 2,100 English-taught programmes, 1-year Orientation Year (Zoekjaar) work visa, and Europe's innovation hub.",
+      "introduction": "The Netherlands is Europe's pioneering destination for English-taught higher education, offering over 2,100 university programmes in English. Renowned for problem-based learning, high graduate employability, and the 1-year 'Orientation Year' (Zoekjaar) work visa, the Netherlands provides an extraordinary gateway into European industry.",
       "whyStudyHere": [
         "Highest English proficiency in continental Europe, with English widely used in commerce and daily life.",
-        "Over 2,100 university programs taught 100% in English across science, engineering, and economics.",
+        "Over 2,100 university programmes taught 100% in English across science, engineering, and economics.",
         "1-Year Orientation Year (Zoekjaar) permit allowing graduates to work in any company without work permit sponsorship.",
         "Practical problem-based learning methodology preparing students for real-world analytical challenges."
       ],
@@ -1534,7 +1570,7 @@
         ],
         "intakePeriods": [
           "September (Autumn) - Primary Intake",
-          "February (Spring) - Limited Programs"
+          "February (Spring) - Limited Programmes"
         ],
         "languageRequirements": "IELTS Academic 6.5 or TOEFL iBT 90."
       },
@@ -1559,16 +1595,15 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "NL Scholarship (formerly Holland Scholarship) offers €5,000 to incoming non-EEA students.",
+        "overview": "Dutch institutions participate in programmes such as the NL Scholarship and institutional excellence awards; verify current grant amounts and deadlines on official institutional or Nuffic portals.",
         "opportunities": [
-          "NL Scholarship (€5,000 entrance grant)",
-          "Orange Tulip Scholarship (OTS India)",
-          "University Excellence Fellowships (e.g. Amsterdam Merit, TU Delft Subsidies)"
+          "NL Scholarship (check current non-EEA grant schedule)",
+          "Institutional Excellence Fellowships (e.g. Amsterdam, TU Delft)"
         ],
         "notes": "Scholarships require early submission (typically before February 1)."
       },
       "servicesAvailable": [
-        "Studielink Registration & Program Matching",
+        "Studielink Registration & Programme Matching",
         "WO & HBO University Application Filing",
         "IND Residence Permit (VVR) University Coordination",
         "Orientation Year (Zoekjaar) Advisory",
@@ -1620,7 +1655,7 @@
         "keyPoints": [
           "ECTS credit system with high emphasis on independent research and laboratory innovation.",
           "Joint application system (Opintopolku / Studyinfo) conducted in January.",
-          "Over 500 English-taught bachelor’s and master’s programs."
+          "Over 500 English-taught bachelor’s and master’s programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (4 years)"
       },
@@ -1662,11 +1697,10 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Finland Scholarship and university early-bird discounts offer 50% to 100% tuition waivers and up to €5,000 relocation grants.",
+        "overview": "Finnish universities publish merit tuition-waiver and early-payment options for non-EU/EEA applicants; check exact waiver terms and national scholarship status directly on institutional admissions pages.",
         "opportunities": [
-          "Finland Scholarships (Funded by the Ministry of Education and Culture)",
-          "Institutional Merit Waivers (50%–100% tuition reduction)",
-          "Early-Bird Payment Discounts"
+          "Institutional Tuition Waiver & Scholarship Schemes",
+          "Early-Bird Payment Discounts (terms vary by university)"
         ],
         "notes": "Scholarships are awarded during the primary admission round."
       },
@@ -1711,7 +1745,7 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/sweden.jpg",
       "shortDescription": "Home of the Nobel Prize, sustainability and innovation leaders (Spotify, Volvo, IKEA), and 1-year job search visa.",
-      "introduction": "Sweden is an innovation powerhouse, celebrated for progressive research, environmental sustainability, and egalitarian workplace culture. Home to the Nobel Prize and global industry pioneers like Spotify, Ericsson, Volvo, and IKEA, Sweden offers over 1,000 master’s programs taught entirely in English.",
+      "introduction": "Sweden is an innovation powerhouse, celebrated for progressive research, environmental sustainability, and egalitarian workplace culture. Home to the Nobel Prize and global industry pioneers like Spotify, Ericsson, Volvo, and IKEA, Sweden offers over 1,000 master’s programmes taught entirely in English.",
       "whyStudyHere": [
         "Consistently ranked among the world's most innovative nations in the Global Innovation Index.",
         "Home of the Nobel Prize with world-ranked institutions like Karolinska Institute, Lund, and Uppsala.",
@@ -1722,7 +1756,7 @@
         "overview": "Regulated by the Swedish Higher Education Authority (UKÄ) across public research universities and university colleges (Högskola).",
         "keyPoints": [
           "Centralized application system managed through Universityadmissions.se.",
-          "Degree programs follow the Bologna ECTS structure.",
+          "Degree programmes follow the Bologna ECTS structure.",
           "Strong focus on sustainability, clean energy, and life sciences."
         ],
         "structure": "Bachelor (3 years), Master (1–2 years), PhD (4 years)"
@@ -1748,7 +1782,7 @@
         "visaType": "Residence Permit for Higher Education",
         "overview": "Applied online through the Swedish Migration Agency (Migrationsverket) after paying the first installment of tuition fees.",
         "keyRequirements": [
-          "Official admission to a full-time university program.",
+          "Official admission to a full-time university programme.",
           "Payment of first semester tuition fee.",
           "Proof of financial support of at least SEK 10,314 per month for the duration of the permit.",
           "Comprehensive health insurance policy."
@@ -1765,10 +1799,10 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Swedish Institute Scholarships for Global Professionals (SISGP) cover full tuition, monthly stipend of SEK 12,000, and travel grants.",
+        "overview": "The Swedish Institute (SISGP) and Swedish universities offer competitive scholarships covering tuition and/or living allowances; confirm current grant amounts and eligibility on Study in Sweden / official university portals.",
         "opportunities": [
-          "Swedish Institute (SI) Scholarships",
-          "University Global Scholarship Programs (25%–100% fee waivers)"
+          "Swedish Institute Scholarships for Global Professionals (SISGP)",
+          "Institutional Global Scholarship Programmes (vary by university)"
         ],
         "notes": "SI scholarships require documented work and leadership experience."
       },
@@ -1852,12 +1886,12 @@
         "keyRequirements": [
           "Official confirmation of admission from the educational institution.",
           "Proof of payment of registration and tuition fees.",
-          "Evidence of sufficient financial means (minimum CHF 21,000 / year in an authorized bank account).",
+          "Evidence of sufficient financial means (minimum CHF 21,000 / year in an authorised bank account).",
           "Signed commitment letter to depart Switzerland upon completion of studies."
         ],
         "processingTime": "8 to 12 weeks (cantonal processing).",
         "workRights": "Students may work up to 15 hours per week after completing 6 months of study in Switzerland.",
-        "disclaimer": "Visa authorization rests with the cantonal immigration authorities."
+        "disclaimer": "Visa authorisation rests with the cantonal immigration authorities."
       },
       "costInformation": {
         "tuitionRange": "CHF 1,200 – CHF 35,000 / year",
@@ -1876,7 +1910,7 @@
       },
       "servicesAvailable": [
         "ETH Zurich / EPFL & Cantonal University Profile Review",
-        "Swiss Hospitality Academy Enrollment & Fee Negotiation",
+        "Swiss Hospitality Academy Enrolment & Fee Negotiation",
         "Cantonal Migration Dossier Compilation",
         "Swiss National Visa Filing & Embassy Interview Briefing"
       ],
@@ -1937,7 +1971,7 @@
         "Diploma / Vocational"
       ],
       "admissionGuidance": {
-        "overview": "Highly competitive admissions based on academic percentiles and standardized test scores.",
+        "overview": "Highly competitive admissions based on academic percentiles and standardised test scores.",
         "generalRequirements": [
           "Undergraduate: 85%–90%+ in 10+2 (CBSE/ICSE) for autonomous universities.",
           "Postgraduate: First-class Bachelor's degree (65%+) with relevant coursework.",
@@ -1970,9 +2004,9 @@
       },
       "scholarshipInformation": {
         "available": true,
-        "overview": "Singapore Ministry of Education (MOE) Tuition Grants and university entrance merit scholarships.",
+        "overview": "Singapore institutions and the Ministry of Education (MOE Tuition Grant, subject to service-bond rules) provide merit and subsidised pathways; check exact terms directly with NUS, NTU, SMU, and MOE.",
         "opportunities": [
-          "MOE Tuition Grant (approx 50% tuition subsidy)",
+          "MOE Tuition Grant Scheme (check current subsidy rate and 3-year work bond rules)",
           "NUS Global Merit Scholarship",
           "NTU University Scholarship"
         ],
@@ -2014,7 +2048,7 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/austria-hero.webp",
       "shortDescription": "Renowned music and engineering faculties, high quality of life in Vienna, and affordable public university tuition in Central Europe.",
-      "introduction": "Austria is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Austria is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Vienna consistently ranked #1 most liveable city in the world by the Economist Intelligence Unit.",
         "Modest tuition fees at public universities (approx €726 per semester for non-EU students).",
@@ -2022,11 +2056,11 @@
         "Strategic central European location bordering Germany, Switzerland, Italy, and the Czech Republic."
       ],
       "educationSystem": {
-        "overview": "Higher education in Austria follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Austria follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2036,9 +2070,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2050,9 +2084,9 @@
       },
       "visaGuidance": {
         "visaType": "Austrian Residence Permit for Students (Aufenthaltsbewilligung Student)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -2086,7 +2120,7 @@
       "faqs": [
         {
           "question": "Why choose Austria for international higher education?",
-          "answer": "Austria provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Austria provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Austria?",
@@ -2117,7 +2151,7 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/belgium.jpg",
       "shortDescription": "Heart of the European Union, home to historic KU Leuven (consistently ranked Europe's most innovative university), and bilingual education.",
-      "introduction": "Belgium is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Belgium is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Seat of the European Union and NATO headquarters offering unmatched geopolitical and business internships.",
         "Home to KU Leuven, consistently ranked as Europe's most innovative university by Reuters.",
@@ -2125,11 +2159,11 @@
         "1-Year post-study job search orientation year permit."
       ],
       "educationSystem": {
-        "overview": "Higher education in Belgium follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Belgium follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2139,9 +2173,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2153,9 +2187,9 @@
       },
       "visaGuidance": {
         "visaType": "Long Stay D Visa for Students",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -2189,7 +2223,7 @@
       "faqs": [
         {
           "question": "Why choose Belgium for international higher education?",
-          "answer": "Belgium provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Belgium provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Belgium?",
@@ -2220,7 +2254,7 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/denmark.jpg",
       "shortDescription": "Progressive Scandinavian teaching, world-leading green technology research, and high quality of life in Copenhagen.",
-      "introduction": "Denmark is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Denmark is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Interactive, problem-based learning encouraging independent critical thought.",
         "Global leader in wind energy, sustainable agriculture, and life sciences.",
@@ -2228,11 +2262,11 @@
         "Generous post-study job seeker visa granting 3 years of work rights."
       ],
       "educationSystem": {
-        "overview": "Higher education in Denmark follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Denmark follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2242,9 +2276,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2256,9 +2290,9 @@
       },
       "visaGuidance": {
         "visaType": "Danish Residence Permit for Higher Education",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -2292,7 +2326,7 @@
       "faqs": [
         {
           "question": "Why choose Denmark for international higher education?",
-          "answer": "Denmark provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Denmark provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Denmark?",
@@ -2323,7 +2357,7 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/czech-republic.jpg",
       "shortDescription": "Historic Charles University (founded 1348), economical living costs, rich engineering traditions, and vibrant student life in Prague.",
-      "introduction": "Czech Republic is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Czech Republic is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Home to Charles University in Prague, one of Central Europe's oldest and most prestigious institutions.",
         "Significantly lower living expenses compared to Western European capitals.",
@@ -2331,11 +2365,11 @@
         "9-Month post-study job search residence permit."
       ],
       "educationSystem": {
-        "overview": "Higher education in Czech Republic follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Czech Republic follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2345,9 +2379,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2359,9 +2393,9 @@
       },
       "visaGuidance": {
         "visaType": "Long-Term Visa for the Purpose of Studies (Type D)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -2395,7 +2429,7 @@
       "faqs": [
         {
           "question": "Why choose Czech Republic for international higher education?",
-          "answer": "Czech Republic provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Czech Republic provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Czech Republic?",
@@ -2426,19 +2460,19 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/hungary.jpg",
       "shortDescription": "Stipendium Hungaricum scholarship opportunities, historical medical academies (Semmelweis), and affordable student living in Budapest.",
-      "introduction": "Hungary is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Hungary is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
-        "Stipendium Hungaricum government scholarship program offering tuition waivers and monthly stipends.",
+        "Stipendium Hungaricum government scholarship programme offering tuition waivers and monthly stipends.",
         "Long-standing reputation for medical, veterinary, and dentistry education (Semmelweis University).",
         "Very affordable cost of living in Budapest and Debrecen.",
         "9-Month Study-to-Work residence permit for international graduates."
       ],
       "educationSystem": {
-        "overview": "Higher education in Hungary follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Hungary follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2448,9 +2482,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2462,9 +2496,9 @@
       },
       "visaGuidance": {
         "visaType": "Residence Permit for the Purpose of Studies",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -2498,7 +2532,7 @@
       "faqs": [
         {
           "question": "Why choose Hungary for international higher education?",
-          "answer": "Hungary provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Hungary provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Hungary?",
@@ -2529,19 +2563,19 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/poland.jpg",
       "shortDescription": "Rapidly expanding economy, top technical universities (Warsaw, Krakow), low tuition fees, and rich academic heritage.",
-      "introduction": "Poland is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Poland is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "One of the most economical study destinations in the European Union.",
-        "Over 800 accredited English-medium degree programs across technical and medical fields.",
+        "Over 800 accredited English-medium degree programmes across technical and medical fields.",
         "Dynamic technology and shared-services job market in Warsaw, Krakow, and Wroclaw.",
         "Part-time work permitted during studies without a separate work permit."
       ],
       "educationSystem": {
-        "overview": "Higher education in Poland follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Poland follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2551,9 +2585,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2565,9 +2599,9 @@
       },
       "visaGuidance": {
         "visaType": "National Visa (D-Type) for University Studies",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -2601,7 +2635,7 @@
       "faqs": [
         {
           "question": "Why choose Poland for international higher education?",
-          "answer": "Poland provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Poland provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Poland?",
@@ -2632,7 +2666,7 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/portugal.jpg",
       "shortDescription": "Sunny Atlantic climate, historic University of Coimbra, welcoming culture, and accessible European residency pathways.",
-      "introduction": "Portugal is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Portugal is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Warm climate, exceptional safety (ranked #7 safest country in the world), and low living expenses.",
         "University of Coimbra, one of the world's oldest continuous universities (founded 1290).",
@@ -2640,11 +2674,11 @@
         "Clear, accessible pathways to European long-term residency."
       ],
       "educationSystem": {
-        "overview": "Higher education in Portugal follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Portugal follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2654,9 +2688,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2668,9 +2702,9 @@
       },
       "visaGuidance": {
         "visaType": "National Study Visa (D4 / D5)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -2704,7 +2738,7 @@
       "faqs": [
         {
           "question": "Why choose Portugal for international higher education?",
-          "answer": "Portugal provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Portugal provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Portugal?",
@@ -2734,8 +2768,8 @@
       "flagCode": "GR",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/greece.jpg",
-      "shortDescription": "Birthplace of philosophy and democratic thought, English-medium programs, Mediterranean lifestyle, and low tuition fees.",
-      "introduction": "Greece is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Birthplace of philosophy and democratic thought, English-medium programmes, Mediterranean lifestyle, and low tuition fees.",
+      "introduction": "Greece is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Cradle of Western civilization with profound traditions in philosophy, mathematics, and navigation.",
         "Growing offering of English-medium undergraduate and postgraduate degrees.",
@@ -2743,11 +2777,11 @@
         "Full Schengen student mobility across 29 European countries."
       ],
       "educationSystem": {
-        "overview": "Higher education in Greece follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Greece follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2757,9 +2791,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2771,9 +2805,9 @@
       },
       "visaGuidance": {
         "visaType": "National Long-Stay Study Visa (Type D)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -2807,7 +2841,7 @@
       "faqs": [
         {
           "question": "Why choose Greece for international higher education?",
-          "answer": "Greece provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Greece provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Greece?",
@@ -2838,7 +2872,7 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/cyprus.jpg",
       "shortDescription": "English-speaking Mediterranean island, straightforward admission processing, affordable fees, and modern university campuses.",
-      "introduction": "Cyprus is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Cyprus is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "English widely spoken as a legacy of British administration.",
         "Modern universities with flexible admission criteria and year-round intakes.",
@@ -2846,11 +2880,11 @@
         "Part-time student work rights permitted after 6 months of study."
       ],
       "educationSystem": {
-        "overview": "Higher education in Cyprus follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Cyprus follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2860,9 +2894,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2874,9 +2908,9 @@
       },
       "visaGuidance": {
         "visaType": "Cyprus Student Entry Permit",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -2910,7 +2944,7 @@
       "faqs": [
         {
           "question": "Why choose Cyprus for international higher education?",
-          "answer": "Cyprus provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Cyprus provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Cyprus?",
@@ -2941,19 +2975,19 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/malta.jpg",
       "shortDescription": "Official English-speaking EU island nation, British academic heritage, thriving gaming and finance sectors, and Schengen access.",
-      "introduction": "Malta is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Malta is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Official English-speaking country in the European Union.",
-        "British educational model with qualifications recognized across the Commonwealth and EU.",
+        "British educational model with qualifications recognised across the Commonwealth and EU.",
         "Fast-growing financial technology, blockchain, and digital gaming hub.",
         "Part-time work permitted up to 20 hours per week for international students."
       ],
       "educationSystem": {
-        "overview": "Higher education in Malta follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Malta follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -2963,9 +2997,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -2977,9 +3011,9 @@
       },
       "visaGuidance": {
         "visaType": "National Long-Stay Student Visa (D-Visa)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -3013,7 +3047,7 @@
       "faqs": [
         {
           "question": "Why choose Malta for international higher education?",
-          "answer": "Malta provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Malta provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Malta?",
@@ -3043,20 +3077,20 @@
       "flagCode": "LV",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/latvia.jpg",
-      "shortDescription": "Baltic technology and aviation hub, affordable European education, English-taught engineering programs, and doctoral opportunities.",
-      "introduction": "Latvia is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Baltic technology and aviation hub, affordable European education, English-taught engineering programmes, and doctoral opportunities.",
+      "introduction": "Latvia is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Strong engineering, aviation, and transport logistics faculties (Riga Technical University).",
         "Economical living expenses with modern student dormitories in Riga.",
-        "Doctoral research programs offering tuition waivers and international mobility.",
+        "Doctoral research programmes offering tuition waivers and international mobility.",
         "Permitted to work up to 20 hours per week during academic semesters."
       ],
       "educationSystem": {
-        "overview": "Higher education in Latvia follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Latvia follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -3066,9 +3100,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -3080,9 +3114,9 @@
       },
       "visaGuidance": {
         "visaType": "Long-Stay Student Visa (Type D) & Residence Permit",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -3116,7 +3150,7 @@
       "faqs": [
         {
           "question": "Why choose Latvia for international higher education?",
-          "answer": "Latvia provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Latvia provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Latvia?",
@@ -3147,19 +3181,19 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/romania.jpg",
       "shortDescription": "European IT and medical education hub, high-speed internet infrastructure, low cost of living, and English-taught faculties.",
-      "introduction": "Romania is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Romania is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "One of the fastest-growing technology ecosystems in Eastern Europe with top internet speeds.",
-        "Established medical, dental, and pharmacy programs taught in English.",
+        "Established medical, dental, and pharmacy programmes taught in English.",
         "Very affordable tuition fees and living expenses for Indian students.",
         "Member of the European Union with full degree recognition under the Bologna process."
       ],
       "educationSystem": {
-        "overview": "Higher education in Romania follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Romania follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -3169,9 +3203,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -3183,9 +3217,9 @@
       },
       "visaGuidance": {
         "visaType": "Long-Stay Visa for Study (D/SD)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -3219,7 +3253,7 @@
       "faqs": [
         {
           "question": "Why choose Romania for international higher education?",
-          "answer": "Romania provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Romania provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Romania?",
@@ -3249,8 +3283,8 @@
       "flagCode": "HR",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/croatia.jpg",
-      "shortDescription": "Newest Schengen member state, scenic Adriatic coastline, University of Zagreb research programs, and European degree recognition.",
-      "introduction": "Croatia is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Newest Schengen member state, scenic Adriatic coastline, University of Zagreb research programmes, and European degree recognition.",
+      "introduction": "Croatia is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Full member of the Schengen Area and Eurozone with seamless European mobility.",
         "University of Zagreb, the oldest continuously operating university in South-Eastern Europe.",
@@ -3258,11 +3292,11 @@
         "Part-time student employment permitted through the Student Centre service."
       ],
       "educationSystem": {
-        "overview": "Higher education in Croatia follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Croatia follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -3272,9 +3306,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -3286,9 +3320,9 @@
       },
       "visaGuidance": {
         "visaType": "Temporary Stay for the Purpose of Studies",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -3322,7 +3356,7 @@
       "faqs": [
         {
           "question": "Why choose Croatia for international higher education?",
-          "answer": "Croatia provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Croatia provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Croatia?",
@@ -3353,19 +3387,19 @@
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/georgia.jpg",
       "shortDescription": "Popular destination for English-medium MBBS and aviation degrees, high hospitality standards, and straightforward visa processing.",
-      "introduction": "Georgia is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Georgia is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
-        "Established destination for medical education (WHO/WDOMS accredited faculties).",
-        "No mandatory IELTS test required for admissions in accredited institutions.",
+        "Medical study destination (verify specific university WDOMS listing and statutory licensing rules before enrolling).",
+        "English proficiency proof varies by institution; some programmes accept MOI/interview in lieu of IELTS.",
         "Low tuition and affordable cost of living in Tbilisi and Batumi.",
         "Modern clinical infrastructure and friendly international student community."
       ],
       "educationSystem": {
-        "overview": "Higher education in Georgia follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Georgia follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -3375,9 +3409,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -3389,9 +3423,9 @@
       },
       "visaGuidance": {
         "visaType": "Immigration Visa (D3 Category for Students)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -3425,7 +3459,7 @@
       "faqs": [
         {
           "question": "Why choose Georgia for international higher education?",
-          "answer": "Georgia provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Georgia provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Georgia?",
@@ -3456,7 +3490,7 @@
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/japan-hero.webp",
       "shortDescription": "Technological innovation leader, prestigious Imperial Universities (Tokyo, Kyoto), MEXT government scholarships, and high safety.",
-      "introduction": "Japan is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Japan is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "World-class technological faculties in robotics, automotive engineering, and artificial intelligence.",
         "MEXT Government Scholarships offering full tuition remission, round-trip airfare, and monthly stipends.",
@@ -3464,11 +3498,11 @@
         "High demand for skilled STEM graduates in the domestic Japanese workforce."
       ],
       "educationSystem": {
-        "overview": "Higher education in Japan follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Japan follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -3478,9 +3512,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -3492,9 +3526,9 @@
       },
       "visaGuidance": {
         "visaType": "Student Visa (Certificate of Eligibility - COE)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -3528,7 +3562,7 @@
       "faqs": [
         {
           "question": "Why choose Japan for international higher education?",
-          "answer": "Japan provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Japan provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Japan?",
@@ -3559,7 +3593,7 @@
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/south-korea-hero.webp",
       "shortDescription": "Global technology and cultural giant (Samsung, LG, K-Wave), SKY universities, GKS government scholarships, and STEM employment.",
-      "introduction": "South Korea is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "South Korea is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Global leader in semiconductor manufacturing, electronic displays, and telecommunications.",
         "Global Korea Scholarship (GKS) offering fully funded undergraduate and graduate fellowships.",
@@ -3567,11 +3601,11 @@
         "D-10 Job Seeker Visa allowing graduates to transition directly into corporate employment."
       ],
       "educationSystem": {
-        "overview": "Higher education in South Korea follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in South Korea follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -3581,9 +3615,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -3595,9 +3629,9 @@
       },
       "visaGuidance": {
         "visaType": "Student Visa (D-2 Visa)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -3631,7 +3665,7 @@
       "faqs": [
         {
           "question": "Why choose South Korea for international higher education?",
-          "answer": "South Korea provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "South Korea provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in South Korea?",
@@ -3662,19 +3696,19 @@
       "continent": "Africa",
       "heroImage": "/assets/images/destinations/mauritius.jpg",
       "shortDescription": "Bilingual tropical island nation, branch campuses of British and Australian universities, visa-free access, and financial hub.",
-      "introduction": "Mauritius is an established destination for international higher education, offering accredited degree programs across Europe and Asia with globally recognized academic standards, modern campus infrastructure, and supportive student welfare frameworks.",
+      "introduction": "Mauritius is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
       "whyStudyHere": [
         "Branch campuses of international universities offering UK and Australian degrees at a fraction of the cost.",
         "Close cultural and diplomatic affinity with India with visa-free travel for tourist/exploratory visits.",
-        "Fast-growing international financial and offshore banking center.",
+        "Fast-growing international financial and offshore banking centre.",
         "Part-time student work rights permitted up to 20 hours per week."
       ],
       "educationSystem": {
-        "overview": "Higher education in Mauritius follows recognized national and international accreditation standards, offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
+        "overview": "Higher education in Mauritius follows national higher education quality frameworks (verify institutional status on official ministry registers), offering modular credit-based learning, practical laboratory sessions, and continuous faculty assessment.",
         "keyPoints": [
-          "Qualifications recognized across Europe and internationally under Bologna / ECTS standards.",
+          "Qualifications recognised across Europe and internationally under Bologna / ECTS standards.",
           "Both research universities and applied polytechnic institutions available.",
-          "Instruction offered in English for selected international degree programs."
+          "Instruction offered in English for selected international degree programmes."
         ],
         "structure": "Bachelor (3–4 years), Master (1–2 years), Doctorate (3–4 years)"
       },
@@ -3684,9 +3718,9 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified academic transcripts, recognized English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
+        "overview": "Admissions require certified academic transcripts, recognised English language proficiency scores, Statement of Purpose, and academic recommendation letters.",
         "generalRequirements": [
-          "Undergraduate: Minimum 60%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 60%+ in 10+2 from recognised board.",
           "Postgraduate: Relevant Bachelor's degree with 55%–60%+.",
           "English proficiency: IELTS Academic (6.0–6.5) or accepted PTE / MOI certificate."
         ],
@@ -3698,9 +3732,9 @@
       },
       "visaGuidance": {
         "visaType": "Student Visa (Passport and Immigration Office Mauritius)",
-        "overview": "Applicants require an official acceptance letter from an accredited institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
+        "overview": "Applicants require an official acceptance letter from an eligible higher education institution, certified proof of financial resources, health insurance, and a clean police clearance record.",
         "keyRequirements": [
-          "Unconditional offer letter from an accredited institution.",
+          "Unconditional offer letter from the admitting higher education institution.",
           "Documented proof of living funds and tuition payment.",
           "Valid passport with at least 12–18 months remaining validity.",
           "Comprehensive medical insurance."
@@ -3734,7 +3768,7 @@
       "faqs": [
         {
           "question": "Why choose Mauritius for international higher education?",
-          "answer": "Mauritius provides high academic standards, internationally recognized qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
+          "answer": "Mauritius provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
         },
         {
           "question": "Can international students work while studying in Mauritius?",
@@ -3764,15 +3798,15 @@
       "flagCode": "MD",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/moldova.jpg",
-      "shortDescription": "Eastern European hub for affordable medical and technical higher education recognized globally.",
-      "introduction": "Moldova offers recognized medical and technical degree programs with English-language instruction, established hospital clinical networks, and economical tuition structures for international students.",
+      "shortDescription": "Eastern European hub for affordable medical and technical higher education recognised globally.",
+      "introduction": "Moldova offers recognised medical and technical degree programmes with English-language instruction, established hospital clinical networks, and economical tuition structures for international students.",
       "whyStudyHere": [
-        "Affordable government medical university tuition fees with recognized clinical degrees.",
-        "English-medium general medicine programs complying with international health directives.",
+        "Affordable government medical university tuition fees with recognised clinical degrees.",
+        "English-medium general medicine programmes complying with international health directives.",
         "Safe, welcoming European study environment with moderate living costs."
       ],
       "educationSystem": {
-        "overview": "Moldovan higher education adheres to the Bologna Process, offering European Credit Transfer System (ECTS) accredited qualifications across public state universities.",
+        "overview": "Moldovan higher education adheres to the Bologna Process, offering European Credit Transfer System (ECTS) aligned programmes across public state universities.",
         "keyPoints": [
           "Bologna ECTS modular qualification system.",
           "English-medium medical faculties with hospital clinical rotations."
@@ -3816,7 +3850,7 @@
       },
       "scholarshipInformation": {
         "available": false,
-        "overview": "International medical programs offer subsidized baseline tuition fees in lieu of separate direct scholarships.",
+        "overview": "International medical programmes offer subsidised baseline tuition fees in lieu of separate direct scholarships.",
         "opportunities": [],
         "notes": "Tuition structures are kept economical directly by government ministries."
       },
@@ -3828,8 +3862,8 @@
       ],
       "faqs": [
         {
-          "question": "Are Moldovan medical degrees recognized by NMC and WHO?",
-          "answer": "Yes, institutions like Nicolae Testemițanu State University of Medicine and Pharmacy are listed in the World Directory of Medical Schools (WDOMS) and comply with NMC FMGL regulations."
+          "question": "Are Moldovan medical degrees recognised by NMC and WHO?",
+          "answer": "Nicolae Testemițanu State University of Medicine and Pharmacy appears in public international directories such as WDOMS; applicants must confirm current WDOMS details and latest NMC FMGL Regulations, 2021 compliance on https://www.nmc.org.in before applying."
         }
       ],
       "relatedUniversityIds": [
@@ -3857,11 +3891,11 @@
       "flagCode": "LT",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/lithuania.jpg",
-      "shortDescription": "Baltic innovation center offering premier English-taught degrees, medical schools, and funded doctoral research positions.",
+      "shortDescription": "Baltic innovation centre offering premier English-taught degrees, medical schools, and funded doctoral research positions.",
       "introduction": "Lithuania is an advanced European Union and Schengen member state offering high-standard higher education across world-ranked research universities, medical academies, and technical institutions.",
       "whyStudyHere": [
-        "European Union accredited degrees fully recognized worldwide under Bologna / ECTS standards.",
-        "English-medium medical and health science programs (LSMU) with modern university hospitals.",
+        "European Higher Education Area degrees structured under Bologna / ECTS standards (confirm professional recognition per career path).",
+        "English-medium medical and health science programmes (LSMU) with modern university hospitals.",
         "State-funded PhD positions offering tuition remission and research grant stipends.",
         "Permitted to work up to 20 hours per week during studies and 15-month stay-back job search permit."
       ],
@@ -3880,21 +3914,21 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require certified secondary / bachelor's transcripts, recognized English proficiency (IELTS 6.0+), and motivation letter.",
+        "overview": "Admissions require certified secondary / bachelor's transcripts, recognised English proficiency (IELTS 6.0+), and motivation letter.",
         "generalRequirements": [
-          "Undergraduate: Minimum 65%+ in 10+2 from recognized board.",
+          "Undergraduate: Minimum 65%+ in 10+2 from recognised board.",
           "MBBS: Biology and Chemistry prerequisites, entrance exam, NEET for Indian candidates.",
-          "PhD: Recognized Master's degree, research proposal, supervisor agreement."
+          "PhD: Recognised Master's degree, research proposal, supervisor agreement."
         ],
         "intakePeriods": [
           "Autumn (September) - Primary Intake",
-          "Spring (February) - Selected Programs"
+          "Spring (February) - Selected Programmes"
         ],
         "languageRequirements": "IELTS Academic 6.0–6.5, TOEFL iBT 80+, or equivalent."
       },
       "visaGuidance": {
         "visaType": "National Long-Stay Visa (Type D) & Temporary Residence Permit (TRP)",
-        "overview": "Applications are submitted through MIGRIS (Lithuanian Migration Department) and authorized VFS Global visa application centers.",
+        "overview": "Applications are submitted through MIGRIS (Lithuanian Migration Department) and authorised VFS Global visa application centres.",
         "keyRequirements": [
           "Mediation letter from Lithuanian university via MIGRIS.",
           "Proof of financial subsistence (approx. €450/month) and tuition payment.",
@@ -3920,7 +3954,7 @@
         "notes": "State scholarship applications open annually in February."
       },
       "servicesAvailable": [
-        "Academic Counseling & Institutional Shortlisting",
+        "Academic Counselling & Institutional Shortlisting",
         "Application & Motivation Letter Review",
         "MIGRIS Mediation Letter Coordination",
         "Embassy Visa Dossier Compilation",
@@ -3972,14 +4006,14 @@
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/azerbaijan.jpg",
       "shortDescription": "Emerging destination for English-taught medical education, modern Caspian campus facilities, and economical living.",
-      "introduction": "Azerbaijan is an emerging center for international higher education, offering English-medium degree programs in medicine, petroleum engineering, and international business.",
+      "introduction": "Azerbaijan is an emerging centre for international higher education, offering English-medium degree programmes in medicine, petroleum engineering, and international business.",
       "whyStudyHere": [
-        "Affordable government medical university tuition fees with recognized clinical degrees.",
-        "English-medium general medicine programs complying with international health directives.",
+        "Affordable government medical university tuition fees with recognised clinical degrees.",
+        "English-medium general medicine programmes complying with international health directives.",
         "Modern campus facilities in Baku with rich cultural heritage and safe urban living."
       ],
       "educationSystem": {
-        "overview": "Azerbaijan's higher education system operates under the Bologna Process across state universities and specialized academies.",
+        "overview": "Azerbaijan's higher education system operates under the Bologna Process across state universities and specialised academies.",
         "keyPoints": [
           "Credit-based modular system aligned with ECTS.",
           "English-medium international medical and engineering faculties."
@@ -3993,7 +4027,7 @@
         "Doctoral / PhD"
       ],
       "admissionGuidance": {
-        "overview": "Admissions require secondary school certification (10+2 with PCB for medical programs), NEET qualification for Indian students, and medical clearance.",
+        "overview": "Admissions require secondary school certification (10+2 with PCB for medical programmes), NEET qualification for Indian students, and medical clearance.",
         "generalRequirements": [
           "Minimum 50% in 10+2 PCB subjects.",
           "Valid NEET qualifying scorecard for Indian medical aspirants."
@@ -4019,7 +4053,7 @@
         "tuitionRange": "$4,000 – $5,000 / year (Medical Faculty)",
         "livingCostRange": "$3,000 – $4,500 / year",
         "currency": "USD",
-        "notes": "Living expenses in Baku are economical with subsidized university dormitory accommodation."
+        "notes": "Living expenses in Baku are economical with subsidised university dormitory accommodation."
       },
       "scholarshipInformation": {
         "available": false,
@@ -4035,8 +4069,8 @@
       ],
       "faqs": [
         {
-          "question": "Is Azerbaijan Medical University recognized internationally?",
-          "answer": "Yes, Azerbaijan Medical University is listed in the World Directory of Medical Schools (WDOMS) and recognized by the Ministry of Science and Education of Azerbaijan."
+          "question": "Is Azerbaijan Medical University recognised internationally?",
+          "answer": "Yes, Azerbaijan Medical University is listed in the World Directory of Medical Schools (WDOMS) and recognised by the Ministry of Science and Education of Azerbaijan."
         }
       ],
       "relatedUniversityIds": [

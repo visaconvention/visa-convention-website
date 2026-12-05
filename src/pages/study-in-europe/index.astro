@@ -14,7 +14,7 @@ const europeCountries = allCountries.filter(
 
 <BaseLayout
   title="Study in Europe — European University Admissions & Student Visas | Visa Convention"
-  description={`Explore higher education across ${europeCountries.length} European countries. Independent advisory for public universities in Germany, UK, Ireland, France, Italy, and NMC-compliant medical programs.`}
+  description={`Explore higher education across ${europeCountries.length} European countries. Independent advisory for public universities in Germany, UK, Ireland, France, Italy, and NMC-compliant medical programmes.`}
 >
   <!-- Breadcrumbs -->
   <div class="site-container page-header-gap pb-2 sm:pb-3">
@@ -35,7 +35,7 @@ const europeCountries = allCountries.filter(
         </h1>
 
         <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed mb-6 max-w-[64ch]">
-          Comprehensive guidance for admissions across {europeCountries.length} European destinations. From tuition-free public universities in Germany to world-renowned research institutions in the United Kingdom, Ireland, and accredited medical faculties across Europe.
+          Comprehensive guidance for admissions across {europeCountries.length} European destinations—from public higher education across continental Europe (including largely fee-exempt public programmes in Germany alongside state and institutional non-EU tuition exceptions such as Baden-Württemberg and TUM) to research institutions in the United Kingdom, Ireland, and recognised medical faculties across Europe.
         </p>
 
         <!-- Key Pillars Grid -->
@@ -45,8 +45,8 @@ const europeCountries = allCountries.filter(
             <span class="text-lg sm:text-xl font-black text-brand-navy">{europeCountries.length} Nations</span>
           </div>
           <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-brand-border shadow-2xs">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Tuition</span>
-            <span class="text-lg sm:text-xl font-black text-brand-navy">Zero / Low Fee</span>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Public Tuition</span>
+            <span class="text-lg sm:text-xl font-black text-brand-navy">Varied Fee Tiers</span>
           </div>
           <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-brand-border shadow-2xs">
             <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Work Rights</span>
@@ -69,25 +69,33 @@ const europeCountries = allCountries.filter(
           Structured European Study Pathways
         </h2>
         <p class="mt-2 text-sm sm:text-base text-brand-muted max-w-2xl">
-          Choose from recognized academic streams tailored to your academic background, budget, and long-term career aspirations.
+          Choose from recognised academic streams tailored to your academic background, budget, and long-term career aspirations.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Pathway 1: Tuition-Free & Public Universities -->
+        <!-- Pathway 1: Public Universities & State Fee Exceptions -->
         <div class="card-premium p-6 rounded-2xl bg-brand-bg border border-brand-border flex flex-col justify-between text-left">
           <div>
             <div class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center font-bold text-lg mb-4">
               🏛️
             </div>
-            <h3 class="text-lg font-bold text-brand-navy mb-2">Tuition-Free Public Higher Ed</h3>
+            <h3 class="text-lg font-bold text-brand-navy mb-2">Public Higher Education Tiers</h3>
             <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              Public universities in Germany and regional programs in Austria, France, and Italy provide world-class technical education with nominal semester fees.
+              Most public universities in Germany, Austria, France, and Italy offer low or fee-exempt Bachelor’s and consecutive Master’s tuition alongside mandatory semester contributions (such as Germany’s €70–€430/semester <em>Semesterbeitrag</em>). Exceptions include non-EU tuition in Baden-Württemberg (€1,500/sem) and Bavaria (e.g. TUM €2,000–€6,000/sem).
             </p>
           </div>
-          <div class="pt-4 mt-4 border-t border-brand-border/60">
+          <div class="pt-4 mt-4 border-t border-brand-border/60 flex flex-wrap items-center justify-between gap-2">
             <a href="/study-abroad/germany/" class="text-xs font-bold text-brand-red hover:underline">
               Explore Germany Guide →
+            </a>
+            <a
+              href="https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[11px] font-semibold text-brand-blue hover:underline"
+            >
+              Source: DAAD Finances ↗
             </a>
           </div>
         </div>
@@ -118,12 +126,12 @@ const europeCountries = allCountries.filter(
             </div>
             <h3 class="text-lg font-bold text-brand-navy mb-2">MBBS & Medical Faculties</h3>
             <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              WDOMS-listed, NMC FMGL 2021-compliant medical universities in Central and Eastern Europe with English-medium clinical training.
+              English-medium medical programmes in Central and Eastern Europe; applicants should check current WDOMS and NMC FMGL eligibility per faculty and intake.
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-brand-border/60">
             <a href="/services/mbbs/" class="text-xs font-bold text-brand-red hover:underline">
-              Explore Medical Programs →
+              Explore Medical Programmes →
             </a>
           </div>
         </div>
@@ -236,7 +244,7 @@ const europeCountries = allCountries.filter(
           </div>
           <h3 class="text-base font-bold text-brand-navy mb-2">German APS & Blocked Account</h3>
           <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-            Mandatory transcript evaluation via the Akademische Prüfstelle in New Delhi and authorized Sperrkonto deposit setup prior to embassy filing.
+            Mandatory transcript evaluation via the Akademische Prüfstelle in New Delhi and authorised Sperrkonto deposit setup prior to embassy filing.
           </p>
         </div>
 
@@ -262,7 +270,7 @@ const europeCountries = allCountries.filter(
       </div>
 
       <p class="mt-6 text-center text-xs text-brand-muted">
-        Statutory Notice: Visa decisions are the sole prerogative of sovereign embassies and immigration authorities. Visa Convention provides counseling without guaranteeing visa outcomes.
+        Statutory Notice: Visa decisions are the sole prerogative of sovereign embassies and immigration authorities. Visa Convention provides counselling without guaranteeing visa outcomes.
       </p>
     </div>
   </section>
@@ -273,7 +281,7 @@ const europeCountries = allCountries.filter(
   <div class="site-container py-10 sm:py-14">
     <ConsultationCTA
       title="Ready to Plan Your European Education?"
-      subtitle="Speak with our Hanumangarh counseling desk to evaluate your academic profile against European university criteria."
+      subtitle="Speak with our Hanumangarh counselling desk to evaluate your academic profile against European university criteria."
       primaryBtnText="Request Consultation"
       primaryBtnHref="/contact/"
       secondaryBtnText="Chat on WhatsApp"

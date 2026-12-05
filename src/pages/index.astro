@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/home/HeroSection.astro';
 import ReviewsCarousel from '../components/home/ReviewsCarousel.astro';
+import ResponsivePicture from '../components/common/ResponsivePicture.astro';
+
+const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, calc(100vw - 32px)';
 ---
 
 <BaseLayout
   title="Visa Convention — Study Abroad, Visa & Travel Services | Hanumangarh"
-  description="Explore universities abroad, consular visa guidance, and flight reservations with the Visa Convention counseling team in Hanumangarh, Rajasthan."
+  description="Explore universities abroad, consular visa guidance, and flight reservations with the Visa Convention counselling team in Hanumangarh, Rajasthan."
 >
   <!-- ========================================================================= -->
   <!-- SECTION 1: HERO (CENTERED TYPOGRAPHIC COMPOSITION) -->
@@ -36,13 +39,15 @@ import ReviewsCarousel from '../components/home/ReviewsCarousel.astro';
         <!-- Card 1: Study Abroad -->
         <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
-            <img
-              src="/assets/images/services/Study%20Abroad_%20Your%20Global%20Future.png"
+            <ResponsivePicture
+              basePath="/assets/images/services/opt/study-abroad"
+              sizes={serviceCardSizes}
               alt="Visa Convention Study Abroad — Your Global Future"
-              width="1672"
-              height="941"
+              width={1672}
+              height={941}
               class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 ease-out"
-              loading="lazy"
+              loading="eager"
+              fetchpriority="high"
             />
           </div>
           <div class="p-4 sm:p-5">
@@ -60,11 +65,12 @@ import ReviewsCarousel from '../components/home/ReviewsCarousel.astro';
         <!-- Card 2: MBBS & PhD Abroad (Direct Degree Links Directly Below Image) -->
         <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy transition-[border-color,box-shadow] duration-[140ms] flex flex-col text-left">
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
-            <img
-              src="/assets/images/services/MBBS%20&%20PhD%20Courses%20Abroad.png"
+            <ResponsivePicture
+              basePath="/assets/images/services/opt/mbbs-phd"
+              sizes={serviceCardSizes}
               alt="Visa Convention MBBS and PhD Courses Abroad"
-              width="1670"
-              height="813"
+              width={1671}
+              height={941}
               class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 ease-out"
               loading="lazy"
             />
@@ -92,11 +98,12 @@ import ReviewsCarousel from '../components/home/ReviewsCarousel.astro';
         <!-- Card 3: Work Visa -->
         <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
-            <img
-              src="/assets/images/services/Global%20Work%20Visa%20Opportunities.png"
+            <ResponsivePicture
+              basePath="/assets/images/services/opt/work-visa"
+              sizes={serviceCardSizes}
               alt="Visa Convention Global Work Visa Opportunities"
-              width="1672"
-              height="828"
+              width={1672}
+              height={828}
               class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 ease-out"
               loading="lazy"
             />
@@ -116,11 +123,12 @@ import ReviewsCarousel from '../components/home/ReviewsCarousel.astro';
         <!-- Card 4: Tourist Visa -->
         <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
-            <img
-              src="/assets/images/services/Vibrant%20Tourist%20Visa%20Travel%20Poster.png"
+            <ResponsivePicture
+              basePath="/assets/images/services/opt/tourist-visa"
+              sizes={serviceCardSizes}
               alt="Visa Convention Tourist Visa Travel Guidance"
-              width="1672"
-              height="835"
+              width={1672}
+              height={835}
               class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 ease-out"
               loading="lazy"
             />
@@ -140,11 +148,12 @@ import ReviewsCarousel from '../components/home/ReviewsCarousel.astro';
         <!-- Card 5: Flight Booking -->
         <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
-            <img
-              src="/assets/images/services/Flight%20Booking%20and%20Dummy%20Tickets.png"
+            <ResponsivePicture
+              basePath="/assets/images/services/opt/flight-booking"
+              sizes={serviceCardSizes}
               alt="Visa Convention Flight Booking and Reservation Assistance"
-              width="1672"
-              height="788"
+              width={1672}
+              height={788}
               class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 ease-out"
               loading="lazy"
             />
@@ -164,11 +173,12 @@ import ReviewsCarousel from '../components/home/ReviewsCarousel.astro';
         <!-- Card 6: Additional Services -->
         <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
-            <img
-              src="/assets/images/services/Additional%20Visa%20Services%20Guide.png"
+            <ResponsivePicture
+              basePath="/assets/images/services/opt/additional-services"
+              sizes={serviceCardSizes}
               alt="Visa Convention Additional Services Guide — Passport Applications, MEA Apostille, PCC, and Documentation Assistance"
-              width="1672"
-              height="941"
+              width={1672}
+              height={941}
               class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 ease-out"
               loading="lazy"
             />

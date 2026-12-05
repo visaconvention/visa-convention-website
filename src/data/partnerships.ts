@@ -9,15 +9,15 @@ const directoryCountriesCount = getDistinctCountries().length;
 export const partnershipsData = {
   hero: {
     badge: 'Institutional & B2B Collaboration',
-    title: 'Ethical Partnerships for Global Education & Student Success',
-    subtitle: 'Visa Convention collaborates with accredited international universities, regional education institutes, and verified referral associates on a foundation of strict legal compliance, credential authentication, and genuine student recruitment.',
+    title: 'Ethical B2B & Institutional Coordination',
+    subtitle: 'Visa Convention works with regional education associates and institutional contacts on a foundation of legal compliance, credential checking, and transparent student counselling.',
   },
 
   compliancePillars: [
     {
       title: 'Genuine Student Pipeline',
-      description: 'We connect institutions with authentic, academically prepared candidates from Hanumangarh and Northern Rajasthan with bona fide intentions and verified financial capacity.',
-      metric: '100% Verified Profiles',
+      description: 'We assist academically prepared candidates from Hanumangarh and Northern Rajasthan with bona fide educational intent and documented financial capacity.',
+      metric: 'Pre-Screened Applicant Profiles',
     },
     {
       title: 'Rigorous Pre-Screening Audits',
@@ -40,19 +40,19 @@ export const partnershipsData = {
     {
       id: 'track-universities',
       title: 'For International Universities & Colleges',
-      subtitle: 'Accredited Higher Education Providers',
+      subtitle: 'Higher Education Institutions',
       targetAudience: 'Global university admissions offices, international recruitment teams, and pathway colleges.',
-      description: 'Partner with Visa Convention to recruit high-quality, pre-screened students from one of Northern India’s most aspirational regions. We organize dedicated spot-admission sessions, faculty seminars, and transparent applicant counseling.',
+      description: 'Coordinate with Visa Convention for ethical regional admissions awareness and pre-screened applicant files from Northern India.',
       offerings: [
-        'Pre-submission credential verification against specific institutional cutoffs',
-        'Direct coordination of academic fee remittances through authorized banking channels',
-        'Pre-departure orientation covering campus arrival, climate adaptation, and compliance',
-        'Comprehensive marketing and profile seminars held at our Hanumangarh center',
+        'Pre-submission credential checking against published institutional entry rules',
+        'Direct coordination of academic fee remittances through institutional banking channels',
+        'Pre-departure orientation covering campus arrival, climate adaptation, and visa rules',
+        'Structured admissions information sessions held at our Hanumangarh center',
       ],
       eligibilityCriteria: [
-        'Recognized degree-granting accreditation by host-nation Ministry of Education',
-        'Transparent international fee schedules and official refund policies',
-        'Designated Learning Institution (DLI) or equivalent regulatory status',
+        'Statutory degree-granting recognition by host-nation Ministry of Education',
+        'Published international fee schedules and official refund policies',
+        'Applicable national higher education registration (such as DLI status where relevant)',
       ],
       icon: 'academic',
     },
@@ -90,7 +90,7 @@ export const partnershipsData = {
       eligibilityCriteria: [
         'Documented track record of lawful consultancy operations',
         'Adherence to Visa Convention’s Non-Fabrication and Anti-Fraud Charter',
-        'Signed mutual nondisclosure and client confidentiality agreement',
+        'Signed mutual privacy and anti-fraud undertaking in line with our Privacy Policy',
       ],
       icon: 'network',
     },

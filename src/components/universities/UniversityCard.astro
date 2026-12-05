@@ -80,7 +80,7 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
       {university.worldRanking && (
         <span
           class="flex-shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200"
-          title="Recognized international ranking indicator"
+          title="Published international ranking indicator"
         >
           {university.worldRanking}
         </span>
@@ -90,7 +90,7 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
     <!-- Institution Type & Average Tuition -->
     <div class="text-xs text-brand-muted flex flex-wrap items-center gap-1.5 pt-0.5">
       <span class="font-medium text-slate-700">{university.institutionType || 'Higher Education Institution'}</span>
-      {university.averageTuition && university.averageTuition !== 'Varies by program' && (
+      {university.averageTuition && university.averageTuition !== 'Varies by programme' && (
         <>
           <span class="text-slate-300">•</span>
           <span class="text-emerald-700 font-semibold">{university.averageTuition}</span>

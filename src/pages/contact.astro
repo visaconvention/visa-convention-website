@@ -8,13 +8,13 @@ import { siteConfig } from '../data/site-config';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 const whatsAppUrl = buildWhatsAppLink({
-  customMessage: 'Hello Visa Convention, I am on your contact page and would like to schedule a counseling consultation.',
+  customMessage: 'Hello Visa Convention, I am on your contact page and would like to schedule a counselling consultation.',
 });
 ---
 
 <BaseLayout
   title={`Contact Our Office — ${siteConfig.name} | Hanumangarh, Rajasthan`}
-  description="Contact Visa Convention in Hanumangarh, Rajasthan. Physical address, telephone, WhatsApp direct chat, office hours, and confidential student visa assessment form."
+  description="Contact Visa Convention in Hanumangarh, Rajasthan. Physical address, telephone, WhatsApp direct chat, office hours, and initial visa assessment enquiry form."
 >
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
     <Breadcrumbs items={[{ label: 'Contact Us', href: '/contact/', current: true }]} />
@@ -38,7 +38,7 @@ const whatsAppUrl = buildWhatsAppLink({
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span>Physical Center in Hanumangarh</span>
+            <span>Physical Centre in Hanumangarh</span>
           </h3>
 
           <!-- Address -->
@@ -67,7 +67,7 @@ const whatsAppUrl = buildWhatsAppLink({
 
           <!-- Working Hours -->
           <div class="space-y-1.5 pt-4 border-t border-brand-border/70">
-            <strong class="block text-xs font-bold uppercase tracking-wider text-brand-muted">Counseling & Desk Hours</strong>
+            <strong class="block text-xs font-bold uppercase tracking-wider text-brand-muted">Counselling & Desk Hours</strong>
             <p class="text-sm text-brand-navy font-semibold">
               {siteConfig.businessHours}
             </p>
@@ -146,16 +146,16 @@ const whatsAppUrl = buildWhatsAppLink({
           </div>
         </div>
 
-        <!-- Strict Data Privacy Guarantee Box -->
+        <!-- Initial Enquiry Data Handling Box -->
         <div class="p-6 rounded-3xl bg-slate-900 text-white space-y-3">
           <h4 class="font-bold text-sm text-emerald-400 flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
-            <span>Initial Inquiry Privacy Guarantee</span>
+            <span>Initial Enquiry Privacy Notice</span>
           </h4>
           <p class="text-xs text-slate-300 leading-relaxed font-normal">
-            We only collect basic contact coordinates necessary to initiate your counseling assessment. We <strong>never request passport scans, Aadhaar numbers, or sensitive financial statements</strong> over initial online forms. Physical document verification is conducted securely in person at our Hanumangarh center.
+            We only collect basic contact coordinates necessary to initiate your counselling assessment. We <strong>never request passport scans, Aadhaar numbers, or sensitive financial statements</strong> over initial online forms. Physical document verification is conducted in person at our Hanumangarh centre under our Privacy Policy.
           </p>
         </div>
       </div>
@@ -163,8 +163,8 @@ const whatsAppUrl = buildWhatsAppLink({
       <!-- Right Column: Interactive Multi-Service Enquiry Form -->
       <div class="lg:col-span-7">
         <EnquiryForm
-          title="Confidential Advisory Assessment"
-          subtitle="Select your required service category below. Our counseling team will evaluate your profile and contact you within 24 business hours."
+          title="Initial Advisory Assessment"
+          subtitle="Select your required service category below. Our counselling team will review your enquiry and contact you within 24 business hours."
         />
       </div>
     </div>

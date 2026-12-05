@@ -82,10 +82,10 @@ export const touristDestinations: TouristDestination[] = [
     slug: 'singapore',
     group: 'individual',
     flagCode: 'SG',
-    visaStream: 'e-Visa via Authorized Visa Agents',
+    visaStream: 'e-Visa (ICA Channels)',
     stayDuration: 'Up to 30 days per entry',
-    keyRequirementsOverview: 'Form 14A, confirmed air tickets, 3-6 months bank statement, hotel booking, passport with 6 months validity.',
-    highlightNotice: 'Processed electronically through authorized visa processing agents.',
+    keyRequirementsOverview: 'Form 14A, return itinerary, 3-6 months bank statement, hotel reservation, passport with 6 months validity.',
+    highlightNotice: 'Submitted under Singapore ICA e-Visa procedures (final electronic lodgement is routed through government-authorised agents or local Singapore sponsors; verify requirements on ica.gov.sg).',
   },
   {
     id: 'dest-japan',
@@ -96,7 +96,7 @@ export const touristDestinations: TouristDestination[] = [
     visaStream: 'Temporary Visitor Visa (Tourism)',
     stayDuration: '15 to 90 days',
     keyRequirementsOverview: 'Schedule of stay (day-wise itinerary), tax certificate / ITR-V, bank statements, hotel confirmation.',
-    highlightNotice: 'Paper dossier submitted via VFS Japan application centers.',
+    highlightNotice: 'Paper dossier submitted via VFS Japan application centres.',
   },
   {
     id: 'dest-south-korea',
@@ -107,7 +107,7 @@ export const touristDestinations: TouristDestination[] = [
     visaStream: 'C-3-9 Ordinary Tourist Visa',
     stayDuration: 'Up to 90 days',
     keyRequirementsOverview: 'Passport, visa application form, past 1-2 years ITR, 6 months bank statement, travel schedule.',
-    highlightNotice: 'Application submitted through designated Korea Visa Application Centers (KVAC).',
+    highlightNotice: 'Application submitted through designated Korea Visa Application Centres (KVAC).',
   },
   {
     id: 'dest-brazil',
@@ -118,7 +118,7 @@ export const touristDestinations: TouristDestination[] = [
     visaStream: 'Visitor Visa (VIVIS)',
     stayDuration: 'Up to 90 days per visit',
     keyRequirementsOverview: 'Online RER form, bank statements showing financial stability, flight reservation, hotel reservation or host letter.',
-    highlightNotice: 'Consular submission requiring notarized translations where documents are not in English or Portuguese.',
+    highlightNotice: 'Consular submission requiring notarised translations where documents are not in English or Portuguese.',
   },
   {
     id: 'dest-china',
@@ -129,7 +129,7 @@ export const touristDestinations: TouristDestination[] = [
     visaStream: 'L-Visa (Tourist)',
     stayDuration: '30 to 60 days',
     keyRequirementsOverview: 'Air ticket booking confirmation, hotel reservation or formal invitation letter from entity/individual in China, bank proof.',
-    highlightNotice: 'Processed through Chinese Visa Application Service Center (CVASC).',
+    highlightNotice: 'Processed through the Chinese Visa Application Service Centre (CVASC).',
   },
 
   // Schengen Destinations (16 Named in Client Poster)
@@ -153,7 +153,7 @@ export const touristDestinations: TouristDestination[] = [
     visaStream: 'Schengen Uniform Short-Stay (Type C)',
     stayDuration: '90 days within any 180-day period',
     keyRequirementsOverview: 'France-Visas receipt, travel medical insurance (€30k), detailed itinerary, bank statements, ITR proof.',
-    highlightNotice: 'Appointment booking through VFS France centers across India.',
+    highlightNotice: 'Appointment booking through VFS France centres across India.',
   },
   {
     id: 'dest-italy',
@@ -208,7 +208,7 @@ export const touristDestinations: TouristDestination[] = [
     visaStream: 'Schengen Uniform Short-Stay (Type C)',
     stayDuration: '90 days within any 180-day period',
     keyRequirementsOverview: 'Finland Schengen petition, travel insurance, detailed itinerary, verifiable funds, employment proof.',
-    highlightNotice: 'Handled via VFS Finland centers.',
+    highlightNotice: 'Handled via VFS Finland centres.',
   },
   {
     id: 'dest-austria',
@@ -285,7 +285,7 @@ export const touristDestinations: TouristDestination[] = [
     visaStream: 'Schengen Uniform Short-Stay (Type C)',
     stayDuration: '90 days within any 180-day period',
     keyRequirementsOverview: 'Schengen dossier, medical travel insurance, flight itinerary, island ferry/hotel bookings, bank statements.',
-    highlightNotice: 'Handled via GVCW (Global Visa Center World) / designated centers in India.',
+    highlightNotice: 'Handled via GVCW (Global Visa Center World) / designated centres in India.',
   },
   {
     id: 'dest-malta',
@@ -339,7 +339,7 @@ export const applicantCategories: ApplicantCategory[] = [
       {
         title: 'Employment Confirmation & Leave Sanction Letter',
         detail: 'Official letter on employer letterhead stating your job title, date of joining, current monthly salary, and explicitly approved leave dates with date of expected return.',
-        conditionalNotice: 'Must include company contact details and signature of authorized HR/director.',
+        conditionalNotice: 'Must include company contact details and signature of authorised HR/director.',
       },
       {
         title: 'Salary Slips (Recent 3 to 6 Months)',
@@ -363,12 +363,12 @@ export const applicantCategories: ApplicantCategory[] = [
     id: 'self-employed',
     title: 'Self-Employed / Business Owners & Directors',
     shortLabel: 'Self-Employed',
-    description: 'For proprietors, partners, company directors, freelancers, and independent practicing professionals.',
+    description: 'For proprietors, partners, company directors, freelancers, and independent practising professionals.',
     icon: 'building-office',
     documentGuidance: [
       {
         title: 'Business Registration & Operating Proof',
-        detail: 'GST Registration Certificate, Certificate of Incorporation (MCA), Partnership Deed, Udyam MSME Certificate, or Trade License.',
+        detail: 'GST Registration Certificate, Certificate of Incorporation (MCA), Partnership Deed, Udyam MSME Certificate, or Trade Licence.',
         conditionalNotice: 'Must demonstrate active, legitimate business operations in India.',
       },
       {
@@ -386,7 +386,7 @@ export const applicantCategories: ApplicantCategory[] = [
         detail: 'Cover letter on official company letterhead explaining business nature, travel purpose, and self-sanctioned leave.',
       },
     ],
-    officialNote: 'Clear separation between business turnover and personal disposable income is scrutinized by consular officers to prevent commercial misrepresentation.',
+    officialNote: 'Clear separation between business turnover and personal disposable income is scrutinised by consular officers to prevent commercial misrepresentation.',
   },
   {
     id: 'farmer',
@@ -402,7 +402,7 @@ export const applicantCategories: ApplicantCategory[] = [
       },
       {
         title: 'Grain / Crop Sale Receipts (J-Forms)',
-        detail: 'Authorized J-Forms issued by the Krishi Upaj Mandi Samiti (Agriculture Produce Market Committee) documenting produce sale proceeds over recent seasons.',
+        detail: 'Authorised J-Forms issued by the Krishi Upaj Mandi Samiti (Agriculture Produce Market Committee) documenting produce sale proceeds over recent seasons.',
         conditionalNotice: 'Provides verifiable evidence of seasonal agricultural income.',
       },
       {
@@ -411,16 +411,16 @@ export const applicantCategories: ApplicantCategory[] = [
       },
       {
         title: 'Self-Declaration of Agricultural Income',
-        detail: 'Affidavit or revenue certificate summarizing agricultural crops (wheat, mustard, cotton) and annual agricultural earnings exempt from central income tax under Section 10(1).',
+        detail: 'Affidavit or revenue certificate summarising agricultural crops (wheat, mustard, cotton) and annual agricultural earnings exempt from central income tax under Section 10(1).',
       },
     ],
-    officialNote: 'Consular officers in Chandigarh and New Delhi are familiar with J-Forms and Jamabandi records. Proper certified translation into English with an authorized affidavit ensures smooth evaluation.',
+    officialNote: 'Consular officers in Chandigarh and New Delhi are familiar with J-Forms and Jamabandi records. Proper certified translation into English with an authorised affidavit ensures smooth evaluation.',
   },
   {
     id: 'student',
     title: 'Students & Minors',
     shortLabel: 'Student',
-    description: 'For school pupils, college students, and university scholars traveling for tourism, holidays, or educational exchange.',
+    description: 'For school pupils, college students, and university scholars travelling for tourism, holidays, or educational exchange.',
     icon: 'academic-cap',
     documentGuidance: [
       {
@@ -430,7 +430,7 @@ export const applicantCategories: ApplicantCategory[] = [
       },
       {
         title: 'Valid Student Identity Card',
-        detail: 'Copy of valid institutional ID card with current academic year enrollment.',
+        detail: 'Copy of valid institutional ID card with current academic year enrolment.',
       },
       {
         title: 'Parental Sponsorship & Financial Undertaking',
@@ -438,11 +438,11 @@ export const applicantCategories: ApplicantCategory[] = [
         conditionalNotice: 'Must be accompanied by sponsor’s 6 months bank statement, ITRs, and employment/business proof.',
       },
       {
-        title: 'Notarized Parental NOC (For Minors)',
-        detail: 'Notarized No Objection Certificate (NOC) signed by both parents if the minor travels with one parent or an authorized adult guardian, plus passport copies of both parents.',
+        title: 'Notarised Parental NOC (For Minors)',
+        detail: 'Notarised No Objection Certificate (NOC) signed by both parents if the minor travels with one parent or an authorised adult guardian, plus passport copies of both parents.',
       },
     ],
-    officialNote: 'Minors traveling without both parents are subject to strict child protection verification across all Schengen, UK, and North American consulates.',
+    officialNote: 'Minors travelling without both parents are subject to strict child protection verification across all Schengen, UK, and North American consulates.',
   },
   {
     id: 'family-sponsored',
@@ -453,7 +453,7 @@ export const applicantCategories: ApplicantCategory[] = [
     documentGuidance: [
       {
         title: 'Sponsorship Declaration & Affidavit of Support',
-        detail: 'Notarized affidavit from the sponsoring family member (spouse, parent, or son/daughter) accepting complete financial responsibility for the trip.',
+        detail: 'Notarised affidavit from the sponsoring family member (spouse, parent, or son/daughter) accepting complete financial responsibility for the trip.',
       },
       {
         title: 'Proof of Relationship',
@@ -474,7 +474,7 @@ export const applicantCategories: ApplicantCategory[] = [
     id: 'invited-by-resident',
     title: 'Visiting Friends & Relatives (VFR) / Invited by Resident',
     shortLabel: 'Invited by Resident',
-    description: 'For travelers visiting friends, family members, or business associates legally residing in the destination country.',
+    description: 'For travellers visiting friends, family members, or business associates legally residing in the destination country.',
     icon: 'envelope-open',
     documentGuidance: [
       {
@@ -505,14 +505,14 @@ export const applicantCategories: ApplicantCategory[] = [
  */
 export const uaePreparationGuidance = {
   headline: 'United Arab Emirates (Dubai & Abu Dhabi) Tourist Visa Preparation',
-  overview: 'The client-supplied poster provides a straightforward documentation checklist for UAE entry permits. In accordance with UAE GDRFA and ICP immigration frameworks, Visa Convention organizes your submission file with verified parameters.',
+  overview: 'In accordance with UAE GDRFA and ICP immigration frameworks, Visa Convention organises your submission file with verified parameters for Dubai and Abu Dhabi entry permits.',
   documents: [
-    { name: 'Original Passport Bio-Data Scan', note: 'Clear color scan of front and back pages; minimum 6 months validity from entry date.' },
-    { name: 'Passport-Sized Photograph', note: 'Recent color photograph with plain white background (no shadows, head straight).' },
+    { name: 'Original Passport Bio-Data Scan', note: 'Clear colour scan of front and back pages; minimum 6 months validity from entry date.' },
+    { name: 'Passport-Sized Photograph', note: 'Recent colour photograph with plain white background (no shadows, head straight).' },
     { name: 'Confirmed Return / Onward Flight Itinerary', note: 'Verifiable airline booking showing scheduled departure from the UAE.' },
     { name: 'Hotel Reservation / Host Address Proof', note: 'Confirmed hotel voucher or UAE resident host’s Ejari tenancy contract.' },
-    { name: 'PAN Card & Aadhaar Card', note: 'Standard identity and KYC documentation for Indian travelers and foreign exchange regulations.' },
-    { name: 'Travel Medical & Health Insurance', note: 'Mandatory coverage covering emergency medical treatment and COVID hospitalization in the UAE.' },
+    { name: 'PAN Card & Aadhaar Card', note: 'Standard identity and KYC documentation for Indian travellers and foreign exchange regulations.' },
+    { name: 'Travel Medical & Health Insurance', note: 'Mandatory coverage covering emergency medical treatment and hospitalisation in the UAE.' },
   ],
   regulatoryNotice: 'Tourist entry permits for Dubai and Abu Dhabi are processed electronically through immigration portals (GDRFA / ICP). Single-entry (30 or 60 days) and multiple-entry variants are available. Processing times typically range between 2 to 5 working days.',
   disclaimer: 'Visa approval is at the sole discretion of the UAE immigration authorities. Visa Convention facilitates administrative application filing without guaranteeing entry.',
@@ -525,8 +525,8 @@ export const uaePreparationGuidance = {
 export const schengenFacts = {
   coverageTitle: 'Schengen Area Unified Visa Protocol',
   insuranceRule: 'Under Article 15 of the EU Visa Code, applicants must hold valid travel medical insurance covering any expenses which might arise in connection with repatriation for medical reasons, urgent medical attention, or emergency hospital treatment. The minimum coverage must be €30,000 (Euro), valid across all Schengen member states for the entire duration of the stay.',
-  evidenceRule: 'Financial evidence periods differ by destination country: the German Embassy in India specifically requests 3 months of bank statements, whereas several other Schengen consulates request 6 months. We customize your file to the specific destination consulate representing your main travel purpose.',
-  coverageCount: 'Visa Convention provides advisory support for the 16 primary Schengen destinations requested by regional travelers: Germany, France, Italy, Switzerland, Hungary, Norway, Finland, Austria, Iceland, Spain, Poland, Portugal, Czech Republic, Greece, Malta, and Netherlands. The full Schengen Area comprises 29 member states.',
+  evidenceRule: 'Financial evidence periods differ by destination country: the German Embassy in India specifically requests 3 months of bank statements, whereas several other Schengen consulates request 6 months. We customise your file to the specific destination consulate representing your main travel purpose.',
+  coverageCount: 'Visa Convention provides advisory support for 16 detailed Schengen destinations requested by regional travellers (Germany, France, Italy, Switzerland, Hungary, Norway, Finland, Austria, Iceland, Spain, Poland, Portugal, Czech Republic, Greece, Malta, and Netherlands), out of 29 European destinations in our directory above (and 29 Schengen member states overall).',
 };
 
 /**
@@ -543,11 +543,11 @@ export const touristFaqs: FAQItem[] = [
   },
   {
     question: 'What is the most common reason for tourist visa rejection?',
-    answer: 'The most frequent refusal reason is failure to demonstrate strong economic and social ties to India (e.g. under Section 214(b) for the US, or genuine visitor grounds under the Schengen Visa Code). Officers must be satisfied that you have compelling personal, professional, or property reasons that guarantee your return to India upon trip conclusion.',
+    answer: 'The most frequent refusal reason is failure to demonstrate strong economic and social ties to India (e.g. under Section 214(b) for the US, or genuine visitor grounds under the Schengen Visa Code). Officers must be satisfied that you have compelling personal, professional, or property reasons that demonstrate your intent to return to India upon trip conclusion.',
   },
   {
-    question: 'Does Visa Convention provide dummy tickets or fabricated hotel bookings?',
-    answer: 'Never. Fabricated travel reservations or bogus PNRs can lead to immediate visa refusal and potential misrepresentation bans under immigration law. We coordinate genuine, authorized flight reservation holds and verifiable hotel vouchers through registered global reservation networks.',
+    question: 'Does Visa Convention provide temporary itineraries (Dummy Tickets) or fabricated hotel bookings?',
+    answer: 'Visa Convention never creates or issues fake tickets, fabricated PNRs, or false hotel vouchers—using fabricated reservations can lead to visa refusal and misrepresentation bans. We coordinate genuine, verifiable temporary flight reservation holds and legitimate hotel bookings through authorised travel systems.',
   },
   {
     question: 'How far in advance should I apply for a tourist visa?',

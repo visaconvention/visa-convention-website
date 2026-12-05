@@ -387,10 +387,9 @@ async function runAudit() {
   assert(totalJsSize < 25 * 1024, `Client JS footprint is ultra-lightweight (< 25 KB uncompressed) (Actual: ${jsKb} KB)`);
   assert(totalCssSize < 90 * 1024, `Global CSS footprint is lean (< 90 KB uncompressed) (Actual: ${cssKb} KB)`);
 
-  // Verify display=swap on webfonts
-  assert(homeHtml.includes('display=swap'), 'Google Fonts loaded with display=swap for zero FOIT (Flash of Invisible Text)');
-  assert(homeHtml.includes('rel="preconnect" href="https://fonts.googleapis.com"'), 'Preconnect used for fonts.googleapis.com');
-  assert(homeHtml.includes('rel="preconnect" href="https://fonts.gstatic.com" crossorigin'), 'Preconnect used for fonts.gstatic.com with crossorigin');
+  // Verify display=swap & self-hosted font preload (zero external blocking & zero FOIT)
+  assert(homeHtml.includes('plus-jakarta-sans-latin.woff2'), 'Self-hosted Plus Jakarta Sans latin woff2 preloaded in HTML head');
+  assert(!homeHtml.includes('fonts.googleapis.com'), 'External render-blocking Google Fonts stylesheet removed');
 
   // =========================================================================
   // SECTION 10: PUPPETEER BROWSER ACCESSIBILITY & CONTRAST AUDIT

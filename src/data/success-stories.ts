@@ -2,8 +2,8 @@ import type { SuccessStory } from '../types';
 
 export const successStoriesData = {
   hero: {
-    title: 'Verified Outcomes',
-    subtitle: 'Documented admissions, consular visa issuances, and verified candidate journeys processed through our Hanumangarh advisory practice.',
+    title: 'Client Reviews & Outcomes',
+    subtitle: 'Published client testimonials and admission/visa journeys shared with our Hanumangarh advisory practice (compiled from self-submitted reviews).',
   },
 
   categories: [

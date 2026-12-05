@@ -21,9 +21,9 @@ export const statutoryWorkDisclaimer = {
   notice: 'Visa Convention operates strictly as an independent visa documentation, paperwork compliance, and procedural advisory service. We are NOT an overseas recruitment agency and DO NOT recruit workers, broker job placements, or sell employment offers.',
   rules: [
     'Visa Convention does not guarantee job placement, foreign salaries, overtime payments, or employment contracts.',
-    'Under Indian law (Emigration Act, 1983), overseas recruitment must be conducted exclusively through registered Recruiting Agents (RAs) holding valid licenses from the Ministry of External Affairs or through direct government-to-government bilateral agreements.',
-    'We assist candidates who ALREADY hold a genuine, verified job offer or sponsorship from an authorized employer abroad, or who qualify independently for points-tested immigration streams.',
-    'We charge advisory fees exclusively for visa documentation processing, dossier organization, and appointment facilitation — never placement commissions or recruitment fees.',
+    'Under Indian law (Emigration Act, 1983), overseas recruitment must be conducted exclusively through registered Recruiting Agents (RAs) holding valid licences from the Ministry of External Affairs or through direct government-to-government bilateral agreements.',
+    'We assist candidates who ALREADY hold a genuine, verified job offer or sponsorship from an authorised employer abroad, or who qualify independently for points-tested immigration streams.',
+    'We charge advisory fees exclusively for visa documentation processing, dossier organisation, and appointment facilitation — never placement commissions or recruitment fees.',
   ],
 };
 
@@ -59,7 +59,7 @@ export const workDestinations: WorkDestination[] = [
     region: 'Gulf',
     flagCode: 'OM',
     permitAuthority: 'Ministry of Labour & Royal Oman Police (ROP)',
-    advisoryNote: 'Employer must hold an approved labor clearance (manpower clearance) and issue a verified employment visa for private sector contracts.',
+    advisoryNote: 'Employer must hold an approved labour clearance (manpower clearance) and issue a verified employment visa for private sector contracts.',
   },
   {
     id: 'work-kuwait',
@@ -87,8 +87,8 @@ export const workDestinations: WorkDestination[] = [
     slug: 'greece',
     region: 'Europe',
     flagCode: 'GR',
-    permitAuthority: 'Ministry of Migration and Asylum / Decentralized Administrations',
-    advisoryNote: 'National D-type work visa based on employer-approved labor market authorization (Metaklisi procedure) or EU seasonal employment frameworks.',
+    permitAuthority: 'Ministry of Migration and Asylum / Decentralised Administrations',
+    advisoryNote: 'National D-type work visa based on employer-approved labour market authorisation (Metaklisi procedure) or EU seasonal employment frameworks.',
   },
   {
     id: 'work-slovenia',
@@ -115,7 +115,7 @@ export const workDestinations: WorkDestination[] = [
     region: 'Europe',
     flagCode: 'RO',
     permitAuthority: 'General Inspectorate for Immigration (IGI)',
-    advisoryNote: 'Employer secures a work authorization notice (Aviz de munca) from IGI under annual foreign worker quotas, enabling Romanian D/AM work visa filing.',
+    advisoryNote: 'Employer secures a work authorisation notice (Aviz de munca) from IGI under annual foreign worker quotas, enabling Romanian D/AM work visa filing.',
   },
   {
     id: 'work-slovakia',
@@ -133,7 +133,7 @@ export const workDestinations: WorkDestination[] = [
     region: 'Europe',
     flagCode: 'PT',
     permitAuthority: 'AIMA (Agency for Integration, Migration and Asylum)',
-    advisoryNote: 'D1 visa for subordinate work requires a valid employment contract or promise of contract with an authorized Portuguese enterprise.',
+    advisoryNote: 'D1 visa for subordinate work requires a valid employment contract or promise of contract with an authorised Portuguese enterprise.',
   },
   {
     id: 'work-poland',
@@ -162,7 +162,7 @@ export const workDestinations: WorkDestination[] = [
     region: 'Other',
     flagCode: 'UZ',
     permitAuthority: 'Agency of External Labor Migration',
-    advisoryNote: 'Work permit confirmation for specialized engineering, construction, and technical project management roles.',
+    advisoryNote: 'Work permit confirmation for specialised engineering, construction, and technical project management roles.',
   },
 ];
 
@@ -194,7 +194,7 @@ export const occupationalCategories: WorkOccupation[] = [
     sector: 'Logistics & Warehousing',
     description: 'Heavy and light commercial vehicle driving, passenger transit, construction logistics, and fleet operations.',
     sampleRoles: ['Heavy Duty Driver (Trailer/Truck)', 'Light Duty Driver', 'Bus Operator', 'Delivery Driver'],
-    documentReadiness: ['Valid Indian commercial driving license (minimum 3 years)', 'GCC driving license (if previous Gulf experience)', 'Clean driving record abstract'],
+    documentReadiness: ['Valid Indian commercial driving licence (minimum 3 years)', 'GCC driving licence (if previous Gulf experience)', 'Clean driving record abstract'],
   },
   {
     id: 'security-guard',
@@ -224,17 +224,17 @@ export const occupationalCategories: WorkOccupation[] = [
     id: 'helper',
     title: 'General Helper / Site Assistant',
     sector: 'Trades & Construction',
-    description: 'General labor assistance, material handling, site cleanup, and foundational support across construction and civil projects.',
-    sampleRoles: ['Construction Helper', 'Warehouse Helper', 'Workshop Assistant', 'Civil Laborer'],
+    description: 'General labour assistance, material handling, site cleanup, and foundational support across construction and civil projects.',
+    sampleRoles: ['Construction Helper', 'Warehouse Helper', 'Workshop Assistant', 'Civil Labourer'],
     documentReadiness: ['Passport with 2+ years validity', 'PCC clearance', 'GAMCA medical certification (for Gulf)'],
   },
   {
     id: 'warehouse-staff',
     title: 'Warehouse Staff / Material Handler',
     sector: 'Logistics & Warehousing',
-    description: 'Inventory handling, order picking, packing, palletizing, and computerized logistics management in global fulfillment centers.',
+    description: 'Inventory handling, order picking, packing, palletising, and computerised logistics management in global fulfilment centres.',
     sampleRoles: ['Forklift Operator', 'Order Picker', 'Inventory Associate', 'Packaging Assistant'],
-    documentReadiness: ['Forklift operator certification where applicable', '10th/12th education certificate', 'Basic computer/barcode scanner literacy'],
+    documentReadiness: ['Forklift operator certification where applicable', 'Class 10 and Class 12 education certificate', 'Basic computer/barcode scanner literacy'],
   },
   {
     id: 'steel-fixer',
@@ -256,9 +256,9 @@ export const occupationalCategories: WorkOccupation[] = [
     id: 'operator',
     title: 'Equipment Operator / Heavy Machinery',
     sector: 'Technical & Equipment',
-    description: 'Operating earthmoving equipment, excavators, cranes, loaders, bulldozers, and specialized industrial plant machinery.',
+    description: 'Operating earthmoving equipment, excavators, cranes, loaders, bulldozers, and specialised industrial plant machinery.',
     sampleRoles: ['Excavator Operator', 'Crane Operator (Tower/Mobile)', 'JCB Operator', 'Plant Technician'],
-    documentReadiness: ['Specialized heavy machinery operator license', 'Safety certification', 'Logbook of verified operating hours'],
+    documentReadiness: ['Specialised heavy machinery operator licence', 'Safety certification', 'Logbook of verified operating hours'],
   },
   {
     id: 'electrician',
@@ -266,7 +266,7 @@ export const occupationalCategories: WorkOccupation[] = [
     sector: 'Technical & Equipment',
     description: 'Installation, wiring, maintenance, and troubleshooting of electrical panels, commercial distribution boards, and industrial systems.',
     sampleRoles: ['Building Electrician', 'Industrial Electrician', 'Panel Board Wireman', 'Maintenance Electrician'],
-    documentReadiness: ['ITI Electrical wireman license / diploma', 'Demonstrated understanding of electrical safety codes', 'PCC and medical clearance'],
+    documentReadiness: ['ITI Electrical wireman licence / diploma', 'Demonstrated understanding of electrical safety codes', 'PCC and medical clearance'],
   },
 ];
 
@@ -288,7 +288,7 @@ export const employmentEvaluationFactors = [
   {
     title: 'Overtime Policy & Calculation',
     importance: 'Fair compensation',
-    detail: 'Examine whether overtime is formally stipulated in the employment contract according to national labor statutes (typically 1.25x or 1.5x regular hourly rates for weekday overtime and 2.0x for rest days or public holidays).',
+    detail: 'Examine whether overtime is formally stipulated in the employment contract according to national labour statutes (typically 1.25x or 1.5x regular hourly rates for weekday overtime and 2.0x for rest days or public holidays).',
   },
   {
     title: 'Accommodation & Daily Transportation',
@@ -339,19 +339,19 @@ export const workVisaAssistanceScope = [
 export const workFaqs: FAQItem[] = [
   {
     question: 'Does Visa Convention guarantee foreign jobs or arrange overseas interviews?',
-    answer: 'No. Visa Convention is an independent education and visa documentation advisory, not a manpower recruitment company. We assist workers, tradespeople, and professionals who already hold a verified foreign job offer or employer sponsorship with the complex visa and regulatory documentation required to travel lawfully.',
+    answer: 'No. Visa Convention is an independent education and visa documentation advisory, not a manpower recruitment company. We assist workers, tradespeople, and professionals who already hold a confirmed foreign job offer or employer sponsorship with the complex visa and regulatory documentation required to travel lawfully.',
   },
   {
     question: 'Can I travel abroad on a tourist visa and convert it to a work visa?',
-    answer: 'Traveling on a tourist visa with the intention of working is illegal in almost all destinations and exposes workers to exploitation, wage withholding, arrest, and deportation. In the UAE, while legal status changes are permissible under strict MOHRE rules, working prior to the issuance of a formal work permit remains prohibited. In Europe, work permits must always be secured prior to arrival.',
+    answer: 'Travelling on a tourist visa with the intention of working is illegal in almost all destinations and exposes workers to exploitation, wage withholding, arrest, and deportation. In the UAE, while legal status changes are permissible under strict MOHRE rules, working prior to the issuance of a formal work permit remains prohibited. In Europe, work permits must always be secured prior to arrival.',
   },
   {
     question: 'What is GAMCA medical examination for Gulf countries?',
-    answer: 'GAMCA (now Wafid) is an association of approved medical diagnostic centers authorized by the health ministries of GCC countries (UAE, Saudi Arabia, Oman, Bahrain, Kuwait, Qatar). Candidates traveling for employment must undergo a mandatory medical screening (blood tests, chest X-rays) at an authorized center before their work visa is stamped.',
+    answer: 'GAMCA (now Wafid) is an association of approved medical diagnostic centres authorised by the health ministries of GCC countries (UAE, Saudi Arabia, Oman, Bahrain, Kuwait, Qatar). Candidates travelling for employment must undergo a mandatory medical screening (blood tests, chest X-rays) at an authorised centre before their work visa is stamped.',
   },
   {
     question: 'How do I know if my foreign job offer is genuine?',
-    answer: 'A genuine job offer will always be backed by an official government-issued permit or sponsorship license (e.g. MOHRE quota in UAE, Qiwa contract in Saudi Arabia, Urzad Wojewodzki permit in Poland). Warning signs of scams include requests for money sent to personal bank accounts, interview offers without trade tests, and promises of high salaries with zero qualifications.',
+    answer: 'A genuine job offer will always be backed by an official government-issued permit or sponsorship licence (e.g. MOHRE quota in UAE, Qiwa contract in Saudi Arabia, Urzad Wojewodzki permit in Poland). Warning signs of scams include requests for money sent to personal bank accounts, interview offers without trade tests, and promises of high salaries with zero qualifications.',
   },
   {
     question: 'Are accommodation and flight tickets provided free by foreign employers?',

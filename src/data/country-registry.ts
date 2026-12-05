@@ -105,7 +105,7 @@ const rawCountryRegistry: CountryRegistryEntry[] = [
     },
     services: { study: true, tourist: true, work: false },
     isSchengen: true,
-    notes: 'Tuition-free public universities and Schengen tourist visa advisory.',
+    notes: 'Public universities (state and institutional non-EU tuition exceptions and mandatory semester contributions apply) and Schengen tourist visa advisory.',
   },
   {
     id: 'country-ireland',
@@ -493,7 +493,7 @@ const rawCountryRegistry: CountryRegistryEntry[] = [
     },
     services: { study: true, tourist: false, work: true },
     isSchengen: true,
-    notes: 'Study abroad and authorized work visa dossier guidance.',
+    notes: 'Study abroad and authorised work visa dossier guidance.',
   },
   {
     id: 'country-slovenia',
@@ -581,7 +581,7 @@ const rawCountryRegistry: CountryRegistryEntry[] = [
       approved: true,
     },
     services: { study: false, tourist: false, work: true },
-    notes: 'Royal Oman Police work visa and labor ministry contract documentation.',
+    notes: 'Royal Oman Police work visa and labour ministry contract documentation.',
   },
   {
     id: 'country-kuwait',
@@ -733,7 +733,7 @@ const rawCountryRegistry: CountryRegistryEntry[] = [
       approved: true,
     },
     services: { study: true, tourist: false, work: false },
-    notes: 'NMC-compliant medical universities.',
+    notes: 'Medical education hub in Central Asia (confirm WDOMS & NMC FMGL criteria per faculty).',
   },
   {
     id: 'country-kyrgyzstan',

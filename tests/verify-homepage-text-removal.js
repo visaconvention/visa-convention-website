@@ -130,7 +130,7 @@ async function runVerification() {
     assert(!audit.text1Found, 'Error: Text 1 (DPDP Candidate names disclaimer) is still present!');
     assert(!audit.text2Found, 'Error: Text 2 (Reviews introduction) is still present!');
     assert(audit.hasReviewsSection, 'Error: Reviews section missing!');
-    assert(audit.headingText.includes('Real Journeys, Verified Approvals'), 'Error: Reviews heading altered!');
+    assert(audit.headingText.includes('Client Journeys & Shared Outcomes'), 'Error: Reviews heading altered!');
     assert(audit.cardsCount === 6, `Error: Expected 6 review cards in primary marquee group, found ${audit.cardsCount}`);
 
     console.log('✓ Text 1 completely removed: PASS');

@@ -44,7 +44,7 @@ export function getLocalBusinessSchema() {
       { '@type': 'Country', name: 'Global' },
     ],
     knowsAbout: [
-      'Study Visa Counseling',
+      'Study Visa Counselling',
       'MBBS Abroad Admissions',
       'PhD Abroad Fellowships',
       'Tourist & Visitor Visa Compliance',

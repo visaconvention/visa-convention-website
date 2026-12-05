@@ -1,0 +1,50 @@
+---
+interface Props {
+  basePath: string;
+  widths?: number[];
+  fallbackWidth?: number;
+  sizes: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+  pictureClass?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'sync' | 'auto';
+}
+
+const {
+  basePath,
+  widths = [400, 640, 800],
+  fallbackWidth = widths[1] ?? widths[0],
+  sizes,
+  alt,
+  width,
+  height,
+  class: className = '',
+  pictureClass = 'contents',
+  loading = 'lazy',
+  fetchpriority,
+  decoding = 'async',
+} = Astro.props;
+
+const avifSrcSet = widths.map((w) => `${basePath}-${w}.avif ${w}w`).join(', ');
+const webpSrcSet = widths.map((w) => `${basePath}-${w}.webp ${w}w`).join(', ');
+---
+
+<picture class={pictureClass}>
+  <source type="image/avif" srcset={avifSrcSet} sizes={sizes} />
+  <img
+    src={`${basePath}-${fallbackWidth}.webp`}
+    srcset={webpSrcSet}
+    sizes={sizes}
+    alt={alt}
+    width={width}
+    height={height}
+    class={className}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding={decoding}
+  />
+</picture>

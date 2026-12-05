@@ -289,7 +289,7 @@ server.listen(PORT, async () => {
       };
     });
 
-    assert(desktopContent.exists && desktopContent.h2 === 'Real Journeys, Verified Approvals', 'Reviews section heading preserved');
+    assert(desktopContent.exists && desktopContent.h2 === 'Client Journeys & Shared Outcomes', 'Reviews section heading updated cleanly');
     assert(desktopContent.allCaseText === 'All Case Studies (6) →', '"All Case Studies (6) →" link preserved');
     assert(!desktopContent.hasGridClass && !desktopContent.hasReadMoreBtn, 'No grid, accordion, or "Read more" button added');
     assert(desktopContent.cardCount === 6 && desktopContent.cloneCount === 6 && desktopContent.cloneAriaHidden, '6 primary + 6 aria-hidden clone cards maintained');

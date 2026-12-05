@@ -8,8 +8,8 @@ import { detailedServicesData } from '../../data/detailed-services';
 const mbbsService = detailedServicesData['mbbs'];
 if (!mbbsService) throw new Error('Detailed service data not found for mbbs');
 
-const pageTitle = 'MBBS Abroad Admissions 2026 — WDOMS-Listed & NMC FMGL-Compliant Universities | Visa Convention';
-const pageDescription = 'Direct admission guidance for MBBS abroad in Uzbekistan, Kazakhstan, Russia, Kyrgyzstan, and Europe. Affordable fees, Indian food facilities, and FMGE/NExT screening support.';
+const pageTitle = 'MBBS Abroad Admissions Guidance — Universities & Eligibility | Visa Convention';
+const pageDescription = 'Admissions and documentation guidance for MBBS abroad in Uzbekistan, Kazakhstan, Russia, Kyrgyzstan, and Europe, including checklist support for reviewing WDOMS listings and NMC FMGL rules.';
 
 // Preserve all 34 approved universities for application guidance
 const universities = mbbsService.featuredInstitutions || [];
@@ -66,10 +66,10 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
             MBBS Abroad Admissions
           </h1>
           <p class="vc-intro text-lg sm:text-xl font-semibold text-brand-blue mb-4 leading-snug">
-            International Medical Degrees in WDOMS-Listed & NMC FMGL-Compliant Faculties
+            Admissions & Documentation Guidance for International Medical Programmes
           </p>
           <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
-            Direct admission guidance for Indian medical aspirants seeking recognized medical universities in Uzbekistan, Kazakhstan, Russia, Kyrgyzstan, and Europe with zero capitation fees and FMGE/NExT screening preparation.
+            Independent admission guidance for Indian medical aspirants exploring medical universities in Uzbekistan, Kazakhstan, Russia, Kyrgyzstan, and Europe, with help reviewing WDOMS listings, NMC FMGL 2021 criteria, institutional tuition schedules, and FMGE/NExT planning.
           </p>
 
           <!-- CTA Buttons -->
@@ -220,6 +220,45 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
             ))}
           </div>
         </div>
+
+        {mbbsService.regulatoryCompliance && (
+          <div class="p-5 sm:p-6 rounded-2xl bg-brand-navy text-white border-l-4 border-brand-red shadow-sm space-y-3">
+            <h3 class="text-sm sm:text-base font-bold text-white">
+              {mbbsService.regulatoryCompliance.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              {mbbsService.regulatoryCompliance.notice}
+            </p>
+            <ul class="space-y-1.5 text-xs text-slate-200 leading-relaxed">
+              {mbbsService.regulatoryCompliance.points.map((pt) => (
+                <li class="flex items-start gap-2">
+                  <span class="text-amber-400 font-bold" aria-hidden="true">•</span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="pt-2 flex flex-wrap gap-3 text-xs">
+              <a
+                href="https://www.nmc.org.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-white underline underline-offset-2"
+              >
+                <span>Official NMC Portal (nmc.org.in)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://www.wdoms.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-white underline underline-offset-2"
+              >
+                <span>World Directory of Medical Schools (wdoms.org)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        )}
       </div>
 
       <!-- Right Column (~30%): Compact Sticky MBBS Assessment Form -->

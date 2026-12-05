@@ -28,7 +28,7 @@ const {
   selectedOccupation = '',
   allowedCountries,
   customServiceOptions,
-  title = 'Request a Confidential Assessment',
+  title = 'Request an Assessment',
   subtitle = 'Fill in your details and an advisor will evaluate your profile and contact you directly.',
   buttonText = 'Submit Assessment Request',
   singleColumn = false,
@@ -46,7 +46,7 @@ const serviceOptions = customServiceOptions && customServiceOptions.length > 0
       { id: 'work-visa', label: 'Work Visa Documentation' },
       { id: 'flight-booking', label: 'Air Ticket / Flight Reservation' },
       { id: 'additional-services', label: 'Additional Services (Passport, Apostille, PCC & Docs)' },
-      { id: 'business-partnership', label: 'Business & Institutional Inquiry (B2B)' },
+      { id: 'business-partnership', label: 'Business & Institutional Enquiry (B2B)' },
     ];
 
 // Combine and deduplicate country registry list for the dropdown
@@ -80,15 +80,15 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
       <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
-      <span id="delivery-error-headline">Inquiry Transmission Error</span>
+      <span id="delivery-error-headline">Enquiry Transmission Error</span>
     </div>
     <p id="delivery-error-message">
-      We could not deliver your assessment request. Please check your internet connection, or connect with our counselors directly via WhatsApp or Telephone.
+      We could not deliver your assessment request. Please check your internet connection, or connect with our counsellors directly via WhatsApp or Telephone.
     </p>
     <div class="pt-1 flex flex-wrap gap-2">
       <a
         id="error-fallback-whatsapp"
-        href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('Hello Visa Convention, I was attempting to submit an enquiry on your website and would like counseling guidance.')}`}
+        href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('Hello Visa Convention, I was attempting to submit an enquiry on your website and would like counselling guidance.')}`}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px] hover:bg-emerald-700"
@@ -115,7 +115,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
       </span>
       <div>
         <span class="font-bold block text-brand-navy" id="context-banner-text">
-          Pre-selected Inquiry Context
+          Pre-selected Enquiry Context
         </span>
         <span class="text-[11px] text-brand-muted">
           Your selected pathway has been automatically applied below.
@@ -144,7 +144,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
     <!-- Service Selection (Always Visible at Top) -->
     <div>
       <label for="form-service" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">
-        Interested Service <span class="text-brand-red">*</span>
+        Which service do you need? <span class="text-brand-red">*</span>
       </label>
       <select
         id="form-service"
@@ -287,13 +287,13 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
     <!-- DYNAMIC SECTION 2: Business Partnership Fields (Visible when Business Partnership is selected) -->
     <div id="business-partnership-fields" class="hidden space-y-3 sm:space-y-3.5 pt-1 border-t border-brand-border/60">
       <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 leading-relaxed">
-        <strong>B2B Inquiry Mode:</strong> Please provide your organization details. Our Hanumangarh leadership team will review your inquiry under mutual non-disclosure.
+        <strong>B2B Enquiry Mode:</strong> Please provide your organisation details. Our Hanumangarh leadership team will review your enquiry in accordance with our Privacy Policy.
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
         <div>
           <label for="form-business-org" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">
-            Organization Name <span class="text-brand-red">*</span>
+            Organisation Name <span class="text-brand-red">*</span>
           </label>
           <input
             type="text"
@@ -303,7 +303,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
             class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           />
           <p id="form-business-org-error" class="hidden text-xs text-brand-red font-medium mt-1">
-            Please enter your organization name.
+            Please enter your organisation name.
           </p>
         </div>
 
@@ -319,7 +319,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
             class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           />
           <p id="form-business-contact-error" class="hidden text-xs text-brand-red font-medium mt-1">
-            Please enter contact person name.
+            Please enter the contact person’s name.
           </p>
         </div>
       </div>
@@ -333,11 +333,11 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
             type="email"
             id="form-business-email"
             name="business_email"
-            placeholder="official@organization.com"
+            placeholder="official@organisation.com"
             class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           />
           <p id="form-business-email-error" class="hidden text-xs text-brand-red font-medium mt-1">
-            Please enter valid business email.
+            Please enter a valid business email address.
           </p>
         </div>
 
@@ -353,24 +353,24 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
             class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           />
           <p id="form-business-phone-error" class="hidden text-xs text-brand-red font-medium mt-1">
-            Please enter business phone number.
+            Please enter a business phone number.
           </p>
         </div>
       </div>
 
       <div>
         <label for="form-business-scope" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">
-          Nature of Proposed Inquiry / Collaboration <span class="text-brand-red">*</span>
+          Nature of Proposed Enquiry / Collaboration <span class="text-brand-red">*</span>
         </label>
         <textarea
           id="form-business-scope"
           name="business_scope"
           rows="3"
-          placeholder="Describe your organization, student volume, regional presence, and inquiry details..."
+          placeholder="Describe your organisation, student volume, regional presence, and enquiry details..."
           class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
         ></textarea>
         <p id="form-business-scope-error" class="hidden text-xs text-brand-red font-medium mt-1">
-          Please describe the nature of your inquiry.
+          Please describe the nature of your enquiry.
         </p>
       </div>
     </div>
@@ -389,7 +389,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
       />
       <div>
         <label for="form-consent" class="text-xs text-brand-muted leading-relaxed cursor-pointer select-none">
-          I consent to being contacted by Visa Convention regarding my inquiry. My details will be handled confidentially under the Privacy Policy. <span class="text-brand-red">*</span>
+          I consent to being contacted by Visa Convention regarding my enquiry. My details will be handled in accordance with the Privacy Policy. <span class="text-brand-red">*</span>
         </label>
         <p id="form-consent-error" class="hidden text-xs text-brand-red font-medium mt-0.5">
           Consent is required to proceed.
@@ -411,7 +411,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         </svg>
       </button>
       <p class="text-center text-[11px] text-brand-subtle mt-2">
-        Zero spam. Strict client privacy. No automated robocalls.
+        Zero spam. Handled under our Privacy Policy. No automated robocalls.
       </p>
     </div>
   </form>
@@ -430,7 +430,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
       Assessment Request Delivered
     </h4>
     <p class="text-xs sm:text-sm text-emerald-900 max-w-md mx-auto leading-relaxed" id="success-summary-text">
-      Thank you! Your assessment request has reached our Hanumangarh advisory team. A specialized counselor will evaluate your profile and contact you within 24 business hours.
+      Thank you! Your assessment request has reached our Hanumangarh advisory team. A specialised counsellor will evaluate your profile and contact you within 24 business hours.
     </p>
 
     <div class="pt-2 border-t border-emerald-200 max-w-sm mx-auto flex items-center justify-center gap-4 text-xs font-semibold text-emerald-950">
@@ -443,7 +443,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
       </button>
       <span>•</span>
       <a
-        href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('Hello Visa Convention, I just submitted an inquiry on your website and would like to confirm my consultation.')}`}
+        href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('Hello Visa Convention, I just submitted an enquiry on your website and would like to confirm my consultation.')}`}
         target="_blank"
         rel="noopener noreferrer"
         class="text-emerald-800 hover:text-emerald-950 hover:underline py-1 flex items-center gap-1"
@@ -840,14 +840,14 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         console.error('Submission delivery failure:', err);
         const friendlyErr = err?.name === 'AbortError'
           ? 'The request timed out. You can try submitting again below or contact our Hanumangarh desk directly.'
-          : `${err.message || 'Network or server error.'} You can retry below or contact our Hanumangarh counseling desk directly via WhatsApp or Telephone.`;
+          : `${err.message || 'Network or server error.'} You can retry below or contact our Hanumangarh counselling desk directly via WhatsApp or Telephone.`;
         // CRITICAL INTEGRITY: Do not claim success if delivery fails; preserve all entered values!
         if (errorBanner && errorMessage) {
           errorBanner.classList.remove('hidden');
           errorMessage.textContent = `Unable to deliver submission (${friendlyErr})`;
         }
         if (announcer) {
-          announcer.textContent = 'Inquiry delivery failed. Your entered details remain intact; you can retry or contact our office directly.';
+          announcer.textContent = 'Enquiry delivery failed. Your entered details remain intact; you can retry or contact our office directly.';
         }
       } finally {
         clearTimeout(timeoutId);
