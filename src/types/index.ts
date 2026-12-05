@@ -336,6 +336,25 @@ export interface HomepageReview {
   verified?: boolean;
 }
 
+export type ClientReviewPlacement = 'homepage' | 'outcomes';
+export type ClientReviewServiceFilter = 'study' | 'tourist' | 'work';
+
+/**
+ * Client Review Model (used on /success-stories/ Verified Outcomes reviews section)
+ */
+export interface ClientReview {
+  id: string;
+  author: string;
+  destination: string;
+  service: string;
+  serviceCategory: ClientReviewServiceFilter;
+  hometown?: string;
+  fullText: string;
+  homepageExcerpt?: string;
+  placement: ClientReviewPlacement;
+  displayOrder: number;
+}
+
 /**
  * Institutional & B2B Partnership Track Model
  */

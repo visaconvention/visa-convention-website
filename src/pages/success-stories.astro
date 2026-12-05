@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import ClientReviewsAccordion from '../components/common/ClientReviewsAccordion.astro';
 import { successStoriesData } from '../data/success-stories';
+import { allOutcomesReviews } from '../data/client-reviews';
 
 const { hero, categories, stories } = successStoriesData;
 ---
@@ -140,7 +142,20 @@ const { hero, categories, stories } = successStoriesData;
   </section>
 
   <!-- ========================================================================= -->
-  <!-- SECTION 3: OPTIONAL COMPACT CTA -->
+  <!-- SECTION 3: CLIENT REVIEWS ACCORDION (16 SUPPLIED REVIEWS) -->
+  <!-- ========================================================================= -->
+  <section
+    id="client-reviews"
+    class="py-10 sm:py-12 lg:py-14 bg-white border-t border-brand-border scroll-mt-24"
+    aria-labelledby="client-reviews-heading"
+  >
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <ClientReviewsAccordion reviews={allOutcomesReviews} />
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 4: OPTIONAL COMPACT CTA -->
   <!-- ========================================================================= -->
   <section class="py-8 sm:py-10 bg-brand-bg border-t border-brand-border">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
