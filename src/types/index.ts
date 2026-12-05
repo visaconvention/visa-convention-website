@@ -328,6 +328,7 @@ export interface HomepageReview {
   id: string;
   author: string;
   destinationCountry: string;
+  flagCode: string;
   quote: string;
   hometown?: string;
   institutionName?: string;

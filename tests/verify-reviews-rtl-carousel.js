@@ -288,13 +288,14 @@ server.listen(PORT, async () => {
 
     assert(focusPauseState === 'paused', 'Marquee pauses when a review card receives keyboard focus (:focus-within)');
 
-    // Blur focus
+    // Blur focus and move mouse pointer clear of track so CSS :hover does not remain over scrolled card
+    await page.mouse.move(0, 0);
     await page.evaluate(() => {
       if (document.activeElement && 'blur' in document.activeElement) {
         document.activeElement.blur();
       }
     });
-    await new Promise(r => setTimeout(r, 100));
+    await new Promise(r => setTimeout(r, 150));
 
     const blurPlayState = await page.evaluate(() => {
       const primary = document.getElementById('marquee-group-primary');

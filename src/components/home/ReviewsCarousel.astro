@@ -109,7 +109,7 @@ function getStarCount(rating?: number): number {
       {/* Primary accessible set + identical clone set hidden from screen readers and tab order */}
       {marqueeGroups.map((group) => (
         <div
-          class="marquee-group flex gap-6 shrink-0 py-2"
+          class="marquee-group flex gap-6 shrink-0 py-2 items-stretch"
           id={group.id}
           aria-hidden={group.isClone ? 'true' : undefined}
         >
@@ -117,47 +117,63 @@ function getStarCount(rating?: number): number {
             const starCount = getStarCount(review.rating);
             return (
               <article
-                class={`review-card shrink-0 w-[285px] sm:w-[340px] md:w-[380px] h-[370px] sm:h-[390px] rounded-2xl bg-white border border-brand-border p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-blue shadow-2xs text-left group${group.isClone ? ' pointer-events-auto' : ''}`}
+                class={`review-card shrink-0 w-[292px] sm:w-[340px] md:w-[380px] rounded-2xl bg-white border border-brand-border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-blue shadow-2xs text-left group${group.isClone ? ' pointer-events-auto' : ''}`}
                 tabindex={group.isClone ? -1 : 0}
                 aria-label={group.isClone ? undefined : `Review ${index + 1} of ${reviews.length}: ${review.author} for ${review.destinationCountry}`}
               >
                 <div>
-                  <!-- Card Header: Conditional Rating Stars (only if backed by data) & Destination Pill -->
-                  <div class="flex items-center justify-between mb-4 gap-2 min-h-[22px]">
-                    {starCount > 0 && (
+                  <!-- Card Header: Decorative Quote Icon (or Conditional Rating Stars) & Flag + Bold Destination Label -->
+                  <div class="flex items-center justify-between gap-3 mb-3.5">
+                    {starCount > 0 ? (
                       <div class="flex items-center gap-0.5 text-amber-500" aria-label={group.isClone ? undefined : `${starCount} out of 5 stars`}>
                         {Array.from({ length: starCount }).map(() => (
                           <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d={starPath}/></svg>
                         ))}
                       </div>
+                    ) : (
+                      <div class="text-brand-red shrink-0" aria-hidden="true">
+                        <svg class="w-5 h-5 opacity-85" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                        </svg>
+                      </div>
                     )}
 
-                    <!-- Destination Pill -->
-                    <span class="ml-auto inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-bg text-brand-navy border border-brand-border shadow-2xs">
-                      {review.destinationCountry}
+                    <!-- Destination Flag (Decorative) & Bold Country Label -->
+                    <span class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-bg text-brand-navy border border-brand-border shadow-2xs shrink-0">
+                      <img
+                        src={`/assets/flags/${review.flagCode.toLowerCase()}.svg`}
+                        alt=""
+                        aria-hidden="true"
+                        width="18"
+                        height="13"
+                        class="w-[18px] h-[13px] rounded-[2px] object-cover shrink-0 border border-slate-300/70"
+                        loading="eager"
+                      />
+                      <span class="font-bold text-brand-navy">{review.destinationCountry}</span>
                     </span>
                   </div>
 
-                  <!-- Top Quote Icon -->
-                  <div class="text-brand-red mb-3" aria-hidden="true">
-                    <svg class="w-6 h-6 opacity-80" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                    </svg>
-                  </div>
+                  {starCount > 0 && (
+                    <div class="text-brand-red mb-3" aria-hidden="true">
+                      <svg class="w-5 h-5 opacity-85" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                      </svg>
+                    </div>
+                  )}
 
-                  <!-- Client Review Quote -->
-                  <p class="text-brand-text text-xs sm:text-sm leading-relaxed italic mb-5 line-clamp-4 group-hover:line-clamp-none transition-all duration-300">
+                  <!-- Full Client Review Quotation (Never Clamped or Truncated) -->
+                  <p class="text-brand-text text-[13px] sm:text-sm leading-relaxed italic">
                     "{review.quote}"
                   </p>
                 </div>
 
-                <!-- Author & Optional Attribution Footer -->
-                <div class="pt-4 border-t border-brand-border/70 flex items-end justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="font-bold text-brand-navy text-xs sm:text-sm flex items-center gap-1.5">
-                      <span class="shrink-0">{review.author}</span>
+                <!-- Aligned Footer with Subtle Divider & Reviewer Attribution -->
+                <div class="pt-3.5 border-t border-brand-border/70 flex items-center justify-between gap-2">
+                  <div class="min-w-0 w-full">
+                    <div class="h-5 leading-5 flex items-baseline gap-1.5 min-w-0">
+                      <span class="text-xs sm:text-sm leading-5 font-bold text-brand-navy shrink-0">{review.author}</span>
                       {review.hometown && (
-                        <span class="text-[11px] font-normal text-brand-muted truncate">({review.hometown})</span>
+                        <span class="text-[11px] leading-5 font-normal text-brand-muted truncate">({review.hometown})</span>
                       )}
                     </div>
                     {review.institutionName && (
@@ -209,7 +225,7 @@ function getStarCount(rating?: number): number {
    * Speed calculation:
    * Desktop (380px cards): (6 * 380 + 6 * 24) = 2424px / 85s = 28.5 px/s (target: 20–30 px/s)
    * Tablet (340px cards): (6 * 340 + 6 * 24) = 2184px / 85s = 25.7 px/s (target: 20–30 px/s)
-   * Mobile (285px cards): (6 * 285 + 6 * 24) = 1854px / 85s = 21.8 px/s (target: 20–30 px/s)
+   * Mobile (292px cards): (6 * 292 + 6 * 24) = 1896px / 85s = 22.3 px/s (target: 20–30 px/s)
    */
   .marquee-group {
     display: flex;
