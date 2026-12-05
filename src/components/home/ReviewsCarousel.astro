@@ -41,7 +41,7 @@ function getStarCount(rating?: number): number {
         <button
           type="button"
           id="reviews-pause-toggle-btn"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] text-xs font-bold shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] text-xs font-bold shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
           aria-label="Pause client reviews auto-scroll"
           aria-pressed="false"
         >
@@ -58,8 +58,8 @@ function getStarCount(rating?: number): number {
           <button
             type="button"
             id="reviews-nudge-left-btn"
-            class="w-9 h-9 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
-            aria-label="Scroll reviews left"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
+            aria-label="Previous review"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
@@ -68,8 +68,8 @@ function getStarCount(rating?: number): number {
           <button
             type="button"
             id="reviews-nudge-right-btn"
-            class="w-9 h-9 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
-            aria-label="Scroll reviews right"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
+            aria-label="Next review"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
@@ -361,11 +361,29 @@ function getStarCount(rating?: number): number {
     let autoResumeTimeout: ReturnType<typeof setTimeout> | null = null;
 
     function handleNudge(direction: 'left' | 'right') {
-      wrapper?.setAttribute('data-paused', 'true');
-      
-      const scrollAmount = direction === 'left' ? -360 : 360;
+      if (!wrapper) return;
+      wrapper.setAttribute('data-paused', 'true');
+
+      const step = 360;
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      wrapper?.scrollBy({ left: scrollAmount, behavior: prefersReduced ? 'auto' : 'smooth' });
+      const cloneGroup = document.getElementById('marquee-group-clone');
+      const cloneVisible = cloneGroup && getComputedStyle(cloneGroup).display !== 'none';
+      const maxScroll = Math.max(0, wrapper.scrollWidth - wrapper.clientWidth);
+
+      if (direction === 'left' && wrapper.scrollLeft <= 12) {
+        if (cloneVisible && cloneGroup) {
+          wrapper.scrollLeft = cloneGroup.offsetLeft;
+          wrapper.scrollBy({ left: -step, behavior: prefersReduced ? 'auto' : 'smooth' });
+        } else {
+          wrapper.scrollTo({ left: maxScroll, behavior: prefersReduced ? 'auto' : 'smooth' });
+        }
+      } else if (direction === 'right' && wrapper.scrollLeft >= maxScroll - 12) {
+        wrapper.scrollLeft = 0;
+        wrapper.scrollBy({ left: step, behavior: prefersReduced ? 'auto' : 'smooth' });
+      } else {
+        const scrollAmount = direction === 'left' ? -step : step;
+        wrapper.scrollBy({ left: scrollAmount, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
 
       // Auto-resume after 4 seconds only if user hasn't explicitly locked pause
       if (!isUserPaused) {

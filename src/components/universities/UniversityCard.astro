@@ -25,9 +25,10 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
 ---
 
 <div
-  class={`university-accordion-card card-premium self-start rounded-xl border border-brand-border bg-white shadow-2xs hover:border-brand-navy/60 transition-all duration-200 overflow-hidden w-full text-left ${className}`}
+  class={`university-accordion-card card-premium self-start rounded-xl border border-brand-border bg-white shadow-2xs hover:border-brand-navy/60 transition-[border-color,box-shadow] duration-[140ms] overflow-hidden w-full text-left ${className}`}
   data-university-card
   data-university-name={university.name}
+  data-university-slug={university.slug}
   data-country-name={university.countryName}
   data-country-slug={university.countrySlug}
   {...dataAttrs}
@@ -155,7 +156,7 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
               class="font-bold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 group/link text-xs py-1 px-1"
             >
               <span>View Profile</span>
-              <svg class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg class="w-3.5 h-3.5 vc-arrow group-hover/link:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
             </a>
@@ -166,7 +167,7 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
             class="font-semibold text-brand-red hover:text-red-700 transition-colors inline-flex items-center gap-1 group/btn text-xs py-1 px-1"
           >
             <span>Get Application Guidance</span>
-            <svg class="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-3.5 h-3.5 vc-arrow group-hover/btn:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>

@@ -7,6 +7,7 @@ interface Props {
   selectedService?: string;
   selectedCountry?: string;
   selectedUniversity?: string;
+  selectedDegreeLevel?: string;
   selectedCategory?: string;
   selectedOccupation?: string;
   allowedCountries?: string[];
@@ -22,6 +23,7 @@ const {
   selectedService = '',
   selectedCountry = '',
   selectedUniversity = '',
+  selectedDegreeLevel = '',
   selectedCategory = '',
   selectedOccupation = '',
   allowedCountries,
@@ -129,7 +131,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
     </button>
   </div>
 
-  <form id="visa-enquiry-form" class="space-y-3 sm:space-y-3.5" method="POST" action="/api/enquiry" novalidate>
+  <form id="visa-enquiry-form" class="space-y-3 sm:space-y-3.5" method="POST" action="/api/enquiry" data-default-service={selectedService} data-default-country={selectedCountry} novalidate>
     <!-- Invisible Honeypot Field for Bot Spam Mitigation -->
     <div class="hidden" aria-hidden="true">
       <label for="form-bot-trap">Do not fill this field</label>
@@ -253,12 +255,18 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         </div>
       </div>
 
-      <!-- Hidden field preserving university selection in dedicated application workflows & preselected context -->
+      <!-- Hidden fields preserving university and degree selection in dedicated application workflows & preselected context -->
       <input
         type="hidden"
         id="form-university"
         name="target_university"
         value={selectedUniversity}
+      />
+      <input
+        type="hidden"
+        id="form-degree"
+        name="target_degree_level"
+        value={selectedDegreeLevel}
       />
 
       <!-- Message (Optional) with initial height 80-100px -->
@@ -452,11 +460,24 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
 <script>
   import { trackEnquirySubmission, trackServiceSelect, trackCountrySelect } from '../../utils/analytics';
 
+  function ensureSelectOption(select: HTMLSelectElement | null, value: string, label?: string) {
+    if (!select || !value) return;
+    const exists = Array.from(select.options).some((opt) => opt.value === value);
+    if (!exists) {
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = label || value.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      select.appendChild(opt);
+    }
+    select.value = value;
+  }
+
   function setupEnquiryForm() {
     const form = document.getElementById('visa-enquiry-form') as HTMLFormElement | null;
     const serviceSelect = document.getElementById('form-service') as HTMLSelectElement | null;
     const countrySelect = document.getElementById('form-country') as HTMLSelectElement | null;
     const universityInput = document.getElementById('form-university') as HTMLInputElement | null;
+    const degreeInput = document.getElementById('form-degree') as HTMLInputElement | null;
     const standardFields = document.getElementById('standard-candidate-fields');
     const businessFields = document.getElementById('business-partnership-fields');
     const timestampField = document.getElementById('form-render-timestamp') as HTMLInputElement | null;
@@ -469,18 +490,23 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
     const submitAnotherBtn = document.getElementById('submit-another-btn');
     const announcer = document.getElementById('form-error-announcer');
 
-    if (!form) return;
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    let isSubmitting = false;
+    const defaultService = form.getAttribute('data-default-service') || '';
 
     // Stamp load timestamp
     if (timestampField) {
       timestampField.value = Date.now().toString();
     }
 
-    // Initialize from URL parameters if present
+    // Initialize from URL parameters and Astro props if present
     const urlParams = new URLSearchParams(window.location.search);
     const paramService = urlParams.get('service');
     const paramCountry = urlParams.get('country');
     const paramUni = urlParams.get('university') || urlParams.get('institution');
+    const paramLevel = urlParams.get('level') || urlParams.get('degree');
     const paramCategory = urlParams.get('category');
     const paramOccupation = urlParams.get('occupation');
     const messageField = document.getElementById('form-message') as HTMLTextAreaElement | null;
@@ -489,15 +515,36 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
     const clearContextBtn = document.getElementById('clear-context-btn');
 
     if (paramService && serviceSelect) {
-      serviceSelect.value = paramService;
+      const normalizedService =
+        paramService === 'bachelors-abroad' || paramService === 'masters-abroad'
+          ? 'study-visa'
+          : paramService;
+      if (Array.from(serviceSelect.options).some((o) => o.value === normalizedService)) {
+        serviceSelect.value = normalizedService;
+      }
+      if (paramService === 'bachelors-abroad' && !paramLevel && degreeInput && !degreeInput.value) {
+        degreeInput.value = "Bachelor's";
+      } else if (paramService === 'masters-abroad' && !paramLevel && degreeInput && !degreeInput.value) {
+        degreeInput.value = "Master's";
+      }
     }
     if (paramCountry && countrySelect) {
-      countrySelect.value = paramCountry;
+      ensureSelectOption(countrySelect, paramCountry);
     }
     if (paramUni && universityInput) {
       universityInput.value = paramUni;
     }
+    if (paramLevel && degreeInput) {
+      degreeInput.value = paramLevel;
+    }
 
+    const activeUni = universityInput?.value.trim() || '';
+    const activeDegree = degreeInput?.value.trim() || '';
+    const activeCountry = paramCountry || '';
+
+    if (activeDegree && messageField && !messageField.value.includes('Degree Level:')) {
+      messageField.value = `Degree Level: ${activeDegree}\n` + messageField.value;
+    }
     if (paramCategory && messageField && !messageField.value.trim()) {
       messageField.value = `Applicant Category: ${paramCategory.replace(/-/g, ' ')}\n`;
     }
@@ -505,11 +552,14 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
       messageField.value = `Occupational Focus: ${paramOccupation.replace(/-/g, ' ')}\n`;
     }
 
-    if ((paramService || paramCountry || paramUni || paramCategory || paramOccupation) && contextBanner && contextBannerText) {
+    if ((paramService || activeCountry || activeUni || activeDegree || paramCategory || paramOccupation) && contextBanner && contextBannerText) {
       const parts = [];
-      if (paramService) parts.push(paramService.replace(/-/g, ' ').toUpperCase());
-      if (paramCountry) parts.push(paramCountry.toUpperCase());
-      if (paramUni) parts.push(paramUni);
+      const displayService = paramService || serviceSelect?.value || '';
+      const displayCountry = activeCountry || countrySelect?.value || '';
+      if (displayService) parts.push(displayService.replace(/-/g, ' ').toUpperCase());
+      if (displayCountry) parts.push(displayCountry.replace(/-/g, ' ').toUpperCase());
+      if (activeUni) parts.push(activeUni);
+      if (activeDegree) parts.push(`LEVEL: ${activeDegree.toUpperCase()}`);
       if (paramCategory) parts.push(`PROFILE: ${paramCategory.replace(/-/g, ' ').toUpperCase()}`);
       if (paramOccupation) parts.push(`OCCUPATION: ${paramOccupation.replace(/-/g, ' ').toUpperCase()}`);
       contextBannerText.textContent = `Enquiring for: ${parts.join(' • ')}`;
@@ -517,10 +567,23 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
     }
 
     clearContextBtn?.addEventListener('click', () => {
-      if (serviceSelect) serviceSelect.value = '';
-      if (countrySelect) countrySelect.value = '';
+      if (serviceSelect) {
+        serviceSelect.value = defaultService || '';
+      }
+      if (countrySelect) {
+        countrySelect.value = '';
+        countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
       if (universityInput) universityInput.value = '';
+      if (degreeInput) degreeInput.value = '';
+      if (messageField) {
+        messageField.value = messageField.value
+          .replace(/^Degree Level:.*\n?/gm, '')
+          .replace(/\[Work Visa Occupation:.*?\]\s*/g, '')
+          .trimStart();
+      }
       contextBanner?.classList.add('hidden');
+      document.dispatchEvent(new CustomEvent('vc:enquiry-context-cleared'));
       syncServiceMode();
     });
 
@@ -541,47 +604,88 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
       if (countrySelect.value) trackCountrySelect(countrySelect.value);
     });
 
+    // Helper to set / clear field error state
+    function setFieldError(
+      fieldId: string,
+      errorId: string,
+      isError: boolean,
+      firstInvalidRef?: { el: HTMLElement | null }
+    ): boolean {
+      const input = document.getElementById(fieldId) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+      const errEl = document.getElementById(errorId);
+      if (input) {
+        input.setAttribute('aria-invalid', isError ? 'true' : 'false');
+        if (isError) {
+          input.classList.add('border-red-400', 'bg-red-50/30');
+          if (firstInvalidRef && !firstInvalidRef.el) {
+            firstInvalidRef.el = input;
+          }
+        } else {
+          input.classList.remove('border-red-400', 'bg-red-50/30');
+        }
+      }
+      if (errEl) {
+        errEl.classList.toggle('hidden', !isError);
+      }
+      return isError;
+    }
+
+    // Immediate live error clearing as visitor corrects fields
+    const bindClearError = (fieldId: string, errorId: string, checkFn: (el: any) => boolean) => {
+      const el = document.getElementById(fieldId);
+      if (!el) return;
+      const handler = () => {
+        if (el.getAttribute('aria-invalid') === 'true' && checkFn(el)) {
+          setFieldError(fieldId, errorId, false);
+        }
+      };
+      el.addEventListener('input', handler);
+      el.addEventListener('change', handler);
+    };
+
+    bindClearError('form-service', 'form-service-error', (el: HTMLSelectElement) => Boolean(el.value));
+    bindClearError('form-full-name', 'form-name-error', (el: HTMLInputElement) => el.value.trim().length >= 2);
+    bindClearError('form-phone', 'form-phone-error', (el: HTMLInputElement) => el.value.replace(/[^0-9]/g, '').length >= 8);
+    bindClearError('form-email', 'form-email-error', (el: HTMLInputElement) => {
+      const v = el.value.trim();
+      return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    });
+    bindClearError('form-consent', 'form-consent-error', (el: HTMLInputElement) => Boolean(el.checked));
+    bindClearError('form-business-org', 'form-business-org-error', (el: HTMLInputElement) => el.value.trim().length >= 2);
+    bindClearError('form-business-contact', 'form-business-contact-error', (el: HTMLInputElement) => el.value.trim().length >= 2);
+    bindClearError('form-business-email', 'form-business-email-error', (el: HTMLInputElement) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+    bindClearError('form-business-phone', 'form-business-phone-error', (el: HTMLInputElement) => el.value.replace(/[^0-9]/g, '').length >= 8);
+    bindClearError('form-business-scope', 'form-business-scope-error', (el: HTMLTextAreaElement) => el.value.trim().length > 0);
+
     // Run initial sync
     syncServiceMode();
 
     // Reset another request
     submitAnotherBtn?.addEventListener('click', () => {
       form.reset();
+      if (defaultService && serviceSelect) serviceSelect.value = defaultService;
       form.classList.remove('hidden');
       if (successView) successView.classList.add('hidden');
       if (errorBanner) errorBanner.classList.add('hidden');
       if (timestampField) timestampField.value = Date.now().toString();
       syncServiceMode();
+      serviceSelect?.focus();
     });
 
     // Form submission controller
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
       if (errorBanner) errorBanner.classList.add('hidden');
 
       const isBusiness = serviceSelect?.value === 'business-partnership';
       let hasErrors = false;
-
-      // Helper to set field error state
-      function setFieldError(fieldId: string, errorId: string, isError: boolean) {
-        const input = document.getElementById(fieldId) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
-        const errEl = document.getElementById(errorId);
-        if (input) {
-          input.setAttribute('aria-invalid', isError ? 'true' : 'false');
-          if (isError) {
-            input.classList.add('border-red-400', 'bg-red-50/30');
-          } else {
-            input.classList.remove('border-red-400', 'bg-red-50/30');
-          }
-        }
-        if (errEl) {
-          errEl.classList.toggle('hidden', !isError);
-        }
-        if (isError) hasErrors = true;
-      }
+      const firstInvalidRef: { el: HTMLElement | null } = { el: null };
 
       // 1. Service check
-      setFieldError('form-service', 'form-service-error', !serviceSelect?.value);
+      if (setFieldError('form-service', 'form-service-error', !serviceSelect?.value, firstInvalidRef)) {
+        hasErrors = true;
+      }
 
       // 2. Conditional field checks
       let payload: Record<string, any> = {};
@@ -594,11 +698,11 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         const scope = (document.getElementById('form-business-scope') as HTMLTextAreaElement)?.value.trim();
 
         const phoneDigits = phone ? phone.replace(/[^0-9]/g, '').length : 0;
-        setFieldError('form-business-org', 'form-business-org-error', !org || org.length < 2);
-        setFieldError('form-business-contact', 'form-business-contact-error', !contact || contact.length < 2);
-        setFieldError('form-business-email', 'form-business-email-error', !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
-        setFieldError('form-business-phone', 'form-business-phone-error', phoneDigits < 8);
-        setFieldError('form-business-scope', 'form-business-scope-error', !scope);
+        if (setFieldError('form-business-org', 'form-business-org-error', !org || org.length < 2, firstInvalidRef)) hasErrors = true;
+        if (setFieldError('form-business-contact', 'form-business-contact-error', !contact || contact.length < 2, firstInvalidRef)) hasErrors = true;
+        if (setFieldError('form-business-email', 'form-business-email-error', !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), firstInvalidRef)) hasErrors = true;
+        if (setFieldError('form-business-phone', 'form-business-phone-error', phoneDigits < 8, firstInvalidRef)) hasErrors = true;
+        if (setFieldError('form-business-scope', 'form-business-scope-error', !scope, firstInvalidRef)) hasErrors = true;
 
         payload = {
           service: 'business-partnership',
@@ -615,15 +719,16 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         const email = (document.getElementById('form-email') as HTMLInputElement)?.value.trim();
         const country = (document.getElementById('form-country') as HTMLSelectElement)?.value;
         const university = (document.getElementById('form-university') as HTMLInputElement)?.value.trim();
+        const degreeLevel = (document.getElementById('form-degree') as HTMLInputElement)?.value.trim();
         const notes = (document.getElementById('form-message') as HTMLTextAreaElement)?.value.trim();
 
         const phoneDigits = phone ? phone.replace(/[^0-9]/g, '').length : 0;
-        setFieldError('form-full-name', 'form-name-error', !name || name.length < 2);
-        setFieldError('form-phone', 'form-phone-error', phoneDigits < 8);
+        if (setFieldError('form-full-name', 'form-name-error', !name || name.length < 2, firstInvalidRef)) hasErrors = true;
+        if (setFieldError('form-phone', 'form-phone-error', phoneDigits < 8, firstInvalidRef)) hasErrors = true;
 
         // Email is optional: validate format only when provided
         const isInvalidEmail = Boolean(email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-        setFieldError('form-email', 'form-email-error', isInvalidEmail);
+        if (setFieldError('form-email', 'form-email-error', isInvalidEmail, firstInvalidRef)) hasErrors = true;
 
         payload = {
           service: serviceSelect?.value || 'general',
@@ -633,18 +738,22 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
           email: email || undefined,
           targetCountry: country || undefined,
           targetUniversity: university || undefined,
+          targetDegreeLevel: degreeLevel || undefined,
           notes: notes || undefined,
         };
       }
 
       // 3. Consent check
       const consent = (document.getElementById('form-consent') as HTMLInputElement)?.checked;
-      setFieldError('form-consent', 'form-consent-error', !consent);
+      if (setFieldError('form-consent', 'form-consent-error', !consent, firstInvalidRef)) {
+        hasErrors = true;
+      }
 
       if (hasErrors) {
         if (announcer) {
           announcer.textContent = 'Please correct the highlighted errors before submitting.';
         }
+        firstInvalidRef.el?.focus();
         return;
       }
 
@@ -655,7 +764,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         return;
       }
 
-      // 5. Rate limit check (Max 3 per 10 mins per session)
+      // 5. Rate limit check
       const rateLimitKey = 'vc_enquiry_count';
       const currentCount = parseInt(sessionStorage.getItem(rateLimitKey) || '0', 10);
       if (currentCount >= 5) {
@@ -666,7 +775,8 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         return;
       }
 
-      // 6. Disable button & show spinner
+      // 6. Lock against duplicate submissions & show progress
+      isSubmitting = true;
       if (submitBtn) {
         submitBtn.disabled = true;
         if (submitText) submitText.textContent = 'Transmitting to Advisory Desk...';
@@ -723,6 +833,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
           if (successBadge) {
             successBadge.textContent = `Reference ID: ${data.leadId || 'VC-' + Date.now().toString().slice(-6)}`;
           }
+          successView.setAttribute('tabindex', '-1');
           successView.focus();
         }
       } catch (err: any) {
@@ -730,16 +841,17 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         const friendlyErr = err?.name === 'AbortError'
           ? 'The request timed out. You can try submitting again below or contact our Hanumangarh desk directly.'
           : `${err.message || 'Network or server error.'} You can retry below or contact our Hanumangarh counseling desk directly via WhatsApp or Telephone.`;
-        // CRITICAL INTEGRITY: Do not claim success if delivery fails!
+        // CRITICAL INTEGRITY: Do not claim success if delivery fails; preserve all entered values!
         if (errorBanner && errorMessage) {
           errorBanner.classList.remove('hidden');
           errorMessage.textContent = `Unable to deliver submission (${friendlyErr})`;
         }
         if (announcer) {
-          announcer.textContent = 'Inquiry delivery failed. You can retry submitting or contact our office directly.';
+          announcer.textContent = 'Inquiry delivery failed. Your entered details remain intact; you can retry or contact our office directly.';
         }
       } finally {
         clearTimeout(timeoutId);
+        isSubmitting = false;
         if (submitBtn) {
           submitBtn.disabled = false;
           if (submitText) submitText.textContent = submitBtn.getAttribute('data-original-text') || 'Submit Assessment Request';

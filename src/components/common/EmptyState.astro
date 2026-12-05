@@ -4,6 +4,8 @@ interface Props {
   description: string;
   actionHref?: string;
   actionLabel?: string;
+  actionType?: 'link' | 'button';
+  actionId?: string;
 }
 
 const {
@@ -11,6 +13,8 @@ const {
   description,
   actionHref,
   actionLabel = 'Explore Alternatives',
+  actionType = 'link',
+  actionId,
 } = Astro.props;
 ---
 
@@ -22,12 +26,21 @@ const {
   </div>
   <h3 class="text-xl font-bold text-brand-navy mb-2">{title}</h3>
   <p class="text-brand-muted text-sm leading-relaxed mb-6">{description}</p>
-  {actionHref && (
+  {actionType === 'button' && actionLabel ? (
+    <button
+      type="button"
+      id={actionId}
+      class="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-xl bg-brand-navy text-white text-sm font-bold hover:bg-brand-navy-light active:scale-[0.985] transition-[background-color,transform] duration-[140ms] cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+    >
+      {actionLabel}
+    </button>
+  ) : actionHref ? (
     <a
       href={actionHref}
-      class="inline-flex items-center px-5 py-2.5 rounded-lg bg-brand-navy text-white text-sm font-semibold hover:bg-brand-navy-light transition-colors"
+      id={actionId}
+      class="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-xl bg-brand-navy text-white text-sm font-bold hover:bg-brand-navy-light transition-colors"
     >
       {actionLabel}
     </a>
-  )}
+  ) : null}
 </div>

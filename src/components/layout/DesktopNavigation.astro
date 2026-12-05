@@ -254,7 +254,7 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
 </nav>
 
 <style>
-  .nav-dropdown-group:hover .nav-dropdown-menu,
+  .nav-dropdown-group:not([data-dismissed="true"]):hover .nav-dropdown-menu,
   .nav-dropdown-group[data-open="true"] .nav-dropdown-menu {
     opacity: 1;
     transform: translateY(0);
@@ -262,7 +262,7 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
     visibility: visible;
   }
 
-  .nav-dropdown-group:hover .chevron-icon,
+  .nav-dropdown-group:not([data-dismissed="true"]):hover .chevron-icon,
   .nav-dropdown-group[data-open="true"] .chevron-icon {
     transform: rotate(180deg);
     color: var(--color-brand-blue, #2367A4);
@@ -273,9 +273,14 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
   function setupDesktopNavigation() {
     const dropdownGroups = document.querySelectorAll<HTMLElement>('[data-nav-dropdown]');
 
-    function setGroupOpen(group: HTMLElement, isOpen: boolean, isExplicitToggle = false) {
+    function setGroupOpen(group: HTMLElement, isOpen: boolean, isExplicitToggle = false, dismissed = false) {
       const btn = group.querySelector<HTMLButtonElement>('button[aria-haspopup="true"]');
       const panel = group.querySelector<HTMLElement>('.nav-dropdown-menu');
+      if (dismissed) {
+        group.setAttribute('data-dismissed', 'true');
+      } else if (isOpen) {
+        group.removeAttribute('data-dismissed');
+      }
       if (isExplicitToggle) {
         if (isOpen) group.setAttribute('data-open', 'true');
         else group.removeAttribute('data-open');
@@ -296,10 +301,10 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
       }
     }
 
-    function closeAllDropdowns(except?: HTMLElement) {
+    function closeAllDropdowns(except?: HTMLElement, dismissed = false) {
       dropdownGroups.forEach((group) => {
         if (group !== except) {
-          setGroupOpen(group, false, true);
+          setGroupOpen(group, false, true, dismissed);
         }
       });
     }
@@ -317,7 +322,7 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
         e.stopPropagation();
         const isOpen = group.getAttribute('data-open') === 'true';
         if (isOpen) {
-          setGroupOpen(group, false, true);
+          setGroupOpen(group, false, true, true);
         } else {
           closeAllDropdowns(group);
           setGroupOpen(group, true, true);
@@ -336,10 +341,12 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
 
       // Hover sync
       group.addEventListener('mouseenter', () => {
+        group.removeAttribute('data-dismissed');
         setGroupOpen(group, true, false);
       });
 
       group.addEventListener('mouseleave', () => {
+        group.removeAttribute('data-dismissed');
         if (group.getAttribute('data-open') !== 'true') {
           setGroupOpen(group, false, false);
         }
@@ -376,8 +383,9 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
         if (e.key === 'Escape') {
           document.querySelectorAll<HTMLElement>('[data-nav-dropdown]').forEach((group) => {
             const btn = group.querySelector<HTMLButtonElement>('button[aria-haspopup="true"]');
-            if (group.getAttribute('data-open') === 'true' || group.contains(document.activeElement)) {
-              setGroupOpen(group, false, true);
+            const isExpanded = btn?.getAttribute('aria-expanded') === 'true';
+            if (isExpanded || group.getAttribute('data-open') === 'true' || group.contains(document.activeElement)) {
+              setGroupOpen(group, false, true, true);
               btn?.focus();
             }
           });

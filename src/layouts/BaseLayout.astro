@@ -41,7 +41,7 @@ const localBusinessSchema = getLocalBusinessSchema();
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -62,6 +62,18 @@ const localBusinessSchema = getLocalBusinessSchema();
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <link rel="canonical" href={cleanCanonical} />
+
+    <!-- Cross-Document View Transition Opt-In (parsed synchronously before navigation swap) -->
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
 
     <!-- Google Fonts Preconnect & Font Loading (Plus Jakarta Sans & JetBrains Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

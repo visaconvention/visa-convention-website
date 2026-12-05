@@ -82,14 +82,14 @@ const additionalServices = [
             {additionalServices.map((srv) => (
               <div
                 id={srv.id}
-                class="scroll-mt-24 p-4 sm:p-5 rounded-xl border border-brand-border bg-white hover:border-brand-blue/40 transition-[border-color,box-shadow] duration-[140ms] shadow-2xs group"
+                class="relative scroll-mt-24 p-4 sm:p-5 rounded-xl border border-brand-border bg-white hover:border-brand-blue/40 hover:shadow-sm transition-[border-color,box-shadow] duration-[140ms] shadow-2xs group"
               >
                 <div class="flex items-start justify-between gap-3">
                   <div>
                     <h2 class="text-base sm:text-lg font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
-                      <a href={srv.href} class="hover:underline flex items-center gap-1.5">
+                      <a href={srv.href} class="after:absolute after:inset-0 after:z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 hover:underline flex items-center gap-1.5">
                         <span>{srv.title}</span>
-                        <svg class="w-4 h-4 text-brand-blue vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-4 h-4 text-brand-blue vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                       </a>

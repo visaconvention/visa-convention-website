@@ -14,6 +14,7 @@ const {
   formId = `service-form-${Math.random().toString(36).substring(2, 8)}`,
   class: className = '',
 } = Astro.props;
+const whatsappNumber = siteConfig.whatsappNumber;
 ---
 
 <div class={`bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border border-brand-border shadow-card ${className}`} id={`${formId}-container`}>
@@ -208,10 +209,11 @@ const {
   </div>
 </div>
 
-<script define:vars={{ formId, serviceName, submitButtonText }}>
-  document.addEventListener('DOMContentLoaded', () => {
+<script define:vars={{ formId, serviceName, submitButtonText, whatsappNumber }}>
+  function setupMinimalServiceForm() {
     const form = document.getElementById(formId);
-    if (!form) return;
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
 
     const timestampInput = document.getElementById(`${formId}-timestamp`);
     if (timestampInput) timestampInput.value = Date.now().toString();
@@ -238,28 +240,39 @@ const {
     const announcer = document.getElementById(`${formId}-announcer`);
     const waConfirmLink = document.getElementById(`${formId}-whatsapp-confirm-link`);
 
+    const scrollBehavior = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
     let isSubmitting = false;
 
-    // Field live validation
+    const setFieldVisualError = (input, errorEl, hasError) => {
+      if (input) {
+        input.setAttribute('aria-invalid', hasError ? 'true' : 'false');
+        input.classList.toggle('border-red-400', hasError);
+        input.classList.toggle('bg-red-50/30', hasError);
+      }
+      if (errorEl) {
+        errorEl.classList.toggle('hidden', !hasError);
+      }
+    };
+
+    // Field live validation recovery
     nameInput?.addEventListener('input', () => {
       if (nameInput.value.trim().length >= 2) {
-        nameError?.classList.add('hidden');
-        nameInput.setAttribute('aria-invalid', 'false');
+        setFieldVisualError(nameInput, nameError, false);
       }
     });
 
     phoneInput?.addEventListener('input', () => {
       const cleanPhone = phoneInput.value.replace(/[^0-9]/g, '');
       if (cleanPhone.length >= 8) {
-        phoneError?.classList.add('hidden');
-        phoneInput.setAttribute('aria-invalid', 'false');
+        setFieldVisualError(phoneInput, phoneError, false);
       }
     });
 
     consentInput?.addEventListener('change', () => {
       if (consentInput.checked) {
-        consentError?.classList.add('hidden');
-        consentInput.setAttribute('aria-invalid', 'false');
+        setFieldVisualError(consentInput, consentError, false);
       }
     });
 
@@ -269,42 +282,34 @@ const {
 
       errorBanner?.classList.add('hidden');
 
-      let isValid = true;
+      let firstInvalid = null;
       const nameVal = nameInput ? nameInput.value.trim() : '';
       const phoneVal = phoneInput ? phoneInput.value.trim() : '';
       const cleanPhone = phoneVal.replace(/[^0-9]/g, '');
 
       if (!nameVal || nameVal.length < 2) {
-        nameError?.classList.remove('hidden');
-        nameInput?.setAttribute('aria-invalid', 'true');
-        nameInput?.focus();
-        isValid = false;
+        setFieldVisualError(nameInput, nameError, true);
+        if (!firstInvalid) firstInvalid = nameInput;
       } else {
-        nameError?.classList.add('hidden');
-        nameInput?.setAttribute('aria-invalid', 'false');
+        setFieldVisualError(nameInput, nameError, false);
       }
 
       if (!phoneVal || cleanPhone.length < 8) {
-        phoneError?.classList.remove('hidden');
-        phoneInput?.setAttribute('aria-invalid', 'true');
-        if (isValid) phoneInput?.focus();
-        isValid = false;
+        setFieldVisualError(phoneInput, phoneError, true);
+        if (!firstInvalid) firstInvalid = phoneInput;
       } else {
-        phoneError?.classList.add('hidden');
-        phoneInput?.setAttribute('aria-invalid', 'false');
+        setFieldVisualError(phoneInput, phoneError, false);
       }
 
       if (!consentInput || !consentInput.checked) {
-        consentError?.classList.remove('hidden');
-        consentInput?.setAttribute('aria-invalid', 'true');
-        if (isValid) consentInput?.focus();
-        isValid = false;
+        setFieldVisualError(consentInput, consentError, true);
+        if (!firstInvalid) firstInvalid = consentInput;
       } else {
-        consentError?.classList.add('hidden');
-        consentInput?.setAttribute('aria-invalid', 'false');
+        setFieldVisualError(consentInput, consentError, false);
       }
 
-      if (!isValid) {
+      if (firstInvalid) {
+        firstInvalid.focus();
         if (announcer) announcer.textContent = 'Please fill out all required fields correctly.';
         return;
       }
@@ -352,12 +357,16 @@ const {
           if (successRef) successRef.textContent = `Reference ID: ${leadId}`;
           if (waConfirmLink) {
             const waMsg = `Hello Visa Convention, I just submitted an inquiry for ${serviceName} (Ref: ${leadId}). Could you please share the next steps?`;
-            waConfirmLink.href = `https://wa.me/919680395539?text=${encodeURIComponent(waMsg)}`;
+            waConfirmLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
           }
 
           form.classList.add('hidden');
-          successView?.classList.remove('hidden');
-          successView?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          if (successView) {
+            successView.classList.remove('hidden');
+            successView.setAttribute('tabindex', '-1');
+            successView.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
+            successView.focus();
+          }
           if (announcer) announcer.textContent = `Your request for ${serviceName} has been delivered successfully.`;
         } else {
           throw new Error(result?.message || 'Submission could not be completed. Please try again.');
@@ -365,13 +374,13 @@ const {
       } catch (err) {
         console.error('Service form error:', err);
         const msg = err?.name === 'AbortError'
-          ? `Request timed out while sending your ${serviceName} enquiry. You can retry below or contact us directly.`
-          : `${err?.message || 'We could not deliver your request.'} You can retry below or contact us directly via WhatsApp or Telephone.`;
+          ? `Request timed out while sending your ${serviceName} enquiry. Your entered details remain intact; you can retry below or contact us directly.`
+          : `${err?.message || 'We could not deliver your request.'} Your entered details remain intact; you can retry below or contact us directly via WhatsApp or Telephone.`;
         if (errorMessage) {
           errorMessage.textContent = msg;
         }
         errorBanner?.classList.remove('hidden');
-        errorBanner?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        errorBanner?.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
         if (announcer) announcer.textContent = msg;
       } finally {
         clearTimeout(timeoutId);
@@ -389,8 +398,20 @@ const {
       form.reset();
       form.classList.remove('hidden');
       successView?.classList.add('hidden');
+      errorBanner?.classList.add('hidden');
+      setFieldVisualError(nameInput, nameError, false);
+      setFieldVisualError(phoneInput, phoneError, false);
+      setFieldVisualError(consentInput, consentError, false);
       if (timestampInput) timestampInput.value = Date.now().toString();
-      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      form.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
+      nameInput?.focus();
     });
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupMinimalServiceForm);
+  } else {
+    setupMinimalServiceForm();
+  }
+  document.addEventListener('astro:page-load', setupMinimalServiceForm);
 </script>

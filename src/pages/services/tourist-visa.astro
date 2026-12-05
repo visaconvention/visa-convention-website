@@ -255,7 +255,8 @@ const distinctCountryCount = new Set(
             title="No Tourist Destinations Found"
             description="No listed destinations match your current search or region filter. Clear your search or select All Regions to browse every destination."
             actionLabel="Reset Search"
-            actionHref="#destinations"
+            actionType="button"
+            actionId="tourist-reset-search-btn"
           />
         </div>
 
@@ -421,7 +422,12 @@ const distinctCountryCount = new Set(
     const visibleRegionsEl = document.getElementById('tourist-visible-regions');
     const emptyState = document.getElementById('tourist-empty-state');
     const regionsContainer = document.getElementById('tourist-regions-container');
-    const resetEmptyBtn = emptyState ? emptyState.querySelector('a, button') : null;
+    const resetEmptyBtn = document.getElementById('tourist-reset-search-btn') || (emptyState ? emptyState.querySelector('a, button') : null);
+    if (!regionsContainer || regionsContainer.dataset.bound === 'true') return;
+    regionsContainer.dataset.bound = 'true';
+
+    const scrollBehavior = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
     // Selection Confirmation Banner Elements
     const selectionBanner = document.getElementById('tourist-selection-banner');
@@ -572,8 +578,15 @@ const distinctCountryCount = new Set(
         serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
       }
 
-      // Sync with enquiry form dropdown
+      // Sync with enquiry form dropdown (adding dynamic option if unlisted)
       if (countrySelect && slug) {
+        const exists = Array.from(countrySelect.options).some((opt) => opt.value === slug);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = slug;
+          opt.textContent = canonicalName || slug.replace(/-/g, ' ');
+          countrySelect.appendChild(opt);
+        }
         countrySelect.value = slug;
         countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
       }
@@ -614,7 +627,7 @@ const distinctCountryCount = new Set(
 
         if (detailsPanel) {
           detailsPanel.classList.remove('hidden');
-          detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          detailsPanel.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
         }
       } else {
         // Hide stale details card when selecting a country without Tourist Visa detail data
@@ -623,7 +636,7 @@ const distinctCountryCount = new Set(
         if (selectionBanner && selectionNameEl && canonicalName) {
           selectionNameEl.textContent = canonicalName;
           selectionBanner.classList.remove('hidden');
-          selectionBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          selectionBanner.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
         }
       }
     }
@@ -668,6 +681,7 @@ const distinctCountryCount = new Set(
       resetEmptyBtn.addEventListener('click', (e) => {
         e.preventDefault();
         resetFilters();
+        searchInput?.focus();
       });
     }
 
@@ -732,4 +746,5 @@ const distinctCountryCount = new Set(
   } else {
     initTouristVisaDirectory();
   }
+  document.addEventListener('astro:page-load', initTouristVisaDirectory);
 </script>

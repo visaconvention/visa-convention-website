@@ -54,7 +54,7 @@ const jsonLd = {
   <!-- Schema.org EducationalOrganization -->
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3 flex flex-wrap items-center justify-between gap-2">
     <Breadcrumbs
       items={[
         { label: 'Universities', href: '/universities/' },
@@ -62,6 +62,14 @@ const jsonLd = {
         { label: university.name, href: `/universities/${university.slug}/`, current: true },
       ]}
     />
+    <a
+      id="back-to-results-link"
+      href={`/universities/?country=${university.countrySlug}`}
+      class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue hover:text-brand-navy py-1.5 px-2.5 rounded-lg bg-white border border-brand-border hover:border-brand-navy transition-colors"
+    >
+      <span aria-hidden="true">←</span>
+      <span id="back-to-results-label">Back to {university.countryName} Universities</span>
+    </a>
   </div>
 
   <!-- Hero Banner -->
@@ -310,6 +318,7 @@ const jsonLd = {
           <EnquiryForm
             selectedCountry={university.countrySlug}
             selectedService="study-visa"
+            selectedUniversity={university.name}
             title={`Apply to ${university.name}`}
             subtitle={`Connect with our Hanumangarh counseling office for verified eligibility screening and admission steps for ${university.name}.`}
           />
@@ -357,4 +366,40 @@ const jsonLd = {
       primaryBtnHref={`/contact/?service=study-visa&country=${university.countrySlug}&institution=${encodeURIComponent(university.name)}`}
     />
   </section>
+
+  <script is:inline>
+    function initUniversityProfileContext() {
+      try {
+        const raw = sessionStorage.getItem('vc_uni_dir_return');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.url === 'string' && parsed.url.startsWith('/universities/')) {
+            const backLink = document.getElementById('back-to-results-link');
+            const backLabel = document.getElementById('back-to-results-label');
+            if (backLink) backLink.setAttribute('href', parsed.url);
+            if (backLabel) backLabel.textContent = 'Back to Search Results';
+          }
+        }
+      } catch {}
+
+      const params = new URLSearchParams(window.location.search);
+      const level = params.get('level');
+      if (level) {
+        const cta = document.querySelector('a[href*="/contact/?service=study-visa"]');
+        if (cta) {
+          const currentHref = cta.getAttribute('href') || '';
+          if (currentHref && !currentHref.includes('level=')) {
+            cta.setAttribute('href', `${currentHref}&level=${encodeURIComponent(level)}`);
+          }
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initUniversityProfileContext);
+    } else {
+      initUniversityProfileContext();
+    }
+    document.addEventListener('astro:page-load', initUniversityProfileContext);
+  </script>
 </BaseLayout>

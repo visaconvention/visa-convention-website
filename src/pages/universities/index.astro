@@ -91,7 +91,8 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
             title="No matching institutions found"
             description="We could not find institutions matching your search criteria. Try modifying your search term, clearing selected filters, or checking back with our counseling desk."
             actionLabel="Reset All Filters"
-            actionHref="#directory-results-container"
+            actionType="button"
+            actionId="no-results-reset-btn"
           />
         </div>
 
@@ -175,15 +176,16 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     return indexFetchPromise;
   }
 
-  function buildUniversityCardElement(u: CompactUni): HTMLElement {
+  function buildUniversityCardElement(u: CompactUni, activeLevel = ''): HTMLElement {
     const wrapper = document.createElement('div');
     wrapper.className = 'university-item self-start w-full';
 
     const uniId = `uni-${u.s || u.n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     const card = document.createElement('div');
-    card.className = 'university-accordion-card card-premium self-start rounded-xl border border-brand-border bg-white shadow-2xs hover:border-brand-navy/60 transition-all duration-200 overflow-hidden w-full text-left';
+    card.className = 'university-accordion-card card-premium self-start rounded-xl border border-brand-border bg-white shadow-2xs hover:border-brand-navy/60 transition-[border-color,box-shadow] duration-[140ms] overflow-hidden w-full text-left';
     card.setAttribute('data-university-card', '');
     card.setAttribute('data-university-name', u.n);
+    card.setAttribute('data-university-slug', u.s || '');
     card.setAttribute('data-country-name', u.cn);
     card.setAttribute('data-country-slug', u.cs);
 
@@ -309,7 +311,8 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
     const rightActions = document.createElement('div');
     rightActions.className = 'flex items-center gap-2.5 ml-auto';
-    const contactHref = `/contact/?service=study-visa&country=${encodeURIComponent(u.cs)}&university=${encodeURIComponent(u.n)}`;
+    const levelQuery = activeLevel ? `&level=${encodeURIComponent(activeLevel)}` : '';
+    const contactHref = `/contact/?service=study-visa&country=${encodeURIComponent(u.cs)}&university=${encodeURIComponent(u.n)}${levelQuery}`;
 
     if (u.hd === 1) {
       const pairWrap = document.createElement('div');
@@ -321,10 +324,11 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       guidanceA.textContent = 'Get Guidance';
 
       const profileA = document.createElement('a');
-      profileA.href = `/universities/${encodeURIComponent(u.s)}/`;
+      profileA.href = `/universities/${encodeURIComponent(u.s)}/${activeLevel ? `?level=${encodeURIComponent(activeLevel)}` : ''}`;
+      profileA.setAttribute('data-uni-profile-link', u.s || '');
       profileA.className = 'font-bold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 group/link text-xs py-1 px-1';
       profileA.textContent = 'View Profile';
-      profileA.insertAdjacentHTML('beforeend', '<svg class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>');
+      profileA.insertAdjacentHTML('beforeend', '<svg class="w-3.5 h-3.5 vc-arrow group-hover/link:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>');
 
       pairWrap.appendChild(guidanceA);
       pairWrap.appendChild(profileA);
@@ -334,7 +338,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       reqA.href = contactHref;
       reqA.className = 'font-semibold text-brand-red hover:text-red-700 transition-colors inline-flex items-center gap-1 group/btn text-xs py-1 px-1';
       reqA.textContent = 'Get Application Guidance';
-      reqA.insertAdjacentHTML('beforeend', '<svg class="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>');
+      reqA.insertAdjacentHTML('beforeend', '<svg class="w-3.5 h-3.5 vc-arrow group-hover/btn:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>');
       rightActions.appendChild(reqA);
     }
 
@@ -374,9 +378,27 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     let europeOnly = false;
     let hasFilteredOrPaginated = false;
 
-    // Single delegated accordion toggle for both initial SSR cards and dynamically rendered cards
+    // Persist directory search/filters, page, expanded card & scroll position before opening a profile
     gridEl.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
+      const profileLink = target?.closest<HTMLAnchorElement>('a[href^="/universities/"]');
+      if (profileLink && gridEl.contains(profileLink)) {
+        const card = profileLink.closest<HTMLElement>('.university-accordion-card');
+        const slug = card?.getAttribute('data-university-slug') || '';
+        try {
+          sessionStorage.setItem(
+            'vc_uni_dir_return',
+            JSON.stringify({
+              url: `${window.location.pathname}${window.location.search}`,
+              scrollY: window.scrollY,
+              slug,
+              pendingRestore: true,
+            })
+          );
+        } catch {}
+        return;
+      }
+
       const btn = target?.closest<HTMLButtonElement>('.uni-toggle-btn');
       if (!btn || !gridEl.contains(btn)) return;
 
@@ -417,6 +439,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
     function updateEuropeBtnStyle() {
       if (!europeBtn) return;
+      europeBtn.setAttribute('aria-pressed', europeOnly ? 'true' : 'false');
       if (europeOnly) {
         europeBtn.classList.remove('bg-brand-blue-light/50', 'text-brand-navy', 'border-brand-blue/30');
         europeBtn.classList.add('bg-brand-navy', 'text-white', 'border-brand-navy');
@@ -510,9 +533,13 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       const slice = filteredData.slice(startIndex, endIndex);
 
       if (hasFilteredOrPaginated) {
+        const activeDegree =
+          degreeFilter && degreeFilter.value !== 'all'
+            ? degreeFilter.selectedOptions?.[0]?.textContent?.trim() || degreeFilter.value
+            : '';
         const frag = document.createDocumentFragment();
         for (let i = 0; i < slice.length; i++) {
-          frag.appendChild(buildUniversityCardElement(slice[i]));
+          frag.appendChild(buildUniversityCardElement(slice[i], activeDegree));
         }
         gridEl!.replaceChildren(frag);
       }
@@ -648,7 +675,8 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       const container = document.getElementById('directory-results-container');
       if (container) {
         const topPos = container.getBoundingClientRect().top + window.pageYOffset - 100;
-        window.scrollTo({ top: topPos, behavior: 'smooth' });
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: topPos, behavior: reduced ? 'auto' : 'smooth' });
       }
     }
 
@@ -734,10 +762,11 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       if (currentPage < totalPages) void goToPage(currentPage + 1);
     });
 
-    const emptyResetLink = noResults?.querySelector('a');
-    emptyResetLink?.addEventListener('click', (e) => {
+    const emptyResetBtn = document.getElementById('no-results-reset-btn') || noResults?.querySelector('a, button');
+    emptyResetBtn?.addEventListener('click', (e) => {
       e.preventDefault();
       resetBtn?.click();
+      searchInput?.focus();
     });
 
     resetBtn?.addEventListener('click', () => {
@@ -751,17 +780,46 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       void applyFilters(true);
     });
 
+    function restoreDirectoryReturnState() {
+      try {
+        const raw = sessionStorage.getItem('vc_uni_dir_return');
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        const currentUrl = `${window.location.pathname}${window.location.search}`;
+        if (!saved || !saved.pendingRestore || saved.url !== currentUrl) return;
+
+        // Mark restore consumed while keeping url so Back link still works cleanly
+        saved.pendingRestore = false;
+        sessionStorage.setItem('vc_uni_dir_return', JSON.stringify(saved));
+
+        if (saved.slug) {
+          const targetCard = gridEl?.querySelector<HTMLElement>(`.university-accordion-card[data-university-slug="${saved.slug}"]`);
+          const targetBtn = targetCard?.querySelector<HTMLButtonElement>('.uni-toggle-btn');
+          if (targetBtn && targetBtn.getAttribute('aria-expanded') !== 'true') {
+            targetBtn.click();
+          }
+        }
+
+        if (typeof saved.scrollY === 'number' && saved.scrollY > 0) {
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: saved.scrollY, behavior: 'auto' });
+          });
+        }
+      } catch {}
+    }
+
     window.addEventListener('popstate', () => {
       readParamsIntoControls();
-      void applyFilters(false, false);
+      void applyFilters(false, false).then(restoreDirectoryReturnState);
     });
 
     const hasInitialUrlState = readParamsIntoControls();
     if (hasInitialUrlState) {
-      void applyFilters(false, false);
+      void applyFilters(false, false).then(restoreDirectoryReturnState);
     } else {
       // Keep the ultra-light SSR 24 cards untouched on default page 1 while rendering pagination chrome
       renderPagination(totalSSRCount);
+      restoreDirectoryReturnState();
       // Warm compact index quietly when browser is idle so first filter interaction is instantaneous
       const preload = () => {
         void fetchUniIndex().then((data) => {

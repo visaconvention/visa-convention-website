@@ -106,7 +106,8 @@ const continents = getContinents();
             title="No Destinations Found"
             description={`No study abroad destinations match your current filter criteria across our ${countries.length} published guides — speak directly with our Hanumangarh counselors to explore additional pathways.`}
             actionLabel="Reset Destination Filters"
-            actionHref="javascript:void(0)"
+            actionType="button"
+            actionId="study-abroad-reset-btn"
           />
         </div>
 
@@ -138,20 +139,64 @@ const continents = getContinents();
 
   <!-- Interactive Search & Filter Client Script -->
   <script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
+    function initStudyAbroadDirectory() {
+      const gridRoot = document.getElementById('countries-grid');
+      if (!gridRoot || gridRoot.dataset.bound === 'true') return;
+      gridRoot.dataset.bound = 'true';
+
       const searchInput = document.getElementById('country-search-input');
       const continentButtons = document.querySelectorAll('.continent-btn');
       const featuredBtn = document.querySelector('.featured-btn');
       const cards = document.querySelectorAll('[data-country-card]');
       const visibleCountEl = document.getElementById('visible-count');
       const noResultsState = document.getElementById('no-results-state');
-      const countriesGrid = document.getElementById('countries-grid');
+      const resetFilterBtn = document.getElementById('study-abroad-reset-btn');
+      const countriesGrid = gridRoot;
 
       let currentContinent = 'all';
       let currentQuery = '';
       let filterFeaturedOnly = false;
 
-      function updateGrid() {
+      function syncButtonsUI() {
+        continentButtons.forEach((b) => {
+          const isMatch = (b.getAttribute('data-continent') || 'all').toLowerCase() === currentContinent;
+          b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          b.classList.toggle('bg-brand-navy', isMatch);
+          b.classList.toggle('text-white', isMatch);
+          if (!isMatch) {
+            b.classList.add('bg-white', 'text-brand-navy');
+          } else {
+            b.classList.remove('bg-white', 'text-brand-navy');
+          }
+        });
+        if (featuredBtn) {
+          featuredBtn.setAttribute('aria-pressed', filterFeaturedOnly ? 'true' : 'false');
+          featuredBtn.classList.toggle('bg-brand-red', filterFeaturedOnly);
+          featuredBtn.classList.toggle('text-white', filterFeaturedOnly);
+          featuredBtn.classList.toggle('bg-white', !filterFeaturedOnly);
+          featuredBtn.classList.toggle('text-brand-red', !filterFeaturedOnly);
+        }
+      }
+
+      function syncUrlState() {
+        const params = new URLSearchParams();
+        if (currentQuery) params.set('q', currentQuery);
+        if (currentContinent && currentContinent !== 'all') params.set('continent', currentContinent);
+        if (filterFeaturedOnly) params.set('featured', '1');
+        const nextUrl = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}`;
+        window.history.replaceState({}, '', nextUrl);
+      }
+
+      function readUrlState() {
+        const urlParams = new URLSearchParams(window.location.search);
+        currentContinent = (urlParams.get('continent') || 'all').toLowerCase();
+        currentQuery = (urlParams.get('q') || '').trim().toLowerCase();
+        filterFeaturedOnly = urlParams.get('featured') === '1';
+        if (searchInput) searchInput.value = urlParams.get('q') || '';
+        syncButtonsUI();
+      }
+
+      function updateGrid(syncUrl = true) {
         let visibleCount = 0;
 
         cards.forEach((card) => {
@@ -174,95 +219,70 @@ const continents = getContinents();
         });
 
         if (visibleCountEl) {
-          visibleCountEl.textContent = visibleCount;
+          visibleCountEl.textContent = String(visibleCount);
         }
 
         if (visibleCount === 0) {
-          noResultsState.classList.remove('hidden');
+          noResultsState?.classList.remove('hidden');
           countriesGrid.classList.add('hidden');
         } else {
-          noResultsState.classList.add('hidden');
+          noResultsState?.classList.add('hidden');
           countriesGrid.classList.remove('hidden');
         }
+
+        if (syncUrl) syncUrlState();
+      }
+
+      function resetAllFilters() {
+        if (searchInput) searchInput.value = '';
+        currentQuery = '';
+        currentContinent = 'all';
+        filterFeaturedOnly = false;
+        syncButtonsUI();
+        updateGrid(true);
+        searchInput?.focus();
       }
 
       // Search input listener
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          currentQuery = e.target.value.trim().toLowerCase();
-          updateGrid();
-        });
-      }
+      searchInput?.addEventListener('input', (e) => {
+        currentQuery = e.target.value.trim().toLowerCase();
+        updateGrid(true);
+      });
 
       // Continent filter buttons
       continentButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          continentButtons.forEach((b) => {
-            b.classList.remove('bg-brand-navy', 'text-white');
-            b.classList.add('bg-white', 'text-brand-navy');
-          });
-
-          btn.classList.remove('bg-white', 'text-brand-navy');
-          btn.classList.add('bg-brand-navy', 'text-white');
-
-          currentContinent = btn.getAttribute('data-continent') || 'all';
-          updateGrid();
+          currentContinent = (btn.getAttribute('data-continent') || 'all').toLowerCase();
+          syncButtonsUI();
+          updateGrid(true);
         });
       });
 
       // Featured button toggle
-      if (featuredBtn) {
-        featuredBtn.addEventListener('click', () => {
-          filterFeaturedOnly = !filterFeaturedOnly;
-          if (filterFeaturedOnly) {
-            featuredBtn.classList.add('bg-brand-red', 'text-white');
-            featuredBtn.classList.remove('bg-white', 'text-brand-red');
-          } else {
-            featuredBtn.classList.remove('bg-brand-red', 'text-white');
-            featuredBtn.classList.add('bg-white', 'text-brand-red');
-          }
-          updateGrid();
-        });
-      }
-
-      // Check URL query parameters (e.g. ?continent=europe)
-      const urlParams = new URLSearchParams(window.location.search);
-      const continentParam = urlParams.get('continent');
-      if (continentParam) {
-        const targetBtn = Array.from(continentButtons).find(
-          (b) => (b.getAttribute('data-continent') || '').toLowerCase() === continentParam.toLowerCase()
-        );
-        if (targetBtn) {
-          targetBtn.click();
-        }
-      }
-
-      // Reset action on empty state
-      noResultsState.addEventListener('click', (e) => {
-        if (e.target && e.target.tagName === 'A') {
-          if (searchInput) searchInput.value = '';
-          currentQuery = '';
-          currentContinent = 'all';
-          filterFeaturedOnly = false;
-
-          continentButtons.forEach((b, idx) => {
-            if (idx === 0) {
-              b.classList.add('bg-brand-navy', 'text-white');
-              b.classList.remove('bg-white', 'text-brand-navy');
-            } else {
-              b.classList.remove('bg-brand-navy', 'text-white');
-              b.classList.add('bg-white', 'text-brand-navy');
-            }
-          });
-
-          if (featuredBtn) {
-            featuredBtn.classList.remove('bg-brand-red', 'text-white');
-            featuredBtn.classList.add('bg-white', 'text-brand-red');
-          }
-
-          updateGrid();
-        }
+      featuredBtn?.addEventListener('click', () => {
+        filterFeaturedOnly = !filterFeaturedOnly;
+        syncButtonsUI();
+        updateGrid(true);
       });
-    });
+
+      // Reset action button on empty state
+      resetFilterBtn?.addEventListener('click', resetAllFilters);
+
+      // Sync on browser history navigation
+      window.addEventListener('popstate', () => {
+        readUrlState();
+        updateGrid(false);
+      });
+
+      readUrlState();
+      updateGrid(false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initStudyAbroadDirectory);
+    } else {
+      initStudyAbroadDirectory();
+    }
+    document.addEventListener('astro:page-load', initStudyAbroadDirectory);
   </script>
 </BaseLayout>

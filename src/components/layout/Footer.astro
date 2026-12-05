@@ -60,10 +60,10 @@ const currentYear = new Date().getFullYear();
             ))}
           </div>
           <p>
-            Phone / WhatsApp: <a href={siteConfig.phoneTel} class="text-white hover:underline font-semibold">{siteConfig.phone}</a>
+            Phone: <a href={siteConfig.phoneTel} aria-label={`Call Visa Convention at ${siteConfig.phone}`} class="text-white hover:underline font-semibold">Call {siteConfig.phone}</a>
           </p>
           <p>
-            Email: <a href={`mailto:${siteConfig.email}`} class="text-white hover:underline font-semibold">{siteConfig.email}</a>
+            Email: <a href={`mailto:${siteConfig.email}`} aria-label={`Send an email to ${siteConfig.email}`} class="text-white hover:underline font-semibold">{siteConfig.email}</a>
           </p>
         </div>
       </div>

@@ -161,6 +161,7 @@ export default async function handler(req, res) {
       email: sanitize(data.email),
       targetCountry: sanitize(data.targetCountry),
       targetUniversity: sanitize(data.targetUniversity),
+      targetDegreeLevel: sanitize(data.targetDegreeLevel),
       proposedScope: sanitize(data.proposedScope),
       notes: sanitize(data.notes) || sanitize(data.message),
       message: sanitize(data.message) || sanitize(data.notes),

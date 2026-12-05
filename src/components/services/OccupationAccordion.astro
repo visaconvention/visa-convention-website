@@ -152,8 +152,17 @@ const { occupations } = Astro.props;
       btn.addEventListener('click', () => {
         const title = btn.getAttribute('data-occ-title') || '';
         const messageField = document.getElementById('form-message') as HTMLTextAreaElement | null;
+        const countrySelect = document.getElementById('form-country') as HTMLSelectElement | null;
         const contextBanner = document.getElementById('enquiry-context-banner');
         const contextBannerText = document.getElementById('context-banner-text');
+
+        selectBtns.forEach((b) => {
+          const isMatch = b === btn;
+          b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          b.closest('.occ-item')?.classList.toggle('ring-2', isMatch);
+          b.closest('.occ-item')?.classList.toggle('ring-brand-blue/40', isMatch);
+          b.closest('.occ-item')?.classList.toggle('border-brand-navy', isMatch);
+        });
 
         if (title && messageField) {
           const prefix = `[Work Visa Occupation: ${title}] `;
@@ -163,17 +172,37 @@ const { occupations } = Astro.props;
         }
 
         if (contextBanner && contextBannerText) {
-          contextBannerText.textContent = `Enquiring for: WORK VISA • ${title.toUpperCase()}`;
+          const selectedCountryName = countrySelect?.value
+            ? countrySelect.selectedOptions?.[0]?.textContent?.trim() || countrySelect.value
+            : '';
+          const parts = ['WORK VISA'];
+          if (selectedCountryName) parts.push(selectedCountryName.toUpperCase());
+          if (title) parts.push(title.toUpperCase());
+          contextBannerText.textContent = `Enquiring for: ${parts.join(' • ')}`;
           contextBanner.classList.remove('hidden');
         }
 
         const enquirySection = document.getElementById('enquiry');
         if (enquirySection) {
-          enquirySection.scrollIntoView({ behavior: 'smooth' });
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          enquirySection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+          document.getElementById('form-full-name')?.focus({ preventScroll: true });
         }
+      });
+    });
+
+    document.addEventListener('vc:enquiry-context-cleared', () => {
+      selectBtns.forEach((b) => {
+        b.setAttribute('aria-pressed', 'false');
+        b.closest('.occ-item')?.classList.remove('ring-2', 'ring-brand-blue/40', 'border-brand-navy');
       });
     });
   }
 
-  document.addEventListener('DOMContentLoaded', initOccupationAccordion);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initOccupationAccordion);
+  } else {
+    initOccupationAccordion();
+  }
+  document.addEventListener('astro:page-load', initOccupationAccordion);
 </script>

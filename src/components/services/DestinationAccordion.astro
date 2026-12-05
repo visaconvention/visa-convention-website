@@ -412,32 +412,62 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
           const name = btn.getAttribute('data-name') || '';
           const service = btn.getAttribute('data-service') || 'tourist';
 
+          selectBtns.forEach((b) => {
+            const isMatch = b === btn;
+            b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+            b.closest('.dest-country-item')?.classList.toggle('bg-[#EAF4FF]/40', isMatch);
+          });
+
           const countrySelect = document.getElementById('form-country') as HTMLSelectElement | null;
+          const messageField = document.getElementById('form-message') as HTMLTextAreaElement | null;
           const contextBanner = document.getElementById('enquiry-context-banner');
           const contextBannerText = document.getElementById('context-banner-text');
 
           if (countrySelect && slug) {
+            const exists = Array.from(countrySelect.options).some((opt) => opt.value === slug);
+            if (!exists) {
+              const opt = document.createElement('option');
+              opt.value = slug;
+              opt.textContent = name;
+              countrySelect.appendChild(opt);
+            }
             countrySelect.value = slug;
-            // Trigger change event for any listeners
             countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
           }
 
           if (contextBanner && contextBannerText) {
             const serviceLabel = service === 'work' ? 'WORK VISA' : 'TOURIST VISA';
-            contextBannerText.textContent = `Enquiring for: ${serviceLabel} • ${name.toUpperCase()}`;
+            const occMatch = messageField?.value.match(/\[Work Visa Occupation:\s*([^\]]+)\]/);
+            const parts = [serviceLabel, name.toUpperCase()];
+            if (occMatch?.[1]) parts.push(occMatch[1].trim().toUpperCase());
+            contextBannerText.textContent = `Enquiring for: ${parts.join(' • ')}`;
             contextBanner.classList.remove('hidden');
           }
 
-          // Smooth scroll to enquiry form
+          // Respect reduced motion when scrolling to enquiry form
           const enquirySection = document.getElementById('enquiry');
           if (enquirySection) {
-            enquirySection.scrollIntoView({ behavior: 'smooth' });
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            enquirySection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+            document.getElementById('form-full-name')?.focus({ preventScroll: true });
           }
+        });
+      });
+
+      document.addEventListener('vc:enquiry-context-cleared', () => {
+        selectBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', 'false');
+          b.closest('.dest-country-item')?.classList.remove('bg-[#EAF4FF]/40');
         });
       });
     });
   }
 
   // Initialize on initial load and view transitions
-  document.addEventListener('DOMContentLoaded', initDestinationAccordions);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDestinationAccordions);
+  } else {
+    initDestinationAccordions();
+  }
+  document.addEventListener('astro:page-load', initDestinationAccordions);
 </script>
