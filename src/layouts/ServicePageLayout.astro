@@ -3,11 +3,6 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/common/Breadcrumbs.astro';
 import MinimalServiceForm from '../components/forms/MinimalServiceForm.astro';
 
-export interface ServiceDocumentEntry {
-  label: string;
-  items?: string[];
-}
-
 interface Props {
   pageTitle: string;
   pageDescription: string;
@@ -17,8 +12,6 @@ interface Props {
   explanationParagraphs: string[];
   useCasesHeading: string;
   useCases: string[];
-  documentsHeading?: string;
-  documents?: Array<string | ServiceDocumentEntry>;
   preFormHeading?: string;
   preFormText?: string;
   serviceName: string;
@@ -35,8 +28,6 @@ const {
   explanationParagraphs,
   useCasesHeading,
   useCases,
-  documentsHeading,
-  documents = [],
   preFormHeading,
   preFormText,
   serviceName,
@@ -104,40 +95,6 @@ const {
               ))}
             </div>
           </div>
-
-          <!-- Optional Scoped Documents List (Reuses List Component Typography & Spacing) -->
-          {documentsHeading && documents.length > 0 && (
-            <div class="space-y-2.5" id="documents-list-section">
-              <h2 class="text-lg sm:text-xl font-bold text-brand-navy tracking-tight">
-                {documentsHeading}
-              </h2>
-              <ul class="space-y-2 list-none p-0 m-0">
-                {documents.map((entry) => {
-                  const item = typeof entry === 'string' ? { label: entry } : entry;
-                  return (
-                    <li class="px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border/80 text-sm font-bold text-brand-navy">
-                      <div class="flex items-start gap-2.5 leading-snug">
-                        <svg class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                        </svg>
-                        <span>{item.label}</span>
-                      </div>
-                      {item.items && item.items.length > 0 && (
-                        <ul class="mt-2.5 ml-2 pl-4 border-l-2 border-brand-blue/25 space-y-1.5 list-none">
-                          {item.items.map((subItem) => (
-                            <li class="flex items-start gap-2 text-xs sm:text-sm font-medium text-brand-navy/90 leading-snug">
-                              <span class="text-brand-blue font-bold shrink-0" aria-hidden="true">–</span>
-                              <span>{subItem}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
         </div>
 
         <!-- Right Column: Pre-form Intro & Compact Minimal Enquiry Form -->
