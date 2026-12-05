@@ -1,4 +1,22 @@
 import type { ClientReview } from '../types';
+import { countryRegistry } from './country-registry';
+
+const DESTINATION_ALIASES: Record<string, string> = {
+  'Dubai, UAE': 'United Arab Emirates',
+};
+
+const isoCodeByCountryName = new Map(
+  countryRegistry.map((entry) => [entry.name.toLowerCase(), entry.isoCode.toUpperCase()])
+);
+
+function resolveReviewFlagCode(destination: string): string {
+  const canonicalName = DESTINATION_ALIASES[destination] || destination;
+  const isoCode = isoCodeByCountryName.get(canonicalName.toLowerCase());
+  if (!isoCode) {
+    throw new Error(`Missing ISO flag code mapping in countryRegistry for review destination: "${destination}"`);
+  }
+  return isoCode;
+}
 
 /**
  * Canonical Client Reviews Collection
@@ -8,7 +26,7 @@ import type { ClientReview } from '../types';
  * - Original wording, punctuation, and name spellings (including "Archna") preserved.
  * - Hometown metadata included strictly where supplied.
  */
-export const clientReviews: ClientReview[] = [
+const rawClientReviews: Array<Omit<ClientReview, 'flagCode'>> = [
   // =========================================================================
   // HOMEPAGE — SIX FEATURED REVIEWS
   // =========================================================================
@@ -213,6 +231,11 @@ export const clientReviews: ClientReview[] = [
     displayOrder: 10,
   },
 ];
+
+export const clientReviews: ClientReview[] = rawClientReviews.map((review) => ({
+  ...review,
+  flagCode: resolveReviewFlagCode(review.destination),
+}));
 
 export const homepageReviews: ClientReview[] = clientReviews
   .filter((review) => review.placement === 'homepage')

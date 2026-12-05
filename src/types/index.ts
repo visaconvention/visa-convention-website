@@ -346,6 +346,7 @@ export interface ClientReview {
   id: string;
   author: string;
   destination: string;
+  flagCode: string;
   service: string;
   serviceCategory: ClientReviewServiceFilter;
   hometown?: string;

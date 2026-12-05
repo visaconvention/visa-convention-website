@@ -13,7 +13,7 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
 ---
 
 <div class="client-reviews-accordion-root w-full" data-initialized="false">
-  <!-- Section Heading -->
+  <!-- Section Heading & First-Visit Guidance -->
   <div class="mb-5 text-left">
     <h2
       id="client-reviews-heading"
@@ -21,6 +21,12 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
     >
       Client reviews
     </h2>
+    <p
+      id="client-reviews-guidance"
+      class="mt-1.5 text-sm text-brand-muted font-normal leading-relaxed"
+    >
+      Select a review to read the full story.
+    </p>
   </div>
 
   <!-- Scoped Service Filters Immediately Above Accordion -->
@@ -34,7 +40,7 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
       type="button"
       data-filter="all"
       aria-pressed="true"
-      class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer min-h-[44px] bg-brand-navy text-white border border-brand-navy shadow-2xs focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+      class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-brand-navy text-white border border-brand-navy shadow-2xs focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
     >
       All ({allCount})
     </button>
@@ -42,7 +48,7 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
       type="button"
       data-filter="study"
       aria-pressed="false"
-      class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+      class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
     >
       Study visas ({studyCount})
     </button>
@@ -50,7 +56,7 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
       type="button"
       data-filter="tourist"
       aria-pressed="false"
-      class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+      class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
     >
       Tourist visas ({touristCount})
     </button>
@@ -79,19 +85,20 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
 
       return (
         <div
-          class={`client-review-item bg-white border-b border-brand-border transition-colors ${isLast ? 'border-b-0' : ''}`}
+          class={`client-review-item bg-white border-b border-brand-border ${isLast ? 'border-b-0' : ''}`}
           data-service-category={review.serviceCategory}
           data-review-id={review.id}
+          data-expanded="false"
         >
           <h3 class="m-0">
             <button
               type="button"
               id={triggerId}
-              class="review-accordion-trigger group block w-full px-4 sm:px-6 py-4 text-left hover:bg-brand-bg/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue transition-colors cursor-pointer"
+              class="review-accordion-trigger group block w-full px-4 sm:px-6 py-4 text-left focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:-outline-offset-2 cursor-pointer"
               aria-expanded="false"
               aria-controls={panelId}
             >
-              <!-- Header Top Line: Prominent Name + Secondary Destination/Service/Optional Hometown + Right Chevron -->
+              <!-- Header Top Line: Prominent Name + Destination Flag Badge/Service/Optional Hometown + Right Chevron -->
               <span class="w-full flex items-start justify-between gap-3">
                 <span
                   id={labelId}
@@ -101,8 +108,18 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
                     {review.author}
                   </span>
                   <span class="review-meta inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium text-brand-muted leading-snug">
-                    <span class="review-destination inline-flex items-center px-2 py-0.5 rounded-md bg-brand-bg text-brand-blue border border-brand-blue/15 font-semibold text-xs">
-                      {review.destination}
+                    <span class="review-destination inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-brand-bg text-brand-blue border border-brand-blue/15 font-semibold text-xs shrink-0 whitespace-nowrap">
+                      <img
+                        src={`/assets/flags/${review.flagCode.toLowerCase()}.svg`}
+                        alt=""
+                        aria-hidden="true"
+                        width="16"
+                        height="12"
+                        loading="eager"
+                        decoding="async"
+                        class="review-destination-flag w-4 h-3 rounded-[2px] object-cover border border-slate-300/70 shrink-0"
+                      />
+                      <span class="review-destination-name">{review.destination}</span>
                     </span>
                     <span class="review-service font-medium text-brand-navy/85">{review.service}</span>
                     {review.hometown && (
@@ -112,11 +129,11 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
                 </span>
 
                 <span
-                  class="mt-0.5 shrink-0 w-7 h-7 rounded-lg bg-brand-bg/80 group-hover:bg-white border border-brand-border/70 flex items-center justify-center text-brand-navy"
+                  class="review-accordion-chevron-box mt-0.5 shrink-0 w-7 h-7 rounded-lg bg-brand-bg/80 border border-brand-border/70 flex items-center justify-center text-brand-navy transition-colors duration-150"
                   aria-hidden="true"
                 >
                   <svg
-                    class="review-accordion-chevron w-4 h-4 transition-transform duration-200"
+                    class="review-accordion-chevron w-4 h-4"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -136,15 +153,17 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
           <!-- Expanded Full Account Panel (Hidden from view & assistive technology when collapsed) -->
           <div
             id={panelId}
-            class="review-accordion-panel hidden px-4 sm:px-6 pb-5 pt-0.5 text-left"
+            class="review-accordion-panel px-4 sm:px-6 text-left"
             role="region"
             aria-labelledby={labelId}
             hidden
           >
-            <div class="pt-3 border-t border-brand-border/60">
-              <blockquote class="m-0 text-sm sm:text-[15px] text-brand-text leading-relaxed font-normal max-w-[75ch] text-pretty">
-                {review.fullText}
-              </blockquote>
+            <div class="review-accordion-panel-inner">
+              <div class="pt-3 pb-5 border-t border-brand-border/60">
+                <blockquote class="m-0 text-sm sm:text-[15px] text-brand-text leading-relaxed font-normal max-w-[75ch] text-pretty">
+                  {review.fullText}
+                </blockquote>
+              </div>
             </div>
           </div>
         </div>
@@ -152,6 +171,100 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
     })}
   </div>
 </div>
+
+<style>
+  .client-review-item {
+    transition:
+      background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .client-review-item:hover {
+      background-color: #f4f8fd;
+      border-bottom-color: rgba(35, 103, 164, 0.45);
+      box-shadow:
+        inset 3px 0 0 rgba(35, 103, 164, 0.45),
+        inset 0 1px 0 rgba(35, 103, 164, 0.2),
+        inset 0 -1px 0 rgba(35, 103, 164, 0.2);
+    }
+
+    .client-review-item:hover .review-accordion-chevron-box {
+      background-color: #ffffff;
+      border-color: rgba(35, 103, 164, 0.4);
+    }
+  }
+
+  .client-review-item[data-expanded='true'] {
+    background-color: #f6f9fe;
+    border-bottom-color: rgba(35, 103, 164, 0.45);
+    box-shadow:
+      inset 3px 0 0 #2367a4,
+      inset 0 1px 0 rgba(35, 103, 164, 0.22),
+      inset 0 -1px 0 rgba(35, 103, 164, 0.22);
+  }
+
+  .client-review-item[data-expanded='true'] .review-accordion-chevron-box {
+    background-color: #ffffff;
+    border-color: rgba(35, 103, 164, 0.45);
+    color: #2367a4;
+  }
+
+  .review-accordion-chevron {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .review-accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 200ms ease;
+  }
+
+  .review-accordion-panel[hidden] {
+    display: none;
+  }
+
+  .client-review-item[data-expanded='true'] .review-accordion-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .review-accordion-panel-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  @keyframes clientReviewsFilterFade {
+    from {
+      opacity: 0.72;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  #client-reviews-accordion.is-filter-updating {
+    animation: clientReviewsFilterFade 160ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .client-review-item,
+    .review-accordion-chevron-box,
+    .review-accordion-chevron,
+    .review-accordion-panel,
+    .review-filter-btn {
+      transition-duration: 0.01ms !important;
+    }
+
+    #client-reviews-accordion.is-filter-updating {
+      animation: none !important;
+    }
+  }
+</style>
 
 <script>
   function setupClientReviewsAccordion() {
@@ -161,14 +274,18 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
 
     const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.review-filter-btn'));
     const statusEl = root.querySelector<HTMLElement>('#client-reviews-result-count');
+    const accordionEl = root.querySelector<HTMLElement>('#client-reviews-accordion');
     const items = Array.from(root.querySelectorAll<HTMLElement>('.client-review-item'));
 
     const ACTIVE_FILTER_CLASS =
-      'review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer min-h-[44px] bg-brand-navy text-white border border-brand-navy shadow-2xs focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2';
+      'review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-brand-navy text-white border border-brand-navy shadow-2xs focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2';
     const INACTIVE_FILTER_CLASS =
-      'review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2';
+      'review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2';
 
-    function setRowExpanded(item: HTMLElement, expanded: boolean) {
+    const prefersReducedMotion = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function setRowExpanded(item: HTMLElement, expanded: boolean, animate = false) {
       const trigger = item.querySelector<HTMLButtonElement>('.review-accordion-trigger');
       const preview = item.querySelector<HTMLElement>('.review-preview');
       const chevron = item.querySelector<SVGElement>('.review-accordion-chevron');
@@ -177,8 +294,6 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
       if (!trigger || !panel) return;
 
       trigger.setAttribute('aria-expanded', String(expanded));
-      panel.classList.toggle('hidden', !expanded);
-      panel.hidden = !expanded;
 
       if (preview) {
         preview.classList.toggle('hidden', expanded);
@@ -188,24 +303,44 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
       if (chevron) {
         chevron.classList.toggle('rotate-180', expanded);
       }
+
+      if (expanded) {
+        item.setAttribute('data-expanded', 'false');
+        panel.hidden = false;
+        if (animate && !prefersReducedMotion()) {
+          // Commit 0fr start state before transitioning synchronously to 1fr
+          void panel.offsetHeight;
+        }
+        item.setAttribute('data-expanded', 'true');
+      } else {
+        item.setAttribute('data-expanded', 'false');
+        panel.hidden = true;
+      }
     }
 
     function collapseAllRows() {
-      items.forEach((item) => setRowExpanded(item, false));
+      items.forEach((item) => setRowExpanded(item, false, false));
     }
 
-    // Single-open accordion row toggling
+    // Single-open accordion row toggling with scroll-position anchoring
     items.forEach((item) => {
       const trigger = item.querySelector<HTMLButtonElement>('.review-accordion-trigger');
       if (!trigger) return;
 
       trigger.addEventListener('click', () => {
         const isCurrentlyExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const topBefore = trigger.getBoundingClientRect().top;
 
-        // Close every row first, then open clicked row only if it was closed
         collapseAllRows();
         if (!isCurrentlyExpanded) {
-          setRowExpanded(item, true);
+          setRowExpanded(item, true, true);
+        }
+
+        // Prevent vertical scroll jump if an expanded row above just collapsed
+        const topAfter = trigger.getBoundingClientRect().top;
+        const deltaY = topAfter - topBefore;
+        if (Math.abs(deltaY) > 1 && window.scrollY > 0) {
+          window.scrollBy({ top: deltaY, behavior: 'instant' as ScrollBehavior });
         }
       });
     });
@@ -215,7 +350,7 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
       btn.addEventListener('click', () => {
         const filterValue = btn.dataset.filter || 'all';
 
-        // Update filter button pressed state and styling (keeping focus on clicked button)
+        // Update filter button pressed state and styling while keeping focus on clicked button
         filterBtns.forEach((b) => {
           const isSelected = b === btn;
           b.setAttribute('aria-pressed', String(isSelected));
@@ -240,6 +375,13 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
 
         if (visibleItems.length > 0) {
           visibleItems[visibleItems.length - 1].classList.add('border-b-0');
+        }
+
+        // Brief group fade on filter selection when motion is allowed
+        if (accordionEl && !prefersReducedMotion()) {
+          accordionEl.classList.remove('is-filter-updating');
+          void accordionEl.offsetWidth;
+          accordionEl.classList.add('is-filter-updating');
         }
 
         // Update screen reader live status announcement
