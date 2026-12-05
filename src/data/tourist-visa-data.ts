@@ -698,12 +698,116 @@ const REGION_DISPLAY_SPEC: ReadonlyArray<{
 
 const DETAILED_TOURIST_SLUGS = new Set(touristDestinations.map((d) => d.slug));
 
+const ISO_COUNTRY_CODES: Record<string, string> = {
+  // Asia
+  Afghanistan: 'AF',
+  Armenia: 'AM',
+  Azerbaijan: 'AZ',
+  Bahrain: 'BH',
+  Bangladesh: 'BD',
+  Bhutan: 'BT',
+  Brunei: 'BN',
+  Cambodia: 'KH',
+  China: 'CN',
+  Cyprus: 'CY',
+  Georgia: 'GE',
+  Indonesia: 'ID',
+  Iran: 'IR',
+  Iraq: 'IQ',
+  Israel: 'IL',
+  Japan: 'JP',
+  Jordan: 'JO',
+  Kazakhstan: 'KZ',
+  Kuwait: 'KW',
+  Kyrgyzstan: 'KG',
+  Laos: 'LA',
+  Malaysia: 'MY',
+  Maldives: 'MV',
+  Mongolia: 'MN',
+  Myanmar: 'MM',
+  Nepal: 'NP',
+  'North Korea': 'KP',
+  Oman: 'OM',
+  Philippines: 'PH',
+  Qatar: 'QA',
+  Russia: 'RU',
+  'Saudi Arabia': 'SA',
+  Singapore: 'SG',
+  'South Korea': 'KR',
+  'Sri Lanka': 'LK',
+  Syria: 'SY',
+  Tajikistan: 'TJ',
+  Thailand: 'TH',
+  Turkey: 'TR',
+  Turkmenistan: 'TM',
+  'United Arab Emirates': 'AE',
+  Uzbekistan: 'UZ',
+  Vietnam: 'VN',
+  Yemen: 'YE',
+  // Europe
+  Albania: 'AL',
+  Andorra: 'AD',
+  Austria: 'AT',
+  Belarus: 'BY',
+  Belgium: 'BE',
+  'Bosnia and Herzegovina': 'BA',
+  Bulgaria: 'BG',
+  Croatia: 'HR',
+  'Czech Republic': 'CZ',
+  Denmark: 'DK',
+  Estonia: 'EE',
+  Finland: 'FI',
+  France: 'FR',
+  Germany: 'DE',
+  Greece: 'GR',
+  Hungary: 'HU',
+  Iceland: 'IS',
+  Ireland: 'IE',
+  Italy: 'IT',
+  Latvia: 'LV',
+  Liechtenstein: 'LI',
+  Lithuania: 'LT',
+  Luxembourg: 'LU',
+  Malta: 'MT',
+  Moldova: 'MD',
+  Monaco: 'MC',
+  Montenegro: 'ME',
+  Netherlands: 'NL',
+  'North Macedonia': 'MK',
+  Norway: 'NO',
+  Poland: 'PL',
+  Portugal: 'PT',
+  Romania: 'RO',
+  'San Marino': 'SM',
+  Serbia: 'RS',
+  Slovakia: 'SK',
+  Slovenia: 'SI',
+  Spain: 'ES',
+  Sweden: 'SE',
+  Switzerland: 'CH',
+  Ukraine: 'UA',
+  'United Kingdom': 'GB',
+  'Vatican City': 'VA',
+  // North America
+  Canada: 'CA',
+  Mexico: 'MX',
+  'United States': 'US',
+  // South America
+  Brazil: 'BR',
+  Argentina: 'AR',
+  Colombia: 'CO',
+  Peru: 'PE',
+  // Oceania
+  Australia: 'AU',
+  'New Zealand': 'NZ',
+};
+
 /**
  * Builds the five Tourist Visa regional groups while preserving canonical
- * identifiers from shared country records without altering shared files.
+ * identifiers and stable ISO country codes for decorative flag assets.
  */
 export function buildTouristRegionGroups(
-  knownCountries: ReadonlyArray<{ name: string; slug: string }>
+  knownCountries: ReadonlyArray<{ name: string; slug: string; isoCode?: string }>
 ): TouristRegionGroup[] {
   const byLowerName = new Map(knownCountries.map((c) => [c.name.toLowerCase(), c]));
 
@@ -712,9 +816,15 @@ export function buildTouristRegionGroups(
       const canonicalName = CANONICAL_COUNTRY_ALIASES[displayName] || displayName;
       const registryMatch = byLowerName.get(canonicalName.toLowerCase());
       const countrySlug = registryMatch?.slug;
+      const countryCode = (registryMatch?.isoCode || ISO_COUNTRY_CODES[canonicalName] || '').toUpperCase();
+      if (!countryCode) {
+        throw new Error(`Missing ISO country code mapping for Tourist Visa entry: "${displayName}"`);
+      }
+
       const terms = new Set<string>([
         displayName.toLowerCase(),
         canonicalName.toLowerCase(),
+        countryCode.toLowerCase(),
         ...(countrySlug ? [countrySlug] : []),
         ...(SEARCH_SYNONYMS[displayName] || []),
       ]);
@@ -722,6 +832,8 @@ export function buildTouristRegionGroups(
       return {
         displayName,
         canonicalName,
+        countryCode,
+        flagSvg: `/assets/flags/${countryCode.toLowerCase()}.svg`,
         countrySlug,
         searchTerms: Array.from(terms).join(' '),
         hasTouristDetails: Boolean(countrySlug && DETAILED_TOURIST_SLUGS.has(countrySlug)),

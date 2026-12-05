@@ -263,77 +263,136 @@ const distinctCountryCount = new Set(
         </div>
 
         <!-- Grouped Five-Region Semantic Directory -->
-        <div id="tourist-regions-container" class="space-y-5">
+        <div id="tourist-regions-container" class="space-y-3.5 sm:space-y-4">
           {regionGroups.map((region) => (
             <section
               class="tourist-region-section rounded-2xl bg-white border border-brand-border p-4 sm:p-5 shadow-2xs"
               data-region-section={region.id}
+              data-expanded="false"
               aria-labelledby={`region-heading-${region.id}`}
             >
-              <div class="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-brand-border/80">
-                <h3
-                  id={`region-heading-${region.id}`}
-                  class="text-base sm:text-lg font-extrabold text-brand-navy tracking-tight"
-                >
-                  {region.name}
-                </h3>
-                <span
-                  class="tourist-region-count px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-bg text-brand-muted border border-brand-border shrink-0"
-                  data-total-count={region.entries.length}
-                >
-                  {region.entries.length}
-                </span>
-              </div>
-
-              <ul
-                class="tourist-region-list grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 items-stretch list-none p-0 m-0"
-                aria-labelledby={`region-heading-${region.id}`}
+              <h3
+                id={`region-heading-${region.id}`}
+                class="m-0"
               >
-                {region.entries.map((entry) => {
-                  const isInteractive = Boolean(entry.countrySlug);
-                  return (
-                    <li
-                      class="tourist-entry-item min-w-0 flex"
-                      data-display-name={entry.displayName}
-                      data-canonical-name={entry.canonicalName}
-                      data-country-slug={entry.countrySlug || ''}
-                      data-region={region.id}
-                      data-search-terms={entry.searchTerms}
-                      data-interactive={isInteractive ? 'true' : 'false'}
+                <button
+                  type="button"
+                  id={`region-toggle-${region.id}`}
+                  class="tourist-region-toggle group w-full min-h-[44px] -my-1 py-1 rounded-xl flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 transition-colors"
+                  aria-expanded="false"
+                  aria-controls={`region-panel-${region.id}`}
+                  data-region-toggle={region.id}
+                >
+                  <span class="tourist-region-title text-base sm:text-lg font-extrabold text-brand-navy group-hover:text-brand-blue tracking-tight transition-colors">
+                    {region.name}
+                  </span>
+                  <span class="inline-flex items-center gap-2 shrink-0">
+                    <span
+                      class="tourist-region-count px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-bg text-brand-muted border border-brand-border shrink-0"
+                      data-total-count={region.entries.length}
                     >
-                      {isInteractive ? (
-                        <button
-                          type="button"
-                          class="tourist-country-btn group w-full min-h-[44px] px-3 py-2 rounded-xl border border-brand-border bg-brand-bg/35 hover:bg-[#EAF4FF] hover:border-brand-navy active:scale-[0.99] transition-all duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue text-left flex items-center justify-between gap-2 cursor-pointer"
-                          data-dest-slug={entry.countrySlug}
-                          data-dest-name={entry.canonicalName}
-                          data-display-name={entry.displayName}
-                          data-region-id={region.id}
-                          data-region-name={region.name}
-                          aria-pressed="false"
-                        >
-                          <span class="tourist-entry-label text-xs sm:text-sm font-semibold text-brand-navy group-hover:text-brand-blue leading-snug break-words whitespace-normal min-w-0">
-                            {entry.displayName}
-                          </span>
-                          <svg
-                            class="w-3.5 h-3.5 text-brand-blue/70 group-hover:text-brand-blue group-hover:translate-x-0.5 transition-transform duration-150 shrink-0"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            aria-hidden="true"
+                      {region.entries.length}
+                    </span>
+                    <span
+                      class="w-7 h-7 rounded-lg bg-brand-bg/80 group-hover:bg-[#EAF4FF] border border-brand-border/80 flex items-center justify-center text-brand-navy transition-colors"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="tourist-region-chevron w-4 h-4 transition-transform duration-200"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+              </h3>
+
+              <div
+                id={`region-panel-${region.id}`}
+                class="tourist-region-panel hidden pt-3.5 mt-3 border-t border-brand-border/80"
+                role="region"
+                aria-labelledby={`region-heading-${region.id}`}
+                hidden
+              >
+                <ul
+                  class="tourist-region-list grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 items-stretch list-none p-0 m-0"
+                  aria-labelledby={`region-heading-${region.id}`}
+                >
+                  {region.entries.map((entry) => {
+                    const isInteractive = Boolean(entry.countrySlug);
+                    return (
+                      <li
+                        class="tourist-entry-item min-w-0 flex"
+                        data-display-name={entry.displayName}
+                        data-canonical-name={entry.canonicalName}
+                        data-country-code={entry.countryCode}
+                        data-country-slug={entry.countrySlug || ''}
+                        data-region={region.id}
+                        data-search-terms={entry.searchTerms}
+                        data-interactive={isInteractive ? 'true' : 'false'}
+                      >
+                        {isInteractive ? (
+                          <button
+                            type="button"
+                            class="tourist-country-btn group w-full min-h-[44px] pl-2 pr-2 py-2 rounded-xl border border-brand-border bg-brand-bg/35 hover:bg-[#EAF4FF] hover:border-brand-navy active:scale-[0.99] transition-all duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue text-left flex items-center justify-between gap-1 cursor-pointer"
+                            data-dest-slug={entry.countrySlug}
+                            data-dest-name={entry.canonicalName}
+                            data-display-name={entry.displayName}
+                            data-country-code={entry.countryCode}
+                            data-region-id={region.id}
+                            data-region-name={region.name}
+                            aria-pressed="false"
                           >
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M9 5l7 7-7 7" />
-                          </svg>
-                        </button>
-                      ) : (
-                        <span class="tourist-entry-label w-full min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-normal text-slate-700 leading-snug break-words whitespace-normal flex items-center">
-                          {entry.displayName}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+                            <span class="flex items-center gap-1.5 min-w-0 flex-1">
+                              <img
+                                src={entry.flagSvg}
+                                alt=""
+                                aria-hidden="true"
+                                width="16"
+                                height="12"
+                                loading="eager"
+                                decoding="async"
+                                class="tourist-country-flag w-4 h-3 rounded-[2px] object-cover border border-slate-300/70 shrink-0"
+                              />
+                              <span class="tourist-entry-label text-xs sm:text-sm font-semibold text-brand-navy group-hover:text-brand-blue leading-snug break-words whitespace-normal min-w-0">
+                                {entry.displayName}
+                              </span>
+                            </span>
+                            <svg
+                              class="w-3 h-3 text-brand-blue/70 group-hover:text-brand-blue group-hover:translate-x-0.5 transition-transform duration-150 shrink-0"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                              aria-hidden="true"
+                            >
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M9 5l7 7-7 7" />
+                            </svg>
+                          </button>
+                        ) : (
+                          <span class="tourist-country-static w-full min-h-[44px] pl-2 pr-2 py-2 rounded-xl flex items-center gap-1.5">
+                            <img
+                              src={entry.flagSvg}
+                              alt=""
+                              aria-hidden="true"
+                              width="16"
+                              height="12"
+                              loading="eager"
+                              decoding="async"
+                              class="tourist-country-flag w-4 h-3 rounded-[2px] object-cover border border-slate-300/70 shrink-0"
+                            />
+                            <span class="tourist-entry-label text-xs sm:text-sm font-normal text-slate-700 leading-snug break-words whitespace-normal min-w-0">
+                              {entry.displayName}
+                            </span>
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </section>
           ))}
         </div>
@@ -360,6 +419,7 @@ const distinctCountryCount = new Set(
     const searchClearBtn = document.getElementById('tourist-search-clear');
     const groupButtons = document.querySelectorAll('.tourist-group-btn');
     const regionSections = document.querySelectorAll('.tourist-region-section');
+    const toggleButtons = document.querySelectorAll('.tourist-region-toggle');
     const visibleCountEl = document.getElementById('tourist-visible-count');
     const visibleRegionsEl = document.getElementById('tourist-visible-regions');
     const emptyState = document.getElementById('tourist-empty-state');
@@ -390,6 +450,50 @@ const distinctCountryCount = new Set(
 
     let currentGroup = 'all';
     let currentQuery = '';
+    const userExpandedRegions = new Set();
+
+    function setRegionExpanded(regionId, expanded) {
+      const section = document.querySelector(
+        `.tourist-region-section[data-region-section="${regionId}"]`
+      );
+      if (!section) return;
+
+      const toggleBtn = section.querySelector('.tourist-region-toggle');
+      const panel = section.querySelector('.tourist-region-panel');
+      const chevron = section.querySelector('.tourist-region-chevron');
+
+      section.setAttribute('data-expanded', expanded ? 'true' : 'false');
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      }
+      if (panel) {
+        panel.classList.toggle('hidden', !expanded);
+        panel.hidden = !expanded;
+      }
+      if (chevron) {
+        chevron.classList.toggle('rotate-180', expanded);
+      }
+    }
+
+    toggleButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const regionId = btn.getAttribute('data-region-toggle');
+        if (!regionId) return;
+
+        const isCurrentlyExpanded = btn.getAttribute('aria-expanded') === 'true';
+        const nextExpanded = !isCurrentlyExpanded;
+        setRegionExpanded(regionId, nextExpanded);
+
+        // Remember visitor's explicit open/closed state when not searching
+        if (!currentQuery) {
+          if (nextExpanded) {
+            userExpandedRegions.add(regionId);
+          } else {
+            userExpandedRegions.delete(regionId);
+          }
+        }
+      });
+    });
 
     function filterDestinations() {
       let totalVisibleEntries = 0;
@@ -423,6 +527,14 @@ const distinctCountryCount = new Set(
 
         const showRegion = matchesRegionFilter && regionVisibleCount > 0;
         section.classList.toggle('hidden', !showRegion);
+
+        if (currentQuery) {
+          // Make matching countries visible during search
+          setRegionExpanded(regionId, showRegion);
+        } else {
+          // Restore visitor's previous expansion state once search is cleared
+          setRegionExpanded(regionId, userExpandedRegions.has(regionId));
+        }
 
         if (showRegion) {
           visibleRegionCount++;

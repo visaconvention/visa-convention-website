@@ -467,6 +467,8 @@ export type TouristRegionId = 'asia' | 'europe' | 'north-america' | 'south-ameri
 export interface TouristRegionEntry {
   displayName: string;
   canonicalName: string;
+  countryCode: string;
+  flagSvg: string;
   countrySlug?: string;
   searchTerms: string;
   hasTouristDetails: boolean;
