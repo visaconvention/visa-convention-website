@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
-import FlightEnquiryForm from '../../components/forms/FlightEnquiryForm.astro';
 
 // SEO Metadata
 const pageTitle = 'Flight Booking & Reservation Assistance — Visa Convention';
-const pageDescription = 'Share your travel plans with Visa Convention. Our team can review your request and explain the available ticketing and reservation options.';
+const pageDescription = 'Choose between Dummy Tickets for visa itinerary planning or Confirmed Tickets for airline-issued travel bookings with Visa Convention.';
 ---
 
 <BaseLayout
@@ -24,27 +23,45 @@ const pageDescription = 'Share your travel plans with Visa Convention. Our team 
   </div>
 
   <!-- ========================================================================= -->
-  <!-- SECTION 1: HERO (TWO-COLUMN WITH AVIATION PHOTOGRAPHY) -->
+  <!-- HERO: HEADING, INTRO & TWO EQUAL TICKETING CHOICES                        -->
   <!-- ========================================================================= -->
-  <section class="pt-3 sm:pt-4 lg:pt-5 pb-8 sm:pb-10 bg-gradient-to-b from-white to-brand-bg border-b border-brand-border">
+  <section class="pt-3 sm:pt-5 lg:pt-6 pb-12 sm:pb-16 lg:pb-20 bg-gradient-to-b from-white to-brand-bg">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <!-- Left: Headline & Advisory Scope -->
+        <!-- Left: Headline, Intro & Equal-Prominence Navigation Choices -->
         <div class="lg:col-span-7 text-left">
           <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-4 text-balance">
             Flight Booking & Reservation Assistance
           </h1>
 
           <p class="text-base sm:text-lg text-brand-muted leading-relaxed mb-6 font-normal max-w-[62ch]">
-            Share your travel plans with Visa Convention. Our team can review your request and explain the available ticketing and reservation options.
+            Select the ticketing option that fits your travel stage—temporary itinerary reservations for visa documentation or airline-issued confirmed tickets.
           </p>
 
-          <!-- Hero Action CTAs -->
-          <div class="flex flex-wrap items-center gap-4">
-            <a href="#flight-enquiry-section" class="btn-primary inline-flex items-center gap-2">
-              <span>Request Flight Assistance</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+          <!-- Equal Destination Links Styled as Buttons -->
+          <div
+            id="flight-booking-choices"
+            class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 max-w-lg"
+            role="group"
+            aria-label="Choose a flight booking option"
+          >
+            <a
+              href="/services/dummy-tickets/"
+              class="btn-secondary w-full inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+            >
+              <span>Dummy Tickets</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <a
+              href="/services/confirmed-flight-tickets/"
+              class="btn-secondary w-full inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+            >
+              <span>Confirmed Tickets</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </a>
           </div>
@@ -67,15 +84,4 @@ const pageDescription = 'Share your travel plans with Visa Convention. Our team 
       </div>
     </div>
   </section>
-
-  <!-- ========================================================================= -->
-  <!-- SECTION 2: DEDICATED FLIGHT ENQUIRY FORM (CENTERED PRIMARY FOCUS) -->
-  <!-- ========================================================================= -->
-  <section id="flight-enquiry-section" class="py-8 sm:py-12 bg-brand-bg/50 scroll-mt-24 sm:scroll-mt-28">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <FlightEnquiryForm />
-    </div>
-  </section>
-
-
 </BaseLayout>
