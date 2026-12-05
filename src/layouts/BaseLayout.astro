@@ -91,8 +91,37 @@ const localBusinessSchema = getLocalBusinessSchema();
     {schema && (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     )}
-    <!-- Progressive Enhancement: Flag JS availability for animations -->
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Progressive Enhancement: Pre-paint motion, ViewTransition intro skip, & anchor/scroll guards -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var reduced = false;
+        try {
+          reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (_) {}
+        if (reduced || window.location.hash) {
+          root.classList.add('vc-skip-intro');
+          if (window.location.hash) {
+            root.classList.add('vc-has-anchor');
+          }
+        }
+        window.addEventListener(
+          'pagereveal',
+          function (event) {
+            if (event && event.viewTransition) {
+              root.classList.add('vc-skip-intro');
+            }
+          },
+          { once: true }
+        );
+        window.addEventListener('pageshow', function (event) {
+          if (event && event.persisted) {
+            root.classList.add('vc-skip-intro');
+          }
+        });
+      })();
+    </script>
   </head>
   <body class="bg-brand-bg text-brand-text min-h-screen flex flex-col font-sans selection:bg-brand-red selection:text-white">
     <!-- Skip to Main Content for Accessibility (WCAG 2.1 AA) -->
@@ -120,38 +149,168 @@ const localBusinessSchema = getLocalBusinessSchema();
     <!-- Non-Intrusive Floating WhatsApp Quick-Connect -->
     <WhatsAppButton />
 
-    <!-- Lightweight Progressive Scroll-Reveal Observer -->
+    <!-- Shared Sitewide Motion Controller: Single Scroll Reveal Observer & Same-Page Anchor Smooth Scroll -->
     <script>
-      function initScrollReveal() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.querySelectorAll('.reveal-on-scroll').forEach((el) => el.classList.add('revealed'));
-          return;
+      function initMotionSystem() {
+        const root = document.documentElement;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (window.scrollY > 40 || reducedMotion || window.location.hash) {
+          root.classList.add('vc-skip-intro');
         }
 
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: '0px 0px -30px 0px', threshold: 0.08 }
-        );
+        // Collect reveal candidates safely without hiding long directory rows or first-fold hero content
+        const revealSet = new Set<HTMLElement>();
+        document.querySelectorAll<HTMLElement>('.reveal-on-scroll').forEach((el) => revealSet.add(el));
 
-        document.querySelectorAll('.reveal-on-scroll:not(.revealed)').forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight) {
-            el.classList.add('revealed');
-          } else {
-            observer.observe(el);
+        // Add subtle one-time reveals for section headings and standalone below-fold sections across content pages
+        const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section'));
+        sections.forEach((section, index) => {
+          if (index === 0) return; // Hero / page header stays immediately visible at load
+          if (section.dataset.noReveal === 'true') return;
+
+          // If this section is a long list container directory, reveal the whole section/container once rather than per-row
+          const longListContainer = section.querySelector<HTMLElement>(
+            '#directory-results-container, #countries-grid, #europe-countries-grid, #tourist-regions-container, #client-reviews-accordion'
+          );
+
+          if (longListContainer) {
+            revealSet.add(longListContainer);
+          }
+
+          section.querySelectorAll<HTMLElement>(':scope > div > h2, :scope > div > div > h2').forEach((h2) => {
+            revealSet.add(h2);
+          });
+
+          // ConsultationCTA dark banner or compact featured grids
+          if (section.classList.contains('bg-brand-navy') || section.dataset.reveal === 'true') {
+            revealSet.add(section);
           }
         });
+
+        // Remove explicit reveal-on-scroll from nested children if parent already participates, or clear pending state under reduced motion
+        const revealTargets = Array.from(revealSet).filter((el) => {
+          let parent = el.parentElement;
+          while (parent && parent !== document.body) {
+            if (revealSet.has(parent)) return false;
+            parent = parent.parentElement;
+          }
+          return true;
+        });
+
+        const revealNow = (el: HTMLElement, animate = true) => {
+          el.classList.remove('vc-reveal-pending');
+          el.classList.add('revealed');
+          if (animate) {
+            el.classList.add('vc-revealed');
+            window.setTimeout(() => {
+              el.classList.remove('vc-revealed');
+            }, 260);
+          }
+        };
+
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          revealTargets.forEach((el) => revealNow(el, false));
+        } else {
+          const anchorTarget = window.location.hash
+            ? document.getElementById(window.location.hash.slice(1))
+            : null;
+          const anchorBottom = anchorTarget
+            ? anchorTarget.getBoundingClientRect().top + window.scrollY
+            : -1;
+
+          const pending: HTMLElement[] = [];
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  revealNow(entry.target as HTMLElement, true);
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -16px 0px', threshold: 0 }
+          );
+
+          revealTargets.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const docTop = rect.top + window.scrollY;
+            const isAtOrAboveFold = rect.top < window.innerHeight * 0.95;
+            const isAtOrAboveAnchor = anchorBottom >= 0 && docTop <= anchorBottom + window.innerHeight * 0.5;
+
+            if (isAtOrAboveFold || isAtOrAboveAnchor) {
+              revealNow(el, false);
+            } else {
+              el.classList.add('vc-reveal-pending');
+              pending.push(el);
+              observer.observe(el);
+            }
+          });
+
+          // Passive fallback check guarantees rapid jumps or resized viewports never leave content hidden
+          if (pending.length > 0) {
+            let ticking = false;
+            const checkPending = () => {
+              ticking = false;
+              let remaining = 0;
+              for (const el of pending) {
+                if (!el.classList.contains('vc-reveal-pending')) continue;
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= window.innerHeight - 16) {
+                  revealNow(el, true);
+                  observer.unobserve(el);
+                } else {
+                  remaining++;
+                }
+              }
+              if (remaining === 0) {
+                window.removeEventListener('scroll', onScroll);
+              }
+            };
+            const onScroll = () => {
+              if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(checkPending);
+              }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+          }
+        }
+
+        // Smooth scroll only for explicit interactive same-page anchor clicks (preserves instant hash URL arrival)
+        if (!root.dataset.vcAnchorClickBound) {
+          root.dataset.vcAnchorClickBound = '1';
+          document.addEventListener('click', (event) => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const targetEl = event.target as HTMLElement | null;
+            const link = targetEl?.closest<HTMLAnchorElement>('a[href*="#"]');
+            if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+            let url: URL;
+            try {
+              url = new URL(link.href, window.location.href);
+            } catch {
+              return;
+            }
+            if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) {
+              return;
+            }
+            const hashId = decodeURIComponent(url.hash.slice(1));
+            const anchorEl = document.getElementById(hashId);
+            if (!anchorEl) return;
+
+            event.preventDefault();
+            if (window.location.hash !== url.hash) {
+              history.pushState(null, '', url.hash);
+            }
+            anchorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
       }
 
-      initScrollReveal();
-      document.addEventListener('astro:page-load', initScrollReveal);
+      initMotionSystem();
+      document.addEventListener('astro:page-load', initMotionSystem);
     </script>
 
     <!-- Vercel Web Analytics -->

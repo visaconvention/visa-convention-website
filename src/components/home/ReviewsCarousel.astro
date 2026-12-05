@@ -19,7 +19,7 @@ function getStarCount(rating?: number): number {
 
 <section
   id="reviews-section"
-  class="py-12 sm:py-16 bg-white border-t border-brand-border relative overflow-hidden transition-all duration-700 opacity-95"
+  class="py-12 sm:py-16 bg-white border-t border-brand-border relative overflow-hidden reveal-on-scroll"
   aria-label="Client Reviews and Verified Outcomes"
 >
   <div class="site-container">
@@ -41,7 +41,7 @@ function getStarCount(rating?: number): number {
         <button
           type="button"
           id="reviews-pause-toggle-btn"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy transition-colors text-xs font-bold shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] text-xs font-bold shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
           aria-label="Pause client reviews auto-scroll"
           aria-pressed="false"
         >
@@ -58,7 +58,7 @@ function getStarCount(rating?: number): number {
           <button
             type="button"
             id="reviews-nudge-left-btn"
-            class="w-9 h-9 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-colors shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
+            class="w-9 h-9 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
             aria-label="Scroll reviews left"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -68,7 +68,7 @@ function getStarCount(rating?: number): number {
           <button
             type="button"
             id="reviews-nudge-right-btn"
-            class="w-9 h-9 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-colors shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
+            class="w-9 h-9 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
             aria-label="Scroll reviews right"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -110,7 +110,7 @@ function getStarCount(rating?: number): number {
             const starCount = getStarCount(review.rating);
             return (
               <article
-                class={`review-card shrink-0 w-[292px] sm:w-[340px] md:w-[380px] rounded-2xl bg-white border border-brand-border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-blue shadow-2xs text-left group${group.isClone ? ' pointer-events-auto' : ''}`}
+                class={`review-card shrink-0 w-[292px] sm:w-[340px] md:w-[380px] rounded-2xl bg-white border border-brand-border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-[border-color,box-shadow] duration-[140ms] hover:border-brand-blue shadow-2xs text-left group${group.isClone ? ' pointer-events-auto' : ''}`}
                 tabindex={group.isClone ? -1 : 0}
                 aria-label={group.isClone ? undefined : `Review ${index + 1} of ${reviews.length}: ${review.author} for ${review.destinationCountry}`}
               >
@@ -269,14 +269,12 @@ function getStarCount(rating?: number): number {
     }
   }
 
-  /* Accessible Card Hover Elevation */
+  /* Accessible Card Hover Elevation (spatially stable while reading) */
   .review-card {
-    will-change: transform, box-shadow;
-    transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1), border-color 250ms ease;
+    transition: box-shadow var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
   }
   @media (hover: hover) and (pointer: fine) {
     .review-card:hover {
-      transform: translateY(-5px);
       box-shadow: 0 12px 28px -6px rgba(16, 42, 83, 0.12), 0 8px 10px -6px rgba(16, 42, 83, 0.08);
     }
   }
@@ -313,24 +311,7 @@ function getStarCount(rating?: number): number {
 
     if (!wrapper || !section) return;
 
-    // 1. Entrance Fade-In via IntersectionObserver
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              section.classList.remove('opacity-95');
-              section.classList.add('opacity-100');
-              observer.unobserve(section);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      observer.observe(section);
-    }
-
-    // 2. Page Scroll Detection — CRITICAL: ensure motion NEVER stops during vertical page scroll
+    // 1. Page Scroll Detection — CRITICAL: ensure motion NEVER stops during vertical page scroll
     let scrollTimeout: ReturnType<typeof setTimeout> | null = null;
     window.addEventListener('scroll', () => {
       wrapper.classList.add('is-page-scrolling');
@@ -383,7 +364,8 @@ function getStarCount(rating?: number): number {
       wrapper?.setAttribute('data-paused', 'true');
       
       const scrollAmount = direction === 'left' ? -360 : 360;
-      wrapper?.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      wrapper?.scrollBy({ left: scrollAmount, behavior: prefersReduced ? 'auto' : 'smooth' });
 
       // Auto-resume after 4 seconds only if user hasn't explicitly locked pause
       if (!isUserPaused) {

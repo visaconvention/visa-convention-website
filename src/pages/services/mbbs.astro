@@ -65,10 +65,10 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
           <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-4">
             MBBS Abroad Admissions
           </h1>
-          <p class="text-lg sm:text-xl font-semibold text-brand-blue mb-4 leading-snug">
+          <p class="vc-intro text-lg sm:text-xl font-semibold text-brand-blue mb-4 leading-snug">
             International Medical Degrees in WDOMS-Listed & NMC FMGL-Compliant Faculties
           </p>
-          <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+          <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
             Direct admission guidance for Indian medical aspirants seeking recognized medical universities in Uzbekistan, Kazakhstan, Russia, Kyrgyzstan, and Europe with zero capitation fees and FMGE/NExT screening preparation.
           </p>
 
@@ -177,7 +177,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 items-start" id="mbbs-universities-grid">
             {universities.map((uni, idx) => (
               <div
-                class="uni-card group relative p-4 rounded-xl bg-white border border-brand-border shadow-2xs hover:shadow-md hover:border-brand-navy hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between text-left cursor-pointer self-start w-full hidden"
+                class="uni-card group relative p-4 rounded-xl bg-white border border-brand-border shadow-2xs hover:shadow-md hover:border-brand-navy transition-[border-color,box-shadow] duration-[140ms] flex flex-col justify-between text-left cursor-pointer self-start w-full hidden"
                 data-university-name={uni.name}
                 data-country-name={uni.country}
                 data-country-slug={uni.country.toLowerCase().replace(/\s+/g, '-')}
@@ -210,7 +210,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
                 <!-- Action Button -->
                 <div class="mt-3.5 pt-2.5 border-t border-brand-border/60 flex items-center justify-between text-xs font-bold text-brand-navy group-hover:text-brand-red transition-colors">
                   <span>Request Guidance</span>
-                  <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg class="w-3.5 h-3.5 vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </div>

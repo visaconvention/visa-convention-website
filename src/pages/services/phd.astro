@@ -103,10 +103,10 @@ const approvedUniversities = [
           <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-4">
             PhD Abroad Guidance
           </h1>
-          <p class="text-lg sm:text-xl font-semibold text-brand-blue mb-4 leading-snug">
+          <p class="vc-intro text-lg sm:text-xl font-semibold text-brand-blue mb-4 leading-snug">
             Doctoral Research Guidance in Latvia, Lithuania & Portugal
           </p>
-          <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+          <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
             Specialized documentation assistance, research statement structuring, and academic supervisor outreach for doctoral candidates targeting recognized institutions across Latvia, Lithuania, and Portugal.
           </p>
 
@@ -206,7 +206,7 @@ const approvedUniversities = [
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 items-start" id="phd-university-grid">
             {approvedUniversities.map((uni, idx) => (
               <div
-                class="phd-uni-card group relative p-4 sm:p-5 rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-md hover:border-brand-navy hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between text-left cursor-pointer self-start w-full hidden"
+                class="phd-uni-card group relative p-4 sm:p-5 rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-md hover:border-brand-navy transition-[border-color,box-shadow] duration-[140ms] flex flex-col justify-between text-left cursor-pointer self-start w-full hidden"
                 data-country={uni.countrySlug}
                 data-university-name={uni.name}
                 data-country-name={uni.country}
@@ -237,7 +237,7 @@ const approvedUniversities = [
                 <!-- Action Button -->
                 <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-xs font-bold text-brand-navy group-hover:text-brand-red transition-colors">
                   <span>Select for Consultation</span>
-                  <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg class="w-3.5 h-3.5 vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </div>
