@@ -1,19 +1,36 @@
-# Build and Node outputs
+# Build outputs & Astro generated cache
 dist/
 .astro/
+.cache/
+*.tsbuildinfo
+
+# Local dependencies
 node_modules/
+
+# Test, audit & coverage outputs
+playwright-report/
+test-results/
+coverage/
+
+# Local deployment linkage (keep root vercel.json tracked)
+.vercel/
+
+# Environment & secret files (preserve .env.example template)
+.env
+.env.*
+*.env
+!.env.example
+
+# Package manager, runtime logs & temporary files
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.log
+*.tmp
+*.pid
 
-# Environment and secrets
-.env
-.env.production
-.env.local
-*.env
-
-# Operating System files
+# Operating System metadata
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -23,6 +40,3 @@ desktop.ini
 .idea/
 *.sublime-project
 *.sublime-workspace
-
-# Antigravity artifacts (transcripts handled separately)
-*.tmp

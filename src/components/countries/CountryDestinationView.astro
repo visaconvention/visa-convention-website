@@ -152,6 +152,10 @@ const objectPos = country.imageObjectPosition || 'center 35%';
 const pageTitle = safePage > 1
   ? `Study in ${country.name} — Institutions Page ${safePage} | Visa Convention`
   : `Study in ${country.name} — Admissions, Universities & Visa Guidance | Visa Convention`;
+const rawBaseDesc = country.shortDescription || country.shortSummary || `Study in ${country.name} admissions and visa guidance.`;
+const pageDescription = safePage > 1
+  ? `Institutions Page ${safePage} of ${totalPages} for Study in ${country.name} (${startIndex + 1}–${endIndex} of ${totalUniversities} listed universities and colleges).`
+  : rawBaseDesc;
 const canonicalPath = safePage > 1
   ? `/study-abroad/${country.slug}/page/${safePage}/`
   : `/study-abroad/${country.slug}/`;
@@ -159,8 +163,7 @@ const canonicalPath = safePage > 1
 
 <BaseLayout
   title={pageTitle}
-  description={country.shortDescription || country.shortSummary}
-  canonicalUrl={canonicalPath}
+  description={pageDescription}
 >
   <!-- 1. Breadcrumbs -->
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
