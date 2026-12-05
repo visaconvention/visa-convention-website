@@ -277,9 +277,9 @@ server.listen(PORT, async () => {
     // -------------------------------------------------------------
     console.log('\n--- 6. INTERACTIVE PAUSE AUDIT ---');
 
-    // Test Keyboard Focus on Card
+    // Test Keyboard Focus on Card (allow 150ms page-scroll listener triggered by scrollIntoView on focus to settle)
     await page.focus('#marquee-group-primary .review-card');
-    await new Promise(r => setTimeout(r, 150));
+    await new Promise(r => setTimeout(r, 250));
 
     const focusPauseState = await page.evaluate(() => {
       const primary = document.getElementById('marquee-group-primary');
@@ -357,8 +357,8 @@ server.listen(PORT, async () => {
     assert(accessibilityData.cloneAriaHidden, 'Clone group is hidden from screen readers (aria-hidden="true")');
     assert(accessibilityData.cloneDetails.every(c => c.tabindex === '-1'), 'Clone cards are removed from keyboard tab sequence (tabindex="-1")');
     assert(accessibilityData.primaryDetails.every(c => c.tabindex === '0'), 'All primary cards are keyboard accessible (tabindex="0")');
-    assert(accessibilityData.primaryDetails.every(c => c.stars === 5), 'All genuine reviews display 5 rating stars');
-    assert(accessibilityData.primaryDetails.every(c => c.hasQuote && c.hasVerified), 'All genuine reviews display quotation and verified badge');
+    assert(accessibilityData.primaryDetails.every(c => c.stars === 0), 'No unsupported hardcoded star ratings rendered when rating data is absent');
+    assert(accessibilityData.primaryDetails.every(c => c.hasQuote && c.hasCountry && c.hasCandidateInitials && !c.hasVerified), 'All review cards display quotation, country pill, and reviewer name without unsupported Verified badges');
 
     // -------------------------------------------------------------
     // SECTION 8: REDUCED MOTION PREFERENCE (WCAG 2.1 AA)

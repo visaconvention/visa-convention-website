@@ -320,6 +320,22 @@ export interface SuccessStory {
 }
 
 /**
+ * Homepage Floating Carousel Review Model
+ * Scoped strictly to the homepage carousel; optional attribution/badge fields
+ * only render when supported by verified project records.
+ */
+export interface HomepageReview {
+  id: string;
+  author: string;
+  destinationCountry: string;
+  quote: string;
+  hometown?: string;
+  institutionName?: string;
+  rating?: number;
+  verified?: boolean;
+}
+
+/**
  * Institutional & B2B Partnership Track Model
  */
 export interface PartnershipTrack {
