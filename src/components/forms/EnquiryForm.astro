@@ -43,7 +43,7 @@ const serviceOptions = customServiceOptions && customServiceOptions.length > 0
       { id: 'tourist-visa', label: 'Tourist / Visitor Visa' },
       { id: 'work-visa', label: 'Work Visa Documentation' },
       { id: 'flight-booking', label: 'Air Ticket / Flight Reservation' },
-      { id: 'additional-services', label: 'Additional Services (Forex / Insurance)' },
+      { id: 'additional-services', label: 'Additional Services (Passport, Apostille, PCC & Docs)' },
       { id: 'business-partnership', label: 'Business & Institutional Inquiry (B2B)' },
     ];
 
@@ -593,10 +593,11 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         const phone = (document.getElementById('form-business-phone') as HTMLInputElement)?.value.trim();
         const scope = (document.getElementById('form-business-scope') as HTMLTextAreaElement)?.value.trim();
 
-        setFieldError('form-business-org', 'form-business-org-error', !org);
-        setFieldError('form-business-contact', 'form-business-contact-error', !contact);
-        setFieldError('form-business-email', 'form-business-email-error', !email || !email.includes('@'));
-        setFieldError('form-business-phone', 'form-business-phone-error', !phone || phone.length < 8);
+        const phoneDigits = phone ? phone.replace(/[^0-9]/g, '').length : 0;
+        setFieldError('form-business-org', 'form-business-org-error', !org || org.length < 2);
+        setFieldError('form-business-contact', 'form-business-contact-error', !contact || contact.length < 2);
+        setFieldError('form-business-email', 'form-business-email-error', !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+        setFieldError('form-business-phone', 'form-business-phone-error', phoneDigits < 8);
         setFieldError('form-business-scope', 'form-business-scope-error', !scope);
 
         payload = {
@@ -616,11 +617,12 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         const university = (document.getElementById('form-university') as HTMLInputElement)?.value.trim();
         const notes = (document.getElementById('form-message') as HTMLTextAreaElement)?.value.trim();
 
-        setFieldError('form-full-name', 'form-name-error', !name);
-        setFieldError('form-phone', 'form-phone-error', !phone || phone.length < 8);
+        const phoneDigits = phone ? phone.replace(/[^0-9]/g, '').length : 0;
+        setFieldError('form-full-name', 'form-name-error', !name || name.length < 2);
+        setFieldError('form-phone', 'form-phone-error', phoneDigits < 8);
 
         // Email is optional: validate format only when provided
-        const isInvalidEmail = Boolean(email) && (!email.includes('@') || !email.includes('.') || email.length < 5);
+        const isInvalidEmail = Boolean(email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         setFieldError('form-email', 'form-email-error', isInvalidEmail);
 
         payload = {
@@ -670,6 +672,9 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         if (submitText) submitText.textContent = 'Transmitting to Advisory Desk...';
       }
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
       try {
         const renderTime = parseInt(timestampField?.value || '0', 10);
         const elapsedMs = Date.now() - renderTime;
@@ -682,18 +687,21 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
           },
           body: JSON.stringify({
             ...payload,
+            consentGiven: true,
             elapsedMs,
             submittedAt: new Date().toISOString(),
           }),
+          signal: controller.signal,
         });
 
+        const data = await response.json().catch(() => null);
+
         if (!response.ok) {
-          throw new Error(`Server returned HTTP ${response.status}`);
+          throw new Error(data?.message || `Server returned HTTP ${response.status}`);
         }
 
-        const data = await response.json();
-        if (!data.success) {
-          throw new Error(data.message || 'Delivery rejected by server.');
+        if (!data || !data.success) {
+          throw new Error(data?.message || 'Delivery rejected by server.');
         }
 
         // Increment rate limit count
@@ -708,6 +716,7 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         });
 
         // Show success
+        errorBanner?.classList.add('hidden');
         form.classList.add('hidden');
         if (successView) {
           successView.classList.remove('hidden');
@@ -718,15 +727,19 @@ const dropdownCountries = allowedCountries && allowedCountries.length > 0
         }
       } catch (err: any) {
         console.error('Submission delivery failure:', err);
+        const friendlyErr = err?.name === 'AbortError'
+          ? 'The request timed out. You can try submitting again below or contact our Hanumangarh desk directly.'
+          : `${err.message || 'Network or server error.'} You can retry below or contact our Hanumangarh counseling desk directly via WhatsApp or Telephone.`;
         // CRITICAL INTEGRITY: Do not claim success if delivery fails!
         if (errorBanner && errorMessage) {
           errorBanner.classList.remove('hidden');
-          errorMessage.textContent = `Unable to deliver submission (${err.message || 'Network/Server connection failed'}). Please connect with our Hanumangarh counseling desk directly via WhatsApp or Telephone.`;
+          errorMessage.textContent = `Unable to deliver submission (${friendlyErr})`;
         }
         if (announcer) {
-          announcer.textContent = 'Inquiry delivery failed. Please message on WhatsApp or call our office.';
+          announcer.textContent = 'Inquiry delivery failed. You can retry submitting or contact our office directly.';
         }
       } finally {
+        clearTimeout(timeoutId);
         if (submitBtn) {
           submitBtn.disabled = false;
           if (submitText) submitText.textContent = submitBtn.getAttribute('data-original-text') || 'Submit Assessment Request';

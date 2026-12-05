@@ -1,4 +1,10 @@
 import { siteConfig } from './site-config';
+import { getPublishedCountries } from './countries';
+import { getAllUniversities, getDistinctCountries } from './universities';
+
+const publishedCountriesCount = getPublishedCountries().length;
+const publishedUniversitiesCount = getAllUniversities().length;
+const directoryCountriesCount = getDistinctCountries().length;
 
 export const aboutData = {
   hero: {
@@ -8,10 +14,10 @@ export const aboutData = {
   },
 
   story: {
-    headline: 'Bridging Hanumangarh to the World’s Leading Institutions',
+    headline: 'Bridging Hanumangarh to Global Higher Education',
     paragraphs: [
       'Founded in Hanumangarh, Rajasthan, Visa Convention was established to bring structured, ethical, and transparent guidance to regional students, families, and professionals aspiring to travel or study abroad.',
-      'We reject deceptive marketing and unconditional approval claims. Every consultation begins with a factual review of academic credentials, financial prerequisites, and official embassy regulations—providing clear, realistic assessments so clients can make informed decisions with confidence across 35+ destination countries.',
+      `We reject deceptive marketing and unconditional approval claims. Every consultation begins with a factual review of academic credentials, financial prerequisites, and official embassy regulations—providing realistic guidance across ${publishedCountriesCount} destination guides.`,
     ],
     principles: [
       {
@@ -19,8 +25,8 @@ export const aboutData = {
         description: 'Applications evaluated strictly against host-nation immigration laws and university academic criteria.',
       },
       {
-        title: 'Direct Institutional Guidance',
-        description: 'Independent application guidance across 1,015+ recognized universities worldwide with zero tie-in commissions.',
+        title: 'Independent Institutional Guidance',
+        description: `Independent application guidance covering ${publishedUniversitiesCount.toLocaleString('en-US')} listed universities across ${directoryCountriesCount} countries without implied institutional endorsements.`,
       },
       {
         title: 'Transparent Remittances',

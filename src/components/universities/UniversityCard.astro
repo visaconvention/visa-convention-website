@@ -180,6 +180,9 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
   function initUniversityAccordions() {
     const cards = document.querySelectorAll('.university-accordion-card');
     cards.forEach((card) => {
+      // Directory grid manages delegated clicks to avoid double listeners across dynamic renders
+      if (card.closest('[data-delegated-accordion="true"]')) return;
+
       const btn = card.querySelector('.uni-toggle-btn');
       const drawer = card.querySelector('.uni-drawer');
       const chevron = card.querySelector('.uni-chevron');

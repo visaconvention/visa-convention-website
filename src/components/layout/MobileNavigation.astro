@@ -1,16 +1,21 @@
 ---
 import { siteConfig } from '../../data/site-config';
+import { getAllUniversities } from '../../data/universities';
 
 interface Props {
   currentPath?: string;
 }
 
 const { currentPath = '/' } = Astro.props;
+const totalUniversitiesCount = getAllUniversities().length;
 ---
 
 <!-- Mobile Menu Drawer Backdrop & Content -->
 <div
   id="mobile-menu-drawer"
+  hidden
+  inert
+  aria-hidden="true"
   class="fixed inset-0 z-50 bg-brand-navy/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-250 ease-out"
   aria-modal="true"
   role="dialog"
@@ -84,7 +89,7 @@ const { currentPath = '/' } = Astro.props;
                     href="/universities/"
                     class="block px-3 py-2.5 text-xs sm:text-sm font-bold text-brand-red hover:bg-brand-bg rounded-lg transition-colors min-h-[44px] flex items-center"
                   >
-                    Search 1,000+ Universities →
+                    Search {totalUniversitiesCount.toLocaleString('en-US')} Universities →
                   </a>
                 )}
               </div>
@@ -146,75 +151,125 @@ const { currentPath = '/' } = Astro.props;
     const panel = document.getElementById('mobile-menu-panel');
 
     if (!openBtn || !closeBtn || !drawer || !panel) return;
+    if (drawer.dataset.bound === 'true') return;
+    drawer.dataset.bound = 'true';
+
     const menuDrawer = drawer;
     const menuPanel = panel;
+    let closeHideTimer: ReturnType<typeof setTimeout> | null = null;
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function openMenu() {
-      menuDrawer.classList.remove('opacity-0', 'pointer-events-none');
-      menuDrawer.classList.add('opacity-100', 'pointer-events-auto');
-      menuPanel.classList.remove('translate-x-full');
-      menuPanel.classList.add('translate-x-0');
+      if (closeHideTimer) {
+        clearTimeout(closeHideTimer);
+        closeHideTimer = null;
+      }
+      menuDrawer.removeAttribute('hidden');
+      menuDrawer.removeAttribute('inert');
+      menuDrawer.setAttribute('aria-hidden', 'false');
+      openBtn?.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => {
+        menuDrawer.classList.remove('opacity-0', 'pointer-events-none');
+        menuDrawer.classList.add('opacity-100', 'pointer-events-auto');
+        menuPanel.classList.remove('translate-x-full');
+        menuPanel.classList.add('translate-x-0');
+      });
       document.body.style.overflow = 'hidden';
-      closeBtn?.focus();
+      requestAnimationFrame(() => closeBtn?.focus());
     }
 
-    function closeMenu() {
+    function closeMenu(restoreFocus = true) {
+      menuDrawer.setAttribute('inert', '');
+      menuDrawer.setAttribute('aria-hidden', 'true');
+      openBtn?.setAttribute('aria-expanded', 'false');
       menuDrawer.classList.remove('opacity-100', 'pointer-events-auto');
       menuDrawer.classList.add('opacity-0', 'pointer-events-none');
       menuPanel.classList.remove('translate-x-0');
       menuPanel.classList.add('translate-x-full');
       document.body.style.overflow = '';
-      openBtn?.focus();
+
+      if (closeHideTimer) clearTimeout(closeHideTimer);
+      const finalizeHide = () => {
+        if (menuDrawer.getAttribute('aria-hidden') === 'true') {
+          menuDrawer.setAttribute('hidden', '');
+        }
+      };
+      if (prefersReducedMotion()) {
+        finalizeHide();
+      } else {
+        closeHideTimer = setTimeout(finalizeHide, 260);
+      }
+
+      if (restoreFocus) {
+        openBtn?.focus();
+      }
     }
 
     openBtn.addEventListener('click', openMenu);
-    closeBtn.addEventListener('click', closeMenu);
+    closeBtn.addEventListener('click', () => closeMenu(true));
 
-    // Close menu when clicking link inside
+    // Close menu when clicking link inside without pulling focus away from target
     drawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        closeMenu();
+        closeMenu(false);
       });
     });
 
     drawer.addEventListener('click', (e) => {
       if (e.target === drawer) {
-        closeMenu();
+        closeMenu(true);
       }
     });
 
     // Keyboard navigation & focus trap
-    document.addEventListener('keydown', (e) => {
-      const isDrawerOpen = menuDrawer.classList.contains('pointer-events-auto');
-      if (!isDrawerOpen) return;
+    const win = window as unknown as { __vcMobileKeydownBound?: boolean };
+    if (!win.__vcMobileKeydownBound) {
+      win.__vcMobileKeydownBound = true;
+      document.addEventListener('keydown', (e) => {
+        const activeDrawer = document.getElementById('mobile-menu-drawer');
+        const activeOpenBtn = document.getElementById('open-mobile-menu-btn');
+        if (!activeDrawer || activeDrawer.hasAttribute('hidden') || activeDrawer.getAttribute('aria-hidden') === 'true') return;
 
-      if (e.key === 'Escape') {
-        closeMenu();
-        return;
-      }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          activeDrawer.setAttribute('inert', '');
+          activeDrawer.setAttribute('aria-hidden', 'true');
+          activeOpenBtn?.setAttribute('aria-expanded', 'false');
+          activeDrawer.classList.remove('opacity-100', 'pointer-events-auto');
+          activeDrawer.classList.add('opacity-0', 'pointer-events-none');
+          document.getElementById('mobile-menu-panel')?.classList.remove('translate-x-0');
+          document.getElementById('mobile-menu-panel')?.classList.add('translate-x-full');
+          document.body.style.overflow = '';
+          setTimeout(() => {
+            if (activeDrawer.getAttribute('aria-hidden') === 'true') activeDrawer.setAttribute('hidden', '');
+          }, prefersReducedMotion() ? 0 : 260);
+          activeOpenBtn?.focus();
+          return;
+        }
 
-      if (e.key === 'Tab') {
-        const focusableElements = drawer.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusableElements.length === 0) return;
+        if (e.key === 'Tab') {
+          const focusableElements = activeDrawer.querySelectorAll<HTMLElement>(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          );
+          if (focusableElements.length === 0) return;
 
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
+          const firstElement = focusableElements[0];
+          const lastElement = focusableElements[focusableElements.length - 1];
 
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            e.preventDefault();
-            lastElement.focus();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement.focus();
+          if (e.shiftKey) {
+            if (document.activeElement === firstElement || !activeDrawer.contains(document.activeElement)) {
+              e.preventDefault();
+              lastElement.focus();
+            }
+          } else {
+            if (document.activeElement === lastElement || !activeDrawer.contains(document.activeElement)) {
+              e.preventDefault();
+              firstElement.focus();
+            }
           }
         }
-      }
-    });
+      });
+    }
   }
 
   setupMobileMenu();

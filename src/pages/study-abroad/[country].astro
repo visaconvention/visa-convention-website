@@ -395,8 +395,11 @@ const objectPos = country.imageObjectPosition || 'center 35%';
 
             {visaProcessingTime && (
               <div class="pt-3 border-t border-brand-border text-xs text-brand-muted">
-                <strong class="font-bold text-brand-navy block mb-1">Estimated Processing Timeline:</strong>
+                <strong class="font-bold text-brand-navy block mb-1">Indicative Processing Timeline:</strong>
                 <span>{visaProcessingTime}</span>
+                <span class="block text-[11px] text-brand-subtle mt-1">
+                  Timelines vary by consulate volume; confirm current estimates via the official portals below (reviewed {country.lastReviewed}).
+                </span>
               </div>
             )}
 

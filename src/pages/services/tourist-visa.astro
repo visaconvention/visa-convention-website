@@ -59,7 +59,7 @@ const distinctCountryCount = new Set(
             Meticulous Documentation & Itinerary Planning for Global Leisure & Family Visits
           </p>
           <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6 font-normal">
-            Explore destinations organized across five world regions, review consular dossier guidance where listed, and request expert filing assistance. From Schengen holidays and UK family visits to US and Canadian visitor visas, we structure consular dossiers with zero ambiguity and strict evidentiary truth.
+            Browse {distinctCountryCount} tourist visa destinations across five regions, check listed documentation guidance where available, and submit an enquiry for Schengen, UK, US, Canada, or Australia visitor visas.
           </p>
 
           <!-- Streamlined Quick Jump Navigation -->
@@ -86,11 +86,11 @@ const distinctCountryCount = new Set(
         <div class="lg:col-span-5">
           <div class="relative rounded-3xl overflow-hidden border border-brand-border shadow-card bg-brand-bg aspect-video">
             <img
-              src="/assets/images/services/Vibrant%20Tourist%20Visa%20Travel%20Poster.png"
-              alt="Visa Convention Tourist Visa Travel Guidance"
-              width="1672"
-              height="941"
-              class="w-full h-full object-cover"
+              src="/assets/images/hero-landmarks.jpg"
+              alt="International tourist destinations and world landmarks at sunset"
+              width="1200"
+              height="900"
+              class="w-full h-full object-cover object-center"
               loading="eager"
               fetchpriority="high"
             />
@@ -111,7 +111,7 @@ const distinctCountryCount = new Set(
             Choose Your Destination
           </h2>
           <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-            Browse {distinctCountryCount} distinct destinations grouped by region ({totalDisplayedEntries} regional entries, with Russia listed in Asia and Europe). Select any interactive country to apply it to the assessment form and view listed documentation notes where available.
+            Expand a continent or search below ({distinctCountryCount} countries across {totalDisplayedEntries} regional entries, with Russia in Asia and Europe). Click a highlighted destination to view visa notes and pre-fill your enquiry.
           </p>
         </div>
 
@@ -169,10 +169,7 @@ const distinctCountryCount = new Set(
         <!-- Results Count Header -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-brand-border/70">
           <span class="text-xs text-brand-muted" aria-live="polite">
-            Showing <strong id="tourist-visible-count" class="text-brand-navy">{totalDisplayedEntries}</strong> regional entries across <strong id="tourist-visible-regions" class="text-brand-navy">{regionGroups.length}</strong> region(s)
-          </span>
-          <span class="text-[11px] text-brand-muted hidden sm:inline">
-            Highlighted countries open enquiry selection directly
+            Showing <strong id="tourist-visible-count" class="text-brand-navy">{totalDisplayedEntries}</strong> entries across <strong id="tourist-visible-regions" class="text-brand-navy">{regionGroups.length}</strong> region(s)
           </span>
         </div>
 
@@ -201,7 +198,7 @@ const distinctCountryCount = new Set(
         <div id="tourist-details-panel" class="hidden p-5 rounded-2xl bg-white border border-brand-border shadow-md">
           <div class="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-brand-border/70">
             <div class="flex items-center gap-2.5 min-w-0">
-              <img id="detail-flag" src="" alt="" class="w-8 h-5.5 rounded object-cover border border-slate-200 shrink-0" />
+              <img id="detail-flag" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="w-8 h-5.5 rounded object-cover border border-slate-200 shrink-0" />
               <div class="min-w-0">
                 <h3 id="detail-title" class="text-base sm:text-lg font-bold text-brand-navy leading-snug break-words"></h3>
                 <span id="detail-group" class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-blue bg-blue-50 px-2 py-0.5 rounded border border-blue-100 mt-0.5"></span>

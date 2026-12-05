@@ -10,9 +10,9 @@ interface Props {
 }
 
 const {
-  headline = 'Explore the World with Visa Convention',
-  subheadline = 'STUDY ABROAD, VISA & TRAVEL SERVICES',
-  description = 'Structured guidance for university admissions across 35+ countries, consular visa dossiers, and flight reservations from our Hanumangarh counseling practice.',
+  headline = 'Study Abroad, Visa & Travel Assistance',
+  subheadline = '',
+  description = 'Our Hanumangarh team helps you choose universities, prepare visa applications and arrange flights.',
   primaryCtaText = 'Explore Study Abroad',
   primaryCtaHref = '/study-abroad/',
   secondaryCtaText = 'Explore Services',
@@ -23,30 +23,20 @@ const {
 <!--
   Hero Section — Visa Convention
   Layout: Centered, high-authority typographic composition
-  Design: Full-width responsive centered layout, zero external images
-  Desktop target height: ~380–460px content-driven
 -->
-<section class="hero-centered-section bg-gradient-to-b from-[#EAF4FF] via-[#F5F8FC] to-white border-b border-brand-border pt-5 sm:pt-6 lg:pt-7 pb-8 sm:pb-9 lg:pb-10">
+<section class="hero-centered-section bg-gradient-to-b from-[#EAF4FF] via-[#F5F8FC] to-white border-b border-brand-border pt-6 sm:pt-8 lg:pt-9 pb-8 sm:pb-10 lg:pb-11">
   <div class="site-container">
     <div class="max-w-[920px] mx-auto text-center px-3 sm:px-4">
 
-      <!-- Eyebrow / Small Heading -->
-      <p class="text-xs sm:text-sm md:text-[15px] font-bold uppercase tracking-wider md:tracking-widest text-brand-blue mb-2.5 sm:mb-3">
-        {subheadline}
-      </p>
+      {subheadline && subheadline.trim() !== '' && (
+        <p class="text-xs sm:text-sm md:text-[15px] font-bold uppercase tracking-wider md:tracking-widest text-brand-blue mb-2.5 sm:mb-3">
+          {subheadline}
+        </p>
+      )}
 
       <!-- Main Headline H1 -->
-      <h1 class="text-[2.15rem] min-[390px]:text-[2.45rem] sm:text-5xl md:text-6xl lg:text-[66px] xl:text-[70px] font-black text-brand-navy tracking-tight leading-[1.08] sm:leading-[1.1] text-balance mb-3.5 sm:mb-4">
-        {headline === 'Explore the World with Visa Convention' ? (
-          <>
-            Explore the World
-            <span class="block sm:inline"> </span>
-            <br class="hidden sm:inline" />
-            with <span class="text-brand-red">Visa Convention</span>
-          </>
-        ) : (
-          headline
-        )}
+      <h1 class="text-[2rem] min-[390px]:text-[2.3rem] sm:text-5xl md:text-6xl font-black text-brand-navy tracking-tight leading-[1.1] text-balance mb-3.5 sm:mb-4">
+        {headline}
       </h1>
 
       <!-- Supporting Description -->

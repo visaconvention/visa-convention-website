@@ -8,13 +8,21 @@
 import fs from 'fs';
 import path from 'path';
 
-// Sanitize user inputs to prevent injection
+// Sanitize user inputs safely to prevent HTML/script injection
 function sanitize(val) {
-  if (typeof val !== 'string') return val;
+  if (typeof val !== 'string') return '';
   return val
-    .replace(/[<>]/g, '') // Strip HTML tags
+    .replace(/[<>]/g, '')
     .trim()
-    .slice(0, 2000);     // Max length safety
+    .slice(0, 2000);
+}
+
+function hasValidPhone(phone) {
+  return typeof phone === 'string' && phone.replace(/[^0-9]/g, '').length >= 8 && phone.length <= 32;
+}
+
+function isValidEmail(email) {
+  return typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 export default async function handler(req, res) {
@@ -27,10 +35,27 @@ export default async function handler(req, res) {
     });
   }
 
+  let data = {};
   try {
-    const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+    if (typeof req.body === 'string') {
+      data = req.body.trim() ? JSON.parse(req.body) : {};
+    } else if (req.body && typeof req.body === 'object' && !Array.isArray(req.body)) {
+      data = req.body;
+    } else if (req.body !== undefined) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid request payload format.',
+      });
+    }
+  } catch {
+    return res.status(400).json({
+      success: false,
+      message: 'Malformed JSON request payload.',
+    });
+  }
 
-    // 1. Anti-spam honeypot verification
+  try {
+    // 1. Anti-spam honeypot & consent verification
     if (data.website_url_check || data['form-bot-trap']) {
       console.warn('[Security] Bot submission rejected via honeypot.');
       return res.status(400).json({
@@ -39,8 +64,15 @@ export default async function handler(req, res) {
       });
     }
 
-    // 2. Strict server-side field validation
-    const submissionType = data.submissionType || 'student';
+    if (data.consentGiven === false) {
+      return res.status(422).json({
+        success: false,
+        message: 'Contact consent is required before submitting an enquiry.',
+      });
+    }
+
+    // 2. Strict server-side field validation aligned with client forms
+    const submissionType = sanitize(data.submissionType) || 'student';
 
     if (submissionType === 'business') {
       const org = sanitize(data.organizationName);
@@ -48,10 +80,10 @@ export default async function handler(req, res) {
       const email = sanitize(data.email);
       const phone = sanitize(data.phone);
 
-      if (!org || !contact || !email || !phone) {
+      if (!org || org.length < 2 || !contact || contact.length < 2 || !isValidEmail(email) || !hasValidPhone(phone)) {
         return res.status(422).json({
           success: false,
-          message: 'Missing required business inquiry fields.',
+          message: 'Please provide organization name, contact person, valid email, and phone number.',
         });
       }
     } else if (submissionType === 'flight') {
@@ -63,18 +95,17 @@ export default async function handler(req, res) {
       const departureDate = sanitize(data.departureDate);
       const tripType = sanitize(data.tripType) || 'round-trip';
 
-      if (!name || !phone || !service || !departureCity || !destinationCity || !departureDate) {
+      if (!name || name.length < 2 || !hasValidPhone(phone) || !service || !departureCity || !destinationCity || !departureDate) {
         return res.status(422).json({
           success: false,
-          message: 'Missing required flight booking fields (name, phone, service, origin, destination, departure date).',
+          message: 'Missing or invalid flight booking fields (name, valid phone, service, origin, destination, departure date).',
         });
       }
 
-      // Date validation: Return date must not be before departure date for round trips
       if (tripType === 'round-trip' && data.returnDate) {
         const depTime = new Date(departureDate).getTime();
         const retTime = new Date(sanitize(data.returnDate)).getTime();
-        if (retTime < depTime) {
+        if (Number.isFinite(depTime) && Number.isFinite(retTime) && retTime < depTime) {
           return res.status(422).json({
             success: false,
             message: 'Return date cannot be earlier than departure date.',
@@ -86,10 +117,10 @@ export default async function handler(req, res) {
       const phone = sanitize(data.phone);
       const service = sanitize(data.service);
 
-      if (!name || !phone || !service) {
+      if (!name || name.length < 2 || !hasValidPhone(phone) || !service) {
         return res.status(422).json({
           success: false,
-          message: 'Missing required service enquiry fields (fullName, phone, service).',
+          message: 'Please provide your full name, a valid phone number, and selected service.',
         });
       }
     } else {
@@ -98,10 +129,18 @@ export default async function handler(req, res) {
       const email = sanitize(data.email);
       const service = sanitize(data.service);
 
-      if (!name || !phone || !email || !service) {
+      if (!name || name.length < 2 || !hasValidPhone(phone) || !service) {
         return res.status(422).json({
           success: false,
-          message: 'Missing required assessment fields (name, phone, email, service).',
+          message: 'Please provide your full name, a valid phone number, and an interested service.',
+        });
+      }
+
+      // Email is optional for general / study assessment enquiries, but validated when entered
+      if (email && !isValidEmail(email)) {
+        return res.status(422).json({
+          success: false,
+          message: 'Please enter a valid email address or leave the optional email field blank.',
         });
       }
     }
@@ -146,10 +185,9 @@ export default async function handler(req, res) {
         currentLeads.push(sanitizedLead);
         fs.writeFileSync(leadsFile, JSON.stringify(currentLeads, null, 2), 'utf8');
       }
-    } catch (fsErr) {
-      // In read-only serverless runtimes (e.g., standard Vercel lambdas), disk is ephemeral.
-      // Log to stdout for cloud logging / observability
-      console.log(`[Lead Storage] Cloud runtime: Logged lead ${leadId} to stdout.`);
+    } catch {
+      // Read-only runtimes use non-PII operational logging
+      console.log(`[Lead Storage] Non-writable filesystem; processed ${leadId}.`);
     }
 
     // 5. Optional webhook forwarding (e.g., to CRM, Slack, Telegram, or email broker)
@@ -160,23 +198,24 @@ export default async function handler(req, res) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(sanitizedLead),
         });
-      } catch (webhookErr) {
-        console.error('[Notification Webhook] Dispatch error:', webhookErr.message);
+      } catch {
+        console.error('[Notification Webhook] Dispatch error for', leadId);
       }
     }
 
-    console.log(`[Advisory Desk] Received inquiry ${leadId} for ${sanitizedLead.service}`);
+    console.log(`[Advisory Desk] Recorded inquiry ${leadId} (${submissionType})`);
 
     return res.status(200).json({
       success: true,
       leadId,
+      service: sanitizedLead.service,
       message: 'Assessment request delivered successfully to Visa Convention counseling desk.',
     });
-  } catch (err) {
-    console.error('[Enquiry API] Server exception:', err);
+  } catch {
+    console.error('[Enquiry API] Server exception occurred.');
     return res.status(500).json({
       success: false,
-      message: 'Internal server error processing enquiry.',
+      message: 'Unable to process enquiry right now. Please try again or contact us directly.',
     });
   }
 }

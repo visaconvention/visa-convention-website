@@ -10,6 +10,8 @@ interface Props {
   tagline: string;
   explanationHeading: string;
   explanationParagraphs: string[];
+  checklistHeading?: string;
+  checklistGroups?: Array<{ title: string; items: string[] }>;
   useCasesHeading: string;
   useCases: string[];
   preFormHeading?: string;
@@ -26,6 +28,8 @@ const {
   tagline,
   explanationHeading,
   explanationParagraphs,
+  checklistHeading,
+  checklistGroups,
   useCasesHeading,
   useCases,
   preFormHeading,
@@ -78,6 +82,32 @@ const {
               </p>
             ))}
           </div>
+
+          <!-- Optional Document / Preparation Checklist Grouped Before Form -->
+          {checklistGroups && checklistGroups.length > 0 && (
+            <div class="space-y-3" id="document-checklist">
+              <h2 class="text-lg sm:text-xl font-bold text-brand-navy tracking-tight">
+                {checklistHeading || 'Common Documents Covered'}
+              </h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {checklistGroups.map((group) => (
+                  <div class="p-4 rounded-2xl bg-white border border-brand-border shadow-2xs space-y-2.5">
+                    <h3 class="text-sm font-extrabold text-brand-navy border-b border-brand-border/70 pb-2">
+                      {group.title}
+                    </h3>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-brand-muted">
+                      {group.items.map((docItem) => (
+                        <li class="flex items-start gap-2">
+                          <span class="text-brand-blue font-bold mt-0.5" aria-hidden="true">•</span>
+                          <span class="leading-snug">{docItem}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <!-- 3 Use Cases / Categories (Compact Text Items) -->
           <div class="space-y-2.5">

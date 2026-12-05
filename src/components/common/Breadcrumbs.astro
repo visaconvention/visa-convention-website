@@ -9,8 +9,13 @@ interface Props {
 
 const { items, class: className = '' } = Astro.props;
 
+// Deduplicate any caller-supplied Home item since Home is always rendered first
+const normalizedItems = items.filter(
+  (item) => item.href !== '/' && item.label.trim().toLowerCase() !== 'home'
+);
+
 // Generate Schema.org BreadcrumbList JSON-LD
-const breadcrumbSchema = getBreadcrumbSchema(items);
+const breadcrumbSchema = getBreadcrumbSchema(normalizedItems);
 ---
 
 <!-- Schema.org BreadcrumbList Structured Data -->
@@ -23,8 +28,8 @@ const breadcrumbSchema = getBreadcrumbSchema(items);
         <span>Home</span>
       </a>
     </li>
-    {items.map((item, index) => {
-      const isLast = index === items.length - 1;
+    {normalizedItems.map((item, index) => {
+      const isLast = index === normalizedItems.length - 1;
       return (
         <li class="flex items-center gap-2">
           <span class="text-gray-400 select-none" aria-hidden="true">/</span>

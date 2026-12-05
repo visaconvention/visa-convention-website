@@ -1,9 +1,9 @@
 ---
 import { homepageReviews } from '../../data/homepage-reviews';
-import { successStoriesData } from '../../data/success-stories';
+import { allOutcomesReviews } from '../../data/client-reviews';
 
 const reviews = homepageReviews;
-const caseStudiesCount = successStoriesData.stories.length;
+const totalReviewsCount = allOutcomesReviews.length;
 const marqueeGroups = [
   { id: 'marquee-group-primary', isClone: false },
   { id: 'marquee-group-clone', isClone: true },
@@ -35,15 +35,8 @@ function getStarCount(rating?: number): number {
         </h2>
       </div>
 
-      <!-- Controls: Pause/Resume Toggle + Directional Nudges + All Link -->
+      <!-- Controls: Pause/Resume Toggle + Directional Nudges -->
       <div class="flex items-center flex-wrap gap-2.5 self-start md:self-end">
-        <a
-          href="/success-stories/"
-          class="text-xs font-bold text-brand-blue hover:text-brand-navy hover:underline hidden lg:inline-block mr-2"
-        >
-          All Case Studies ({caseStudiesCount}) →
-        </a>
-
         <!-- Visible Pause / Resume Control -->
         <button
           type="button"
@@ -198,13 +191,13 @@ function getStarCount(rating?: number): number {
   </div>
 
   <div class="site-container">
-    <!-- Case Studies Navigation Link -->
+    <!-- Consolidated Reviews Archive Navigation Link -->
     <div class="mt-4 sm:mt-5 flex items-center justify-center sm:justify-end text-xs">
       <a
         href="/success-stories/"
-        class="font-bold text-brand-blue hover:text-brand-navy hover:underline"
+        class="inline-flex items-center gap-1 min-h-[44px] px-2 font-bold text-brand-blue hover:text-brand-navy hover:underline"
       >
-        View All Verified Case Studies →
+        Read all {totalReviewsCount} client reviews →
       </a>
     </div>
   </div>

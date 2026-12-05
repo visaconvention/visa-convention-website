@@ -12,7 +12,7 @@ const continents = getContinents();
 
 <BaseLayout
   title="Explore Study Abroad Destinations — Visa Convention"
-  description="Discover higher education opportunities across 35+ destination countries. Compare admission requirements, estimated tuition fees, work rights, and visa procedures."
+  description={`Discover higher education opportunities across ${countries.length} study destination countries. Compare admission requirements, estimated tuition fees, work rights, and visa procedures.`}
 >
   <!-- Breadcrumbs -->
   <div class="max-w-[1240px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
@@ -104,7 +104,7 @@ const continents = getContinents();
         <div id="no-results-state" class="hidden my-6">
           <EmptyState
             title="No Destinations Found"
-            description="No study abroad destinations match your current filter criteria. Our Hanumangarh counseling team guides students for 35+ countries globally — speak directly with our counselors to explore options for unlisted pathways."
+            description={`No study abroad destinations match your current filter criteria across our ${countries.length} published guides — speak directly with our Hanumangarh counselors to explore additional pathways.`}
             actionLabel="Reset Destination Filters"
             actionHref="javascript:void(0)"
           />

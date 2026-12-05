@@ -5,16 +5,16 @@ export const detailedServicesData: Record<string, DetailedService> = {
     id: 'study-visa',
     slug: 'study-visa',
     title: 'Study Visa Guidance',
-    heroHeadline: 'Strategic Admissions & Study Visa Guidance for 35+ Global Destinations',
+    heroHeadline: 'Admissions & Study Visa Guidance for 37 Destinations',
     subtitle: 'From University Profile Matching to Visa Grant & Pre-Departure Briefing',
     shortDescription: 'Comprehensive student counseling ensuring realistic institution matching, rigorous SOP reviews, transparent financial proof auditing, and embassy interview preparation.',
-    badge: 'Premier Education Advisory',
-    metaTitle: 'Study Visa Guidance for 35+ Countries — Visa Convention Hanumangarh',
-    metaDescription: 'Expert study visa counseling, university admissions, scholarship guidance, and visa dossier preparation for Canada, UK, Australia, USA, Germany, and 30+ destinations.',
+    badge: 'Study Abroad Advisory',
+    metaTitle: 'Study Visa Guidance for 37 Destinations — Visa Convention Hanumangarh',
+    metaDescription: 'Expert study visa counseling, university admissions, scholarship guidance, and visa dossier preparation across 37 destination guides including Canada, UK, Australia, USA, and Germany.',
     heroCtaText: 'Book Free Study Visa Assessment',
     heroCtaHref: '#enquiry',
-    heroImage: '/assets/images/services/Study%20Abroad_%20Your%20Global%20Future.png',
-    heroImageAlt: 'Visa Convention Study Abroad — Your Global Future Educational Guidance',
+    heroImage: '/assets/images/services/service-study-visa.jpg',
+    heroImageAlt: 'International university graduates celebrating outdoors at sunset',
     assistanceIncludes: [
       {
         title: 'One-on-One Academic Assessment',
@@ -22,7 +22,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       },
       {
         title: 'Course & Institution Shortlisting',
-        description: 'Data-driven selection of accredited universities and polytechnics across 35+ destination countries matching your exact budget and stay-back work goals.',
+        description: 'Selection of accredited universities and colleges across 39 countries in our directory matching your academic background, budget, and study goals.',
       },
       {
         title: 'SOP & Documentation Refinement',
@@ -52,12 +52,12 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { name: 'France & Europe', slug: 'france', highlight: 'Leading European business faculties, Schengen student mobility, affordable tuition.' },
     ],
     featuredInstitutions: [
-      { name: 'University of Toronto', country: 'Canada', city: 'Toronto', website: 'https://www.utoronto.ca', notes: 'Top 25 Global Ranking' },
-      { name: 'University of British Columbia', country: 'Canada', city: 'Vancouver', website: 'https://www.ubc.ca', notes: 'World-Leading Public Research' },
+      { name: 'University of Toronto', country: 'Canada', city: 'Toronto', website: 'https://www.utoronto.ca', notes: 'Public Research University' },
+      { name: 'University of British Columbia', country: 'Canada', city: 'Vancouver', website: 'https://www.ubc.ca', notes: 'Public Research University' },
       { name: 'University of Manchester', country: 'United Kingdom', city: 'Manchester', website: 'https://www.manchester.ac.uk', notes: 'Russell Group Member' },
-      { name: 'University of Melbourne', country: 'Australia', city: 'Melbourne', website: 'https://www.unimelb.edu.au', notes: 'Australia Top Ranked' },
-      { name: 'Technical University of Munich', country: 'Germany', city: 'Munich', website: 'https://www.tum.de', notes: 'Excellence Engineering' },
-      { name: 'Trinity College Dublin', country: 'Ireland', city: 'Dublin', website: 'https://www.tcd.ie', notes: 'Historic EU Research Hub' },
+      { name: 'University of Melbourne', country: 'Australia', city: 'Melbourne', website: 'https://www.unimelb.edu.au', notes: 'Group of Eight Research University' },
+      { name: 'Technical University of Munich', country: 'Germany', city: 'Munich', website: 'https://www.tum.de', notes: 'TU9 Engineering University' },
+      { name: 'Trinity College Dublin', country: 'Ireland', city: 'Dublin', website: 'https://www.tcd.ie', notes: 'Historic EU Research University' },
     ],
     eligibilityAndCriteria: [
       { title: 'Academic Prerequisites', detail: 'Minimum 50%–65%+ in previous qualifications (10+2, Diploma, or Bachelor’s degree) depending on country standards.' },
@@ -82,7 +82,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { stepNumber: 5, title: 'Pre-Departure Briefing', description: 'Arrange forex card, student baggage airline ticketing, and campus arrival guidelines.' },
     ],
     whyConsultUs: [
-      { title: '35+ Country Coverage', description: 'Unbiased advice across multiple continents rather than pushing single-country quotas.' },
+      { title: '37 Destination Guides', description: 'Unbiased advice across multiple continents rather than pushing single-country quotas.' },
       { title: 'Zero Hidden Costs', description: 'Transparent counseling charges with complete breakdown of statutory embassy fees.' },
       { title: 'Local Hanumangarh Office', description: 'Direct in-person consultations with experienced counselors rather than remote call centers.' },
       { title: 'Verifiable Airline Support', description: 'Dedicated assistance discovering student airfare discounts with 40kg+ baggage allowances.' },
@@ -125,8 +125,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
     metaDescription: 'Direct admission guidance for MBBS abroad in Uzbekistan, Kazakhstan, Russia, and Kyrgyzstan. Affordable fees, Indian food facilities, and FMGE/NExT screening support.',
     heroCtaText: 'Check MBBS Eligibility & Fees',
     heroCtaHref: '#enquiry',
-    heroImage: '/assets/images/services/MBBS%20&%20PhD%20Courses%20Abroad.png',
-    heroImageAlt: 'Visa Convention MBBS & PhD Courses Abroad Educational Guidance',
+    heroImage: '/assets/images/mbbs-education.jpg',
+    heroImageAlt: 'Medical practitioner in white coat with stethoscope for MBBS abroad guidance',
     assistanceIncludes: [
       {
         title: 'Affordable Government Tuition Fees',
@@ -266,8 +266,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
     metaDescription: 'Expert guidance for doctoral scholars applying to funded PhD programs abroad. Supervisor matching, research proposals, teaching assistantships, and visa dossiers.',
     heroCtaText: 'Request PhD Profile Review',
     heroCtaHref: '#enquiry',
-    heroImage: '/assets/images/services/MBBS%20&%20PhD%20Courses%20Abroad.png',
-    heroImageAlt: 'Visa Convention MBBS & PhD Courses Abroad Educational Guidance',
+    heroImage: '/assets/images/phd-research.jpg',
+    heroImageAlt: 'Doctoral scholar researching in university library with laptop',
     assistanceIncludes: [
       {
         title: 'Research Proposal Structuring',
@@ -366,8 +366,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
     metaDescription: 'Complete documentation guidance for Schengen, UK, USA B1/B2, Canada, and Australia tourist visas. Detailed day-wise travel itineraries and appointment scheduling.',
     heroCtaText: 'Start Tourist Visa Assessment',
     heroCtaHref: '#enquiry',
-    heroImage: '/assets/images/services/Vibrant%20Tourist%20Visa%20Travel%20Poster.png',
-    heroImageAlt: 'Visa Convention Tourist Visa Travel Guidance',
+    heroImage: '/assets/images/hero-landmarks.jpg',
+    heroImageAlt: 'International travel landmarks reflected on calm water at sunset',
     assistanceIncludes: [
       {
         title: 'Consulate Requirement Audit',
@@ -453,8 +453,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
     metaDescription: 'Regulatory documentation assistance for UK Skilled Worker, Canada Work Permits, Australia TSS, and European Blue Cards. Strict compliance: document filing only.',
     heroCtaText: 'Verify Work Permit Eligibility',
     heroCtaHref: '#enquiry',
-    heroImage: '/assets/images/services/Global%20Work%20Visa%20Opportunities.png',
-    heroImageAlt: 'Visa Convention Global Work Visa Opportunities Guidance',
+    heroImage: '/assets/images/services/service-work-visa.jpg',
+    heroImageAlt: 'Skilled engineering professionals working in a modern technical workshop',
     assistanceIncludes: [
       {
         title: 'Sponsorship Review & Compliance',
@@ -533,8 +533,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
     metaDescription: 'Legitimate international flight booking assistance for students and travelers. Student discounts, 40kg baggage allowances, and genuine embassy reservation holds.',
     heroCtaText: 'Inquire for Flight Itineraries',
     heroCtaHref: '#enquiry',
-    heroImage: '/assets/images/services/Flight%20Booking%20and%20Dummy%20Tickets.png',
-    heroImageAlt: 'Visa Convention Flight Booking and Reservation Assistance',
+    heroImage: '/assets/images/flight-hero-aviation.jpg',
+    heroImageAlt: 'Commercial passenger airplane wing above sunset clouds seen from cabin window',
     assistanceIncludes: [
       {
         title: 'Student Baggage Optimization',
@@ -589,8 +589,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
     ],
     faqs: [
       {
-        question: 'Do you provide dummy tickets or fake PNRs for visa applications?',
-        answer: 'NEVER. Creating or using fake airline tickets or fabricated PNRs is illegal and will lead to immediate visa refusal and potential travel bans. Visa Convention issues genuine, verifiable reservation holds through accredited airline systems.',
+        question: 'What is the difference between Temporary Reservation Holds (Dummy Tickets) and Fake PNRs?',
+        answer: 'Visa Convention strictly refuses to generate fake tickets or fabricated PNRs, which lead to visa refusals. Through our Dummy Tickets assistance, we help arrange genuine, temporary itinerary reservations for visa documentation, while our Confirmed Tickets service handles airline-issued bookings with paid e-ticket numbers.',
       },
       {
         question: 'How do students get extra luggage allowance on international flights?',
@@ -612,7 +612,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
     metaDescription: 'Administrative documentation assistance in Hanumangarh: passport filing, MEA apostille, PCC support, certified translations, and ITR financial guidance.',
     heroCtaText: 'Request Documentation Assistance',
     heroCtaHref: '#enquiry',
-    heroImage: '/assets/images/services/Additional%20Visa%20Services%20Guide.png',
+    heroImage: '',
     heroImageAlt: 'Visa Convention Additional Documentation & Visa Services Guide',
     assistanceIncludes: [
       {

@@ -70,13 +70,20 @@ const jsonLd = {
       <div class="max-w-4xl text-left">
         <!-- Badges Row -->
         <div class="flex flex-wrap items-center gap-2.5 mb-4">
-          <a 
-            href={`/study-abroad/${university.countrySlug}/`}
-            class="px-3.5 py-1 text-xs font-bold tracking-wider uppercase rounded-md bg-brand-bg text-brand-blue border border-brand-blue/20 hover:border-brand-blue transition-colors"
-          >
-            {university.countryName}
-            {university.city && <span class="text-brand-muted font-normal"> • {university.city}</span>}
-          </a>
+          {country && country.publicationStatus === 'published' ? (
+            <a 
+              href={`/study-abroad/${university.countrySlug}/`}
+              class="px-3.5 py-1 text-xs font-bold tracking-wider uppercase rounded-md bg-brand-bg text-brand-blue border border-brand-blue/20 hover:border-brand-blue transition-colors"
+            >
+              {university.countryName}
+              {university.city && <span class="text-brand-muted font-normal"> • {university.city}</span>}
+            </a>
+          ) : (
+            <span class="px-3.5 py-1 text-xs font-bold tracking-wider uppercase rounded-md bg-brand-bg text-brand-blue border border-brand-blue/20">
+              {university.countryName}
+              {university.city && <span class="text-brand-muted font-normal"> • {university.city}</span>}
+            </span>
+          )}
           
           <span class="px-3 py-1 text-xs font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200">
             {university.institutionType || 'Accredited University'}
@@ -292,7 +299,7 @@ const jsonLd = {
 
           <!-- Disclaimer Tag -->
           <div class="mt-6 pt-4 border-t border-brand-border/70 text-[11px] text-brand-muted leading-relaxed">
-            <strong class="font-bold text-brand-navy">Integrity Disclaimer:</strong> Visa Convention is an independent consultancy providing university application guidance and visa documentation assistance. Listing of this institution does not imply an official partnership, affiliation, institutional agreement, or endorsement.
+            <strong class="font-bold text-brand-navy">Integrity & Source Notice:</strong> Visa Convention is an independent consultancy providing university application guidance and visa documentation assistance. Listing does not imply an official partnership, affiliation, institutional agreement, or endorsement. Indicative tuition, scholarship, and ranking indicators should always be confirmed against the institution’s official portal (reviewed {university.lastReviewed}).
           </div>
         </div>
       </div>

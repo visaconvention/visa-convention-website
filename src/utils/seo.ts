@@ -65,10 +65,13 @@ export function getLocalBusinessSchema() {
  */
 export function getBreadcrumbSchema(items: Array<{ label: string; href: string }>) {
   const baseUrl = siteConfig.domain.replace(/\/$/, '');
-  
+  const normalizedItems = items.filter(
+    (item) => item.href !== '/' && item.label.trim().toLowerCase() !== 'home'
+  );
+
   const fullItems = [
     { label: 'Home', href: '/' },
-    ...items,
+    ...normalizedItems,
   ];
 
   return {

@@ -97,14 +97,15 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
 
         <!-- Hero Image -->
         <div class="lg:col-span-5">
-          <div class="relative rounded-3xl overflow-hidden border border-brand-border shadow-card bg-brand-bg aspect-video flex items-center justify-center">
+          <div class="relative rounded-3xl overflow-hidden border border-brand-border shadow-card bg-brand-bg aspect-video">
             <img
-              src="/assets/images/services/MBBS%20&%20PhD%20Courses%20Abroad.png"
-              alt="Visa Convention MBBS and PhD Courses Abroad Educational Guidance"
-              width="1670"
-              height="813"
-              class="w-full h-full object-contain"
+              src="/assets/images/mbbs-education.jpg"
+              alt="Medical practitioner in white coat with stethoscope representing MBBS abroad guidance"
+              width="1200"
+              height="800"
+              class="w-full h-full object-cover object-center"
               loading="eager"
+              fetchpriority="high"
             />
           </div>
         </div>
@@ -124,7 +125,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
               Universities for Application Guidance
             </h2>
             <p class="text-xs sm:text-sm text-brand-muted mt-1">
-              Select a destination country to display approved medical faculties across Central Asia and Europe ({universities.length} universities across {mbbsCountries.length} countries).
+              Select a country to view medical faculties across Central Asia and Europe ({universities.length} institutions across {mbbsCountries.length} countries).
             </p>
           </div>
           <a

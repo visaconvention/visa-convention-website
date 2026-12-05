@@ -1,4 +1,10 @@
 import type { PartnershipTrack } from '../types';
+import { getPublishedCountries } from './countries';
+import { getAllUniversities, getDistinctCountries } from './universities';
+
+const publishedCountriesCount = getPublishedCountries().length;
+const publishedUniversitiesCount = getAllUniversities().length;
+const directoryCountriesCount = getDistinctCountries().length;
 
 export const partnershipsData = {
   hero: {
@@ -74,9 +80,9 @@ export const partnershipsData = {
       title: 'For Associate Consultants & Sub-Agents',
       subtitle: 'B2B Educational Associates',
       targetAudience: 'Independent education advisors and regional visa agents seeking reliable master-consultancy application processing.',
-      description: 'Scale your business by leveraging our extensive catalog of 1,015+ institutions across 35 countries. We handle complex application portals, SOP editing, and consular compliance while respecting your client relationships.',
+      description: `Scale your advisory support using our structured catalog of ${publishedUniversitiesCount.toLocaleString('en-US')} institutions across ${directoryCountriesCount} countries (${publishedCountriesCount} full destination guides). We handle complex application portals, SOP editing, and consular compliance while respecting your client relationships.`,
       offerings: [
-        'Access to our comprehensive admissions infrastructure across 35+ countries',
+        `Access to our structured admissions directory across ${publishedCountriesCount} study destination guides`,
         'Direct tracking of university offers, CAS/I-20 issuances, and embassy lodgements',
         'Ethical, protected revenue-sharing agreements with prompt disbursement',
         'Expert guidance on complex cases (study gaps, previous refusals, financial structuring)',
@@ -111,6 +117,6 @@ export const partnershipsData = {
 
   partnerIntegrityPolicy: {
     title: 'Institutional Representation & Logo Policy',
-    content: 'Visa Convention maintains direct counseling relationships, institutional portal access, and verified aggregator linkages for over 1,015 universities globally. In strict compliance with regulatory ethics, we do not publicly display university or corporate logos without signed bilateral media authorization agreements on file. Prospective B2B partners may review our compliance credentials and institutional agreements during formal partnership discussions at our Hanumangarh office.',
+    content: `Visa Convention provides independent application counseling across ${publishedUniversitiesCount.toLocaleString('en-US')} listed institutions across ${directoryCountriesCount} countries. In strict compliance with regulatory ethics, we do not imply formal university representation or display institutional logos without signed authorization agreements on file.`,
   },
 };

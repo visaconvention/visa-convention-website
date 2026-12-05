@@ -5,7 +5,7 @@ import SocialLinks from '../common/SocialLinks.astro';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-brand-navy text-white pt-7 pb-6 sm:pt-8 sm:pb-6 border-t border-brand-navy-light text-left">
+<footer class="bg-brand-navy text-white pt-7 pb-20 sm:pt-8 sm:pb-20 border-t border-brand-navy-light text-left">
   <div class="site-container">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 pb-5 border-b border-white/10 items-start">
       <!-- Column 1: Business Identity (~42% on desktop) -->
@@ -76,12 +76,12 @@ const currentYear = new Date().getFullYear();
       </p>
     </div>
 
-    <!-- Bottom Row: Copyright & Legal (with clearance for floating WhatsApp) -->
+    <!-- Bottom Row: Copyright & Legal (with clearance for floating WhatsApp across viewports) -->
     <div class="pt-4 pb-2 sm:pb-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] sm:text-xs text-gray-400">
       <div>
         © {currentYear} Visa Convention. All rights reserved.
       </div>
-      <div class="flex items-center flex-wrap gap-x-4 sm:gap-x-5 gap-y-1 mr-36 sm:mr-44 lg:mr-0">
+      <div class="flex items-center flex-wrap gap-x-4 sm:gap-x-5 gap-y-1 mr-16 sm:mr-52">
         <a href="/privacy-policy/" class="hover:text-white transition-colors">Privacy Policy</a>
         <span aria-hidden="true">•</span>
         <a href="/terms/" class="hover:text-white transition-colors">Terms of Service</a>

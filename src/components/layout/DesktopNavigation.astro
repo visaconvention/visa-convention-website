@@ -1,11 +1,13 @@
 ---
 import { siteConfig } from '../../data/site-config';
+import { getAllUniversities } from '../../data/universities';
 
 interface Props {
   currentPath?: string;
 }
 
 const { currentPath = '/' } = Astro.props;
+const totalUniversitiesCount = getAllUniversities().length;
 
 function isActive(href: string) {
   if (href === '/') return currentPath === '/';
@@ -98,12 +100,14 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
             )}
           </button>
 
-          <!-- Dropdown Panel -->
+          <!-- Dropdown Panel (inert & invisible until opened via click, keyboard, or hover) -->
           <div
             id={menuId}
             role="region"
             aria-labelledby={btnId}
-            class={`nav-dropdown-menu absolute top-full pt-2.5 opacity-0 translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50 ${panelClasses}`}
+            inert
+            aria-hidden="true"
+            class={`nav-dropdown-menu invisible absolute top-full pt-2.5 opacity-0 translate-y-1 pointer-events-none transition-all duration-200 z-50 ${panelClasses}`}
           >
             <div class={`bg-white rounded-2xl shadow-xl border border-brand-border ring-1 ring-black/5 text-left ${isStudyAbroad ? 'p-4' : 'p-3 sm:p-3.5'}`}>
               
@@ -136,7 +140,7 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
                   <div class="pt-2.5 mt-2 border-t border-brand-border/70 bg-brand-bg/50 -mx-4 -mb-4 p-3 rounded-b-2xl flex items-center justify-between text-xs text-brand-muted">
                     <span>Looking for institutions?</span>
                     <a href="/universities/" class="font-bold text-brand-red hover:underline">
-                      Search 1,000+ Universities →
+                      Search {totalUniversitiesCount.toLocaleString('en-US')} Universities →
                     </a>
                   </div>
                 </>
@@ -251,7 +255,6 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
 
 <style>
   .nav-dropdown-group:hover .nav-dropdown-menu,
-  .nav-dropdown-group:focus-within .nav-dropdown-menu,
   .nav-dropdown-group[data-open="true"] .nav-dropdown-menu {
     opacity: 1;
     transform: translateY(0);
@@ -260,7 +263,6 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
   }
 
   .nav-dropdown-group:hover .chevron-icon,
-  .nav-dropdown-group:focus-within .chevron-icon,
   .nav-dropdown-group[data-open="true"] .chevron-icon {
     transform: rotate(180deg);
     color: var(--color-brand-blue, #2367A4);
@@ -271,77 +273,117 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
   function setupDesktopNavigation() {
     const dropdownGroups = document.querySelectorAll<HTMLElement>('[data-nav-dropdown]');
 
+    function setGroupOpen(group: HTMLElement, isOpen: boolean, isExplicitToggle = false) {
+      const btn = group.querySelector<HTMLButtonElement>('button[aria-haspopup="true"]');
+      const panel = group.querySelector<HTMLElement>('.nav-dropdown-menu');
+      if (isExplicitToggle) {
+        if (isOpen) group.setAttribute('data-open', 'true');
+        else group.removeAttribute('data-open');
+      } else if (!isOpen) {
+        group.removeAttribute('data-open');
+      }
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (panel) {
+        if (isOpen) {
+          panel.classList.remove('invisible');
+          panel.removeAttribute('inert');
+          panel.setAttribute('aria-hidden', 'false');
+        } else {
+          panel.classList.add('invisible');
+          panel.setAttribute('inert', '');
+          panel.setAttribute('aria-hidden', 'true');
+        }
+      }
+    }
+
     function closeAllDropdowns(except?: HTMLElement) {
       dropdownGroups.forEach((group) => {
         if (group !== except) {
-          group.removeAttribute('data-open');
-          const btn = group.querySelector<HTMLButtonElement>('button[aria-haspopup="true"]');
-          if (btn) btn.setAttribute('aria-expanded', 'false');
+          setGroupOpen(group, false, true);
         }
       });
     }
 
     dropdownGroups.forEach((group) => {
-      const btn = group.querySelector<HTMLButtonElement>('button[aria-haspopup="true"]');
-      if (!btn) return;
+      if (group.dataset.bound === 'true') return;
+      group.dataset.bound = 'true';
 
-      // Click toggle
+      const btn = group.querySelector<HTMLButtonElement>('button[aria-haspopup="true"]');
+      const panel = group.querySelector<HTMLElement>('.nav-dropdown-menu');
+      if (!btn || !panel) return;
+
+      // Click toggle (keyboard Enter/Space also triggers click)
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const isOpen = group.getAttribute('data-open') === 'true';
         if (isOpen) {
-          group.removeAttribute('data-open');
-          btn.setAttribute('aria-expanded', 'false');
+          setGroupOpen(group, false, true);
         } else {
           closeAllDropdowns(group);
-          group.setAttribute('data-open', 'true');
-          btn.setAttribute('aria-expanded', 'true');
+          setGroupOpen(group, true, true);
         }
       });
 
-      // Hover / focus sync
+      // Keyboard ArrowDown opens panel and moves focus to first link
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          closeAllDropdowns(group);
+          setGroupOpen(group, true, true);
+          panel.querySelector<HTMLElement>('a')?.focus();
+        }
+      });
+
+      // Hover sync
       group.addEventListener('mouseenter', () => {
-        btn.setAttribute('aria-expanded', 'true');
+        setGroupOpen(group, true, false);
       });
 
       group.addEventListener('mouseleave', () => {
         if (group.getAttribute('data-open') !== 'true') {
-          btn.setAttribute('aria-expanded', 'false');
+          setGroupOpen(group, false, false);
+        }
+      });
+
+      // Close when focus leaves an open dropdown
+      group.addEventListener('focusout', (e) => {
+        const nextTarget = e.relatedTarget as Node | null;
+        if (nextTarget && !group.contains(nextTarget)) {
+          setGroupOpen(group, false, true);
         }
       });
 
       // Close when link clicked inside
-      const links = group.querySelectorAll('a');
-      links.forEach((link) => {
+      panel.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
           closeAllDropdowns();
         });
       });
     });
 
-    // Close on click outside
-    document.addEventListener('click', (e) => {
-      const target = e.target as HTMLElement | null;
-      if (!target?.closest('[data-nav-dropdown]')) {
-        closeAllDropdowns();
-      }
-    });
+    const win = window as unknown as { __vcDesktopNavDocBound?: boolean };
+    if (!win.__vcDesktopNavDocBound) {
+      win.__vcDesktopNavDocBound = true;
 
-    // Escape key closes open dropdown and focuses its button
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        dropdownGroups.forEach((group) => {
-          const btn = group.querySelector<HTMLButtonElement>('button[aria-haspopup="true"]');
-          if (group.getAttribute('data-open') === 'true' || group.contains(document.activeElement)) {
-            group.removeAttribute('data-open');
-            if (btn) {
-              btn.setAttribute('aria-expanded', 'false');
-              btn.focus();
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (!target?.closest('[data-nav-dropdown]')) {
+          closeAllDropdowns();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll<HTMLElement>('[data-nav-dropdown]').forEach((group) => {
+            const btn = group.querySelector<HTMLButtonElement>('button[aria-haspopup="true"]');
+            if (group.getAttribute('data-open') === 'true' || group.contains(document.activeElement)) {
+              setGroupOpen(group, false, true);
+              btn?.focus();
             }
-          }
-        });
-      }
-    });
+          });
+        }
+      });
+    }
   }
 
   setupDesktopNavigation();

@@ -125,7 +125,7 @@ const approvedUniversities = [
               href="#universities"
               class="btn-secondary inline-flex items-center gap-2"
             >
-              <span>Explore 3 Approved Countries ({approvedUniversities.length} Universities)</span>
+              <span>Explore 3 Destination Countries ({approvedUniversities.length} Universities)</span>
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
@@ -135,14 +135,15 @@ const approvedUniversities = [
 
         <!-- Hero Image -->
         <div class="lg:col-span-5">
-          <div class="relative rounded-3xl overflow-hidden border border-brand-border shadow-card bg-brand-bg aspect-video flex items-center justify-center">
+          <div class="relative rounded-3xl overflow-hidden border border-brand-border shadow-card bg-brand-bg aspect-video">
             <img
-              src="/assets/images/services/MBBS%20&%20PhD%20Courses%20Abroad.png"
-              alt="Visa Convention MBBS & PhD Courses Abroad Educational Guidance"
-              width="1670"
-              height="813"
-              class="w-full h-full object-contain"
+              src="/assets/images/phd-research.jpg"
+              alt="Doctoral scholar studying research notes in a university library"
+              width="1200"
+              height="675"
+              class="w-full h-full object-cover object-left"
               loading="eager"
+              fetchpriority="high"
             />
           </div>
         </div>
@@ -153,15 +154,15 @@ const approvedUniversities = [
   <!-- Main Two-Column Directory & Assessment Section -->
   <section id="universities" class="py-8 sm:py-10 max-w-[1240px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 min-[1100px]:grid-cols-12 gap-5 lg:gap-6 items-start">
-      <!-- Left Column (~70%): PhD Destination Countries & Approved Doctoral Universities -->
+      <!-- Left Column (~70%): PhD Destination Countries & Guided Doctoral Universities -->
       <div class="min-[1100px]:col-span-8 space-y-6">
         <!-- Section Header -->
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
-            Approved Doctoral Universities
+            Doctoral Universities Guided
           </h2>
           <p class="text-xs sm:text-sm text-brand-muted mt-1">
-            Select a destination country to display approved doctoral institutions across Latvia, Lithuania, and Portugal ({approvedUniversities.length} universities across 3 countries).
+            Select a destination country to display doctoral institutions across Latvia, Lithuania, and Portugal ({approvedUniversities.length} universities across 3 countries). Listing indicates application guidance scope, not institutional affiliation.
           </p>
         </div>
 
@@ -183,7 +184,7 @@ const approvedUniversities = [
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
                 <h3 class="text-base sm:text-lg font-bold text-brand-navy" id="phd-selected-country-heading">
-                  Approved Doctoral Universities
+                  Guided Doctoral Universities
                 </h3>
               </div>
               <p class="text-xs text-brand-muted mt-0.5" id="phd-selected-country-subheading">
@@ -321,7 +322,7 @@ const approvedUniversities = [
 
         // Update heading
         if (headingEl) {
-          headingEl.textContent = `Approved Doctoral Universities in ${countryName} (${visibleCount})`;
+          headingEl.textContent = `Guided Doctoral Universities in ${countryName} (${visibleCount})`;
         }
 
         // Sync enquiry form country dropdown
