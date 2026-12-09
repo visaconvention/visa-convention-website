@@ -155,7 +155,7 @@ const travelServices = [
             id="flight-departure-city"
             name="departureCity"
             placeholder="e.g. Delhi (DEL), Amritsar (ATQ), Jaipur"
-            class="w-full pl-10 pr-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+            class="w-full pl-10 pr-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           />
         </div>
         <p id="flight-departure-city-error" class="hidden text-xs text-brand-red font-medium mt-1">
@@ -179,7 +179,7 @@ const travelServices = [
             id="flight-destination-city"
             name="destinationCity"
             placeholder="e.g. Toronto (YYZ), London (LHR), Melbourne"
-            class="w-full pl-10 pr-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+            class="w-full pl-10 pr-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           />
         </div>
         <p id="flight-destination-city-error" class="hidden text-xs text-brand-red font-medium mt-1">
@@ -282,7 +282,7 @@ const travelServices = [
           id="flight-full-name"
           name="fullName"
           placeholder="e.g. Manpreet Singh"
-          class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+          class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
         />
         <p id="flight-full-name-error" class="hidden text-xs text-brand-red font-medium mt-1">
           Please enter contact name.
@@ -298,7 +298,7 @@ const travelServices = [
           id="flight-phone"
           name="phone"
           placeholder="+91 96803 95539"
-          class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+          class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
         />
         <p id="flight-phone-error" class="hidden text-xs text-brand-red font-medium mt-1">
           Please enter valid mobile number with country code.
@@ -315,7 +315,7 @@ const travelServices = [
         id="flight-email"
         name="email"
         placeholder="applicant@example.com"
-        class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+        class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
       />
       <p id="flight-email-error" class="hidden text-xs text-brand-red font-medium mt-1">
         Please enter a valid email address.
@@ -332,7 +332,7 @@ const travelServices = [
         name="specialNotes"
         rows="2"
         placeholder="e.g., Dates flexible by ±2 days; require 40kg–46kg student luggage allowance; holding conditional offer letter from UK university..."
-        class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-subtle/70 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
       ></textarea>
     </div>
 
@@ -344,23 +344,32 @@ const travelServices = [
           id="flight-consent"
           name="privacy_consent"
           required
+          aria-required="true"
+          aria-invalid="false"
+          aria-describedby="flight-consent-error"
           class="mt-0.5 w-4 h-4 rounded text-brand-blue focus:ring-brand-blue border-gray-300 cursor-pointer shrink-0"
         />
         <div>
-          <label for="flight-consent" class="text-xs text-brand-muted leading-relaxed cursor-pointer select-none">
-            I consent to being contacted by Visa Convention regarding this flight assistance request. I understand that reservations provided for visa applications are legitimate airline hold bookings and that no passport numbers are stored on public web forms. <span class="text-brand-red">*</span>
-          </label>
+          <div class="text-xs text-brand-muted leading-relaxed">
+            <label for="flight-consent" class="cursor-pointer select-none">
+              I agree to be contacted about this enquiry. <span class="text-brand-red">*</span>
+            </label>
+            <a
+              href="/privacy-policy/"
+              id="flight-privacy-link"
+              class="inline-block ml-1.5 font-semibold text-brand-blue underline underline-offset-2 hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 rounded"
+            >
+              Read our Privacy Policy
+            </a>
+          </div>
           <p id="flight-consent-error" class="hidden text-xs text-brand-red font-medium mt-0.5">
             Consent is required to proceed.
           </p>
         </div>
       </div>
-      <div class="text-[11px] text-brand-subtle flex items-center gap-1.5 pt-1 border-t border-brand-border/60">
-        <svg class="w-3.5 h-3.5 text-brand-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-        </svg>
-        <span>Data Security: Passport bio-pages are requested only when proceeding to confirmed ticket issuance via our secure offline channel.</span>
-      </div>
+      <p class="text-[11px] text-brand-muted pt-1 border-t border-brand-border/60 leading-relaxed">
+        Please leave passport scans and identity numbers out of this form. Any travel-document copies needed for confirmed ticketing are requested later during direct consultation under our Privacy Policy.
+      </p>
     </div>
 
     <!-- 9. SUBMIT ACTION -->
@@ -370,21 +379,18 @@ const travelServices = [
         id="flight-submit-btn"
         class="btn-primary w-full text-sm sm:text-base py-3 sm:py-3.5 min-h-[44px] shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer"
       >
-        <span id="flight-submit-text">Request Flight Assistance</span>
-        <svg id="flight-submit-arrow" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <span id="flight-submit-text">Request flight reservation</span>
+        <svg id="flight-submit-arrow" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
         </svg>
       </button>
-      <p class="text-center text-[11px] text-brand-subtle mt-2">
-        Zero fake PNRs • Legitimate GDS Reservations • Direct Airline Tariffs
-      </p>
     </div>
   </form>
 
   <!-- SUCCESS CONFIRMATION VIEW -->
   <div id="flight-success-view" class="hidden p-8 rounded-3xl bg-emerald-50 border border-emerald-200 text-center space-y-4">
     <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center">
-      <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
       </svg>
     </div>
@@ -392,10 +398,10 @@ const travelServices = [
       Reference ID: VC-FLT-PENDING
     </span>
     <h3 class="text-2xl font-bold text-emerald-950">
-      Flight Assistance Request Received
+      Flight Request Received
     </h3>
     <p class="text-xs sm:text-sm text-emerald-900 max-w-md mx-auto leading-relaxed" id="flight-success-summary-text">
-      Thank you! Our travel coordination desk in Hanumangarh has received your route details. A travel advisor will check carrier schedules and contact you with verified options within 2–4 business hours.
+      Thank you! Our travel desk in Hanumangarh has received your route details and will follow up during office hours (Monday–Saturday, 9:30 AM – 6:30 PM IST).
     </p>
 
     <div class="p-4 rounded-xl bg-white border border-emerald-200 text-left text-xs text-brand-navy max-w-md mx-auto space-y-1.5 shadow-2xs" id="flight-success-details-box">
@@ -430,7 +436,7 @@ const travelServices = [
         class="text-emerald-800 hover:text-emerald-950 hover:underline py-1 flex items-center gap-1"
       >
         <span>Confirm on WhatsApp</span>
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
         </svg>
       </a>
@@ -658,6 +664,8 @@ const travelServices = [
         if (announcer) {
           announcer.textContent = 'Please correct the highlighted travel booking errors before submitting.';
         }
+        const firstInvalid = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+        firstInvalid?.focus();
         return;
       }
 
@@ -700,6 +708,7 @@ const travelServices = [
         phone,
         email: email || undefined,
         specialNotes: specialNotes || undefined,
+        consentGiven: true,
         submittedAt: new Date().toISOString(),
       };
 
@@ -728,8 +737,9 @@ const travelServices = [
           throw new Error(data.message || 'Transmission rejected by server.');
         }
 
-        // Increment rate limit count
+        // Increment rate limit count and clear draft
         sessionStorage.setItem(rateLimitKey, String(currentCount + 1));
+        try { sessionStorage.removeItem('vc_flight_draft'); } catch (_) {}
 
         // Update Success View
         form.classList.add('hidden');
@@ -773,10 +783,56 @@ const travelServices = [
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          if (submitText) submitText.textContent = 'Request Flight Assistance';
+          if (submitText) submitText.textContent = 'Request flight reservation';
         }
       }
     });
+
+    // Draft persistence across Privacy Policy visits
+    const draftFieldIds = [
+      'flight-departure-city',
+      'flight-destination-city',
+      'flight-departure-date',
+      'flight-return-date',
+      'flight-passengers',
+      'flight-travel-class',
+      'flight-passenger-category',
+      'flight-full-name',
+      'flight-phone',
+      'flight-email',
+      'flight-special-notes',
+    ];
+    try {
+      const savedFlightRaw = sessionStorage.getItem('vc_flight_draft');
+      if (savedFlightRaw) {
+        const savedFlight = JSON.parse(savedFlightRaw);
+        draftFieldIds.forEach((id) => {
+          const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+          if (el && typeof savedFlight[id] === 'string' && !el.value) {
+            el.value = savedFlight[id];
+          }
+        });
+      }
+    } catch (_) {}
+
+    function saveFlightDraft() {
+      try {
+        const data: Record<string, string> = {};
+        draftFieldIds.forEach((id) => {
+          const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+          if (el && el.value) data[id] = el.value;
+        });
+        if (Object.keys(data).length > 0) {
+          sessionStorage.setItem('vc_flight_draft', JSON.stringify(data));
+        } else {
+          sessionStorage.removeItem('vc_flight_draft');
+        }
+      } catch (_) {}
+    }
+
+    form.addEventListener('input', saveFlightDraft);
+    form.addEventListener('change', saveFlightDraft);
+    document.getElementById('flight-privacy-link')?.addEventListener('click', saveFlightDraft);
 
     // Reset button
     submitAnotherBtn?.addEventListener('click', () => {

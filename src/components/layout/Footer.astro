@@ -36,9 +36,9 @@ const currentYear = new Date().getFullYear();
 
       <!-- Column 2: Quick Links (~25% on desktop) -->
       <div class="md:col-span-3 space-y-2">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-200">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-gray-200">
           Quick Links
-        </h4>
+        </h2>
         <ul class="space-y-1.5 text-xs text-gray-300">
           <li><a href="/study-abroad/" class="hover:text-white transition-colors">Study Abroad</a></li>
           <li><a href="/services/" class="hover:text-white transition-colors">Visa Services</a></li>
@@ -50,9 +50,9 @@ const currentYear = new Date().getFullYear();
 
       <!-- Column 3: Contact (~33% on desktop) -->
       <div class="md:col-span-4 space-y-2 text-xs text-gray-300">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-200">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-gray-200">
           Office & Contact
-        </h4>
+        </h2>
         <div class="space-y-1.5 leading-relaxed">
           <div class="text-gray-300">
             {siteConfig.addressLines.map((line) => (
@@ -83,6 +83,8 @@ const currentYear = new Date().getFullYear();
       </div>
       <div class="flex items-center flex-wrap gap-x-4 sm:gap-x-5 gap-y-1 mr-16 sm:mr-52">
         <a href="/privacy-policy/" class="hover:text-white transition-colors">Privacy Policy</a>
+        <span aria-hidden="true">•</span>
+        <a href="/privacy-policy/#cookies-and-storage" class="hover:text-white transition-colors">Cookies & Storage</a>
         <span aria-hidden="true">•</span>
         <a href="/terms/" class="hover:text-white transition-colors">Terms of Service</a>
         <span aria-hidden="true">•</span>

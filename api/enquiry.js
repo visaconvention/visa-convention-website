@@ -64,7 +64,7 @@ export default async function handler(req, res) {
       });
     }
 
-    if (data.consentGiven === false) {
+    if (data.consentGiven !== true) {
       return res.status(422).json({
         success: false,
         message: 'Contact consent is required before submitting an enquiry.',

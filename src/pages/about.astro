@@ -178,7 +178,7 @@ const { hero, story, whyChooseUs, physicalOffice } = aboutData;
               class="btn-primary inline-flex items-center gap-2"
             >
               <span>Get Directions on Google Maps</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </a>
@@ -187,28 +187,83 @@ const { hero, story, whyChooseUs, physicalOffice } = aboutData;
               class="btn-secondary inline-flex items-center gap-2"
             >
               <span>Book In-Person Consultation</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </a>
           </div>
         </div>
 
-        <!-- Right Column: Interactive Google Map / Location Card -->
+        <!-- Right Column: Click-to-Load Google Map Card (Zero Third-Party Requests Until Activated) -->
         <div class="lg:col-span-6">
-          <div class="rounded-3xl overflow-hidden border border-brand-border shadow-card bg-white aspect-[4/3] sm:aspect-[16/10] relative">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3463.7661002242095!2d74.32148737637848!3d29.75549047506983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39142512f716616b%3A0x868b446eaef4f77c!2sDurga%20Market%2C%20Hanumangarh%20Junction%2C%20Rajasthan%20335512!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-              title="Visa Convention Office Location in Hanumangarh Junction"
-              width="100%"
-              height="100%"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              class="w-full h-full"
-            ></iframe>
+          <div
+            id="about-map-card"
+            class="rounded-3xl overflow-hidden border border-brand-border shadow-card bg-white aspect-[4/3] sm:aspect-[16/10] relative flex items-center justify-center p-6 text-center bg-gradient-to-br from-brand-bg via-white to-brand-sky-blue/40"
+          >
+            <div id="about-map-placeholder" class="max-w-md space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-brand-navy text-white flex items-center justify-center mx-auto shadow-xs" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div class="space-y-1.5">
+                <h3 class="text-base sm:text-lg font-bold text-brand-navy">
+                  Durga Market, Hanumangarh Junction
+                </h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                  Google Maps is not loaded automatically so your browser does not contact Google servers unless you choose to view the embedded map.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  id="load-google-map-btn"
+                  data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3463.7661002242095!2d74.32148737637848!3d29.75549047506983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39142512f716616b%3A0x868b446eaef4f77c!2sDurga%20Market%2C%20Hanumangarh%20Junction%2C%20Rajasthan%20335512!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                  class="btn-primary text-xs sm:text-sm py-2.5 px-5 min-h-[44px] cursor-pointer"
+                >
+                  Load Google Map
+                </button>
+                <a
+                  href={aboutData.physicalOffice.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline text-xs sm:text-sm py-2.5 px-4 min-h-[44px]"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
           </div>
+          <script is:inline>
+            (function () {
+              function initAboutMapLoader() {
+                var btn = document.getElementById('load-google-map-btn');
+                var card = document.getElementById('about-map-card');
+                if (!btn || !card || btn.dataset.bound === '1') return;
+                btn.dataset.bound = '1';
+
+                btn.addEventListener('click', function () {
+                  var src = btn.getAttribute('data-map-src');
+                  if (!src) return;
+                  var iframe = document.createElement('iframe');
+                  iframe.src = src;
+                  iframe.title = 'Visa Convention Office Location in Hanumangarh Junction';
+                  iframe.width = '100%';
+                  iframe.height = '100%';
+                  iframe.style.border = '0';
+                  iframe.allowFullscreen = true;
+                  iframe.referrerPolicy = 'no-referrer-when-downgrade';
+                  iframe.className = 'w-full h-full';
+                  card.innerHTML = '';
+                  card.className = 'rounded-3xl overflow-hidden border border-brand-border shadow-card bg-white aspect-[4/3] sm:aspect-[16/10] relative';
+                  card.appendChild(iframe);
+                });
+              }
+              initAboutMapLoader();
+              document.addEventListener('astro:page-load', initAboutMapLoader);
+            })();
+          </script>
         </div>
       </div>
     </div>

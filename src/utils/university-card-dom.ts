@@ -170,7 +170,7 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
     portalLink.textContent = 'Official Portal';
     portalLink.insertAdjacentHTML(
       'beforeend',
-      '<svg class="w-3 h-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>'
+      '<svg class="w-3 h-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>'
     );
     leftActions.appendChild(portalLink);
   }
@@ -198,7 +198,7 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
     profileA.textContent = 'View Profile';
     profileA.insertAdjacentHTML(
       'beforeend',
-      '<svg class="w-3.5 h-3.5 vc-arrow group-hover/link:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>'
+      '<svg class="w-3.5 h-3.5 vc-arrow group-hover/link:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>'
     );
 
     pairWrap.appendChild(guidanceA);
@@ -212,7 +212,7 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
     reqA.textContent = 'Get Application Guidance';
     reqA.insertAdjacentHTML(
       'beforeend',
-      '<svg class="w-3.5 h-3.5 vc-arrow group-hover/btn:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>'
+      '<svg class="w-3.5 h-3.5 vc-arrow group-hover/btn:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>'
     );
     rightActions.appendChild(reqA);
   }

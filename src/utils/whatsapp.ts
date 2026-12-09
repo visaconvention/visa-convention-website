@@ -19,7 +19,12 @@ export function buildWhatsAppLink(options: WhatsAppLinkOptions = {}): string {
   let message = 'Hello Visa Convention, ';
 
   if (options.customMessage) {
-    message += options.customMessage.trim();
+    const trimmed = options.customMessage.trim();
+    if (/^hello\s+visa\s+convention\b[,!:\s-]*/i.test(trimmed)) {
+      message = trimmed;
+    } else {
+      message += trimmed;
+    }
   } else if (options.university && options.country) {
     message += `I would like guidance regarding admissions and student visa processing for ${options.university} in ${options.country}.`;
   } else if (options.country && options.service) {

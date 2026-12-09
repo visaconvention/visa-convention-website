@@ -54,7 +54,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       </aside>
 
       <!-- University Cards Grid & Pagination Area -->
-      <main class="lg:col-span-3 min-w-0" id="directory-results-container">
+      <section aria-label="Directory search results" class="lg:col-span-3 min-w-0" id="directory-results-container">
         <!-- Active Filter Chips -->
         <div id="active-filters-chips" class="hidden mb-4 flex flex-wrap items-center gap-2"></div>
 
@@ -107,7 +107,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
             id="prev-page-btn"
             class="px-4 py-2.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-brand-blue"
           >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
             <span>Previous</span>
@@ -123,12 +123,12 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
             class="px-4 py-2.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-brand-blue"
           >
             <span>Next</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
           </button>
         </div>
-      </main>
+      </section>
     </div>
 
     <!-- Final Inquiry / Advisory Section -->

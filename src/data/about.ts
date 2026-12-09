@@ -41,7 +41,7 @@ export const aboutData = {
     points: [
       {
         title: 'Zero Visa Guarantees & Consular Integrity',
-        description: 'Visa approval is the exclusive legal prerogative of sovereign host-country consulates. We strictly refuse to make false assurances or manufacture documents, ensuring your international standing remains uncompromised.',
+        description: 'Visa approval is the exclusive legal prerogative of sovereign host-country consulates. We decline requests to submit false documents or make assurances about visa decisions.',
       },
       {
         title: 'End-to-End Documentation Discipline',

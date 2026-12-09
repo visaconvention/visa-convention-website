@@ -69,7 +69,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
                 class="btn-primary inline-flex items-center gap-2"
               >
                 <span>{detailed?.heroCtaText ?? 'Book Free Consultation'}</span>
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
@@ -78,7 +78,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
                 class="btn-secondary inline-flex items-center gap-2"
               >
                 <span>View Process Roadmap</span>
-                <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>
               </a>
@@ -117,7 +117,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
               class="btn-primary inline-flex items-center gap-2"
             >
               <span>{detailed?.heroCtaText ?? 'Book Free Consultation'}</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
@@ -126,7 +126,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
               class="btn-secondary inline-flex items-center gap-2"
             >
               <span>View Process Roadmap</span>
-              <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
             </a>
@@ -189,7 +189,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
                       🌍
                     </div>
                     <div>
-                      <h4 class="font-bold text-brand-navy text-sm sm:text-base">{dest.name}</h4>
+                      <h3 class="font-bold text-brand-navy text-sm sm:text-base">{dest.name}</h3>
                       <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">{dest.highlight}</p>
                     </div>
                   </div>
@@ -199,7 +199,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
                       class="text-xs font-bold text-brand-blue hover:text-brand-red self-start sm:self-center flex-shrink-0 flex items-center gap-1 transition-colors"
                     >
                       <span>Explore Country</span>
-                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
                       </svg>
                     </a>
@@ -231,7 +231,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
                     <span class="inline-block px-2 py-0.5 text-3xs font-bold uppercase rounded bg-brand-bg text-brand-navy mb-2">
                       {inst.country} {inst.city ? `• ${inst.city}` : ''}
                     </span>
-                    <h4 class="font-bold text-brand-navy text-sm mb-1">{inst.name}</h4>
+                    <h3 class="font-bold text-brand-navy text-sm mb-1">{inst.name}</h3>
                     {inst.notes && (
                       <p class="text-xs text-brand-blue font-medium">{inst.notes}</p>
                     )}
@@ -372,10 +372,10 @@ const pageDescription = isDetailed && detailed?.metaDescription
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {detailed.whyConsultUs.map((item) => (
                 <div class="p-5 rounded-xl bg-white border border-brand-border shadow-2xs">
-                  <h4 class="font-bold text-brand-navy text-sm mb-1.5 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+                  <h3 class="font-bold text-brand-navy text-sm mb-1.5 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-red" aria-hidden="true"></span>
                     <span>{item.title}</span>
-                  </h4>
+                  </h3>
                   <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">{item.description}</p>
                 </div>
               ))}
@@ -386,9 +386,9 @@ const pageDescription = isDetailed && detailed?.metaDescription
         <!-- SECTION 8: Important Conditions & Disclaimers -->
         {detailed?.conditionsAndDisclaimers && (
           <section class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
-            <h4 class="font-bold text-brand-navy text-sm mb-3 uppercase tracking-wider">
+            <h2 class="font-bold text-brand-navy text-sm mb-3 uppercase tracking-wider">
               Important Conditions & Disclaimers
-            </h4>
+            </h2>
             <ul class="space-y-2 list-disc list-inside">
               {detailed.conditionsAndDisclaimers.map((cond) => (
                 <li class="leading-relaxed">{cond}</li>
@@ -408,14 +408,15 @@ const pageDescription = isDetailed && detailed?.metaDescription
             selectedService={service.slug}
             title={`Enquire: ${service.title}`}
             subtitle="Submit your details for a factual preliminary eligibility evaluation by our counsellors."
+            buttonText={`Enquire about ${service.title}`}
             singleColumn={true}
           />
 
           <!-- Form Collection & Later Documentation Disclosure -->
           <div class="p-4 rounded-2xl bg-slate-50 border border-brand-border text-xs text-brand-muted space-y-2 leading-relaxed">
-            <h4 class="font-bold text-brand-navy text-xs uppercase tracking-wider">
+            <h3 class="font-bold text-brand-navy text-xs uppercase tracking-wider">
               What This Form Collects vs. Later Documents
-            </h4>
+            </h3>
             <p>
               <strong>Collected now:</strong> Only your selected service, name, phone/WhatsApp number, and optional email, destination, or message so a counsellor can reach you.
             </p>
@@ -426,19 +427,19 @@ const pageDescription = isDetailed && detailed?.metaDescription
 
           <!-- Direct Office Contact Card -->
           <div class="p-6 rounded-2xl bg-white border border-brand-border shadow-2xs space-y-4">
-            <h4 class="font-bold text-brand-navy text-sm">
+            <h3 class="font-bold text-brand-navy text-sm">
               Visit Our Hanumangarh Office
-            </h4>
+            </h3>
             <div class="space-y-2.5 text-xs text-brand-muted">
               <div class="flex items-start gap-2.5">
-                <svg class="w-4 h-4 text-brand-navy flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-4 h-4 text-brand-navy flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
                 <span>{siteConfig.officeAddress}</span>
               </div>
               <div class="flex items-center gap-2.5">
-                <svg class="w-4 h-4 text-brand-navy flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-4 h-4 text-brand-navy flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
                 <a href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, '')}`} class="font-semibold text-brand-navy hover:text-brand-red transition-colors">
@@ -446,7 +447,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
                 </a>
               </div>
               <div class="flex items-center gap-2.5">
-                <svg class="w-4 h-4 text-brand-navy flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-4 h-4 text-brand-navy flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 <a href={`mailto:${siteConfig.email}`} class="font-semibold text-brand-navy hover:text-brand-red transition-colors">
@@ -454,7 +455,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
                 </a>
               </div>
               <div class="flex items-center gap-2.5">
-                <svg class="w-4 h-4 text-brand-navy flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-4 h-4 text-brand-navy flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span>{siteConfig.businessHours}</span>

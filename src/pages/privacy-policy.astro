@@ -16,58 +16,93 @@ import { siteConfig } from '../data/site-config';
   <section class="pt-4 sm:pt-6 pb-12 sm:pb-16 max-w-[760px] mx-auto px-4 sm:px-6 lg:px-8">
     <SectionHeading
       as="h1"
-      badge="Compliance"
-      title="Privacy & Data Protection Policy"
-      description="Last updated: November 2026. How Visa Convention collects, utilises, and protects your personal and academic information."
+      badge="Privacy & Transparency"
+      title="Privacy Policy"
+      description="Updated: December 2026. How this website and Visa Convention handle initial online enquiries, browser storage, analytics, and follow-up consultation records."
       align="left"
     />
 
     <div class="bg-white rounded-3xl p-8 sm:p-12 border border-brand-border shadow-xs prose prose-slate max-w-none space-y-8 text-sm sm:text-base text-brand-text leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-brand-navy mb-3">1. Scope and Commitment</h2>
+        <h2 class="text-xl font-bold text-brand-navy mb-3">1. Who We Are &amp; Scope</h2>
         <p class="text-brand-muted">
-          Visa Convention ("we", "us", "our"), operating in Hanumangarh, Rajasthan, India, respects your personal privacy. This policy describes our protocols regarding the collection, storage, and processing of personal data gathered via our website (<a href={siteConfig.domain} class="text-brand-blue">{siteConfig.domain}</a>), digital consultation forms, and in-person consultations.
+          Visa Convention operates an educational advisory, documentation support, and flight-reservation assistance office at {siteConfig.officeAddress}. This notice explains what personal data this public website (<a href={siteConfig.domain} class="text-brand-blue">{siteConfig.domain}</a>) actually collects on initial contact, how it is delivered, what stays in your browser, and how that differs from documents reviewed later if you engage our office. Formal registered-entity details and designated privacy contact details are provided upon enquiry and are being finalised for publication.
         </p>
       </div>
 
       <div>
-        <h2 class="text-xl font-bold text-brand-navy mb-3">2. Information We Collect</h2>
+        <h2 class="text-xl font-bold text-brand-navy mb-3">2. Initial Online Enquiries vs. Later Consultation Documents</h2>
         <p class="text-brand-muted mb-2">
-          To provide accurate visa counselling and university admission services, we may collect:
+          We separate what the website asks for upfront from sensitive documents needed only if you later begin a formal application:
         </p>
-        <ul class="list-disc pl-5 space-y-1.5 text-brand-muted">
-          <li><strong>Identity Information:</strong> Full legal name, date of birth, passport copy, and nationality.</li>
-          <li><strong>Contact Details:</strong> Phone/WhatsApp number, residential address, and email address.</li>
-          <li><strong>Academic Credentials:</strong> Educational transcripts, graduation degrees, standardised test scores (IELTS/PTE/TOEFL/GRE/GMAT), and CV/resumes.</li>
-          <li><strong>Financial Evidence:</strong> Proof of financial capability required strictly for visa eligibility audits.</li>
+        <ul class="list-disc pl-5 space-y-2 text-brand-muted">
+          <li>
+            <strong>Collected on Initial Website Forms:</strong> Selected service category (e.g., Study Visa, MBBS, PhD, Tourist Visa, Work Visa, Documentation, Flight Reservation, or Business Enquiry), full name (or organisation and contact person for B2B enquiries), phone/WhatsApp number, optional email address, optional destination country/university/degree or intended flight route and dates, optional message, consent confirmation, and submission timestamp.
+          </li>
+          <li>
+            <strong>Sensitive Documents Excluded from Web Forms:</strong> Our online forms do not ask for and should never receive passport bio-page scans, Aadhaar numbers, financial statements, or identity uploads. Supporting identity, academic, financial, or travel records are requested only later through direct consultation if you decide to proceed.
+          </li>
         </ul>
       </div>
 
       <div>
-        <h2 class="text-xl font-bold text-brand-navy mb-3">3. Purpose of Processing</h2>
-        <p class="text-brand-muted">
-          Your information is utilised solely to assess admission eligibility, coordinate with educational institutions, prepare immigration files, verify flight reservations, and contact you regarding updates on your application. We do not sell, rent, or monetise your information to third-party marketing companies.
+        <h2 class="text-xl font-bold text-brand-navy mb-3">3. How Enquiries Are Delivered &amp; Used</h2>
+        <p class="text-brand-muted mb-2">
+          When you tick the consent checkbox and submit an enquiry on our website:
         </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-brand-muted">
+          <li>Our enquiry endpoint (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">/api/enquiry</code>) validates your contact fields and checks that consent was actively given before accepting the request.</li>
+          <li>Accepted enquiries are logged on the application server for follow-up by our Hanumangarh team and forwarded to an internal notification webhook only if configured by the site administrator (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">NOTIFICATION_WEBHOOK</code>). Standard hosting access logs (IP address, user agent, request path, and timestamp) may also be recorded by the hosting platform for reliability and security.</li>
+          <li>We use initial enquiry data solely to respond to your request and assess the service you selected. We do not sell or rent client contact records to third-party marketing lists.</li>
+          <li>If you choose to click a Phone, Email, or WhatsApp link, you initiate communication directly with our office (<span class="font-medium text-brand-navy">{siteConfig.phone}</span> / <span class="font-medium text-brand-navy">{siteConfig.email}</span>) via that platform under its own terms.</li>
+        </ul>
+      </div>
+
+      <div id="cookies-and-storage" class="scroll-mt-24">
+        <h2 class="text-xl font-bold text-brand-navy mb-3">4. Cookies, Browser Storage and Analytics</h2>
+        <p class="text-brand-muted mb-3">
+          Based on inspection of the published site templates and HTTP responses:
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-brand-muted">
+          <li>
+            <strong>HTTP Cookies:</strong> Page HTML responses from this website set no cookies (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">Set-Cookie</code> headers are not issued by page templates).
+          </li>
+          <li>
+            <strong>Vercel Web Analytics (Cookieless Page-View Telemetry):</strong> The site loads <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">@vercel/analytics</code> (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">/_vercel/insights/script.js</code>) to count page views and basic aggregate traffic metrics on Vercel’s infrastructure without setting tracking cookies.
+          </li>
+          <li>
+            <strong>First-Party Browser Events (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">vc:analytics</code> &amp; <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">window.dataLayer</code>):</strong> Interactions such as selecting a service, destination, university, phone/WhatsApp action, or submitting a form emit local page events containing only non-identifying context (service, country, university, submission type, and timestamp). Personal details (names, phone numbers, email addresses, and free-text notes) are never written into these event payloads, and no external advertising pixels or Google Tag Manager containers are loaded on the site.
+          </li>
+          <li>
+            <strong>Browser <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">sessionStorage</code> (Tab/Session Only):</strong> Used strictly for user interface continuity until you close the browser tab or complete your submission:
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm">
+              <li><code class="text-xs bg-slate-100 px-1 rounded">vc_wa_interacted</code> and <code class="text-xs bg-slate-100 px-1 rounded">vc_wa_prompt_count</code>: limit how many times the optional WhatsApp helper tooltip displays in one session.</li>
+              <li><code class="text-xs bg-slate-100 px-1 rounded">vc_enquiry_count</code>, <code class="text-xs bg-slate-100 px-1 rounded">vc_flight_enquiry_count</code>, and <code class="text-xs bg-slate-100 px-1 rounded">vc_service_enquiry_count</code>: client-side duplicate-submission counters.</li>
+              <li><code class="text-xs bg-slate-100 px-1 rounded">vc_uni_dir_return</code>: remembers your search/filter position when viewing a University Profile so navigating Back restores your results.</li>
+              <li><code class="text-xs bg-slate-100 px-1 rounded">vc_enquiry_draft:*</code>, <code class="text-xs bg-slate-100 px-1 rounded">vc_minimal_draft:*</code>, and <code class="text-xs bg-slate-100 px-1 rounded">vc_flight_draft</code>: temporarily preserve form inputs if you open this Privacy Policy before submitting, and clear upon submission or session end.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>External Map Embeds (Click-to-Load):</strong> On our About page, Google Maps is not loaded automatically. Connecting to Google servers (<code class="text-xs bg-slate-100 px-1 rounded">google.com</code>, <code class="text-xs bg-slate-100 px-1 rounded">maps.googleapis.com</code>) occurs only if you click <strong>“Load Google Map”</strong> or open the direct directions link.
+          </li>
+        </ul>
       </div>
 
       <div>
-        <h2 class="text-xl font-bold text-brand-navy mb-3">4. Compliance with Indian DPDP Act & Global Standards</h2>
-        <p class="text-brand-muted">
-          We handle personal data in alignment with the Digital Personal Data Protection Act (DPDP Act, 2023) of India. Processing is conducted on the basis of explicit consent provided when you submit consultation requests or sign engagement agreements with our office.
+        <h2 class="text-xl font-bold text-brand-navy mb-3">5. Legal Basis, Retention, Minors &amp; Operational Confirmations</h2>
+        <p class="text-brand-muted mb-2">
+          Initial online enquiries are collected on the basis of your explicit consent (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">I agree to be contacted about this enquiry</code>) and applicable Indian data-protection law, including the Digital Personal Data Protection Act, 2023 (DPDP Act).
         </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-brand-muted">
+          <li><strong>Retention Criteria &amp; Deletion Turnaround:</strong> Exact retention durations for enquiry logs and offline client dossiers, internal staff access roles, and deletion verification procedures are managed operationally at our Hanumangarh office and are subject to formal published confirmation.</li>
+          <li><strong>Applicants Under 18 Years of Age:</strong> If a prospective student is under 18 (for example, pre-university or MBBS enquiries), enquiries and subsequent documentation should be submitted or co-authorised by a parent or lawful guardian during consultation.</li>
+        </ul>
       </div>
 
       <div>
-        <h2 class="text-xl font-bold text-brand-navy mb-3">5. Document Security and Storage</h2>
+        <h2 class="text-xl font-bold text-brand-navy mb-3">6. Reviewing, Withdrawing Consent, or Deleting Enquiry Details</h2>
         <p class="text-brand-muted">
-          Physical and digital records are protected with restricted access controls. Only authorised counsellors handling your specific file are granted access to your dossier.
-        </p>
-      </div>
-
-      <div>
-        <h2 class="text-xl font-bold text-brand-navy mb-3">6. Contact Our Privacy Desk</h2>
-        <p class="text-brand-muted">
-          If you wish to review, update, or request the deletion of your personal contact records, contact us at <a href={`mailto:${siteConfig.email}`} class="text-brand-blue font-semibold">{siteConfig.email}</a>.
+          To withdraw contact consent, correct details you submitted, or ask for your initial enquiry records to be removed, email <a href={`mailto:${siteConfig.email}`} class="text-brand-blue font-semibold">{siteConfig.email}</a>, call <a href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, '')}`} class="text-brand-blue font-semibold">{siteConfig.phone}</a>, or write to us at {siteConfig.officeAddress}.
         </p>
       </div>
     </div>

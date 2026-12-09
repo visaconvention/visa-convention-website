@@ -33,13 +33,13 @@ const whatsAppUrl = buildWhatsAppLink({
       <div class="lg:col-span-5 space-y-6">
         <!-- Office Location & Map Card -->
         <div class="bg-white rounded-2xl p-5 sm:p-6 border border-brand-border shadow-xs space-y-5">
-          <h3 class="text-xl font-bold text-brand-navy border-b border-brand-border pb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <h2 class="text-xl font-bold text-brand-navy border-b border-brand-border pb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
             <span>Physical Centre in Hanumangarh</span>
-          </h3>
+          </h2>
 
           <!-- Address -->
           <div class="space-y-1.5">
@@ -58,7 +58,7 @@ const whatsAppUrl = buildWhatsAppLink({
                 class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue hover:text-brand-navy hover:underline"
               >
                 <span>Open in Google Maps for Directions</span>
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </a>
@@ -85,7 +85,7 @@ const whatsAppUrl = buildWhatsAppLink({
                 id="contact-phone-link"
               >
                 <div class="w-7 h-7 rounded-lg bg-white text-brand-navy flex items-center justify-center shadow-2xs">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                 </div>
@@ -100,7 +100,7 @@ const whatsAppUrl = buildWhatsAppLink({
                 id="contact-whatsapp-link"
               >
                 <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-2xs">
-                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.06-1.579-.319-.945-.379-1.597-.991-2.228-1.621-.631-.63-1.243-1.282-1.622-2.227-.379-.945-.364-1.267-.319-1.579.05-.333.419-1.026.824-1.17.405-.145.74-.084.975.25.234.334.795 1.706.795 1.706s.069.172.016.326c-.053.154-.15.252-.279.39-.129.138-.28.32-.401.442-.144.143-.298.297-.13.585.167.288.74 1.218 1.589 1.975 1.092.973 1.996 1.267 2.284 1.41.288.143.456.126.626-.067.17-.193.729-.847.923-1.137.194-.29.387-.243.649-.145.262.098 1.666.786 1.954.93.288.144.48.216.55.337.07.121.07.701-.219 1.106zM12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5.003L2 22l5.127-1.319C8.563 21.528 10.229 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.636 0-3.155-.494-4.425-1.341l-.317-.213-3.044.783.811-2.966-.234-.338C3.896 14.806 3.4 13.435 3.4 12 3.4 7.258 7.258 3.4 12 3.4c4.742 0 8.6 3.858 8.6 8.6 0 4.742-3.858 8.6-8.6 8.6z" />
                   </svg>
                 </div>
@@ -148,14 +148,14 @@ const whatsAppUrl = buildWhatsAppLink({
 
         <!-- Initial Enquiry Data Handling Box -->
         <div class="p-6 rounded-3xl bg-slate-900 text-white space-y-3">
-          <h4 class="font-bold text-sm text-emerald-400 flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <h3 class="font-bold text-sm text-emerald-400 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
-            <span>Initial Enquiry Privacy Notice</span>
-          </h4>
+            <span>What This Form Collects vs. Later Documents</span>
+          </h3>
           <p class="text-xs text-slate-300 leading-relaxed font-normal">
-            We only collect basic contact coordinates necessary to initiate your counselling assessment. We <strong>never request passport scans, Aadhaar numbers, or sensitive financial statements</strong> over initial online forms. Physical document verification is conducted in person at our Hanumangarh centre under our Privacy Policy.
+            This initial form collects only your selected service, contact details, optional destination, and message. Please leave passport scans, Aadhaar numbers, and financial documents out of this form; any supporting documents required for a paid engagement are handled separately during consultation under our <a href="/privacy-policy/" class="text-emerald-300 underline hover:text-white">Privacy Policy</a>.
           </p>
         </div>
       </div>
@@ -164,7 +164,8 @@ const whatsAppUrl = buildWhatsAppLink({
       <div class="lg:col-span-7">
         <EnquiryForm
           title="Initial Advisory Assessment"
-          subtitle="Select your required service category below. Our counselling team will review your enquiry and contact you within 24 business hours."
+          subtitle="Tell us which service you need and how we can contact you. Please leave passport scans, Aadhaar numbers and financial documents out of this form."
+          buttonText="Send enquiry"
         />
       </div>
     </div>
