@@ -39,9 +39,12 @@ const serviceImages = [
 
 const heroImages = [
   {
-    src: 'public/assets/images/hero-visa-convention.jpg',
-    outSlug: 'hero-visa-convention',
-    widths: [480, 768, 1024],
+    src: 'public/assets/images/hero-great-wall-water.png',
+    outSlug: 'hero-great-wall-water',
+    widths: [480, 820, 1440, 1961],
+    avifQuality: 76,
+    avifSubsampling: '4:4:4',
+    webpQuality: 90,
   },
   {
     src: 'public/assets/images/flight-hero-aviation.jpg',
@@ -80,13 +83,21 @@ async function generateVariants(items, outDirRel) {
       const webpOut = path.join(outDir, `${item.outSlug}-${w}.webp`);
 
       const avifInfo = await sharp(absSrc)
-        .resize({ width: targetWidth, withoutEnlargement: true })
-        .avif({ quality: 55, effort: 5 })
+        .resize({ width: targetWidth, kernel: sharp.kernel.lanczos3, withoutEnlargement: true })
+        .avif({
+          quality: item.avifQuality ?? 55,
+          effort: 5,
+          chromaSubsampling: item.avifSubsampling ?? '4:2:0',
+        })
         .toFile(avifOut);
 
       const webpInfo = await sharp(absSrc)
-        .resize({ width: targetWidth, withoutEnlargement: true })
-        .webp({ quality: 80, effort: 6 })
+        .resize({ width: targetWidth, kernel: sharp.kernel.lanczos3, withoutEnlargement: true })
+        .webp({
+          quality: item.webpQuality ?? 80,
+          effort: 6,
+          smartSubsample: true,
+        })
         .toFile(webpOut);
 
       widthMap[w] = {
@@ -124,4 +135,26 @@ for (const r of heroReport) {
     ([w, v]) => `${w}w[${(v.avifBytes / 1024).toFixed(1)}K avif / ${(v.webpBytes / 1024).toFixed(1)}K webp]`
   );
   console.log(`${r.outSlug} (${r.naturalWidth}x${r.naturalHeight}, orig ${(r.origBytes / 1024).toFixed(1)}K): ${parts.join(', ')}`);
+}
+
+const logoMaster = path.join(root, 'public/assets/brand/visa-convention-logo-master.png');
+if (fs.existsSync(logoMaster)) {
+  const logoMeta = await sharp(logoMaster).metadata();
+  const logoWidths = [360, 720, 1400];
+  const logoParts = [];
+  for (const w of logoWidths) {
+    const webpOut = path.join(root, `public/assets/brand/visa-convention-logo-${w}.webp`);
+    const pngOut = path.join(root, `public/assets/brand/visa-convention-logo-${w}.png`);
+    const webpInfo = await sharp(logoMaster)
+      .resize({ width: w, kernel: sharp.kernel.lanczos3, withoutEnlargement: true })
+      .webp({ nearLossless: true, quality: 92, alphaQuality: 100, effort: 6 })
+      .toFile(webpOut);
+    const pngInfo = await sharp(logoMaster)
+      .resize({ width: w, kernel: sharp.kernel.lanczos3, withoutEnlargement: true })
+      .png({ compressionLevel: 9 })
+      .toFile(pngOut);
+    logoParts.push(`${w}w(${webpInfo.width}x${webpInfo.height})[${(webpInfo.size / 1024).toFixed(1)}K webp / ${(pngInfo.size / 1024).toFixed(1)}K png]`);
+  }
+  console.log(`\n=== LOGO VARIANTS GENERATED (${logoMeta.width}x${logoMeta.height} RGBA master) ===`);
+  console.log(logoParts.join(', '));
 }

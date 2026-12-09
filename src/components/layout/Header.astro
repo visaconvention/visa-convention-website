@@ -11,22 +11,31 @@ const { currentPath = '/' } = Astro.props;
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border">
   <!-- Main Navigation Bar -->
   <div class="site-container">
-    <div class="flex items-center justify-between h-[76px]">
+    <div class="flex items-center justify-between h-[64px] lg:h-[59px] min-h-[64px] lg:min-h-[59px]">
       <!-- Brand Logo -->
       <a
         href="/"
         aria-label="Visa Convention home"
-        class="inline-flex items-center min-w-0 group focus-visible:ring-2 focus-visible:ring-brand-blue rounded-xl py-1 shrink-0"
+        class="inline-flex items-center min-h-[44px] min-w-0 group focus-visible:ring-2 focus-visible:ring-brand-blue rounded-xl py-0.5 shrink-0"
       >
-        <img
-          src="/assets/brand/visa-convention-logo.png"
-          alt=""
-          width="987"
-          height="150"
-          class="h-[34px] min-[390px]:h-9 sm:h-10 lg:h-[44px] w-auto object-contain block select-none"
-          loading="eager"
-          decoding="sync"
-        />
+        <picture class="block shrink-0">
+          <source
+            type="image/webp"
+            srcset="/assets/brand/visa-convention-logo-360.webp 360w, /assets/brand/visa-convention-logo-720.webp 720w, /assets/brand/visa-convention-logo-1400.webp 1400w"
+            sizes="(min-width: 1024px) 251px, (min-width: 640px) 251px, 238px"
+          />
+          <img
+            src="/assets/brand/visa-convention-logo-720.png"
+            srcset="/assets/brand/visa-convention-logo-360.png 360w, /assets/brand/visa-convention-logo-720.png 720w, /assets/brand/visa-convention-logo-1400.png 1400w"
+            sizes="(min-width: 1024px) 251px, (min-width: 640px) 251px, 238px"
+            alt=""
+            width="2085"
+            height="316"
+            class="h-[36px] sm:h-[38px] lg:h-[38px] w-auto object-contain block select-none"
+            loading="eager"
+            decoding="sync"
+          />
+        </picture>
       </a>
 
       <!-- Desktop Navigation -->
@@ -36,7 +45,7 @@ const { currentPath = '/' } = Astro.props;
       <div class="hidden xl:flex items-center gap-3 shrink-0">
         <a
           href="/contact/"
-          class="btn-primary btn-cta-shimmer group text-xs px-4 py-2 !min-h-[44px] !h-[44px] whitespace-nowrap shadow-xs active:scale-[0.985]"
+          class="btn-primary btn-cta-shimmer group text-xs !px-4 !py-1.5 !min-h-[44px] !h-[44px] whitespace-nowrap shadow-xs active:scale-[0.985]"
         >
           <span>Request Consultation</span>
           <svg class="w-3.5 h-3.5 vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
