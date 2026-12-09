@@ -57,17 +57,17 @@ const heroAvifPreloadSrcSet = [480, 820, 1440, 1961]
         Services
       </h2>
 
-      <!-- Responsive Service Grid (5 Core Service Categories, 3+2 Balanced on Desktop) -->
+      <!-- 3-Column, 2-Row Photographic Service Grid -->
       <div
         id="services-grid"
         data-stagger-group="service-cards"
-        class="flex flex-wrap justify-center gap-5 sm:gap-6 items-stretch"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-start"
       >
         
         <!-- Card 1: Study Abroad -->
         <div
           data-stagger-card
-          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+          class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
         >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture
@@ -93,10 +93,46 @@ const heroAvifPreloadSrcSet = [480, 820, 1440, 1961]
           </div>
         </div>
 
-        <!-- Card 2: Work Visa -->
+        <!-- Card 2: MBBS Abroad & PhD Abroad (Two Independent Links Directly Below Image, No Wrapper Click Handler) -->
         <div
           data-stagger-card
-          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+          class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left"
+        >
+          <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
+            <ResponsivePicture
+              basePath="/assets/images/services/opt/mbbs-phd"
+              sizes={serviceCardSizes}
+              alt="Medical education and doctoral research abroad"
+              width={1671}
+              height={941}
+              class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 ease-out"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="grid grid-cols-1 min-[320px]:grid-cols-2 gap-2 sm:gap-2.5" role="group" aria-label="MBBS Abroad and PhD Abroad services">
+              <a
+                href="/services/mbbs/"
+                class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-brand-bg hover:bg-brand-navy text-brand-navy hover:text-white border border-brand-border text-xs sm:text-sm font-bold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-[140ms] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+              >
+                <span>MBBS Abroad</span>
+                <span class="vc-arrow inline-block" aria-hidden="true">→</span>
+              </a>
+              <a
+                href="/services/phd/"
+                class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-brand-bg hover:bg-brand-navy text-brand-navy hover:text-white border border-brand-border text-xs sm:text-sm font-bold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-[140ms] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+              >
+                <span>PhD Abroad</span>
+                <span class="vc-arrow inline-block" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Work Visa -->
+        <div
+          data-stagger-card
+          class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
         >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture
@@ -121,10 +157,10 @@ const heroAvifPreloadSrcSet = [480, 820, 1440, 1961]
           </div>
         </div>
 
-        <!-- Card 3: Tourist Visa -->
+        <!-- Card 4: Tourist Visa -->
         <div
           data-stagger-card
-          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+          class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
         >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture
@@ -149,10 +185,10 @@ const heroAvifPreloadSrcSet = [480, 820, 1440, 1961]
           </div>
         </div>
 
-        <!-- Card 4: Flight Booking -->
+        <!-- Card 5: Flight Booking -->
         <div
           data-stagger-card
-          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+          class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
         >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture
@@ -177,10 +213,10 @@ const heroAvifPreloadSrcSet = [480, 820, 1440, 1961]
           </div>
         </div>
 
-        <!-- Card 5: Additional Services -->
+        <!-- Card 6: Additional Services -->
         <div
           data-stagger-card
-          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+          class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
         >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture

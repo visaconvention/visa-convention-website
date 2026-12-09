@@ -385,7 +385,7 @@ try {
       return { delays, allVisible };
     });
     assert(
-      staggerCheck.delays.join(',') === '0s,0.05s,0.1s,0.15s,0.2s' && staggerCheck.allVisible,
+      staggerCheck.delays.join(',') === '0s,0.05s,0.1s,0.15s,0.2s,0.2s' && staggerCheck.allVisible,
       `Service cards stagger ~50ms capped at 200ms (${staggerCheck.delays.join(', ')}) and settle fully visible`
     );
 
@@ -489,9 +489,21 @@ try {
     assert(domAudit.h1Count === 1 && !domAudit.skippedHeading, `Valid heading hierarchy (${domAudit.headings.join('->')})`);
     assert(domAudit.missingAltAttr === 0, 'Every image element declares an alt attribute');
 
-    // Check homepage services exclude MBBS/PhD promotional tile while keeping underlying routes valid
-    const servicesHasPromo = await page.evaluate(() => /mbbs|phd/i.test(document.getElementById('services')?.innerText || ''));
-    assert(!servicesHasPromo, 'Homepage service tiles remove MBBS Abroad and PhD Abroad promotions while grouping under Study Abroad');
+    // Check restored 6-card layout order (MBBS & PhD card between Study Abroad and Work Visa)
+    const servicesStructure = await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll('#services-grid [data-stagger-card]'));
+      return {
+        count: cards.length,
+        card2Links: cards[1] ? Array.from(cards[1].querySelectorAll('a')).map((a) => a.getAttribute('href')) : [],
+        card3Link: cards[2]?.querySelector('a')?.getAttribute('href'),
+      };
+    });
+    assert(
+      servicesStructure.count === 6 &&
+      servicesStructure.card2Links.join(',') === '/services/mbbs/,/services/phd/' &&
+      servicesStructure.card3Link === '/services/work-visa/',
+      'Homepage Services grid displays 6 cards with MBBS/PhD card restored cleanly between Study Abroad and Work Visa'
+    );
 
     // Check internal links from homepage + underlying MBBS/PhD routes
     const routesToCheck = Array.from(new Set([...domAudit.internalLinks, '/services/mbbs/', '/services/phd/']));
