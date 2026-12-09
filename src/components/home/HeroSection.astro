@@ -50,10 +50,10 @@ const heroSizes = '(min-width: 1440px) 1440px, 100vw';
     (>= 1024px) with generous clearance beneath the upper-left logo.
 -->
 {backgroundImage ? (
-  <section class="hero-centered-section hero-with-banner relative bg-gradient-to-b from-[#EAF4FF] via-[#F5F8FC] to-white border-b border-brand-border">
-    <div class="relative w-full max-w-[1440px] mx-auto">
-      <!-- Original-Ratio 16:9 Hero Visual (Full Frame, Zero Crop) -->
-      <div class="relative w-full aspect-video overflow-hidden bg-[#DCEEFF]">
+  <section class="hero-centered-section hero-with-banner relative w-full bg-gradient-to-b from-[#EAF4FF] via-[#F5F8FC] to-white border-b border-brand-border overflow-hidden">
+    <div class="relative w-full grid grid-cols-1 lg:aspect-[1024/418] lg:max-h-[calc(100svh-77px)]">
+      <!-- Panoramic Artwork Layer (Proportional Scaling, Ends at Section Boundary) -->
+      <div class="relative w-full aspect-[1024/418] overflow-hidden bg-[#60B6F7] lg:col-start-1 lg:row-start-1 lg:aspect-auto lg:h-full">
         <picture class="block w-full h-full">
           {avifSrcSet && <source type="image/avif" srcset={avifSrcSet} sizes={heroSizes} />}
           {webpSrcSet && <source type="image/webp" srcset={webpSrcSet} sizes={heroSizes} />}
@@ -62,60 +62,53 @@ const heroSizes = '(min-width: 1440px) 1440px, 100vw';
             alt={backgroundImage.alt}
             width={backgroundImage.width}
             height={backgroundImage.height}
-            class="w-full h-full object-contain block select-none"
+            class="w-full h-full object-cover object-center block select-none"
             loading="eager"
             fetchpriority="high"
             decoding="sync"
           />
         </picture>
-        <!-- Subtle bottom-left edge scrim on desktop to blend card cleanly into horizon without touching top-left logo -->
-        <div
-          class="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#0A1B36]/30 via-[#0A1B36]/10 to-transparent"
-          aria-hidden="true"
-        ></div>
       </div>
 
-      <!-- Mobile/Tablet: Directly Beneath Banner | Desktop (>= 1024px): Lower-Left Below Upper-Left Logo -->
-      <div class="relative z-10 lg:absolute lg:inset-0 lg:flex lg:items-end lg:pt-[22%] pointer-events-none">
-        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-14 py-6 sm:py-7 lg:py-0 lg:pb-7 xl:pb-12">
-          <div class="pointer-events-auto max-w-[680px] mx-auto text-center lg:mx-0 lg:text-left lg:max-w-[465px] xl:max-w-[530px] lg:bg-white/92 lg:backdrop-blur-md lg:border lg:border-white/90 lg:rounded-2xl lg:p-5 xl:p-7 lg:shadow-[0_20px_50px_rgba(10,27,54,0.26)]">
+      <!-- Mobile/Tablet (< 1024px): Directly Beneath Banner | Desktop (>= 1024px): Bottom-Left Grid Overlay with Edge Insets -->
+      <div class="relative z-10 w-full px-4 sm:px-6 py-6 sm:py-8 lg:col-start-1 lg:row-start-1 lg:self-end lg:justify-self-start lg:w-auto lg:p-7 xl:p-9">
+        <div class="max-w-[680px] mx-auto text-center lg:mx-0 lg:text-left lg:w-[470px] xl:w-[515px] lg:max-w-[calc(100vw-48px)] lg:bg-white/92 lg:backdrop-blur-md lg:border lg:border-white/90 lg:rounded-2xl lg:p-5 xl:p-6 lg:shadow-[0_18px_44px_rgba(10,27,54,0.22)]">
 
-            {subheadline && subheadline.trim() !== '' && (
-              <p class="vc-intro text-xs sm:text-sm md:text-[15px] font-bold uppercase tracking-wider md:tracking-widest text-brand-blue mb-2">
-                {subheadline}
-              </p>
-            )}
-
-            <!-- Main Headline H1 -->
-            <h1 class="text-[1.85rem] min-[390px]:text-[2.1rem] sm:text-4xl lg:text-[2.1rem] xl:text-[2.65rem] font-black text-brand-navy tracking-tight leading-[1.1] text-balance mb-3 sm:mb-3.5">
-              {headline}
-            </h1>
-
-            <!-- Supporting Description -->
-            <p class="vc-intro text-[15px] sm:text-base lg:text-[15px] xl:text-[17px] text-brand-muted lg:text-slate-800 leading-relaxed font-normal max-w-[620px] mx-auto lg:mx-0 text-balance mb-5 lg:mb-5">
-              {description}
+          {subheadline && subheadline.trim() !== '' && (
+            <p class="vc-intro text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-blue mb-2">
+              {subheadline}
             </p>
+          )}
 
-            <!-- Action CTAs -->
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-3.5 max-w-md sm:max-w-none mx-auto lg:mx-0">
-              <a
-                href={primaryCtaHref}
-                class="btn-primary text-center px-6 py-3 sm:px-6 lg:px-5 xl:px-6 lg:py-3 text-sm sm:text-base lg:text-sm xl:text-[15px] min-h-[48px] w-full sm:w-auto shadow-sm transition-[background-color,box-shadow,transform] duration-[140ms] flex items-center justify-center gap-2 rounded-xl"
-              >
-                <span>{primaryCtaText}</span>
-                <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-              <a
-                href={secondaryCtaHref}
-                class="btn-outline text-center px-6 py-3 sm:px-6 lg:px-5 xl:px-6 lg:py-3 text-sm sm:text-base lg:text-sm xl:text-[15px] min-h-[48px] w-full sm:w-auto bg-white transition-[background-color,border-color,color,transform] duration-[140ms] flex items-center justify-center rounded-xl"
-              >
-                <span>{secondaryCtaText}</span>
-              </a>
-            </div>
+          <!-- Main Headline H1 -->
+          <h1 class="text-[1.85rem] min-[390px]:text-[2.1rem] sm:text-4xl lg:text-[2rem] xl:text-[2.35rem] font-black text-brand-navy tracking-tight leading-[1.1] text-balance mb-3">
+            {headline}
+          </h1>
 
+          <!-- Supporting Description -->
+          <p class="vc-intro text-[15px] sm:text-base lg:text-[15px] xl:text-[16px] text-brand-muted lg:text-slate-800 leading-relaxed font-normal max-w-[620px] mx-auto lg:mx-0 text-balance mb-5 lg:mb-4">
+            {description}
+          </p>
+
+          <!-- Action CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-3.5 max-w-md sm:max-w-none mx-auto lg:mx-0">
+            <a
+              href={primaryCtaHref}
+              class="btn-primary text-center px-6 py-3 lg:px-5 lg:py-2.5 text-sm sm:text-base lg:text-sm min-h-[48px] lg:min-h-[46px] w-full sm:w-auto shadow-sm transition-[background-color,box-shadow,transform] duration-[140ms] flex items-center justify-center gap-2 rounded-xl"
+            >
+              <span>{primaryCtaText}</span>
+              <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a
+              href={secondaryCtaHref}
+              class="btn-outline text-center px-6 py-3 lg:px-5 lg:py-2.5 text-sm sm:text-base lg:text-sm min-h-[48px] lg:min-h-[46px] w-full sm:w-auto bg-white transition-[background-color,border-color,color,transform] duration-[140ms] flex items-center justify-center rounded-xl"
+            >
+              <span>{secondaryCtaText}</span>
+            </a>
           </div>
+
         </div>
       </div>
     </div>
