@@ -12,7 +12,7 @@ const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, c
   description="Explore universities abroad, consular visa guidance, and flight reservations with the Visa Convention counselling team in Hanumangarh, Rajasthan."
 >
   <!-- ========================================================================= -->
-  <!-- SECTION 1: HERO (CENTERED TYPOGRAPHIC COMPOSITION) -->
+  <!-- SECTION 1: HERO (LANDING PAGE BANNER & ACTION PANEL) -->
   <!-- ========================================================================= -->
   <HeroSection
     headline="Study Abroad, Visa & Travel Assistance"
@@ -22,6 +22,14 @@ const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, c
     primaryCtaHref="/study-abroad/"
     secondaryCtaText="Explore Services"
     secondaryCtaHref="#services"
+    backgroundImage={{
+      basePath: '/assets/images/opt/hero-visa-convention',
+      fallbackSrc: '/assets/images/hero-visa-convention.jpg',
+      widths: [480, 768, 1024],
+      alt: 'Visa Convention — Global Visa & Education Services banner showcasing world landmarks, aircraft, and students',
+      width: 1024,
+      height: 576,
+    }}
   />
 
   <!-- ========================================================================= -->

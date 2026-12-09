@@ -39,6 +39,11 @@ const serviceImages = [
 
 const heroImages = [
   {
+    src: 'public/assets/images/hero-visa-convention.jpg',
+    outSlug: 'hero-visa-convention',
+    widths: [480, 768, 1024],
+  },
+  {
     src: 'public/assets/images/flight-hero-aviation.jpg',
     outSlug: 'flight-hero-aviation',
     widths: [640, 960, 1280],
