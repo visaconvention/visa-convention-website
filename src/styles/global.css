@@ -61,11 +61,11 @@
   color-scheme: light;
 
   /* Motion Tokens */
-  --motion-fast: 120ms;
-  --motion-heading: 140ms;
-  --motion-nav: 110ms;
-  --motion-reveal: 180ms;
-  --motion-intro: 180ms;
+  --motion-fast: 140ms;
+  --motion-heading: 160ms;
+  --motion-nav: 160ms;
+  --motion-reveal: 280ms;
+  --motion-intro: 220ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout & Container Design Tokens */
@@ -189,7 +189,9 @@ html.vc-skip-intro .vc-intro {
 
   .reveal-on-scroll,
   .vc-reveal-pending,
-  .vc-revealed {
+  .vc-revealed,
+  .vc-card-revealed,
+  [data-stagger-card] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -208,14 +210,23 @@ html.vc-skip-intro .vc-intro {
 
 html.js .vc-reveal-pending {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translate3d(0, 10px, 0);
 }
 
 html.js .vc-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
   transition: opacity var(--motion-reveal) var(--motion-ease),
               transform var(--motion-reveal) var(--motion-ease);
+}
+
+html.js .vc-card-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--motion-reveal) var(--motion-ease),
+              transform var(--motion-reveal) var(--motion-ease),
+              border-color var(--motion-fast) var(--motion-ease),
+              box-shadow var(--motion-fast) var(--motion-ease);
 }
 
 /* Custom Component Utilities for Design System Consistency */
@@ -256,7 +267,7 @@ html.js .vc-revealed {
   transform: scale(0.985);
 }
 
-/* CTA Periodic Subtle Light Sweep (Restrained, every 28s, staggered with WhatsApp) */
+/* CTA Direct-Interaction Sheen (no autonomous background animation; reviews remain the sole continuous motion) */
 .btn-cta-shimmer {
   position: relative;
   overflow: hidden;
@@ -272,32 +283,25 @@ html.js .vc-revealed {
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.24) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   transform: rotate(25deg);
-  pointer-events: none;
-  animation: cta-light-sweep 28s ease-in-out infinite;
-  animation-delay: 8s; /* Staggered with WhatsApp pulse (at 2s and 18s) */
-}
-
-@keyframes cta-light-sweep {
-  0% {
-    left: -60%;
-  }
-  4.5% {
-    left: 140%;
-  }
-  100% {
-    left: 140%;
-  }
-}
-
-.btn-cta-shimmer:hover::after,
-.btn-cta-shimmer:focus::after,
-.btn-cta-shimmer:active::after {
-  animation: none;
   opacity: 0;
+  pointer-events: none;
+  transition: transform 320ms var(--motion-ease), opacity 180ms var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-cta-shimmer:hover::after {
+    opacity: 1;
+    transform: translateX(350%) rotate(25deg);
+  }
+}
+
+.btn-cta-shimmer:focus-visible::after {
+  opacity: 1;
+  transform: translateX(350%) rotate(25deg);
 }
 
 /* Form inputs & Button tactile feedback */
@@ -429,21 +433,6 @@ textarea:focus {
   transform: translateX(2px);
 }
 
-/* Standalone Section Headings: subtle brand-color hover shift on pointer devices */
-:where(main h2, main h3):not(:has(a)):not(a *):not(button *) {
-  transition: color var(--motion-heading) var(--motion-ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :where(main h2, main h3):not(:has(a)):not(a *):not(button *):not(.text-white):not([class*="text-white/"]):not([class*="text-slate-1"]):not([class*="text-blue-"]):not(.bg-brand-navy *):not(.bg-brand-navy-dark *):not(.bg-slate-900 *):not([class*="from-brand-navy"] *):not([class*="from-[#0"] *):hover {
-    color: #1D4E89;
-  }
-
-  :where(main h2.text-white, main h3.text-white, main .bg-brand-navy h2, main .bg-brand-navy h3, main .bg-brand-navy-dark h2, main .bg-brand-navy-dark h3):not(:has(a)):not(a *):not(button *):hover {
-    color: #E2EEFF;
-  }
-}
-
 /* Linked Headings & Inline Prose Links: color + underline emphasis on hover & keyboard focus */
 :where(main p a, main blockquote a, main figcaption a, main .vc-prose-link, main :is(h2, h3, h4) a, main nav[aria-label="Breadcrumb"] a):not([class*="btn-"]):not(.country-tile):not(.card-premium):not(.badge-pill):not(.flex):not(.inline-flex) {
   text-decoration-line: underline;
@@ -480,24 +469,21 @@ textarea:focus {
   text-decoration-color: currentColor;
 }
 
-/* Header & Footer Navigation Links: clean 140ms feedback */
+/* Header & Footer Navigation Links: clean short transform + color transitions */
 :where(header nav a, header nav button, footer a) {
   transition: color var(--motion-fast) var(--motion-ease),
               background-color var(--motion-fast) var(--motion-ease),
               border-color var(--motion-fast) var(--motion-ease),
-              text-decoration-color var(--motion-fast) var(--motion-ease);
+              text-decoration-color var(--motion-fast) var(--motion-ease),
+              opacity var(--motion-fast) var(--motion-ease),
+              transform var(--motion-fast) var(--motion-ease);
 }
 
-/* Ordinary Paragraph & Review Copy: subtle contrast-preserving color emphasis (keeps normal cursor & selection) */
-:where(main p, .review-card blockquote, main .vc-prose-copy):not(a *):not(button *):not(.text-white):not([class*="text-white/"]):not([class*="text-slate-1"]):not([class*="text-slate-2"]):not([class*="text-slate-3"]):not([class*="text-blue-1"]):not([class*="text-blue-2"]):not(.bg-brand-navy *):not(.bg-brand-navy-dark *):not(.bg-slate-900 *):not(.bg-slate-800 *):not([class*="from-brand-navy"] *):not([class*="from-[#0"] *) {
-  transition: color var(--motion-heading) var(--motion-ease);
+footer a:active {
+  transform: scale(0.985);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  :where(main p, .review-card blockquote, main .vc-prose-copy):not(a *):not(button *):not(.text-white):not([class*="text-white/"]):not([class*="text-slate-1"]):not([class*="text-slate-2"]):not([class*="text-slate-3"]):not([class*="text-blue-1"]):not([class*="text-blue-2"]):not(.bg-brand-navy *):not(.bg-brand-navy-dark *):not(.bg-slate-900 *):not(.bg-slate-800 *):not([class*="from-brand-navy"] *):not([class*="from-[#0"] *):hover {
-    color: #0F172A;
-  }
-}
+/* Body copy and plain section headings stay completely still while reading */
 
 .badge-pill {
   display: inline-flex;

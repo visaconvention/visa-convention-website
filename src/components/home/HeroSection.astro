@@ -58,6 +58,7 @@ const heroSizes = '100vw';
           {avifSrcSet && <source type="image/avif" srcset={avifSrcSet} sizes={heroSizes} />}
           {webpSrcSet && <source type="image/webp" srcset={webpSrcSet} sizes={heroSizes} />}
           <img
+            id="hero-panorama-img"
             src={backgroundImage.fallbackSrc}
             srcset={webpSrcSet || undefined}
             sizes={heroSizes}
@@ -74,10 +75,13 @@ const heroSizes = '100vw';
 
       <!-- Mobile/Tablet (< 1024px): Directly Beneath Banner | Desktop (>= 1024px): Bottom-Left Grid Overlay with Edge Insets -->
       <div class="relative z-10 w-full px-4 sm:px-6 py-6 sm:py-8 lg:col-start-1 lg:row-start-1 lg:self-end lg:justify-self-start lg:w-auto lg:p-7 xl:p-9">
-        <div class="max-w-[680px] mx-auto text-center lg:mx-0 lg:text-left lg:w-[420px] lg:max-w-[min(420px,calc(100vw-48px))] lg:bg-white/92 lg:backdrop-blur-md lg:border lg:border-white/90 lg:rounded-2xl lg:p-[18px] lg:shadow-[0_18px_44px_rgba(10,27,54,0.22)]">
+        <div
+          id="hero-card-panel"
+          class="hero-card-animate max-w-[680px] mx-auto text-center lg:mx-0 lg:text-left lg:w-[420px] lg:max-w-[min(420px,calc(100vw-48px))] lg:bg-white/92 lg:backdrop-blur-md lg:border lg:border-white/90 lg:rounded-2xl lg:p-[18px] lg:shadow-[0_18px_44px_rgba(10,27,54,0.22)]"
+        >
 
           {subheadline && subheadline.trim() !== '' && (
-            <p class="vc-intro text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-blue mb-2">
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-blue mb-2">
               {subheadline}
             </p>
           )}
@@ -88,7 +92,7 @@ const heroSizes = '100vw';
           </h1>
 
           <!-- Supporting Description -->
-          <p class="vc-intro text-[15px] sm:text-base lg:text-[14px] text-brand-muted lg:text-slate-800 leading-relaxed lg:leading-[1.38] font-normal max-w-[620px] mx-auto lg:mx-0 text-balance mb-5 lg:mb-3">
+          <p class="text-[15px] sm:text-base lg:text-[14px] text-brand-muted lg:text-slate-800 leading-relaxed lg:leading-[1.38] font-normal max-w-[620px] mx-auto lg:mx-0 text-balance mb-5 lg:mb-3">
             {description}
           </p>
 
@@ -161,6 +165,33 @@ const heroSizes = '100vw';
 )}
 
 <style>
+  @keyframes vcHeroCardUp {
+    from {
+      opacity: 1;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .hero-card-animate {
+    animation: vcHeroCardUp 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :global(html.vc-skip-intro) .hero-card-animate {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-card-animate {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+
   @media (min-width: 1024px) {
     .hero-banner-cta {
       padding: 0.5625rem 0.875rem;
@@ -176,3 +207,14 @@ const heroSizes = '100vw';
     }
   }
 </style>
+
+<script is:inline>
+  window.addEventListener('vc:loading-dismissed', function () {
+    var card = document.getElementById('hero-card-panel');
+    if (!card || document.documentElement.classList.contains('vc-skip-intro')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    card.classList.remove('hero-card-animate');
+    void card.offsetWidth;
+    card.classList.add('hero-card-animate');
+  });
+</script>

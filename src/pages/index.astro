@@ -1,16 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeLoadingScreen from '../components/home/HomeLoadingScreen.astro';
 import HeroSection from '../components/home/HeroSection.astro';
 import ReviewsCarousel from '../components/home/ReviewsCarousel.astro';
 import ResponsivePicture from '../components/common/ResponsivePicture.astro';
 
 const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, calc(100vw - 32px)';
+const heroAvifPreloadSrcSet = [480, 820, 1440, 1961]
+  .map((w) => `/assets/images/opt/hero-great-wall-water-${w}.avif ${w}w`)
+  .join(', ');
 ---
 
 <BaseLayout
   title="Visa Convention — Study Abroad, Visa & Travel Services | Hanumangarh"
   description="Explore universities abroad, consular visa guidance, and flight reservations with the Visa Convention counselling team in Hanumangarh, Rajasthan."
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset={heroAvifPreloadSrcSet}
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+
   <!-- ========================================================================= -->
   <!-- SECTION 1: HERO (LANDING PAGE BANNER & ACTION PANEL) -->
   <!-- ========================================================================= -->
@@ -32,6 +46,8 @@ const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, c
     }}
   />
 
+  <HomeLoadingScreen />
+
   <!-- ========================================================================= -->
   <!-- SECTION 2: SIX CORE SERVICE CATEGORIES (3x2 PHOTOGRAPHIC DISCOVERY GRID) -->
   <!-- ========================================================================= -->
@@ -41,11 +57,18 @@ const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, c
         Services
       </h2>
 
-      <!-- 3-Column, 2-Row Photographic Service Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-start reveal-on-scroll">
+      <!-- Responsive Service Grid (5 Core Service Categories, 3+2 Balanced on Desktop) -->
+      <div
+        id="services-grid"
+        data-stagger-group="service-cards"
+        class="flex flex-wrap justify-center gap-5 sm:gap-6 items-stretch"
+      >
         
         <!-- Card 1: Study Abroad -->
-        <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
+        <div
+          data-stagger-card
+          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+        >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture
               basePath="/assets/images/services/opt/study-abroad"
@@ -70,41 +93,11 @@ const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, c
           </div>
         </div>
 
-        <!-- Card 2: MBBS & PhD Abroad (Direct Degree Links Directly Below Image) -->
-        <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy transition-[border-color,box-shadow] duration-[140ms] flex flex-col text-left">
-          <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
-            <ResponsivePicture
-              basePath="/assets/images/services/opt/mbbs-phd"
-              sizes={serviceCardSizes}
-              alt="Medical education and doctoral research abroad"
-              width={1671}
-              height={941}
-              class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 ease-out"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-4 sm:p-5">
-            <div class="grid grid-cols-1 min-[320px]:grid-cols-2 gap-2.5" role="group" aria-label="MBBS Abroad and PhD Abroad services">
-              <a
-                href="/services/mbbs/"
-                class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand-bg hover:bg-brand-navy text-brand-navy hover:text-white border border-brand-border text-xs sm:text-sm font-bold transition-[background-color,color,border-color,transform] duration-[140ms] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
-              >
-                <span>MBBS Abroad</span>
-                <span class="vc-arrow inline-block" aria-hidden="true">→</span>
-              </a>
-              <a
-                href="/services/phd/"
-                class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand-bg hover:bg-brand-navy text-brand-navy hover:text-white border border-brand-border text-xs sm:text-sm font-bold transition-[background-color,color,border-color,transform] duration-[140ms] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
-              >
-                <span>PhD Abroad</span>
-                <span class="vc-arrow inline-block" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: Work Visa -->
-        <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
+        <!-- Card 2: Work Visa -->
+        <div
+          data-stagger-card
+          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+        >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture
               basePath="/assets/images/services/opt/work-visa"
@@ -128,8 +121,11 @@ const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, c
           </div>
         </div>
 
-        <!-- Card 4: Tourist Visa -->
-        <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
+        <!-- Card 3: Tourist Visa -->
+        <div
+          data-stagger-card
+          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+        >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture
               basePath="/assets/images/services/opt/tourist-visa"
@@ -153,8 +149,11 @@ const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, c
           </div>
         </div>
 
-        <!-- Card 5: Flight Booking -->
-        <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
+        <!-- Card 4: Flight Booking -->
+        <div
+          data-stagger-card
+          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+        >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture
               basePath="/assets/images/services/opt/flight-booking"
@@ -178,8 +177,11 @@ const serviceCardSizes = '(min-width: 1024px) 368px, (min-width: 768px) 348px, c
           </div>
         </div>
 
-        <!-- Card 6: Additional Services -->
-        <div class="card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer">
+        <!-- Card 5: Additional Services -->
+        <div
+          data-stagger-card
+          class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] card-premium relative group overflow-hidden rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-lg hover:border-brand-navy hover:-translate-y-0.5 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-blue/30 active:scale-[0.99] transition-[opacity,border-color,box-shadow,transform] duration-[140ms] flex flex-col text-left cursor-pointer"
+        >
           <div class="relative aspect-video w-full overflow-hidden bg-brand-bg border-b border-brand-border flex items-center justify-center">
             <ResponsivePicture
               basePath="/assets/images/services/opt/additional-services"

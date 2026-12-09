@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site-config';
+---
+
+<BaseLayout
+  title={`Page Not Found — ${siteConfig.name}`}
+  description="The page you requested could not be found on Visa Convention. Return to our Study Abroad, Visa Services, or Contact page."
+  noindex={true}
+>
+  <section class="py-12 sm:py-20 bg-gradient-to-b from-white to-brand-bg border-b border-brand-border">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-5">
+      <span class="inline-block px-3 py-1 rounded-full bg-brand-red/10 text-brand-red text-xs font-extrabold uppercase tracking-wider">
+        404 — Page Not Found
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-tight">
+        We couldn’t find that page
+      </h1>
+      <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+        The link you followed may have moved or been typed incorrectly. Explore our main advisory pathways below or contact our Hanumangarh desk directly.
+      </p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <a href="/" class="btn-primary inline-flex items-center gap-2 min-h-[44px]">
+          <span>Return to Homepage</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/study-abroad/" class="btn-secondary inline-flex items-center gap-2 min-h-[44px]">
+          <span>Explore Study Abroad</span>
+        </a>
+        <a href="/contact/" class="btn-outline inline-flex items-center gap-2 min-h-[44px]">
+          <span>Request Consultation</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

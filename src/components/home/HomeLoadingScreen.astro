@@ -1,0 +1,192 @@
+---
+/**
+ * Lightweight Branded First-Visit Loading Screen (Homepage Only)
+ * - Renders hidden by default so failed/disabled JS or fast loads never hide content.
+ * - Appears after 200ms from navigation start ONLY if hero panorama is still loading
+ *   on a cold visit (not fast loads, same-session returns, hash/anchor jumps, or Back/Forward).
+ * - Dismisses as soon as the hero image loads or errors, capped strictly at 1200ms from nav start.
+ */
+---
+
+<div
+  id="vc-loading-screen"
+  hidden
+  aria-hidden="true"
+  role="status"
+  aria-label="Loading Visa Convention homepage"
+  class="fixed inset-0 z-[70] bg-white flex flex-col items-center justify-center px-6 opacity-0 pointer-events-none transition-opacity duration-200 ease-out"
+>
+  <div class="flex flex-col items-center max-w-xs w-full">
+    <picture class="block">
+      <source
+        type="image/webp"
+        srcset="/assets/brand/visa-convention-logo-360.webp 360w, /assets/brand/visa-convention-logo-720.webp 720w"
+        sizes="(min-width: 640px) 260px, 210px"
+      />
+      <img
+        src="/assets/brand/visa-convention-logo-360.png"
+        srcset="/assets/brand/visa-convention-logo-360.png 360w, /assets/brand/visa-convention-logo-720.png 720w"
+        sizes="(min-width: 640px) 260px, 210px"
+        alt=""
+        aria-hidden="true"
+        width="360"
+        height="55"
+        class="w-[210px] sm:w-[260px] h-auto object-contain select-none"
+        loading="eager"
+        decoding="sync"
+      />
+    </picture>
+
+    <!-- Thin indeterminate progress track & bar -->
+    <div
+      class="mt-5 w-44 sm:w-52 h-[3px] rounded-full bg-slate-200 overflow-hidden"
+      role="progressbar"
+      aria-label="Page loading progress"
+      aria-valuetext="Loading"
+    >
+      <div class="vc-loading-bar h-full w-2/5 rounded-full bg-gradient-to-r from-brand-navy via-brand-blue to-brand-red"></div>
+    </div>
+    <span class="sr-only">Loading Visa Convention...</span>
+  </div>
+</div>
+
+<style>
+  @keyframes vcIndeterminateSlide {
+    0% {
+      transform: translate3d(-110%, 0, 0);
+    }
+    100% {
+      transform: translate3d(260%, 0, 0);
+    }
+  }
+
+  .vc-loading-bar {
+    animation: vcIndeterminateSlide 0.95s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #vc-loading-screen {
+      transition: none !important;
+    }
+    .vc-loading-bar {
+      animation: none !important;
+      width: 100%;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var screen = document.getElementById('vc-loading-screen');
+    if (!screen) return;
+
+    function markLoaded() {
+      try {
+        sessionStorage.setItem('vc_home_loaded', '1');
+      } catch (_) {}
+    }
+
+    var heroImg = document.getElementById('hero-panorama-img');
+    var navEntry = null;
+    try {
+      if (window.performance && performance.getEntriesByType) {
+        navEntry = performance.getEntriesByType('navigation')[0] || null;
+      }
+    } catch (_) {}
+    var navType = navEntry && navEntry.type ? navEntry.type : 'navigate';
+
+    var hasVisited = false;
+    try {
+      hasVisited = sessionStorage.getItem('vc_home_loaded') === '1';
+    } catch (_) {}
+
+    var hasHash = Boolean(window.location.hash);
+    var isBackForward = navType === 'back_forward';
+    var prefersReduced = false;
+    try {
+      prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (_) {}
+
+    // Skip immediately on same-session visits, anchor URLs, Back/Forward, already-complete images, or reduced motion
+    if (hasVisited || hasHash || isBackForward || prefersReduced || !heroImg || heroImg.complete) {
+      markLoaded();
+      return;
+    }
+
+    var elapsed = (window.performance && performance.now) ? performance.now() : 0;
+    if (elapsed >= 1200) {
+      markLoaded();
+      return;
+    }
+
+    var done = false;
+    var wasShown = false;
+    var showTimer = null;
+    var capTimer = null;
+
+    function finish(reason) {
+      if (done) return;
+      done = true;
+      if (showTimer) clearTimeout(showTimer);
+      if (capTimer) clearTimeout(capTimer);
+      markLoaded();
+
+      if (wasShown) {
+        screen.classList.remove('opacity-100');
+        screen.classList.add('opacity-0');
+        screen.setAttribute('aria-hidden', 'true');
+        window.setTimeout(function () {
+          screen.setAttribute('hidden', '');
+        }, 200);
+        try {
+          window.dispatchEvent(new CustomEvent('vc:loading-dismissed', { detail: { reason: reason } }));
+        } catch (_) {}
+      } else {
+        screen.setAttribute('hidden', '');
+        screen.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    var showDelay = Math.max(0, 200 - elapsed);
+    var maxDelay = Math.max(0, 1200 - elapsed);
+
+    showTimer = window.setTimeout(function () {
+      if (done) return;
+      if (heroImg && heroImg.complete) {
+        finish('already-complete');
+        return;
+      }
+      wasShown = true;
+      screen.removeAttribute('hidden');
+      screen.setAttribute('aria-hidden', 'false');
+      // Force layout before fading in cleanly
+      void screen.offsetWidth;
+      screen.classList.remove('opacity-0');
+      screen.classList.add('opacity-100');
+    }, showDelay);
+
+    capTimer = window.setTimeout(function () {
+      finish('max-timeout');
+    }, maxDelay);
+
+    heroImg.addEventListener('load', function () {
+      finish('hero-load');
+    }, { once: true });
+
+    heroImg.addEventListener('error', function () {
+      finish('hero-error');
+    }, { once: true });
+
+    window.addEventListener('pageshow', function (event) {
+      if (event && event.persisted) {
+        finish('bfcache-pageshow');
+      }
+    }, { once: true });
+
+    window.addEventListener('hashchange', function () {
+      finish('hashchange');
+    }, { once: true });
+  })();
+</script>

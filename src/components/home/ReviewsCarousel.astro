@@ -19,7 +19,7 @@ function getStarCount(rating?: number): number {
 
 <section
   id="reviews-section"
-  class="py-12 sm:py-16 bg-white border-t border-brand-border relative overflow-hidden reveal-on-scroll"
+  class="py-12 sm:py-16 bg-white border-t border-brand-border relative overflow-hidden"
   aria-label="Client Reviews and Outcomes"
 >
   <div class="site-container">
@@ -27,16 +27,16 @@ function getStarCount(rating?: number): number {
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 text-left gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3.5 py-1 mb-2.5 text-xs font-bold tracking-wider uppercase rounded-full bg-brand-bg text-brand-blue border border-brand-blue/20 shadow-2xs">
-          <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse" aria-hidden="true"></span>
+          <span class="w-2 h-2 rounded-full bg-brand-red" aria-hidden="true"></span>
           <span>Client Testimonials & Outcomes</span>
         </div>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy tracking-tight leading-tight text-balance">
+        <h2 class="reveal-on-scroll text-2xl sm:text-4xl font-extrabold text-brand-navy tracking-tight leading-tight text-balance">
           Client Journeys & Shared Outcomes
         </h2>
       </div>
 
       <!-- Controls: Pause/Resume Toggle + Directional Nudges -->
-      <div class="flex items-center flex-wrap gap-2.5 self-start md:self-end">
+      <div id="reviews-controls" class="flex items-center flex-wrap gap-2.5 self-start md:self-end">
         <!-- Visible Pause / Resume Control -->
         <button
           type="button"
@@ -238,32 +238,18 @@ function getStarCount(rating?: number): number {
     }
   }
 
-  /* 
-   * CRITICAL REQUIREMENT:
-   * The reviews must NOT stop simply because the user scrolls the page.
-   * If the user is scrolling the homepage vertically, motion MUST continue
-   * unless the user has explicitly clicked Pause.
-   */
-  .marquee-track-wrapper.is-page-scrolling:not([data-paused="true"]) .marquee-group {
-    animation-play-state: running !important;
-  }
-
-  /* Explicit Pause Button state: always pause if user toggled pause or interaction paused */
-  .marquee-track-wrapper[data-paused="true"] .marquee-group {
+  /* Explicit Pause Button / Interaction / Control Pause state */
+  .marquee-track-wrapper[data-paused="true"] .marquee-group,
+  #reviews-section[data-controls-active="true"] .marquee-group {
     animation-play-state: paused !important;
   }
 
-  /* Keyboard Focus Pause: when a card or link inside is focused via Tab key */
+  /* Keyboard Focus Pause: when a card or link inside is focused via Tab key (never overridden on scroll) */
   .marquee-track-wrapper:focus-within .marquee-group {
-    animation-play-state: paused;
+    animation-play-state: paused !important;
   }
 
-  /* 
-   * Desktop Hover-Pause:
-   * Applies ONLY on desktop (fine pointer)
-   * Applies ONLY when hovering directly over the cards
-   * NEVER applies when the page itself is scrolling
-   */
+  /* Hover pause applies on fine pointer devices directly over cards or controls */
   @media (hover: hover) and (pointer: fine) {
     .marquee-track-wrapper:not(.is-page-scrolling):not([data-paused="true"]):hover .marquee-group {
       animation-play-state: paused;
@@ -322,11 +308,20 @@ function getStarCount(rating?: number): number {
       }, 150);
     }, { passive: true });
 
-    // 3. Visible Pause / Resume Control
+    // 3. Visible Pause / Resume Control (with persistent session preference)
+    const PAUSE_PREF_KEY = 'vc_reviews_user_paused';
     let isUserPaused = false;
+    try {
+      isUserPaused = sessionStorage.getItem(PAUSE_PREF_KEY) === 'true';
+    } catch (_) {}
 
-    function updatePauseState(paused: boolean) {
+    function updatePauseState(paused: boolean, persist = true) {
       isUserPaused = paused;
+      if (persist) {
+        try {
+          sessionStorage.setItem(PAUSE_PREF_KEY, paused ? 'true' : 'false');
+        } catch (_) {}
+      }
       wrapper?.setAttribute('data-paused', paused ? 'true' : 'false');
       if (pauseBtn) {
         pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
@@ -354,8 +349,40 @@ function getStarCount(rating?: number): number {
       }
     }
 
+    // Apply initial persistent user pause preference on load / return visits
+    if (isUserPaused) {
+      updatePauseState(true, false);
+    }
+
+    // Pause temporarily while pointer or keyboard focus is inside controls row
+    const controlsRow = document.getElementById('reviews-controls');
+    if (controlsRow) {
+      controlsRow.addEventListener('mouseenter', () => {
+        section.setAttribute('data-controls-active', 'true');
+      });
+      controlsRow.addEventListener('mouseleave', () => {
+        if (!controlsRow.matches(':focus-within')) {
+          section.removeAttribute('data-controls-active');
+        }
+      });
+      controlsRow.addEventListener('focusin', () => {
+        section.setAttribute('data-controls-active', 'true');
+      });
+      controlsRow.addEventListener('focusout', (e) => {
+        const nextFocus = e.relatedTarget as Node | null;
+        if (!nextFocus || !controlsRow.contains(nextFocus)) {
+          section.removeAttribute('data-controls-active');
+        }
+      });
+    }
+
     pauseBtn?.addEventListener('click', () => {
-      updatePauseState(!isUserPaused);
+      const nextPaused = !isUserPaused;
+      updatePauseState(nextPaused, true);
+      if (!nextPaused) {
+        // When explicitly clicking Resume, resume playback immediately even while pointer/focus rests on the button
+        section.removeAttribute('data-controls-active');
+      }
     });
 
     // 4. Manual Nudge Buttons (Smooth directional offset)

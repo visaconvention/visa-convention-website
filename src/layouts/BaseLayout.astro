@@ -77,6 +77,7 @@ const localBusinessSchema = getLocalBusinessSchema();
 
     <!-- Self-Hosted Primary Font Preload (zero external font blocking) -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin />
+    <slot name="head" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -188,7 +189,7 @@ const localBusinessSchema = getLocalBusinessSchema();
             revealSet.add(longListContainer);
           }
 
-          section.querySelectorAll<HTMLElement>(':scope > div > h2, :scope > div > div > h2').forEach((h2) => {
+          section.querySelectorAll<HTMLElement>(':scope > div > h2, :scope > div > div h2').forEach((h2) => {
             revealSet.add(h2);
           });
 
@@ -208,6 +209,8 @@ const localBusinessSchema = getLocalBusinessSchema();
           return true;
         });
 
+        const staggerGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-stagger-group]'));
+
         const revealNow = (el: HTMLElement, animate = true) => {
           el.classList.remove('vc-reveal-pending');
           el.classList.add('revealed');
@@ -215,12 +218,32 @@ const localBusinessSchema = getLocalBusinessSchema();
             el.classList.add('vc-revealed');
             window.setTimeout(() => {
               el.classList.remove('vc-revealed');
-            }, 200);
+            }, 340);
           }
+        };
+
+        const revealGroup = (group: HTMLElement, animate = true) => {
+          const cards = Array.from(group.querySelectorAll<HTMLElement>('[data-stagger-card]'));
+          cards.forEach((card, idx) => {
+            const delayMs = animate ? Math.min(idx * 50, 200) : 0;
+            card.style.transitionDelay = `${delayMs}ms`;
+            card.classList.remove('vc-reveal-pending');
+            card.classList.add('revealed');
+            if (animate) {
+              card.classList.add('vc-card-revealed');
+              window.setTimeout(() => {
+                card.style.transitionDelay = '';
+                card.classList.remove('vc-card-revealed');
+              }, 340 + delayMs);
+            } else {
+              card.style.transitionDelay = '';
+            }
+          });
         };
 
         if (reducedMotion || !('IntersectionObserver' in window)) {
           revealTargets.forEach((el) => revealNow(el, false));
+          staggerGroups.forEach((group) => revealGroup(group, false));
         } else {
           const anchorTarget = window.location.hash
             ? document.getElementById(window.location.hash.slice(1))
@@ -230,13 +253,19 @@ const localBusinessSchema = getLocalBusinessSchema();
             : -1;
 
           const pending: HTMLElement[] = [];
+          const pendingGroups: HTMLElement[] = [];
 
           const observer = new IntersectionObserver(
             (entries) => {
               entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                  revealNow(entry.target as HTMLElement, true);
-                  observer.unobserve(entry.target);
+                  const targetEl = entry.target as HTMLElement;
+                  if (targetEl.hasAttribute('data-stagger-group')) {
+                    revealGroup(targetEl, true);
+                  } else {
+                    revealNow(targetEl, true);
+                  }
+                  observer.unobserve(targetEl);
                 }
               });
             },
@@ -246,7 +275,7 @@ const localBusinessSchema = getLocalBusinessSchema();
           revealTargets.forEach((el) => {
             const rect = el.getBoundingClientRect();
             const docTop = rect.top + window.scrollY;
-            const isAtOrAboveFold = rect.top < window.innerHeight * 1.1;
+            const isAtOrAboveFold = rect.top < window.innerHeight * 0.96;
             const isAtOrAboveAnchor = anchorBottom >= 0 && docTop <= anchorBottom + window.innerHeight * 0.5;
 
             if (isAtOrAboveFold || isAtOrAboveAnchor) {
@@ -258,8 +287,24 @@ const localBusinessSchema = getLocalBusinessSchema();
             }
           });
 
+          staggerGroups.forEach((group) => {
+            const rect = group.getBoundingClientRect();
+            const docTop = rect.top + window.scrollY;
+            const isAtOrAboveFold = rect.top < window.innerHeight * 0.96;
+            const isAtOrAboveAnchor = anchorBottom >= 0 && docTop <= anchorBottom + window.innerHeight * 0.5;
+            if (isAtOrAboveFold || isAtOrAboveAnchor) {
+              revealGroup(group, false);
+            } else {
+              group.querySelectorAll<HTMLElement>('[data-stagger-card]').forEach((card) => {
+                card.classList.add('vc-reveal-pending');
+              });
+              pendingGroups.push(group);
+              observer.observe(group);
+            }
+          });
+
           // Passive fallback check guarantees rapid jumps or resized viewports never leave content hidden
-          if (pending.length > 0) {
+          if (pending.length > 0 || pendingGroups.length > 0) {
             let ticking = false;
             const checkPending = () => {
               ticking = false;
@@ -270,6 +315,17 @@ const localBusinessSchema = getLocalBusinessSchema();
                 if (rect.top <= window.innerHeight - 16) {
                   revealNow(el, true);
                   observer.unobserve(el);
+                } else {
+                  remaining++;
+                }
+              }
+              for (const group of pendingGroups) {
+                const pendingCard = group.querySelector('[data-stagger-card].vc-reveal-pending');
+                if (!pendingCard) continue;
+                const rect = group.getBoundingClientRect();
+                if (rect.top <= window.innerHeight - 16) {
+                  revealGroup(group, true);
+                  observer.unobserve(group);
                 } else {
                   remaining++;
                 }

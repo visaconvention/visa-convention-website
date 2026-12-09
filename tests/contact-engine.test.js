@@ -360,6 +360,7 @@ async function runTests() {
 
   await browser.close();
   server.close();
+  fs.writeFileSync(LEADS_FILE, JSON.stringify([], null, 2) + '\n', 'utf8');
 
   // ----------------------------------------------------
   // SUMMARY
