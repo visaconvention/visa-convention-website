@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import EnquiryForm from '../../components/forms/EnquiryForm.astro';
-import ConsultationCTA from '../../components/common/ConsultationCTA.astro';
 import UniversityCard from '../../components/universities/UniversityCard.astro';
 import { getDetailedProfileUniversities, getUniversitiesByCountrySlug } from '../../data/universities';
 import { getCountryBySlug } from '../../data/countries';
@@ -387,16 +386,6 @@ const jsonLd = {
       </div>
     </section>
   )}
-
-  <!-- Final Consultation Call -->
-  <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-    <ConsultationCTA
-      title={`Plan Your Application to ${university.name}`}
-      subtitle="Our counsellors evaluate international applicant requirements, intake calendars, and student visa compliance. Schedule your personalised counselling session today."
-      primaryBtnText="Book Consultation Session"
-      primaryBtnHref={`/contact/?service=study-visa&country=${university.countrySlug}&institution=${encodeURIComponent(university.name)}`}
-    />
-  </section>
 
   <script is:inline>
     function initUniversityProfileContext() {

@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/common/SectionHeading.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
-import ConsultationCTA from '../../components/common/ConsultationCTA.astro';
 import { detailedServicesData } from '../../data/detailed-services';
 
 const servicesList = Object.values(detailedServicesData);
@@ -385,7 +384,7 @@ const comparisonMatrix = [
     </div>
 
     <!-- Mandatory Legal Disclaimers Banner -->
-    <div class="p-7 sm:p-8 rounded-2xl bg-brand-navy text-white shadow-lg border-l-4 border-brand-red mb-16">
+    <div class="p-7 sm:p-8 rounded-2xl bg-brand-navy text-white shadow-lg border-l-4 border-brand-red">
       <div class="flex items-start gap-4">
         <div class="w-10 h-10 rounded-xl bg-white/10 text-amber-400 flex items-center justify-center flex-shrink-0">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -416,11 +415,5 @@ const comparisonMatrix = [
         </div>
       </div>
     </div>
-
-    <!-- Final Call to Action -->
-    <ConsultationCTA
-      title="Unsure Which Visa Pathway Matches Your Goals?"
-      subtitle="Schedule an in-person session at our Hanumangarh office or request a comprehensive remote profile assessment with our senior counsellors."
-    />
   </section>
 </BaseLayout>

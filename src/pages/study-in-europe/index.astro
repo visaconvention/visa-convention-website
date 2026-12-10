@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import CountryCard from '../../components/countries/CountryCard.astro';
-import ConsultationCTA from '../../components/common/ConsultationCTA.astro';
 import { getPublishedCountries } from '../../data/countries';
 
 // Filter published European countries
@@ -274,20 +273,6 @@ const europeCountries = allCountries.filter(
       </p>
     </div>
   </section>
-
-
-
-  <!-- Final Consultation CTA -->
-  <div class="site-container py-10 sm:py-14">
-    <ConsultationCTA
-      title="Ready to Plan Your European Education?"
-      subtitle="Speak with our Hanumangarh counselling desk to evaluate your academic profile against European university criteria."
-      primaryBtnText="Request Consultation"
-      primaryBtnHref="/contact/"
-      secondaryBtnText="Chat on WhatsApp"
-      disclaimer="Visa decisions are made solely by sovereign consulates and national embassies."
-    />
-  </div>
 
   <!-- Client-side Search Script -->
   <script>

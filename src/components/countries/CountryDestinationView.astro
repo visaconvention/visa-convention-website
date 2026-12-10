@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../common/Breadcrumbs.astro';
 import EnquiryForm from '../forms/EnquiryForm.astro';
 import UniversityCard from '../universities/UniversityCard.astro';
-import ConsultationCTA from '../common/ConsultationCTA.astro';
 import { getRelatedCountries } from '../../data/countries';
 import { getUniversitiesByCountrySlug, COUNTRY_UNI_PAGE_SIZE } from '../../data/universities';
 import type { Country } from '../../types';
@@ -444,14 +443,6 @@ const canonicalPath = safePage > 1
       </div>
     </div>
   </div>
-
-  <!-- Sitewide Consultation Banner -->
-  <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12">
-    <ConsultationCTA
-      title={`Plan Your Education in ${country.name} with Confidence`}
-      subtitle="Speak with experienced education advisors who understand foreign university admissions, visa compliance, and financial planning."
-    />
-  </section>
 </BaseLayout>
 
 <script>

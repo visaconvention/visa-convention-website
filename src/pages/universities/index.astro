@@ -6,7 +6,6 @@ import UniversityCard from '../../components/universities/UniversityCard.astro';
 import UniversitySearch from '../../components/universities/UniversitySearch.astro';
 import UniversityFilters from '../../components/universities/UniversityFilters.astro';
 import EmptyState from '../../components/common/EmptyState.astro';
-import ConsultationCTA from '../../components/common/ConsultationCTA.astro';
 import { getAllUniversities, getDistinctCountries } from '../../data/universities';
 import { getAllCountries } from '../../data/countries';
 
@@ -129,16 +128,6 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
           </button>
         </div>
       </section>
-    </div>
-
-    <!-- Final Inquiry / Advisory Section -->
-    <div class="mt-20">
-      <ConsultationCTA
-        title="Don’t See Your Intended University or College?"
-        subtitle="Visa Convention provides independent application guidance and student visa assistance for international universities and colleges across North America, Europe, Asia-Pacific, and Central Asia. Share your preferred university and our Hanumangarh counsellors will assess your admission pathways."
-        primaryBtnText="Request Profile Evaluation"
-        primaryBtnHref="/contact/?service=study-visa"
-      />
     </div>
   </section>
   <script type="application/json" id="country-meta-json" set:html={JSON.stringify(countryMetaMap)} />
