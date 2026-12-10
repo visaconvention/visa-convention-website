@@ -164,10 +164,10 @@ function getStarCount(rating?: number): number {
                 <!-- Aligned Footer with Subtle Divider & Reviewer Attribution -->
                 <div class="pt-3.5 border-t border-brand-border/70 flex items-center justify-between gap-2">
                   <div class="min-w-0 w-full">
-                    <div class="h-5 leading-5 flex items-baseline gap-1.5 min-w-0">
+                    <div class="min-h-5 leading-5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
                       <span class="text-xs sm:text-sm leading-5 font-bold text-brand-navy shrink-0">{review.author}</span>
                       {review.hometown && (
-                        <span class="text-[11px] leading-5 font-normal text-brand-muted truncate">({review.hometown})</span>
+                        <span class="text-[11px] leading-5 font-normal text-brand-muted break-words">({review.hometown})</span>
                       )}
                     </div>
                     {review.institutionName && (

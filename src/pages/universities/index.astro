@@ -77,12 +77,12 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         <!-- Cards Container (SSR renders initial 24 cards; dynamic filtering renders 24-card pages from compact index) -->
         <div
           id="university-grid"
-          class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start"
+          class="institution-directory-grid"
           data-delegated-accordion="true"
           data-total-count={totalUniversitiesCount}
         >
           {initialUniversities.map((uni) => (
-            <div class="university-item self-start w-full">
+            <div class="university-item min-w-0 self-start w-full">
               <UniversityCard university={uni} />
             </div>
           ))}

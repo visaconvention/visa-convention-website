@@ -224,9 +224,9 @@ const pageDescription = isDetailed && detailed?.metaDescription
               <strong>Integrity Notice:</strong> The following institutions are included in our directory for independent admissions guidance and student visa support. Applicants should verify statutory accreditation directly on official portals; listings do not imply formal partnerships, affiliations, institutional agreements, or endorsements.
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="institution-directory-grid">
               {detailed.featuredInstitutions.map((inst) => (
-                <div class="p-4 rounded-xl bg-white border border-brand-border shadow-2xs flex flex-col justify-between">
+                <div class="min-w-0 p-4 rounded-xl bg-white border border-brand-border shadow-2xs flex flex-col justify-between">
                   <div>
                     <span class="inline-block px-2 py-0.5 text-3xs font-bold uppercase rounded bg-brand-bg text-brand-navy mb-2">
                       {inst.country} {inst.city ? `• ${inst.city}` : ''}

@@ -206,13 +206,13 @@ const approvedUniversities = [
             </button>
           </div>
 
-          <!-- University Cards Grid (Compact, responsive 1-2 columns) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 items-start" id="phd-university-grid">
+          <!-- University Cards Grid (Compact responsive auto-fill columns) -->
+          <div class="institution-directory-grid" id="phd-university-grid">
             {approvedUniversities.map((uni, idx) => (
               <button
                 type="button"
                 aria-pressed="false"
-                class="phd-uni-card group relative p-4 sm:p-5 rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-md hover:border-brand-navy focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 transition-[border-color,box-shadow] duration-[140ms] flex flex-col justify-between text-left cursor-pointer self-start w-full hidden"
+                class="phd-uni-card group relative min-w-0 p-4 rounded-2xl bg-white border border-brand-border shadow-2xs hover:shadow-md hover:border-brand-navy focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 transition-[border-color,box-shadow] duration-[140ms] flex flex-col justify-between text-left cursor-pointer self-start w-full hidden"
                 data-country={uni.countrySlug}
                 data-university-name={uni.name}
                 data-country-name={uni.country}

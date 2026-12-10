@@ -6,59 +6,59 @@ import MinimalServiceForm from '../../components/forms/MinimalServiceForm.astro'
 const additionalServices = [
   {
     id: 'passport-assistance',
-    title: 'Passport Application Assistance',
-    tagline: 'Simplify Your Passport Application Process with Professional Guidance',
+    title: 'Passport Application Assistance For VISA',
+    tagline: 'Prepare Accurate Passport Applications Before Embassy Visa Submissions',
     href: '/services/passport-assistance/',
-    description: 'Visa Convention assists with new passport applications, renewals, re-issues, and corrections, including documentation, form completion, and appointment guidance through Passport Seva.',
+    description: 'Visa Convention assists visa applicants and travellers with new passport applications, renewals, re-issues, and corrections through Passport Seva so passport validity meets embassy requirements.',
   },
   {
     id: 'itr-filing',
-    title: 'Income Tax Return (ITR) Filing Assistance',
-    tagline: 'Simplify Your Income Tax Return Filing with Professional Guidance',
+    title: 'ITR Filing For VISA',
+    tagline: 'Prepare Income Tax Return Documentation to Support Visa Financial Proof',
     href: '/services/itr-filing/',
-    description: 'Visa Convention assists individuals and businesses with income tax return filing, document preparation, and procedures through the official Income Tax e-Filing portal.',
+    description: 'Visa Convention assists visa applicants and financial sponsors with preparing and filing income tax returns through the official Income Tax e-Filing portal to document income and sponsorship records for visa files.',
   },
   {
     id: 'company-registration',
-    title: 'Company Registration Assistance',
-    tagline: 'Start Your Business with Professional Registration Guidance',
+    title: 'Company Registration For VISA',
+    tagline: 'Compile Company Registration & Incorporation Records for Business Visa Files',
     href: '/services/company-registration/',
-    description: 'Visa Convention assists entrepreneurs and businesses with company registration, documentation, and incorporation procedures through the Ministry of Corporate Affairs.',
+    description: 'Visa Convention assists self-employed applicants and business travellers with company registration coordination and MCA incorporation documentation required to establish business ownership in visa applications.',
   },
   {
     id: 'pcc-assistance',
-    title: 'Police Clearance Certificate (PCC) Assistance',
-    tagline: 'Simplify Your Police Clearance Certificate Application Process',
+    title: 'Police Clearance Certificate (PCC) For VISA',
+    tagline: 'Prepare Police Clearance Certificate Applications Required by Foreign Embassies',
     href: '/services/pcc-assistance/',
-    description: 'Visa Convention assists with PCC applications, required documentation, and appointment procedures for overseas employment, immigration, and other applicable purposes.',
+    description: 'Visa Convention assists visa applicants with Police Clearance Certificate (PCC) applications, supporting documentation, and Passport Seva appointment coordination for work, long-stay study, and residence visas.',
   },
   {
     id: 'document-apostille',
-    title: 'Document Apostille Assistance',
-    tagline: 'Simplify Document Authentication for International Use',
+    title: 'Document Apostille For VISA',
+    tagline: 'Preparation and Verification Support for Hague Convention Apostille in Visa Files',
     href: '/services/document-apostille/',
-    description: 'Visa Convention assists with document apostille requirements, preparation, and authentication procedures for international use in countries covered by the Hague Apostille Convention.',
+    description: 'Visa Convention assists with prerequisite checks and Ministry of External Affairs (MEA) apostille coordination for documents submitted with visa applications and university admissions in Hague Convention countries.',
   },
   {
     id: 'document-translation',
-    title: 'Document Translation Assistance',
-    tagline: 'Professional Document Translation Support for International Requirements',
+    title: 'Document Translation For VISA',
+    tagline: 'Certified Translation Preparation for Embassy Visa & University Submissions',
     href: '/services/document-translation/',
-    description: 'Visa Convention assists with translations of academic, personal, legal, and business documents for international use, including certified translation options where available.',
+    description: 'Visa Convention assists visa applicants with translating academic, personal, legal, and financial records required by embassies and foreign universities for visa applications, including certified formats where required.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Additional Documentation & Administrative Services — Visa Convention"
-  description="Explore Visa Convention documentation assistance: Passport applications, ITR filing, Company registration, Police Clearance Certificates (PCC), Document Apostille, and Document Translation."
+  title="Additional Services For VISA — Visa Convention"
+  description="Documentation preparation for visa applications: Passport assistance, ITR filing, company registration, Police Clearance Certificates (PCC), MEA document apostille, and document translation for visa files."
 >
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
     <Breadcrumbs
       items={[
         { label: 'Home', href: '/' },
         { label: 'Services', href: '/services/' },
-        { label: 'Additional Services', href: '/services/additional-services/', current: true },
+        { label: 'Additional Services For VISA', href: '/services/additional-services/', current: true },
       ]}
     />
   </div>
@@ -70,10 +70,10 @@ const additionalServices = [
         <div class="min-[1100px]:col-span-8 space-y-6">
           <div>
             <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-navy tracking-tight leading-tight mb-2">
-              Additional Services & Documentation Support
+              Additional Services For VISA
             </h1>
             <p class="vc-intro text-base sm:text-lg font-bold text-brand-blue leading-snug">
-              Administrative file compilation, attestation facilitation, and consular compliance
+              Documentation preparation, financial filing support, and consular attestation assistance prepared specifically for visa applications
             </p>
           </div>
 
@@ -84,20 +84,18 @@ const additionalServices = [
                 id={srv.id}
                 class="relative scroll-mt-24 p-4 sm:p-5 rounded-xl border border-brand-border bg-white hover:border-brand-blue/40 hover:shadow-sm transition-[border-color,box-shadow] duration-[140ms] shadow-2xs group"
               >
-                <div class="flex items-start justify-between gap-3">
-                  <div>
+                <div class="w-full min-w-0">
                     <h2 class="text-base sm:text-lg font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
-                      <a href={srv.href} class="after:absolute after:inset-0 after:z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 hover:underline flex items-center gap-1.5">
-                        <span>{srv.title}</span>
-                        <svg class="w-4 h-4 text-brand-blue vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <a href={srv.href} class="after:absolute after:inset-0 after:z-10 rounded-xl focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 hover:underline flex items-start justify-between gap-2.5 w-full">
+                        <span class="min-w-0 break-words leading-snug">{srv.title}</span>
+                        <svg class="w-4 h-4 mt-1 text-brand-blue vc-arrow shrink-0 group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                       </a>
                     </h2>
-                    <p class="text-xs sm:text-sm text-brand-muted mt-1 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-brand-muted mt-1.5 leading-relaxed">
                       {srv.description}
                     </p>
-                  </div>
                 </div>
               </div>
             ))}
@@ -109,16 +107,16 @@ const additionalServices = [
           <div class="min-[1100px]:sticky min-[1100px]:top-24 space-y-3">
             <div>
               <h2 class="text-lg sm:text-xl font-bold text-brand-navy tracking-tight mb-1">
-                Request Documentation Assistance
+                Request Additional Services For VISA
               </h2>
               <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                Share your contact details below, and an advisor will evaluate your documentation requirements and follow up directly.
+                Share your contact details below, and an advisor will review which supporting documents your visa application needs and follow up directly.
               </p>
             </div>
 
             <MinimalServiceForm
-              serviceName="Additional Services"
-              submitButtonText="Request Documentation Assistance"
+              serviceName="Additional Services For VISA"
+              submitButtonText="Request Additional Services For VISA"
             />
           </div>
         </aside>

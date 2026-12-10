@@ -39,12 +39,12 @@ export async function fetchUniIndex(
 
 export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = ''): HTMLElement {
   const wrapper = document.createElement('div');
-  wrapper.className = 'university-item self-start w-full';
+  wrapper.className = 'university-item min-w-0 self-start w-full';
 
   const uniId = `uni-${u.s || u.n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   const card = document.createElement('div');
   card.className =
-    'university-accordion-card card-premium self-start rounded-xl border border-brand-border bg-white shadow-2xs hover:border-brand-navy/60 transition-[border-color,box-shadow] duration-[140ms] overflow-hidden w-full text-left';
+    'university-accordion-card card-premium min-w-0 self-start rounded-xl border border-brand-border bg-white shadow-2xs hover:border-brand-navy/60 transition-[border-color,box-shadow] duration-[140ms] overflow-hidden w-full text-left';
   card.setAttribute('data-university-card', '');
   card.setAttribute('data-university-name', u.n);
   card.setAttribute('data-university-slug', u.s || '');
@@ -54,7 +54,7 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className =
-    'uni-toggle-btn w-full min-h-[52px] sm:min-h-[58px] p-3 sm:p-3.5 text-left flex items-center justify-between gap-3 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue cursor-pointer transition-colors hover:bg-slate-50/70';
+    'uni-toggle-btn w-full min-h-[52px] sm:min-h-[58px] p-3 sm:p-3.5 text-left flex items-center justify-between gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:-outline-offset-2 cursor-pointer transition-colors hover:bg-slate-50/70';
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', `uni-content-${uniId}`);
   btn.id = `uni-header-${uniId}`;
@@ -63,7 +63,7 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
   titleWrap.className = 'flex-1 min-w-0 pr-1';
   const h3 = document.createElement('h3');
   h3.className =
-    'text-xs sm:text-sm font-bold text-brand-navy leading-snug block group-hover:text-brand-blue transition-colors';
+    'text-xs sm:text-sm font-bold text-brand-navy leading-snug block break-words group-hover:text-brand-blue transition-colors';
   h3.textContent = u.n;
   titleWrap.appendChild(h3);
 
@@ -85,10 +85,10 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
   drawer.setAttribute('aria-labelledby', `uni-header-${uniId}`);
 
   const metaRow = document.createElement('div');
-  metaRow.className = 'flex items-start justify-between gap-2.5';
+  metaRow.className = 'flex flex-wrap items-start justify-between gap-2';
   const countryBadge = document.createElement('span');
   countryBadge.className =
-    'inline-flex flex-wrap items-center text-[11px] font-bold uppercase tracking-wider text-brand-blue bg-white px-2 py-0.5 rounded-md border border-brand-blue/20';
+    'inline-flex flex-wrap items-center text-[11px] font-bold uppercase tracking-wider text-brand-blue bg-white px-2 py-0.5 rounded-md border border-brand-blue/20 break-words';
   countryBadge.textContent = u.cn;
   if (u.ct && u.ct !== u.cn) {
     const citySpan = document.createElement('span');
@@ -126,7 +126,7 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
   drawer.appendChild(typeRow);
 
   const descP = document.createElement('p');
-  descP.className = 'text-xs sm:text-sm text-brand-muted line-clamp-3 leading-relaxed font-normal';
+  descP.className = 'text-xs sm:text-sm text-brand-muted leading-relaxed font-normal break-words';
   descP.textContent = u.ds;
   drawer.appendChild(descP);
 
