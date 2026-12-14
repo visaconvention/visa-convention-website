@@ -281,7 +281,7 @@ const travelServices = [
           type="text"
           id="flight-full-name"
           name="fullName"
-          placeholder="e.g. Manpreet Singh"
+          placeholder="Enter your full name"
           class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
         />
         <p id="flight-full-name-error" class="hidden text-xs text-brand-red font-medium mt-1">
@@ -297,7 +297,7 @@ const travelServices = [
           type="tel"
           id="flight-phone"
           name="phone"
-          placeholder="+91 96803 95539"
+          placeholder="Enter your phone number"
           class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
         />
         <p id="flight-phone-error" class="hidden text-xs text-brand-red font-medium mt-1">
@@ -314,7 +314,7 @@ const travelServices = [
         type="email"
         id="flight-email"
         name="email"
-        placeholder="applicant@example.com"
+        placeholder="Enter your email address"
         class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
       />
       <p id="flight-email-error" class="hidden text-xs text-brand-red font-medium mt-1">
@@ -332,11 +332,11 @@ const travelServices = [
         name="specialNotes"
         rows="2"
         aria-describedby="flight-notes-hint"
-        placeholder="e.g. flexible dates or transit preferences"
+        placeholder="Enter any routing or travel notes"
         class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
       ></textarea>
       <p id="flight-notes-hint" class="text-[11px] text-brand-muted mt-1 leading-relaxed">
-        Please leave out passport numbers, Aadhaar details and financial information.
+        Please do not include passport numbers, Aadhaar details or financial documents in your enquiry.
       </p>
     </div>
 
@@ -678,9 +678,12 @@ const travelServices = [
         return;
       }
 
-      // 8. Session Rate Limiting (Max 5 per 10 mins per session)
+      // 8. Session Rate Limiting (storage may be blocked or throw in restricted browsers)
       const rateLimitKey = 'vc_flight_enquiry_count';
-      const currentCount = parseInt(sessionStorage.getItem(rateLimitKey) || '0', 10);
+      let currentCount = 0;
+      try {
+        currentCount = parseInt(sessionStorage.getItem(rateLimitKey) || '0', 10) || 0;
+      } catch (_) {}
       if (currentCount >= 5) {
         if (errorBanner && errorMessage) {
           errorBanner.classList.remove('hidden');
@@ -742,11 +745,8 @@ const travelServices = [
           throw new Error(data?.message || 'We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.');
         }
 
-        // Increment rate limit count and clear draft
-        sessionStorage.setItem(rateLimitKey, String(currentCount + 1));
-        try { sessionStorage.removeItem('vc_flight_draft'); } catch (_) {}
-
-        // Update Success View
+        // Update Success View immediately once backend confirms receipt
+        errorBanner?.classList.add('hidden');
         form.classList.add('hidden');
         if (successView) {
           successView.classList.remove('hidden');
@@ -782,8 +782,14 @@ const travelServices = [
             waLink.href = `https://wa.me/919680395539?text=${encodeURIComponent(waMsg)}`;
           }
 
-          successView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          try {
+            successView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } catch (_) {}
         }
+
+        // Best-effort post-success bookkeeping (must never hide confirmed success)
+        try { sessionStorage.setItem(rateLimitKey, String(currentCount + 1)); } catch (_) {}
+        try { sessionStorage.removeItem('vc_flight_draft'); } catch (_) {}
       } catch (err: any) {
         console.error('Flight enquiry transmission error:', err);
         const msg = err?.name === 'AbortError'

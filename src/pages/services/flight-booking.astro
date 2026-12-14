@@ -3,8 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import ResponsivePicture from '../../components/common/ResponsivePicture.astro';
 
-const pageTitle = 'Flight Booking & Reservation Assistance — Visa Convention';
-const pageDescription = 'Choose between Flight Reservations (Dummy Tickets) for itinerary planning or Confirmed Flight Tickets for issued airline bookings with Visa Convention.';
+const pageTitle = 'Flight Booking | Visa Convention';
+const pageDescription = 'Choose between Dummy Tickets (temporary reservation holds) and Confirmed Flight Tickets from Visa Convention.';
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
@@ -13,7 +13,7 @@ const pageDescription = 'Choose between Flight Reservations (Dummy Tickets) for 
       items={[
         { label: 'Home', href: '/' },
         { label: 'Services', href: '/services/' },
-        { label: 'Flight Booking & Reservations', href: '/services/flight-booking/', current: true },
+        { label: 'Flight Booking', href: '/services/flight-booking/', current: true },
       ]}
     />
   </div>
@@ -23,10 +23,10 @@ const pageDescription = 'Choose between Flight Reservations (Dummy Tickets) for 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-8 sm:mb-10">
         <div class="lg:col-span-7 text-left">
           <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-4 text-balance">
-            Flight Booking & Reservation Assistance
+            Flight Booking
           </h1>
           <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed font-normal max-w-[60ch]">
-            Select the option that fits your travel stage below.
+            Choose the type of booking you need.
           </p>
         </div>
 
@@ -60,10 +60,10 @@ const pageDescription = 'Choose between Flight Reservations (Dummy Tickets) for 
         >
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-brand-navy group-hover:text-brand-blue transition-colors mb-2">
-              Flight Reservations (Dummy Tickets)
+              Dummy Tickets
             </h2>
             <p class="text-sm text-brand-muted leading-relaxed">
-              A temporary reservation hold showing intended flight details before buying a paid fare. It is not an issued e-ticket, and hold duration varies by airline.
+              A temporary reservation before purchasing a ticket.
             </p>
           </div>
           <span class="btn-secondary inline-flex items-center justify-center gap-2 self-start">
@@ -83,7 +83,7 @@ const pageDescription = 'Choose between Flight Reservations (Dummy Tickets) for 
               Confirmed Flight Tickets
             </h2>
             <p class="text-sm text-brand-muted leading-relaxed">
-              A paid ticket issued by the airline with a booking reference (PNR) and e-ticket number valid for travel under the fare rules.
+              A paid airline-issued ticket for travel.
             </p>
           </div>
           <span class="btn-secondary inline-flex items-center justify-center gap-2 self-start">

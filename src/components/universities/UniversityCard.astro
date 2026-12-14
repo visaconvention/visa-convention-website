@@ -1,6 +1,6 @@
 ---
 import type { University } from '../../types';
-import { formatStudyLevelLabel } from '../../utils/university-index-shared';
+import { DEFAULT_INSTITUTION_TYPE, formatStudyLevelLabel } from '../../utils/university-index-shared';
 
 interface Props {
   university: University;
@@ -18,9 +18,18 @@ const dataAttrs = showFiltersDataAttrs ? {
   'data-country-name': university.countryName.toLowerCase(),
   'data-city': (university.city || '').toLowerCase(),
   'data-levels': university.studyLevels.join(',').toLowerCase(),
-  'data-subjects': university.subjectAreas.join(',').toLowerCase(),
   'data-detailed': university.hasDetailedProfile ? 'true' : 'false',
 } : {};
+
+const showSpecificType = Boolean(university.institutionType && university.institutionType !== DEFAULT_INSTITUTION_TYPE);
+const hasMeaningfulDetails = Boolean(
+  showSpecificType ||
+  (university.description && university.description.trim()) ||
+  (university.studyLevels && university.studyLevels.length > 0) ||
+  university.officialWebsite ||
+  university.hasDetailedProfile ||
+  (university.city && university.city !== university.countryName)
+);
 
 const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 ---
@@ -34,6 +43,8 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
   data-country-slug={university.countrySlug}
   {...dataAttrs}
 >
+  {hasMeaningfulDetails ? (
+  <Fragment>
   <!-- Collapsed Header Button (Entire header clickable, >= 44px tall, allows long names to wrap) -->
   <button
     type="button"
@@ -79,8 +90,8 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
       </span>
     </div>
 
-    <!-- Institution Type -->
-    {university.institutionType && (
+    <!-- Institution Type (shown only when specific beyond generic default) -->
+    {showSpecificType && (
       <div class="text-xs text-brand-muted flex flex-wrap items-center gap-1.5 pt-0.5">
         <span class="font-medium text-slate-700">{university.institutionType}</span>
       </div>
@@ -163,6 +174,18 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
       </div>
     </div>
   </div>
+  </Fragment>
+  ) : (
+    <a
+      href={`/contact/?service=study-visa&country=${university.countrySlug}&university=${encodeURIComponent(university.name)}`}
+      class="w-full min-h-[52px] sm:min-h-[58px] p-3 sm:p-3.5 text-left flex items-center justify-between gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:-outline-offset-2 transition-colors hover:bg-slate-50/70"
+    >
+      <span class="text-xs sm:text-sm font-bold text-brand-navy leading-snug break-words flex-1 min-w-0">
+        {university.name}
+      </span>
+      <span class="text-[11px] font-semibold text-brand-red shrink-0 whitespace-nowrap">Enquire →</span>
+    </a>
+  )}
 </div>
 
 <script>

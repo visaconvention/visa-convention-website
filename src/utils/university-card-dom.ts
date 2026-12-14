@@ -1,4 +1,5 @@
 import {
+  DEFAULT_INSTITUTION_TYPE,
   type RawCompactUni,
   type HydratedCompactUni,
   type CountryIndexMeta,
@@ -52,6 +53,35 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
   card.setAttribute('data-country-name', u.cn);
   card.setAttribute('data-country-slug', u.cs);
 
+  const showSpecificType = Boolean(u.it && u.it !== DEFAULT_INSTITUTION_TYPE);
+  const hasMeaningfulDetails = Boolean(
+    showSpecificType ||
+    u.ds ||
+    (u.lv && u.lv.length > 0) ||
+    u.ws ||
+    u.hd === 1 ||
+    (u.ct && u.ct !== u.cn)
+  );
+  const levelQuery = activeLevel ? `&level=${encodeURIComponent(activeLevel)}` : '';
+  const contactHref = `/contact/?service=study-visa&country=${encodeURIComponent(u.cs)}&university=${encodeURIComponent(u.n)}${levelQuery}`;
+
+  if (!hasMeaningfulDetails) {
+    const directA = document.createElement('a');
+    directA.href = contactHref;
+    directA.className = 'w-full min-h-[52px] sm:min-h-[58px] p-3 sm:p-3.5 text-left flex items-center justify-between gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:-outline-offset-2 transition-colors hover:bg-slate-50/70';
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'text-xs sm:text-sm font-bold text-brand-navy leading-snug break-words flex-1 min-w-0';
+    nameSpan.textContent = u.n;
+    const eqSpan = document.createElement('span');
+    eqSpan.className = 'text-[11px] font-semibold text-brand-red shrink-0 whitespace-nowrap';
+    eqSpan.textContent = 'Enquire →';
+    directA.appendChild(nameSpan);
+    directA.appendChild(eqSpan);
+    card.appendChild(directA);
+    wrapper.appendChild(card);
+    return wrapper;
+  }
+
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className =
@@ -100,7 +130,7 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
   metaRow.appendChild(countryBadge);
   drawer.appendChild(metaRow);
 
-  if (u.it) {
+  if (showSpecificType) {
     const typeRow = document.createElement('div');
     typeRow.className = 'text-xs text-brand-muted flex flex-wrap items-center gap-1.5 pt-0.5';
     const typeSpan = document.createElement('span');
@@ -165,8 +195,6 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
 
   const rightActions = document.createElement('div');
   rightActions.className = 'flex items-center gap-2.5 ml-auto';
-  const levelQuery = activeLevel ? `&level=${encodeURIComponent(activeLevel)}` : '';
-  const contactHref = `/contact/?service=study-visa&country=${encodeURIComponent(u.cs)}&university=${encodeURIComponent(u.n)}${levelQuery}`;
 
   if (u.hd === 1) {
     const pairWrap = document.createElement('div');

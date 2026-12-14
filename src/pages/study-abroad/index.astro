@@ -14,8 +14,8 @@ const directoryCountriesCount = getDistinctCountries().length;
 ---
 
 <BaseLayout
-  title="Explore Study Abroad Destinations — Visa Convention"
-  description={`Browse ${countries.length} study destination guides and search ${totalUniversities} listed universities across ${directoryCountriesCount} countries for independent admissions and visa guidance.`}
+  title="Study Abroad Destinations | Visa Convention"
+  description={`Browse ${countries.length} study destination guides and search ${totalUniversities} listed universities across ${directoryCountriesCount} countries.`}
 >
   <!-- Breadcrumbs -->
   <div class="max-w-[1240px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
@@ -30,7 +30,7 @@ const directoryCountriesCount = getDistinctCountries().length;
           Explore Study Destinations
         </h1>
         <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed max-w-[62ch]">
-          Explore study destinations and find universities that match your academic interests.
+          Choose a country to browse universities and request application guidance.
         </p>
         <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
           <span class="font-bold text-brand-navy">Specialist Study Programmes:</span>
@@ -65,7 +65,7 @@ const directoryCountriesCount = getDistinctCountries().length;
             <input
               type="text"
               id="country-search-input"
-              placeholder="Search destination country by name (e.g. Canada, Germany, Australia)..."
+              placeholder="Search destination country"
               class="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-brand-border bg-white text-sm text-brand-navy placeholder:text-brand-muted focus:outline-none focus:ring-2 focus:ring-brand-blue shadow-2xs transition-all"
             />
           </div>
@@ -110,7 +110,7 @@ const directoryCountriesCount = getDistinctCountries().length;
         <div class="flex items-center justify-between pb-3 border-b border-brand-border">
           <h2 class="text-base sm:text-lg font-bold text-brand-navy">Available Destinations</h2>
           <p class="text-xs text-brand-muted">
-            Showing <span id="visible-count" class="font-bold text-brand-navy">{countries.length}</span> destinations matching criteria
+            <span id="visible-count" class="font-bold text-brand-navy">{countries.length}</span> destinations
           </p>
         </div>
 
@@ -118,8 +118,8 @@ const directoryCountriesCount = getDistinctCountries().length;
         <div id="no-results-state" class="hidden my-6">
           <EmptyState
             title="No Destinations Found"
-            description={`No study abroad destinations match your current filter criteria across our ${countries.length} published guides — speak directly with our Hanumangarh counsellors to explore additional pathways.`}
-            actionLabel="Reset Destination Filters"
+            description="No study destinations match your current filters."
+            actionLabel="Reset Filters"
             actionType="button"
             actionId="study-abroad-reset-btn"
           />

@@ -164,17 +164,3 @@ export function getDistinctStudyLevels(): string[] {
   }
   return Array.from(set).sort();
 }
-
-/**
- * Retrieve distinct subject areas across all published universities.
- */
-export function getDistinctSubjectAreas(): string[] {
-  const set = new Set<string>();
-  for (const u of universitiesData) {
-    if (u.publicationStatus !== 'published') continue;
-    u.subjectAreas.forEach(sub => {
-      if (sub && sub.trim()) set.add(sub.trim());
-    });
-  }
-  return Array.from(set).sort();
-}

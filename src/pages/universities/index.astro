@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionHeading from '../../components/common/SectionHeading.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import UniversityCard from '../../components/universities/UniversityCard.astro';
 import UniversitySearch from '../../components/universities/UniversitySearch.astro';
@@ -23,35 +22,33 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 ---
 
 <BaseLayout
-  title="Global University Directory — Visa Convention"
-  description={`Search and filter ${totalUniversitiesCount.toLocaleString('en-US')} international institutions across ${totalCountriesCount} countries where Visa Convention provides admissions and student visa guidance.`}
+  title="University Directory | Visa Convention"
+  description={`Search ${totalUniversitiesCount.toLocaleString('en-US')} institutions across ${totalCountriesCount} countries for independent application guidance.`}
 >
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-1.5 sm:pb-2.5">
     <Breadcrumbs items={[{ label: 'Universities', href: '/universities/', current: true }]} />
   </div>
 
-  <section class="pt-3 sm:pt-4 lg:pt-5 pb-8 sm:pb-12 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-    <SectionHeading
-      as="h1"
-      title="Global University Directory"
-      description={`Browse ${totalUniversitiesCount.toLocaleString('en-US')} international institutions across ${totalCountriesCount} countries where Visa Convention provides independent admissions and student visa guidance.`}
-      align="left"
-    />
-
-    <p class="text-xs text-brand-muted mb-6 -mt-4 max-w-3xl leading-relaxed">
-      Institutions are listed for independent application guidance. Inclusion does not imply an official partnership or endorsement.
-    </p>
-
-    <!-- Search Field Immediately Below Heading -->
-    <div class="mb-8">
-      <UniversitySearch placeholder="Search by institution name, city, subject, or discipline..." />
+  <section class="pt-2 sm:pt-3 lg:pt-4 pb-8 sm:pb-12 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-4 sm:mb-5 text-left">
+      <h1 class="text-2xl sm:text-4xl font-black text-brand-navy tracking-tight leading-tight">
+        University Directory
+      </h1>
+      <p class="vc-intro mt-1.5 text-sm sm:text-base text-brand-muted leading-relaxed">
+        Search {totalUniversitiesCount.toLocaleString('en-US')} institutions across {totalCountriesCount} countries.
+      </p>
     </div>
 
-    <!-- Layout Grid: Filters on Left (Desktop), Directory on Right -->
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
+    <!-- Search Field Immediately Below Heading -->
+    <div class="mb-3 sm:mb-5">
+      <UniversitySearch placeholder="Search by university, college or city" />
+    </div>
+
+    <!-- Layout Grid: Filters on Left (Desktop) / Collapsible Disclosure (Mobile), Directory on Right -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6 items-start">
       <!-- Filters Sidebar -->
       <aside class="lg:col-span-1">
-        <div class="sticky top-24">
+        <div class="lg:sticky lg:top-24">
           <UniversityFilters countries={countriesWithCounts} />
         </div>
       </aside>
@@ -59,25 +56,19 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       <!-- University Cards Grid & Pagination Area -->
       <section aria-label="Directory search results" class="lg:col-span-3 min-w-0" id="directory-results-container">
         <!-- Active Filter Chips -->
-        <div id="active-filters-chips" class="hidden mb-4 flex flex-wrap items-center gap-2"></div>
+        <div id="active-filters-chips" class="hidden mb-3 flex flex-wrap items-center gap-2"></div>
 
         <!-- Results Status Bar -->
-        <div class="bg-slate-50 border border-brand-border rounded-xl px-4 py-3 mb-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-            <span id="university-count-label" class="font-bold text-brand-navy" aria-live="polite">
-              Showing 1–{initialUniversities.length} of {totalUniversitiesCount.toLocaleString('en-US')} institutions
-            </span>
-          </div>
+        <div class="bg-slate-50 border border-brand-border rounded-xl px-4 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="university-count-label" class="font-bold text-brand-navy" aria-live="polite">
+            Showing 1–{initialUniversities.length} of {totalUniversitiesCount.toLocaleString('en-US')} institutions
+          </span>
 
-          <div class="flex items-center gap-2">
-            <span class="text-brand-muted hidden sm:inline">Page</span>
-            <span id="current-page-badge" class="font-semibold text-brand-blue">1</span>
-            <span class="text-brand-muted">of</span>
-            <span id="total-pages-badge" class="font-semibold text-brand-navy">{totalInitialPages}</span>
-          </div>
+          <span id="page-status-wrap" class={`text-brand-muted ${totalInitialPages <= 1 ? 'hidden' : ''}`}>
+            Page <strong id="current-page-badge" class="font-semibold text-brand-blue">1</strong> of <strong id="total-pages-badge" class="font-semibold text-brand-navy">{totalInitialPages}</strong>
+          </span>
         </div>
-        <p id="directory-classification-notice" class="hidden text-xs text-brand-muted bg-brand-blue-light/60 border border-brand-blue/20 rounded-lg px-3.5 py-2 mb-5 leading-relaxed"></p>
+        <p id="directory-classification-notice" class="hidden text-xs text-brand-muted bg-brand-blue-light/60 border border-brand-blue/20 rounded-lg px-3.5 py-2 mb-4 leading-relaxed"></p>
 
         <!-- Cards Container (SSR renders initial 24 cards; dynamic filtering renders 24-card pages from compact index) -->
         <div
@@ -96,7 +87,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         <!-- No Results Fallback -->
         <div id="no-results-view" class="hidden py-10">
           <EmptyState
-            title="No matching listings found"
+            title="No institutions found"
             description="No matching listings found. Try another search or clear your filters."
             actionLabel="Clear Filters"
             actionType="button"
@@ -105,11 +96,11 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         </div>
 
         <!-- Client-Side Pagination Controls -->
-        <div id="pagination-nav" class="mt-10 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-brand-border">
+        <div id="pagination-nav" class={`mt-8 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-brand-border ${totalInitialPages <= 1 ? 'hidden' : ''}`}>
           <button
             type="button"
             id="prev-page-btn"
-            class="px-4 py-2.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-brand-blue"
+            class="min-h-[44px] px-4 py-2 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-brand-blue"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -117,14 +108,12 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
             <span>Previous</span>
           </button>
 
-          <div id="pagination-pages-list" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
-            <!-- Dynamically populated page buttons -->
-          </div>
+          <div id="pagination-pages-list" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1"></div>
 
           <button
             type="button"
             id="next-page-btn"
-            class="px-4 py-2.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-brand-blue"
+            class="min-h-[44px] px-4 py-2 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-brand-blue"
           >
             <span>Next</span>
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -132,6 +121,11 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
             </svg>
           </button>
         </div>
+
+        <!-- Single Advisory Notice Below Listings -->
+        <p class="mt-6 text-xs text-brand-muted leading-relaxed">
+          Institutions are listed for independent application guidance. Inclusion does not imply an official partnership or endorsement.
+        </p>
       </section>
     </div>
   </section>
@@ -153,11 +147,16 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     const searchInput = document.getElementById('university-search-input') as HTMLInputElement | null;
     const countryFilter = document.getElementById('filter-country') as HTMLSelectElement | null;
     const degreeFilter = document.getElementById('filter-degree') as HTMLSelectElement | null;
-    const subjectFilter = document.getElementById('filter-subject') as HTMLSelectElement | null;
     const detailedOnlyCheckbox = document.getElementById('filter-detailed-only') as HTMLInputElement | null;
     const europeBtn = document.getElementById('filter-europe-btn');
     const resetBtn = document.getElementById('reset-filters-btn');
+    const mobileResetBtn = document.getElementById('mobile-reset-filters-btn');
+    const mobileToggle = document.getElementById('mobile-filters-toggle');
+    const mobileChevron = document.getElementById('mobile-filters-chevron');
+    const mobileBody = document.getElementById('filters-panel-body');
+    const mobileBadge = document.getElementById('mobile-filters-badge');
     const countLabel = document.getElementById('university-count-label');
+    const pageStatusWrap = document.getElementById('page-status-wrap');
     const noResults = document.getElementById('no-results-view');
     const paginationNav = document.getElementById('pagination-nav');
     const prevBtn = document.getElementById('prev-page-btn') as HTMLButtonElement | null;
@@ -180,6 +179,14 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
     bindUniversityGridInteractions(gridEl);
 
+    // Collapsible mobile filter panel
+    mobileToggle?.addEventListener('click', () => {
+      const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+      mobileToggle.setAttribute('aria-expanded', String(!expanded));
+      mobileBody?.classList.toggle('hidden', expanded);
+      mobileChevron?.classList.toggle('rotate-180', !expanded);
+    });
+
     function updateEuropeBtnStyle() {
       if (!europeBtn) return;
       europeBtn.setAttribute('aria-pressed', europeOnly ? 'true' : 'false');
@@ -192,12 +199,29 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       }
     }
 
+    function updateMobileFilterBadge() {
+      const activeCount =
+        (countryFilter && countryFilter.value !== 'all' ? 1 : 0) +
+        (degreeFilter && degreeFilter.value !== 'all' ? 1 : 0) +
+        (detailedOnlyCheckbox?.checked ? 1 : 0) +
+        (europeOnly ? 1 : 0);
+      if (mobileBadge) {
+        mobileBadge.textContent = String(activeCount);
+        mobileBadge.classList.toggle('hidden', activeCount === 0);
+      }
+    }
+
     function readParamsIntoControls() {
       const urlParams = new URLSearchParams(window.location.search);
+      // Gracefully ignore legacy ?subject= parameter while preserving valid filters
+      if (urlParams.has('subject')) {
+        urlParams.delete('subject');
+        const cleaned = `${window.location.pathname}${urlParams.toString() ? '?' + urlParams.toString() : ''}`;
+        try { window.history.replaceState({}, '', cleaned); } catch {}
+      }
       const initialCountry = urlParams.get('country');
       const initialQuery = urlParams.get('q') || urlParams.get('search');
       const initialDegree = urlParams.get('level');
-      const initialSubject = urlParams.get('subject');
       const initialDetailed = urlParams.get('detailed') === '1';
       const initialRegion = urlParams.get('region') || urlParams.get('continent');
       const pageParam = parseInt(urlParams.get('page') || '1', 10);
@@ -208,15 +232,14 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       if (countryFilter) countryFilter.value = initialCountry ? initialCountry.toLowerCase() : 'all';
       if (searchInput) searchInput.value = initialQuery || '';
       if (degreeFilter) degreeFilter.value = initialDegree ? initialDegree.toLowerCase() : 'all';
-      if (subjectFilter) subjectFilter.value = initialSubject ? initialSubject.toLowerCase() : 'all';
       if (detailedOnlyCheckbox) detailedOnlyCheckbox.checked = initialDetailed;
       currentPage = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+      updateMobileFilterBadge();
 
       return Boolean(
         initialCountry ||
           initialQuery ||
           initialDegree ||
-          initialSubject ||
           initialDetailed ||
           europeOnly ||
           currentPage > 1
@@ -230,6 +253,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
       if (currentPageBadge) currentPageBadge.textContent = String(currentPage);
       if (totalPagesBadge) totalPagesBadge.textContent = String(totalPages);
+      if (pageStatusWrap) pageStatusWrap.classList.toggle('hidden', totalPages <= 1 || totalCount === 0);
 
       if (prevBtn) prevBtn.disabled = currentPage <= 1;
       if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
@@ -247,13 +271,13 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.textContent = String(p);
-          btn.className = `w-8 h-8 rounded-lg text-xs font-bold transition-colors ${
+          btn.className = `w-9 h-9 rounded-lg text-xs font-bold transition-colors ${
             p === currentPage
               ? 'bg-brand-navy text-white shadow-xs'
               : 'bg-white border border-brand-border text-brand-navy hover:bg-slate-100'
           }`;
           btn.addEventListener('click', () => {
-            goToPage(p);
+            void goToPage(p);
           });
           pagesList.appendChild(btn);
         }
@@ -287,14 +311,16 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         gridEl!.replaceChildren(frag);
       }
 
-      const startLabel = filteredData.length > 0 ? startIndex + 1 : 0;
+      const startLabel = startIndex + 1;
       const endLabel = Math.min(endIndex, filteredData.length);
 
       if (countLabel) {
-        if (filteredData.length === allData.length) {
-          countLabel.textContent = `Showing ${startLabel.toLocaleString('en-US')}–${endLabel.toLocaleString('en-US')} of ${filteredData.length.toLocaleString('en-US')} institutions`;
+        if (filteredData.length === 0) {
+          countLabel.textContent = 'No institutions found';
+        } else if (filteredData.length === 1) {
+          countLabel.textContent = '1 institution found';
         } else {
-          countLabel.textContent = `Showing ${startLabel.toLocaleString('en-US')}–${endLabel.toLocaleString('en-US')} of ${filteredData.length.toLocaleString('en-US')} matching institutions (out of ${allData.length.toLocaleString('en-US')})`;
+          countLabel.textContent = `Showing ${startLabel.toLocaleString('en-US')}–${endLabel.toLocaleString('en-US')} of ${filteredData.length.toLocaleString('en-US')} institutions`;
         }
       }
 
@@ -313,7 +339,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = '✕';
-      btn.className = 'ml-1 text-white/80 hover:text-white font-bold cursor-pointer';
+      btn.className = 'ml-1 text-white/85 hover:text-white font-bold cursor-pointer';
       btn.setAttribute('aria-label', `Remove ${label} filter`);
       btn.addEventListener('click', onRemove);
       chip.appendChild(textSpan);
@@ -329,9 +355,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       const query = (searchInput?.value || '').trim();
       const selectedCountry = countryFilter?.value || 'all';
       const selectedDegree = degreeFilter?.value || 'all';
-      const selectedSubject = subjectFilter?.value || 'all';
       const detailedOnly = detailedOnlyCheckbox?.checked;
-
       let hasAny = false;
 
       if (query) {
@@ -357,13 +381,6 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
           void applyFilters(true);
         }));
       }
-      if (selectedSubject !== 'all') {
-        hasAny = true;
-        chipsBar.appendChild(createChip(`Discipline: ${selectedSubject}`, () => {
-          if (subjectFilter) subjectFilter.value = 'all';
-          void applyFilters(true);
-        }));
-      }
       if (detailedOnly) {
         hasAny = true;
         chipsBar.appendChild(createChip('Detailed profiles only', () => {
@@ -383,11 +400,9 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       if (hasAny) {
         const clearAll = document.createElement('button');
         clearAll.type = 'button';
-        clearAll.textContent = 'Clear Filters';
+        clearAll.textContent = 'Clear All';
         clearAll.className = 'text-xs text-brand-red font-bold hover:underline px-2 py-1 cursor-pointer';
-        clearAll.addEventListener('click', () => {
-          resetBtn?.click();
-        });
+        clearAll.addEventListener('click', () => clearAllFilters());
         chipsBar.appendChild(clearAll);
         chipsBar.classList.remove('hidden');
       } else {
@@ -400,19 +415,17 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       const query = (searchInput?.value || '').trim();
       const selectedCountry = countryFilter?.value || 'all';
       const selectedDegree = degreeFilter?.value || 'all';
-      const selectedSubject = subjectFilter?.value || 'all';
       const detailedOnly = detailedOnlyCheckbox?.checked || false;
 
       if (query) params.set('q', query);
       if (selectedCountry !== 'all') params.set('country', selectedCountry);
       if (selectedDegree !== 'all') params.set('level', selectedDegree);
-      if (selectedSubject !== 'all') params.set('subject', selectedSubject);
       if (detailedOnly) params.set('detailed', '1');
       if (europeOnly) params.set('region', 'europe');
       if (currentPage > 1) params.set('page', String(currentPage));
 
       const newUrl = `${window.location.pathname}${params.toString() ? '?' + params.toString() : ''}`;
-      window.history.replaceState({}, '', newUrl);
+      try { window.history.replaceState({}, '', newUrl); } catch {}
     }
 
     function scrollToTop() {
@@ -433,12 +446,12 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     async function applyFilters(resetPageTo1: boolean, syncUrl = true) {
       hasFilteredOrPaginated = true;
       if (resetPageTo1) currentPage = 1;
+      updateMobileFilterBadge();
 
       const data = await ensureData();
       const query = (searchInput?.value || '').trim().toLowerCase();
       const selectedCountry = (countryFilter?.value || 'all').toLowerCase();
       const selectedDegree = (degreeFilter?.value || 'all').toLowerCase();
-      const selectedSubject = (subjectFilter?.value || 'all').toLowerCase();
       const detailedOnly = detailedOnlyCheckbox?.checked || false;
 
       filteredData = data.filter((u) => {
@@ -447,15 +460,13 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         const countryName = u.cn.toLowerCase();
         const city = (u.ct || '').toLowerCase();
         const levels = u.lv.join(' ').toLowerCase();
-        const subjects = u.sb.join(' ').toLowerCase();
         const isDetailed = u.hd === 1;
 
         const matchesQuery =
           !query ||
           name.includes(query) ||
           city.includes(query) ||
-          countryName.includes(query) ||
-          subjects.includes(query);
+          countryName.includes(query);
 
         const matchesCountry =
           selectedCountry === 'all' ||
@@ -463,21 +474,18 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
           countryName.includes(selectedCountry);
 
         const matchesDegree = selectedDegree === 'all' || levels.includes(selectedDegree);
-        const matchesSubject = selectedSubject === 'all' || subjects.includes(selectedSubject);
         const matchesDetailed = !detailedOnly || isDetailed;
         const matchesRegion = !europeOnly || u.co === 'europe';
 
-        return matchesQuery && matchesCountry && matchesDegree && matchesSubject && matchesDetailed && matchesRegion;
+        return matchesQuery && matchesCountry && matchesDegree && matchesDetailed && matchesRegion;
       });
 
       renderCurrentPageDom();
       updateActiveChips();
+
       const noticeEl = document.getElementById('directory-classification-notice');
       if (noticeEl) {
-        if (selectedSubject !== 'all' && data.some((u) => !u.sb.length)) {
-          noticeEl.textContent = 'Showing institutions with recorded subject areas. Other listed institutions may also offer this subject.';
-          noticeEl.classList.remove('hidden');
-        } else if (selectedDegree !== 'all' && (data.some((u) => !u.lv.length) || selectedDegree !== 'bachelors' && selectedDegree !== 'masters')) {
+        if (selectedDegree !== 'all') {
           noticeEl.textContent = 'Showing institutions with recorded study levels. Other listed institutions may also offer this degree.';
           noticeEl.classList.remove('hidden');
         } else {
@@ -486,6 +494,17 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         }
       }
       if (syncUrl) updateUrlState();
+    }
+
+    function clearAllFilters() {
+      if (searchInput) searchInput.value = '';
+      if (countryFilter) countryFilter.value = 'all';
+      if (degreeFilter) degreeFilter.value = 'all';
+      if (detailedOnlyCheckbox) detailedOnlyCheckbox.checked = false;
+      europeOnly = false;
+      updateEuropeBtnStyle();
+      updateMobileFilterBadge();
+      void applyFilters(true);
     }
 
     async function goToPage(targetPage: number) {
@@ -498,11 +517,9 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       scrollToTop();
     }
 
-    // Event listeners
     searchInput?.addEventListener('input', () => void applyFilters(true));
     countryFilter?.addEventListener('change', () => void applyFilters(true));
     degreeFilter?.addEventListener('change', () => void applyFilters(true));
-    subjectFilter?.addEventListener('change', () => void applyFilters(true));
     detailedOnlyCheckbox?.addEventListener('change', () => void applyFilters(true));
     europeBtn?.addEventListener('click', () => {
       europeOnly = !europeOnly;
@@ -522,38 +539,24 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     const emptyResetBtn = document.getElementById('no-results-reset-btn') || noResults?.querySelector('a, button');
     emptyResetBtn?.addEventListener('click', (e) => {
       e.preventDefault();
-      resetBtn?.click();
+      clearAllFilters();
       searchInput?.focus();
     });
 
-    resetBtn?.addEventListener('click', () => {
-      if (searchInput) searchInput.value = '';
-      if (countryFilter) countryFilter.value = 'all';
-      if (degreeFilter) degreeFilter.value = 'all';
-      if (subjectFilter) subjectFilter.value = 'all';
-      if (detailedOnlyCheckbox) detailedOnlyCheckbox.checked = false;
-      europeOnly = false;
-      updateEuropeBtnStyle();
-      void applyFilters(true);
-    });
-
-    function restoreDirectoryReturnState() {
-      restoreUniversityReturnState(gridEl);
-    }
+    resetBtn?.addEventListener('click', clearAllFilters);
+    mobileResetBtn?.addEventListener('click', clearAllFilters);
 
     window.addEventListener('popstate', () => {
       readParamsIntoControls();
-      void applyFilters(false, false).then(restoreDirectoryReturnState);
+      void applyFilters(false, false).then(() => restoreUniversityReturnState(gridEl));
     });
 
     const hasInitialUrlState = readParamsIntoControls();
     if (hasInitialUrlState) {
-      void applyFilters(false, false).then(restoreDirectoryReturnState);
+      void applyFilters(false, false).then(() => restoreUniversityReturnState(gridEl));
     } else {
-      // Keep the ultra-light SSR 24 cards untouched on default page 1 while rendering pagination chrome
       renderPagination(totalSSRCount);
-      restoreDirectoryReturnState();
-      // Warm compact index quietly when browser is idle so first filter interaction is instantaneous
+      restoreUniversityReturnState(gridEl);
       const preload = () => {
         void fetchUniIndex(countryMetaBySlug).then((data) => {
           allData = data;

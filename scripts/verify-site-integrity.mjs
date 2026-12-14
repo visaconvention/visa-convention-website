@@ -29,12 +29,18 @@ const FORBIDDEN_UNI_PATTERNS = [
   { name: 'Lousiana typo', re: /\blousiana\b/i },
   { name: 'Tourisam typo', re: /\btourisam\b/i },
   { name: 'superlative ranking description', re: /top-ranked|most international|university of excellence|world-leading/i },
+  { name: 'malformed institution name (Graguate/Iit/etc.)', re: /\bgraguate\b|\biit chicago\b|\bcourses only\b|\bUG, Master of Finance\b|\(UC Leuven-Limburg\)\)|Te Pukenga.*Comprising|University of California, Riverside UCR|\bBaylor -|\bDayton -|\bMCPHS -|\bAUC -|\bManitoba ICM\b|Acadia.*ACIC|Omni.*BC\b|Canadore.*Stanford|Waterloo.*Wilfrid|Toronto Metropolitan.*RUIC|SETU.*Waterford|\bIAAD.*Italy\b|\bAIS.*NZ\b|Technological University of the Shannon.*Midlands/i },
+  { name: 'lowercase "Campus spain" typo', re: /\bCampus spain\b/ },
 ];
 
 for (const { name, re } of FORBIDDEN_UNI_PATTERNS) {
   const hits = pubUnis.filter((u) => re.test([u.id, u.slug, u.name, u.description || ''].join(' | ')));
   check(`Dataset free of ${name}`, hits.length === 0, hits.map((h) => `${h.id} (${h.name})`).slice(0, 5).join(', '));
 }
+
+// Exact cleaned counts (983 published, 30 drafts = 1,013 total)
+check('Published university count matches cleaned dataset (983)', pubUnis.length === 983, `found ${pubUnis.length}`);
+check('Total university records match cleaned dataset (1013)', uniRaw.universities.length === 1013, `found ${uniRaw.universities.length}`);
 
 // Duplicate detection (same country + normalised name)
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -96,6 +102,24 @@ if (fs.existsSync('dist')) {
 
   const fbHtml = fs.readFileSync('dist/services/flight-booking/index.html', 'utf8');
   check('Flight Booking landing page contains zero forms', !/<form\b/i.test(fbHtml));
+  check('Flight Booking heading is concise', /<h1[^>]*>\s*Flight Booking\s*<\/h1>/i.test(fbHtml));
+
+  const uniDirHtml = fs.readFileSync('dist/universities/index.html', 'utf8');
+  check('University directory has mobile collapsible filters toggle', uniDirHtml.includes('id="mobile-filters-toggle"'));
+  check('University directory has concise search placeholder', uniDirHtml.includes('Search by university, college or city'));
+  check('University directory completely removes subject filter UI', !/filter-subject|All Disciplines|Computer Science &amp; IT|Computer Science & IT/i.test(uniDirHtml));
+  check('University directory hides generic "Higher Education Institution"', !uniDirHtml.includes('Higher Education Institution'));
+
+  const workHtml = fs.readFileSync('dist/services/work-visa/index.html', 'utf8');
+  check('Work Visa preserves non-recruitment disclosure', workHtml.includes('Visa Convention does not provide overseas jobs or recruitment services.'));
+
+  const apostillePath = 'dist/services/document-apostille/index.html';
+  if (fs.existsSync(apostillePath)) {
+    const apoHtml = fs.readFileSync(apostillePath, 'utf8');
+    const apoTerms = ['birth certificate', 'police clearance', 'marriage', 'divorce', 'single-status', 'medical fitness', 'affidavit', 'power of attorney', 'degree', 'diploma', 'mark sheet', 'transcript', 'class 10', 'class 12', 'transfer certificate'];
+    const missingApo = apoTerms.filter((t) => !new RegExp(t, 'i').test(apoHtml));
+    check('Document Apostille preserves full approved checklist', missingApo.length === 0, missingApo.join(', '));
+  }
 
   const dummyHtml = fs.readFileSync('dist/services/dummy-tickets/index.html', 'utf8');
   const confirmedHtml = fs.readFileSync('dist/services/confirmed-flight-tickets/index.html', 'utf8');
@@ -111,10 +135,50 @@ if (fs.existsSync('dist')) {
     !addHtml.includes('Document Translation For VISA') &&
     !addHtml.includes('PCC) For VISA'));
 
-  // Check reviews count (16) and absence of visaconvention.com across sitemap & robots
+  // Check reviews count (16), subtitle cleanup, and absence of visaconvention.com across sitemap & robots
   const revHtml = fs.readFileSync('dist/success-stories/index.html', 'utf8');
   const reviewRowCount = (revHtml.match(/class="review-accordion-trigger/g) || []).length;
   check('Client Reviews preserves all 16 reviews', reviewRowCount === 16, `found ${reviewRowCount}`);
+  check('Client Reviews removes redundant self-submitted subtitle', !/Self-submitted client reviews shared with Visa Convention/i.test(revHtml));
+
+  // Check no customer-facing form placeholder leaks internal phone number or example names
+  const publicHtmlCheck = (fp) => !fp.includes(`${path.sep}design-system${path.sep}`);
+  const badPlaceholderFiles = allHtmlForPlaceholders(fs.existsSync('dist') ? 'dist' : '').filter(publicHtmlCheck);
+  function allHtmlForPlaceholders(rootDir) {
+    const hits = [];
+    const walkP = (d) => {
+      for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
+        const fp = path.join(d, ent.name);
+        if (ent.isDirectory()) walkP(fp);
+        else if (ent.name.endsWith('.html')) {
+          const content = fs.readFileSync(fp, 'utf8');
+          if (/placeholder="[^"]*(?:96803|Rahul Sharma|Manpreet Singh|Priya Verma|rahul\.sharma|Global Pathways)/i.test(content)) {
+            hits.push(fp);
+          }
+        }
+      }
+    };
+    walkP(rootDir);
+    return hits;
+  }
+  check('All public HTML forms use neutral placeholders', badPlaceholderFiles.length === 0, badPlaceholderFiles.slice(0, 5).join(', '));
+
+  const badSubjectFilterFiles = (() => {
+    const hits = [];
+    const walkS = (d) => {
+      for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
+        const fp = path.join(d, ent.name);
+        if (ent.isDirectory()) walkS(fp);
+        else if (ent.name.endsWith('.html')) {
+          const content = fs.readFileSync(fp, 'utf8');
+          if (/id="filter-subject"|All Disciplines/i.test(content)) hits.push(fp);
+        }
+      }
+    };
+    walkS('dist');
+    return hits;
+  })();
+  check('Zero built HTML files contain subject filter', badSubjectFilterFiles.length === 0, badSubjectFilterFiles.slice(0, 5).join(', '));
 
   const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
   check('Sitemap uses approved production origin only', sitemap.includes('https://visa-convention-website.vercel.app') && !/visaconvention\.com/i.test(sitemap));

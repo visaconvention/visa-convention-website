@@ -9,7 +9,7 @@ import ResponsivePicture from '../../components/common/ResponsivePicture.astro';
 const phdService = detailedServicesData['phd'];
 if (!phdService) throw new Error('Detailed service data not found for phd');
 
-const pageTitle = 'PhD Abroad — Doctoral Destinations & Guidance | Visa Convention';
+const pageTitle = 'PhD Abroad | Visa Convention';
 const pageDescription = 'Explore doctoral study destinations, browse listed universities, and send an enquiry for independent PhD application guidance.';
 
 // Strictly approved PhD destinations (3 countries with SVG flags)
@@ -102,13 +102,10 @@ const approvedUniversities = [
         <!-- Hero Copy -->
         <div class="lg:col-span-7 text-left">
           <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-4">
-            PhD Abroad Guidance
+            PhD Abroad
           </h1>
-          <p class="vc-intro text-lg sm:text-xl font-semibold text-brand-blue mb-4 leading-snug">
-            Doctoral Research Guidance in Latvia, Lithuania & Portugal
-          </p>
           <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6 max-w-[60ch]">
-            Explore doctoral destinations and send an enquiry for independent PhD application guidance.
+            Explore doctoral destinations in Latvia, Lithuania and Portugal and send an enquiry for independent PhD application guidance.
           </p>
 
           <!-- CTA Buttons -->
@@ -163,7 +160,7 @@ const approvedUniversities = [
         <!-- Section Header -->
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
-            Universities for doctoral study
+            Choose a Destination
           </h2>
           <p class="text-xs sm:text-sm text-brand-muted mt-1">
             Select a destination to view listed doctoral universities. Inclusion does not imply an official partnership or endorsement.
@@ -188,7 +185,7 @@ const approvedUniversities = [
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
                 <h3 class="text-base sm:text-lg font-bold text-brand-navy" id="phd-selected-country-heading">
-                  Guided Doctoral Universities
+                  Universities
                 </h3>
               </div>
               <p class="text-xs text-brand-muted mt-0.5" id="phd-selected-country-subheading">
@@ -326,7 +323,7 @@ const approvedUniversities = [
 
         // Update heading
         if (headingEl) {
-          headingEl.textContent = `Guided Doctoral Universities in ${countryName} (${visibleCount})`;
+          headingEl.textContent = `Universities in ${countryName} (${visibleCount})`;
         }
 
         // Sync enquiry form country dropdown

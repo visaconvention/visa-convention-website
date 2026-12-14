@@ -146,7 +146,11 @@ const whatsAppUrl = buildWhatsAppLink({ service, country, university });
       });
     };
 
-    checkOverlap();
+    if ('requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(() => checkOverlap(), { timeout: 600 });
+    } else {
+      setTimeout(checkOverlap, 150);
+    }
     window.addEventListener('scroll', scheduleCheck, { passive: true });
     window.addEventListener('resize', scheduleCheck, { passive: true });
     document.addEventListener('click', () => setTimeout(scheduleCheck, 60));

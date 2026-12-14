@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "totalRecords": 1014,
+  "totalRecords": 1013,
   "detailedProfilesCount": 10,
   "universities": [
     {
@@ -534,7 +534,7 @@
     },
     {
       "id": "uni-australian-technical-management-college-atmc",
-      "name": "Australian Technical & Management College - Atmc",
+      "name": "Australian Technical & Management College (ATMC)",
       "slug": "australian-technical-management-college-atmc",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -2149,9 +2149,9 @@
       ]
     },
     {
-      "id": "uni-ucll-university-of-applied-sciences-belgium-uc-leuven-limburg",
-      "name": "UCLL University of Applied Sciences, Belgium UC Leuven-Limburg)",
-      "slug": "ucll-university-of-applied-sciences-belgium-uc-leuven-limburg",
+      "id": "uni-ucll-university-of-applied-sciences",
+      "name": "UCLL University of Applied Sciences (UC Leuven-Limburg)",
+      "slug": "ucll-university-of-applied-sciences",
       "countryId": "country-belgium",
       "countrySlug": "belgium",
       "countryName": "Belgium",
@@ -3473,9 +3473,9 @@
       ]
     },
     {
-      "id": "uni-university-of-manitoba-ug-master-of-finance-and-mba-only",
-      "name": "UNIVERSITY OF MANITOBA (UG, Master of Finance and MBA ONLY)",
-      "slug": "university-of-manitoba-ug-master-of-finance-and-mba-only",
+      "id": "uni-university-of-manitoba",
+      "name": "University of Manitoba",
+      "slug": "university-of-manitoba",
       "countryId": "country-canada",
       "countrySlug": "canada",
       "countryName": "Canada",
@@ -3561,9 +3561,9 @@
       ]
     },
     {
-      "id": "uni-acadia-university-ug-courses-only",
-      "name": "Acadia University (Ug Courses Only)",
-      "slug": "acadia-university-ug-courses-only",
+      "id": "uni-acadia-university",
+      "name": "Acadia University",
+      "slug": "acadia-university",
       "countryId": "country-canada",
       "countrySlug": "canada",
       "countryName": "Canada",
@@ -3677,9 +3677,9 @@
       ]
     },
     {
-      "id": "uni-omni-college-nursing-courses-only",
-      "name": "Omni College (Nursing Courses Only)",
-      "slug": "omni-college-nursing-courses-only",
+      "id": "uni-omni-college",
+      "name": "Omni College",
+      "slug": "omni-college",
       "countryId": "country-canada",
       "countrySlug": "canada",
       "countryName": "Canada",
@@ -3789,9 +3789,9 @@
       ]
     },
     {
-      "id": "uni-canadore-college-north-bay-parry-sound-and-stanford-toronto-campuses-including-canadore-toronto-stanford-international-college",
-      "name": "Canadore College - (North Bay, Parry Sound and Stanford – Toronto Campuses), Including Canadore @ Toronto - Stanford International College",
-      "slug": "canadore-college-north-bay-parry-sound-and-stanford-toronto-campuses-including-canadore-toronto-stanford-international-college",
+      "id": "uni-canadore-college",
+      "name": "Canadore College",
+      "slug": "canadore-college",
       "countryId": "country-canada",
       "countrySlug": "canada",
       "countryName": "Canada",
@@ -3957,9 +3957,9 @@
       ]
     },
     {
-      "id": "uni-university-of-waterloo-ug-mbet",
-      "name": "University of Waterloo (UG & MBET)",
-      "slug": "university-of-waterloo-ug-mbet",
+      "id": "uni-university-of-waterloo",
+      "name": "University of Waterloo",
+      "slug": "university-of-waterloo",
       "countryId": "country-canada",
       "countrySlug": "canada",
       "countryName": "Canada",
@@ -5346,9 +5346,9 @@
       ]
     },
     {
-      "id": "uni-toronto-metropolitan-university-formerly-ryerson-university",
-      "name": "Toronto Metropolitan University - Formerly: RYERSON UNIVERSITY",
-      "slug": "toronto-metropolitan-university-formerly-ryerson-university",
+      "id": "uni-toronto-metropolitan-university",
+      "name": "Toronto Metropolitan University",
+      "slug": "toronto-metropolitan-university",
       "countryId": "country-canada",
       "countrySlug": "canada",
       "countryName": "Canada",
@@ -6133,34 +6133,6 @@
       "id": "uni-international-college-of-manitoba-icm",
       "name": "International College of Manitoba (ICM)",
       "slug": "international-college-of-manitoba-icm",
-      "countryId": "country-canada",
-      "countrySlug": "canada",
-      "countryName": "Canada",
-      "city": "",
-      "officialWebsite": "",
-      "institutionType": "College / Polytechnic",
-      "studyLevels": [
-        "Diploma",
-        "Bachelors"
-      ],
-      "subjectAreas": [],
-      "courses": [],
-      "featured": false,
-      "relationshipStatus": "listed_for_guidance",
-      "logoAsset": "",
-      "coverImage": "",
-      "publicationStatus": "published",
-      "hasDetailedProfile": false,
-      "popularDisciplines": [
-        "Business",
-        "Science",
-        "Technology"
-      ]
-    },
-    {
-      "id": "uni-ryerson-university-international-college-ruic",
-      "name": "Ryerson University International College (RUIC)",
-      "slug": "ryerson-university-international-college-ruic",
       "countryId": "country-canada",
       "countrySlug": "canada",
       "countryName": "Canada",
@@ -10378,9 +10350,9 @@
       ]
     },
     {
-      "id": "uni-university-of-galway-formerly-national-university-of-ireland-galway-nui-galway",
-      "name": "University of Galway (Formerly: National University of Ireland, Galway - Nui Galway)",
-      "slug": "university-of-galway-formerly-national-university-of-ireland-galway-nui-galway",
+      "id": "uni-university-of-galway",
+      "name": "University of Galway",
+      "slug": "university-of-galway",
       "countryId": "country-ireland",
       "countrySlug": "ireland",
       "countryName": "Ireland",
@@ -10522,9 +10494,9 @@
       ]
     },
     {
-      "id": "uni-south-east-technological-university-setu-formerly-waterford-institute-of-technology-wit",
-      "name": "South East Technological University (Setu) - Formerly: Waterford Institute of Technology (Wit)",
-      "slug": "south-east-technological-university-setu-formerly-waterford-institute-of-technology-wit",
+      "id": "uni-south-east-technological-university-waterford",
+      "name": "South East Technological University (Waterford)",
+      "slug": "south-east-technological-university-waterford",
       "countryId": "country-ireland",
       "countrySlug": "ireland",
       "countryName": "Ireland",
@@ -10618,9 +10590,9 @@
       ]
     },
     {
-      "id": "uni-technological-university-of-the-shannon-tus-midlands-midwest-formerly-athlone-institute-of-technology",
-      "name": "Technological University of the Shannon (Tus) : Midlands Midwest : (Formerly: Athlone Institute of Technology",
-      "slug": "technological-university-of-the-shannon-tus-midlands-midwest-formerly-athlone-institute-of-technology",
+      "id": "uni-technological-university-of-the-shannon-tus",
+      "name": "Technological University of the Shannon (TUS)",
+      "slug": "technological-university-of-the-shannon-tus",
       "countryId": "country-ireland",
       "countrySlug": "ireland",
       "countryName": "Ireland",
@@ -11290,9 +11262,9 @@
       ]
     },
     {
-      "id": "uni-ade-italy-schools-iaad-istituto-di-arte-applicata-e-design-turin-bologna-italy",
-      "name": "ADE Italy Schools - IAAD. Istituto DI Arte Applicata e Design - Turin & Bologna, Italy",
-      "slug": "ade-italy-schools-iaad-istituto-di-arte-applicata-e-design-turin-bologna-italy",
+      "id": "uni-iaad-istituto-di-arte-applicata-e-design",
+      "name": "IAAD – Istituto di Arte Applicata e Design",
+      "slug": "iaad-istituto-di-arte-applicata-e-design",
       "countryId": "country-italy",
       "countrySlug": "italy",
       "countryName": "Italy",
@@ -12588,9 +12560,9 @@
       ]
     },
     {
-      "id": "uni-auckland-institute-of-studies-formerly-ais-sthelens",
-      "name": "Auckland Institute of Studies (Formerly AIS St. Helen’s)",
-      "slug": "auckland-institute-of-studies-formerly-ais-sthelens",
+      "id": "uni-auckland-institute-of-studies-ais",
+      "name": "Auckland Institute of Studies (AIS)",
+      "slug": "auckland-institute-of-studies-ais",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
       "countryName": "New Zealand",
@@ -13044,9 +13016,9 @@
       ]
     },
     {
-      "id": "uni-te-pukenga-new-zealand-institute-of-skills-and-technology-comprising-of-ara-institute-of-canterbury-eastern-institute-of-technology-manukau-institute-of-technology-nelson-marlborough-institute-of-technology-northtec-otago-polytechnic-southern-institute-of-technology-tai-poutini-polytechnic-the-open-polytechnic-of-new-zealand-toi-ohomai-institute-of-technology-unitec-institute-of-technology-universal-college-of-learning-waikato-institute-of-technology-wellington-institute-of-technology-western-institute-of-technology-at-taranaki-whitireia-new-zealand",
-      "name": "TE PUKENGA - NEW ZEALAND INSTITUTE OF SKILLS AND TECHNOLOGY - Comprising of: Ara Institute of Canterbury Eastern Institute of Technology Manukau Institute of Technology Nelson Marlborough Institute of Technology NorthTec Otago Polytechnic Southern Institute of Technology Tai Poutini Polytechnic The Open Polytechnic of New Zealand Toi Ohomai Institute of Technology Unitec Institute of Technology Universal College of Learning Waikato Institute of Technology Wellington Institute of Technology Western Institute of Technology at Taranaki Whitireia New Zealand",
-      "slug": "te-pukenga-new-zealand-institute-of-skills-and-technology-comprising-of-ara-institute-of-canterbury-eastern-institute-of-technology-manukau-institute-of-technology-nelson-marlborough-institute-of-technology-northtec-otago-polytechnic-southern-institute-of-technology-tai-poutini-polytechnic-the-open-polytechnic-of-new-zealand-toi-ohomai-institute-of-technology-unitec-institute-of-technology-universal-college-of-learning-waikato-institute-of-technology-wellington-institute-of-technology-western-institute-of-technology-at-taranaki-whitireia-new-zealand",
+      "id": "uni-te-pukenga-nzist",
+      "name": "Te Pūkenga – New Zealand Institute of Skills and Technology",
+      "slug": "te-pukenga-nzist",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
       "countryName": "New Zealand",
@@ -14499,7 +14471,7 @@
     },
     {
       "id": "uni-campus-spain",
-      "name": "Campus spain",
+      "name": "Campus Spain",
       "slug": "campus-spain",
       "countryId": "country-spain",
       "countrySlug": "spain",
@@ -18610,9 +18582,9 @@
       ]
     },
     {
-      "id": "uni-university-of-california-extension-riverside-international-education-programs",
-      "name": "University of California, Extension, Riverside (International Education Programs)",
-      "slug": "university-of-california-extension-riverside-international-education-programs",
+      "id": "uni-university-of-california-riverside-extension",
+      "name": "University of California, Riverside Extension",
+      "slug": "university-of-california-riverside-extension",
       "countryId": "country-usa",
       "countrySlug": "usa",
       "countryName": "United States",
@@ -18926,9 +18898,9 @@
       ]
     },
     {
-      "id": "uni-fresno-state-university-formerly-california-state-university-fresno",
-      "name": "Fresno State University - Formerly California State University, Fresno",
-      "slug": "fresno-state-university-formerly-california-state-university-fresno",
+      "id": "uni-california-state-university-fresno",
+      "name": "California State University, Fresno (Fresno State)",
+      "slug": "california-state-university-fresno",
       "countryId": "country-usa",
       "countrySlug": "usa",
       "countryName": "United States",
@@ -20298,9 +20270,9 @@
       ]
     },
     {
-      "id": "uni-baylor-university-graguate-ug",
-      "name": "Baylor University (Graguate & Ug)",
-      "slug": "baylor-university-graguate-ug",
+      "id": "uni-baylor-university",
+      "name": "Baylor University",
+      "slug": "baylor-university",
       "countryId": "country-usa",
       "countrySlug": "usa",
       "countryName": "United States",
@@ -21454,9 +21426,9 @@
       ]
     },
     {
-      "id": "uni-university-of-dayton-pg-and-ug-direct-entry",
-      "name": "UNIVERSITY OF DAYTON (PG and UG - Direct entry)",
-      "slug": "university-of-dayton-pg-and-ug-direct-entry",
+      "id": "uni-university-of-dayton",
+      "name": "University of Dayton",
+      "slug": "university-of-dayton",
       "countryId": "country-usa",
       "countrySlug": "usa",
       "countryName": "United States",
@@ -22354,9 +22326,9 @@
       ]
     },
     {
-      "id": "uni-mcphs-university-formerly-massachusetts-college-of-pharmacy-and-health-sciences",
-      "name": "MCPHS UNIVERSITY (Formerly Massachusetts College of Pharmacy and Health Sciences)",
-      "slug": "mcphs-university-formerly-massachusetts-college-of-pharmacy-and-health-sciences",
+      "id": "uni-mcphs-university",
+      "name": "MCPHS University",
+      "slug": "mcphs-university",
       "countryId": "country-usa",
       "countrySlug": "usa",
       "countryName": "United States",
@@ -25374,9 +25346,9 @@
       ]
     },
     {
-      "id": "uni-american-university-of-the-caribbean-school-of-medicine-auc-school-of-medicine",
-      "name": "American University of the Caribbean School of Medicine (Auc School of Medicine)",
-      "slug": "american-university-of-the-caribbean-school-of-medicine-auc-school-of-medicine",
+      "id": "uni-american-university-of-the-caribbean-school-of-medicine",
+      "name": "American University of the Caribbean School of Medicine (AUC)",
+      "slug": "american-university-of-the-caribbean-school-of-medicine",
       "countryId": "country-usa",
       "countrySlug": "usa",
       "countryName": "United States",
@@ -26414,9 +26386,9 @@
       ]
     },
     {
-      "id": "uni-illinois-institute-of-technology-chicago-iit-chicagoillinois-institute-of-technology-chicago-iit-chicago-illinois-tech",
-      "name": "Illinois Institute of Technology, Chicago (Iit Chicago)Illinois Institute of Technology, Chicago (Iit Chicago) (Illinois Tech)",
-      "slug": "illinois-institute-of-technology-chicago-iit-chicagoillinois-institute-of-technology-chicago-iit-chicago-illinois-tech",
+      "id": "uni-illinois-institute-of-technology",
+      "name": "Illinois Institute of Technology (Illinois Tech)",
+      "slug": "illinois-institute-of-technology",
       "countryId": "country-usa",
       "countrySlug": "usa",
       "countryName": "United States",
@@ -29068,5 +29040,5 @@
       "hasDetailedProfile": false
     }
   ],
-  "publishedCount": 984
+  "publishedCount": 983
 }

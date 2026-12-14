@@ -60,12 +60,12 @@ const heroImageAlt = country.cardImageAlt || `${country.name} study destination 
 const objectPos = country.imageObjectPosition || 'center 35%';
 
 const pageTitle = safePage > 1
-  ? `Study in ${country.name} — Institutions Page ${safePage} | Visa Convention`
-  : `Study in ${country.name} — Universities & Study Pathways | Visa Convention`;
-const rawBaseDesc = country.shortDescription || country.shortSummary || `Study in ${country.name} admissions and visa guidance.`;
+  ? `Study in ${country.name} — Page ${safePage} | Visa Convention`
+  : `Study in ${country.name} | Visa Convention`;
+const conciseIntro = `Browse universities and colleges in ${country.name} and request application guidance.`;
 const pageDescription = safePage > 1
-  ? `Institutions Page ${safePage} of ${totalPages} for Study in ${country.name} (${startIndex + 1}–${endIndex} of ${totalUniversities} listed universities and colleges).`
-  : rawBaseDesc;
+  ? `Page ${safePage} of ${totalPages}: universities and colleges in ${country.name}.`
+  : conciseIntro;
 const canonicalPath = safePage > 1
   ? `/study-abroad/${country.slug}/page/${safePage}/`
   : `/study-abroad/${country.slug}/`;
@@ -107,12 +107,15 @@ const canonicalPath = safePage > 1
             <span>Study in {country.name}</span>
           </h1>
 
-          <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed mb-6 font-normal">
-            {country.shortDescription || country.shortSummary}
+          <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed mb-5 font-normal">
+            {conciseIntro}
           </p>
 
-          <!-- Concise Enquiry Action -->
+          <!-- Concise Enquiry & Browse Actions -->
           <div class="flex flex-wrap items-center gap-3">
+            <a href="#universities" class="btn-secondary inline-flex items-center gap-2">
+              <span>Browse Universities</span>
+            </a>
             <a href="#enquiry" class="btn-primary inline-flex items-center gap-2">
               <span>Request Guidance</span>
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -156,7 +159,7 @@ const canonicalPath = safePage > 1
                   id="country-uni-search"
                   type="search"
                   autocomplete="off"
-                  placeholder={`Search ${totalUniversities} listed institutions in ${country.name} by name, city, or subject...`}
+                  placeholder="Search institutions"
                   class="w-full min-h-[44px] pl-3 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-brand-border bg-brand-bg/40 text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue"
                 />
               </div>
@@ -321,8 +324,8 @@ const canonicalPath = safePage > 1
         selectedCountry={country.slug}
         selectedService="study-visa"
         title={`Enquire About Studying in ${country.name}`}
-        subtitle="Share your preferred study level and contact details. Our counsellors will reply regarding application steps."
-        buttonText={`Enquire about ${country.name}`}
+        subtitle="Share your contact details for application guidance."
+        buttonText="Request Guidance"
         singleColumn={false}
       />
     </div>
@@ -459,8 +462,7 @@ const canonicalPath = safePage > 1
         const matchesQ =
           !q ||
           u.n.toLowerCase().includes(q) ||
-          u.ct.toLowerCase().includes(q) ||
-          u.sb.some((s) => s.toLowerCase().includes(q));
+          u.ct.toLowerCase().includes(q);
         const matchesL = lvl === 'all' || u.lv.some((l) => l.toLowerCase().includes(lvl));
         return matchesQ && matchesL;
       });
@@ -484,9 +486,11 @@ const canonicalPath = safePage > 1
       if (emptyBox) emptyBox.classList.toggle('hidden', matches.length > 0);
       if (countLabel) {
         if (matches.length === 0) {
-          countLabel.textContent = `0 matching institutions in ${countryName} (out of ${totalSSRCount})`;
+          countLabel.textContent = 'No institutions found';
+        } else if (matches.length === 1) {
+          countLabel.textContent = '1 institution found';
         } else {
-          countLabel.textContent = `Showing ${startIdx + 1}–${startIdx + slice.length} of ${matches.length} matching institutions in ${countryName} (out of ${totalSSRCount})`;
+          countLabel.textContent = `Showing ${startIdx + 1}–${startIdx + slice.length} of ${matches.length} institutions`;
         }
       }
 

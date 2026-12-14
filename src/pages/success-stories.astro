@@ -9,8 +9,8 @@ const { hero } = successStoriesData;
 ---
 
 <BaseLayout
-  title="Client Reviews — Visa Convention | Hanumangarh, Rajasthan"
-  description="Read self-submitted client reviews shared with Visa Convention's Hanumangarh office across study visas, tourist visas, and a job seeker visa."
+  title="Client Reviews | Visa Convention"
+  description="Read 16 client reviews shared with Visa Convention across study visas, tourist visas and a job seeker visa."
 >
   <!-- Standardized Breadcrumbs Top Spacing -->
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
@@ -26,9 +26,11 @@ const { hero } = successStoriesData;
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-navy tracking-tight leading-tight text-balance">
           {hero.title}
         </h1>
-        <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed font-normal max-w-2xl mx-auto">
-          {hero.subtitle}
-        </p>
+        {hero.subtitle && (
+          <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed font-normal max-w-2xl mx-auto">
+            {hero.subtitle}
+          </p>
+        )}
       </div>
     </div>
   </section>

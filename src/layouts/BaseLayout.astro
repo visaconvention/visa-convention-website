@@ -284,13 +284,30 @@ const localBusinessSchema = getLocalBusinessSchema();
             { rootMargin: '0px 0px -16px 0px', threshold: 0 }
           );
 
-          revealTargets.forEach((el) => {
+          // Batch all layout reads before any class writes to avoid forced synchronous reflows
+          const targetMeasurements = revealTargets.map((el) => {
             const rect = el.getBoundingClientRect();
             const docTop = rect.top + window.scrollY;
-            const isAtOrAboveFold = rect.top < window.innerHeight * 0.96;
-            const isAtOrAboveAnchor = anchorBottom >= 0 && docTop <= anchorBottom + window.innerHeight * 0.5;
+            return {
+              el,
+              shouldRevealNow:
+                rect.top < window.innerHeight * 0.96 ||
+                (anchorBottom >= 0 && docTop <= anchorBottom + window.innerHeight * 0.5),
+            };
+          });
+          const groupMeasurements = staggerGroups.map((group) => {
+            const rect = group.getBoundingClientRect();
+            const docTop = rect.top + window.scrollY;
+            return {
+              group,
+              shouldRevealNow:
+                rect.top < window.innerHeight * 0.96 ||
+                (anchorBottom >= 0 && docTop <= anchorBottom + window.innerHeight * 0.5),
+            };
+          });
 
-            if (isAtOrAboveFold || isAtOrAboveAnchor) {
+          targetMeasurements.forEach(({ el, shouldRevealNow }) => {
+            if (shouldRevealNow) {
               revealNow(el, false);
             } else {
               el.classList.add('vc-reveal-pending');
@@ -299,12 +316,8 @@ const localBusinessSchema = getLocalBusinessSchema();
             }
           });
 
-          staggerGroups.forEach((group) => {
-            const rect = group.getBoundingClientRect();
-            const docTop = rect.top + window.scrollY;
-            const isAtOrAboveFold = rect.top < window.innerHeight * 0.96;
-            const isAtOrAboveAnchor = anchorBottom >= 0 && docTop <= anchorBottom + window.innerHeight * 0.5;
-            if (isAtOrAboveFold || isAtOrAboveAnchor) {
+          groupMeasurements.forEach(({ group, shouldRevealNow }) => {
+            if (shouldRevealNow) {
               revealGroup(group, false);
             } else {
               group.querySelectorAll<HTMLElement>('[data-stagger-card]').forEach((card) => {
