@@ -84,6 +84,13 @@ export function normalizeInstitutionType(rawType: string | undefined): string {
   return rawType.trim();
 }
 
+export function formatStudyLevelLabel(level: string): string {
+  const trimmed = String(level || '').trim();
+  if (/^bachelors$/i.test(trimmed)) return "Bachelor's";
+  if (/^masters$/i.test(trimmed)) return "Master's";
+  return trimmed;
+}
+
 export function formatDefaultDescription(_name: string, _countryName: string): string {
   return '';
 }

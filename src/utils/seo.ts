@@ -7,9 +7,8 @@ import { siteConfig } from '../data/site-config';
 export function getLocalBusinessSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'ProfessionalService', 'EducationalOrganization'],
+    '@type': ['LocalBusiness', 'ProfessionalService'],
     name: siteConfig.name,
-    legalName: siteConfig.legalName,
     description: siteConfig.shortDescription,
     url: siteConfig.domain,
     telephone: siteConfig.phone,
@@ -22,13 +21,7 @@ export function getLocalBusinessSchema() {
       postalCode: '335512',
       addressCountry: 'IN',
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 29.5816,
-      longitude: 74.3218,
-    },
     hasMap: siteConfig.googleMapsUrl,
-    priceRange: '₹₹',
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -41,14 +34,13 @@ export function getLocalBusinessSchema() {
       { '@type': 'City', name: 'Hanumangarh' },
       { '@type': 'State', name: 'Rajasthan' },
       { '@type': 'Country', name: 'India' },
-      { '@type': 'Country', name: 'Global' },
     ],
     knowsAbout: [
       'Study Visa Counselling',
       'MBBS Abroad Admissions',
-      'PhD Abroad Fellowships',
-      'Tourist & Visitor Visa Compliance',
-      'Work Visa Regulatory Support',
+      'PhD Abroad Applications',
+      'Tourist & Visitor Visa Documentation',
+      'Work Visa Documentation Assistance',
       'Air Ticket Reservation & Flight Booking',
     ],
     sameAs: [

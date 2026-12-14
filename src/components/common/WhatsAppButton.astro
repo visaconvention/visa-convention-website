@@ -15,11 +15,12 @@ const whatsAppUrl = buildWhatsAppLink({ service, country, university });
 ---
 
 <aside 
-  class={`fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 pointer-events-auto select-none ${className}`}
+  id="floating-whatsapp-aside"
+  class={`fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 pointer-events-auto select-none transition-opacity duration-150 ${className}`}
   aria-label="WhatsApp direct messaging option"
   style="padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px);"
 >
-  <!-- Floating WhatsApp Button (compact 44x44 circle below 1580px so it never overlaps 1200px content cards at 1348px/1440px; labeled pill only when outer gutter fits) -->
+  <!-- Floating WhatsApp Button (compact 44x44 circle below 1580px; auto-steps aside whenever overlapping actionable controls) -->
   <a
     href={whatsAppUrl}
     target="_blank"
@@ -42,7 +43,14 @@ const whatsAppUrl = buildWhatsAppLink({ service, country, university });
 </aside>
 
 <style>
+  #floating-whatsapp-aside.wa-obstructed {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    #floating-whatsapp-aside,
     .wa-pill-btn {
       transition: none !important;
       transform: none !important;
@@ -54,13 +62,95 @@ const whatsAppUrl = buildWhatsAppLink({ service, country, university });
   import { trackWhatsAppClick } from '../../utils/analytics';
 
   function setupFloatingWhatsApp() {
+    const aside = document.getElementById('floating-whatsapp-aside');
     const btn = document.getElementById('floating-whatsapp-btn');
-    if (!btn || btn.dataset.waBound === 'true') return;
+    if (!aside || !btn || btn.dataset.waBound === 'true') return;
     btn.dataset.waBound = 'true';
 
     btn.addEventListener('click', () => {
       trackWhatsAppClick({ location: 'floating_widget' });
     });
+
+    const INTERACTIVE_SELECTOR =
+      'a, button, input, select, textarea, summary, [role="button"], label[for], .btn-primary, .btn-secondary, .btn-outline, [data-university-card], .tourist-country-btn';
+
+    function checkOverlap() {
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      if (mobileDrawer && !mobileDrawer.hasAttribute('hidden') && mobileDrawer.getAttribute('aria-hidden') !== 'true') {
+        aside!.classList.add('wa-obstructed');
+        aside!.setAttribute('aria-hidden', 'true');
+        btn!.setAttribute('tabindex', '-1');
+        return;
+      }
+
+      const rect = btn!.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const pad = 6;
+      const left = Math.max(0, rect.left - pad);
+      const right = Math.min(window.innerWidth - 1, rect.right + pad);
+      const top = Math.max(0, rect.top - pad);
+      const bottom = Math.min(window.innerHeight - 1, rect.bottom + pad);
+      const midX = (left + right) / 2;
+      const midY = (top + bottom) / 2;
+
+      const samplePoints: Array<[number, number]> = [
+        [left, top], [midX, top], [right, top],
+        [left, midY], [midX, midY], [right, midY],
+        [left, bottom], [midX, bottom], [right, bottom],
+      ];
+
+      let obstructed = false;
+      const prevVis = aside!.style.pointerEvents;
+      aside!.style.pointerEvents = 'none';
+      for (const [x, y] of samplePoints) {
+        const stack = document.elementsFromPoint(x, y);
+        for (const el of stack) {
+          if (aside!.contains(el)) continue;
+          if (el instanceof HTMLElement && (el.matches(INTERACTIVE_SELECTOR) || el.closest(INTERACTIVE_SELECTOR))) {
+            const target = el.matches(INTERACTIVE_SELECTOR) ? el : el.closest<HTMLElement>(INTERACTIVE_SELECTOR);
+            if (target && !target.closest('#floating-whatsapp-aside') && !target.closest('[hidden], [inert], [aria-hidden="true"]')) {
+              const style = getComputedStyle(target);
+              if (style.visibility !== 'hidden' && style.display !== 'none' && parseFloat(style.opacity) > 0.05) {
+                obstructed = true;
+                break;
+              }
+            }
+          }
+        }
+        if (obstructed) break;
+      }
+      aside!.style.pointerEvents = prevVis;
+
+      // Never steal focus away from keyboard users
+      if (obstructed && document.activeElement === btn) {
+        obstructed = false;
+      }
+
+      aside!.classList.toggle('wa-obstructed', obstructed);
+      if (obstructed) {
+        aside!.setAttribute('aria-hidden', 'true');
+        btn!.setAttribute('tabindex', '-1');
+      } else {
+        aside!.removeAttribute('aria-hidden');
+        btn!.removeAttribute('tabindex');
+      }
+    }
+
+    let rafId = 0;
+    const scheduleCheck = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        checkOverlap();
+      });
+    };
+
+    checkOverlap();
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+    document.addEventListener('click', () => setTimeout(scheduleCheck, 60));
+    document.addEventListener('keyup', scheduleCheck);
   }
 
   setupFloatingWhatsApp();

@@ -39,12 +39,6 @@ export const GET: APIRoute = async () => {
     if (cleanType !== DEFAULT_INSTITUTION_TYPE) {
       record.it = cleanType;
     }
-    if (uni.averageTuition && uni.averageTuition !== 'Varies by programme') {
-      record.tu = uni.averageTuition;
-    }
-    if (uni.worldRanking) {
-      record.rk = uni.worldRanking;
-    }
     if (uni.description && !isBoilerplateDescription(uni.description)) {
       record.ds = uni.description;
     }

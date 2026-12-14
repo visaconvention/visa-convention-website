@@ -39,7 +39,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     />
 
     <p class="text-xs text-brand-muted mb-6 -mt-4 max-w-3xl leading-relaxed">
-      <strong>Independent Listing Notice:</strong> Institutions are listed for independent application and visa documentation guidance only. Listing does not imply an official partnership, affiliation, or endorsement. Verify current programmes, fees, and recognition directly on each institution’s official website.
+      Institutions are listed for independent application guidance. Inclusion does not imply an official partnership or endorsement.
     </p>
 
     <!-- Search Field Immediately Below Heading -->
@@ -62,7 +62,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         <div id="active-filters-chips" class="hidden mb-4 flex flex-wrap items-center gap-2"></div>
 
         <!-- Results Status Bar -->
-        <div class="bg-slate-50 border border-brand-border rounded-xl px-4 py-3 mb-6 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="bg-slate-50 border border-brand-border rounded-xl px-4 py-3 mb-3 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex items-center gap-2">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
             <span id="university-count-label" class="font-bold text-brand-navy" aria-live="polite">
@@ -77,6 +77,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
             <span id="total-pages-badge" class="font-semibold text-brand-navy">{totalInitialPages}</span>
           </div>
         </div>
+        <p id="directory-classification-notice" class="hidden text-xs text-brand-muted bg-brand-blue-light/60 border border-brand-blue/20 rounded-lg px-3.5 py-2 mb-5 leading-relaxed"></p>
 
         <!-- Cards Container (SSR renders initial 24 cards; dynamic filtering renders 24-card pages from compact index) -->
         <div
@@ -95,9 +96,9 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         <!-- No Results Fallback -->
         <div id="no-results-view" class="hidden py-10">
           <EmptyState
-            title="No matching institutions found"
-            description="We could not find institutions matching your search criteria. Try modifying your search term, clearing selected filters, or checking back with our counselling desk."
-            actionLabel="Reset All Filters"
+            title="No matching listings found"
+            description="No matching listings found. Try another search or clear your filters."
+            actionLabel="Clear Filters"
             actionType="button"
             actionId="no-results-reset-btn"
           />
@@ -291,9 +292,9 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
       if (countLabel) {
         if (filteredData.length === allData.length) {
-          countLabel.textContent = `Showing ${startLabel}–${endLabel} of ${filteredData.length} institutions`;
+          countLabel.textContent = `Showing ${startLabel.toLocaleString('en-US')}–${endLabel.toLocaleString('en-US')} of ${filteredData.length.toLocaleString('en-US')} institutions`;
         } else {
-          countLabel.textContent = `Showing ${startLabel}–${endLabel} of ${filteredData.length} matching institutions (out of ${allData.length})`;
+          countLabel.textContent = `Showing ${startLabel.toLocaleString('en-US')}–${endLabel.toLocaleString('en-US')} of ${filteredData.length.toLocaleString('en-US')} matching institutions (out of ${allData.length.toLocaleString('en-US')})`;
         }
       }
 
@@ -350,7 +351,8 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       }
       if (selectedDegree !== 'all') {
         hasAny = true;
-        chipsBar.appendChild(createChip(`Level: ${selectedDegree}`, () => {
+        const degLabel = degreeFilter?.selectedOptions[0]?.textContent?.trim() || selectedDegree;
+        chipsBar.appendChild(createChip(`Level: ${degLabel}`, () => {
           if (degreeFilter) degreeFilter.value = 'all';
           void applyFilters(true);
         }));
@@ -371,7 +373,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       }
       if (europeOnly) {
         hasAny = true;
-        chipsBar.appendChild(createChip('⭐ European institutions only', () => {
+        chipsBar.appendChild(createChip('European institutions only', () => {
           europeOnly = false;
           updateEuropeBtnStyle();
           void applyFilters(true);
@@ -381,7 +383,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       if (hasAny) {
         const clearAll = document.createElement('button');
         clearAll.type = 'button';
-        clearAll.textContent = 'Clear All Filters';
+        clearAll.textContent = 'Clear Filters';
         clearAll.className = 'text-xs text-brand-red font-bold hover:underline px-2 py-1 cursor-pointer';
         clearAll.addEventListener('click', () => {
           resetBtn?.click();
@@ -470,6 +472,19 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
       renderCurrentPageDom();
       updateActiveChips();
+      const noticeEl = document.getElementById('directory-classification-notice');
+      if (noticeEl) {
+        if (selectedSubject !== 'all' && data.some((u) => !u.sb.length)) {
+          noticeEl.textContent = 'Showing institutions with recorded subject areas. Other listed institutions may also offer this subject.';
+          noticeEl.classList.remove('hidden');
+        } else if (selectedDegree !== 'all' && (data.some((u) => !u.lv.length) || selectedDegree !== 'bachelors' && selectedDegree !== 'masters')) {
+          noticeEl.textContent = 'Showing institutions with recorded study levels. Other listed institutions may also offer this degree.';
+          noticeEl.classList.remove('hidden');
+        } else {
+          noticeEl.classList.add('hidden');
+          noticeEl.textContent = '';
+        }
+      }
       if (syncUrl) updateUrlState();
     }
 

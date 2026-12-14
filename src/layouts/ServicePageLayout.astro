@@ -19,6 +19,7 @@ interface Props {
   serviceName: string;
   submitButtonText: string;
   currentPath: string;
+  includeTravelDetails?: boolean;
 }
 
 const {
@@ -37,6 +38,7 @@ const {
   serviceName,
   submitButtonText,
   currentPath,
+  includeTravelDetails = false,
 } = Astro.props;
 ---
 
@@ -156,6 +158,7 @@ const {
             <MinimalServiceForm
               serviceName={serviceName}
               submitButtonText={submitButtonText}
+              includeTravelDetails={includeTravelDetails}
             />
           </div>
         </aside>

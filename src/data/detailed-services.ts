@@ -61,7 +61,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { stepNumber: 5, title: 'Pre-Departure Briefing', description: 'Arrange forex card, student baggage airline ticketing, and campus arrival guidelines.' },
     ],
     whyConsultUs: [
-      { title: '37 Destination Guides', description: 'Independent advice across 37 destination guides (and 39 institution-directory countries) rather than pushing single-country quotas.' },
+      { title: '37 Destination Guides', description: 'Independent guidance across 37 destination guides and a 39-country institution directory.' },
       { title: 'Transparent Fee Breakdown', description: 'Consultancy fees are explained separately from university and embassy charges before payment.' },
       { title: 'Local Hanumangarh Office', description: 'In-person consultations with our Hanumangarh office.' },
       { title: 'Flight Reservation Support', description: 'Assistance comparing itinerary holds and confirmed student fare bookings.' },

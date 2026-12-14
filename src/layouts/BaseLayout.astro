@@ -16,6 +16,7 @@ interface Props {
   schema?: object;
   noindex?: boolean;
   metaRefresh?: string;
+  whatsappContext?: { service?: string; university?: string };
 }
 
 const {
@@ -26,9 +27,21 @@ const {
   schema,
   noindex = false,
   metaRefresh,
+  whatsappContext,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const inferredWhatsAppService =
+  whatsappContext?.service ||
+  (currentPath.startsWith('/study-abroad') || currentPath.startsWith('/services/study-visa') || currentPath.startsWith('/services/mbbs') || currentPath.startsWith('/services/phd')
+    ? 'study-abroad'
+    : currentPath.startsWith('/services/tourist-visa')
+      ? 'tourist-visa'
+      : currentPath.startsWith('/services/work-visa')
+        ? 'work-visa'
+        : currentPath.startsWith('/services/flight-booking') || currentPath.startsWith('/services/dummy-tickets') || currentPath.startsWith('/services/confirmed-flight-tickets')
+          ? 'flight-booking'
+          : undefined);
 const shouldNoIndex = noindex || isPreviewDeployment;
 const baseDomain = siteConfig.domain.replace(/\/$/, '');
 const normalizedPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
@@ -156,8 +169,8 @@ const localBusinessSchema = getLocalBusinessSchema();
     <!-- Sitewide Footer -->
     <Footer />
 
-    <!-- Non-Intrusive Floating WhatsApp Quick-Connect -->
-    <WhatsAppButton />
+    <!-- Non-Intrusive Floating WhatsApp Quick-Connect (collision-aware) -->
+    <WhatsAppButton service={inferredWhatsAppService} university={whatsappContext?.university} />
 
     <!-- Shared Sitewide Motion Controller: Single Scroll Reveal Observer & Same-Page Anchor Smooth Scroll -->
     <script>

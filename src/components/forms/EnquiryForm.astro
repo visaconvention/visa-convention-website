@@ -728,8 +728,23 @@ const dropdownCountries = customCountries && customCountries.length > 0
     } else if (paramCountry && countrySelect) {
       ensureSelectOption(countrySelect, paramCountry);
     }
+    function cleanLegacyUniversityParam(raw: string): string {
+      return raw
+        .replace(/\s*[-–—]*\s*virtual\s*class\s*\(.*?commission.*?\)/gi, '')
+        .replace(/\s*[-–—]*\s*\(?\s*commission\s+(is|will be)\s+paid.*$/gi, '')
+        .replace(/\s*[-–—]*\s*no commission.*$/gi, '')
+        .replace(/\s*[-–—]*\s*follow on commission.*$/gi, '')
+        .replace(/\s*[-–—]*\s*application should be sent to geebee only.*$/gi, '')
+        .replace(/\s*\(to be checked[^)]*\)/gi, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
     if (paramUni && universityInput && (!initialService || studyServiceSet.has(initialService))) {
-      universityInput.value = paramUni;
+      universityInput.value = cleanLegacyUniversityParam(paramUni);
+    }
+    if (universityInput && universityInput.value) {
+      universityInput.value = cleanLegacyUniversityParam(universityInput.value);
     }
     if (paramLevel && degreeInput && (!initialService || studyServiceSet.has(initialService))) {
       degreeInput.value = paramLevel;

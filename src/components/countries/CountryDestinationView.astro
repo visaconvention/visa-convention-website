@@ -4,6 +4,7 @@ import Breadcrumbs from '../common/Breadcrumbs.astro';
 import EnquiryForm from '../forms/EnquiryForm.astro';
 import UniversityCard from '../universities/UniversityCard.astro';
 import { getUniversitiesByCountrySlug, COUNTRY_UNI_PAGE_SIZE } from '../../data/universities';
+import { formatStudyLevelLabel } from '../../utils/university-index-shared';
 import type { Country } from '../../types';
 
 interface Props {
@@ -167,7 +168,7 @@ const canonicalPath = safePage > 1
                 >
                   <option value="all">All Study Levels</option>
                   {distinctCountryLevels.map((lvl) => (
-                    <option value={lvl.toLowerCase()}>{lvl}</option>
+                    <option value={lvl.toLowerCase()}>{formatStudyLevelLabel(lvl)}</option>
                   ))}
                 </select>
                 <button
@@ -175,7 +176,7 @@ const canonicalPath = safePage > 1
                   id="country-uni-reset"
                   class="hidden min-h-[44px] px-3 py-2 text-xs font-bold text-brand-red bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 cursor-pointer"
                 >
-                  Reset
+                  Clear Filters
                 </button>
               </div>
             </div>
@@ -188,6 +189,7 @@ const canonicalPath = safePage > 1
                 : `Showing all ${totalUniversities} listed institutions in ${country.name}`}
             </p>
           </div>
+          <p id="country-uni-level-notice" class="hidden text-xs text-brand-muted bg-brand-blue-light/60 border border-brand-blue/20 rounded-lg px-3.5 py-2 leading-relaxed"></p>
 
           <div
             id="country-uni-grid"
@@ -428,6 +430,11 @@ const canonicalPath = safePage > 1
       }
       emptyBox?.classList.add('hidden');
       resetBtn?.classList.add('hidden');
+      const levelNotice = document.getElementById('country-uni-level-notice');
+      if (levelNotice) {
+        levelNotice.classList.add('hidden');
+        levelNotice.textContent = '';
+      }
       if (clearUrl && window.location.search) {
         window.history.replaceState({}, '', `${window.location.pathname}${window.location.hash}`);
       }
@@ -484,6 +491,16 @@ const canonicalPath = safePage > 1
       }
 
       renderJsPagination(matches.length);
+      const levelNotice = document.getElementById('country-uni-level-notice');
+      if (levelNotice) {
+        if (lvl !== 'all' && matches.length < list.length) {
+          levelNotice.textContent = 'Showing institutions with recorded study levels. Other listed institutions may also offer this degree.';
+          levelNotice.classList.remove('hidden');
+        } else {
+          levelNotice.classList.add('hidden');
+          levelNotice.textContent = '';
+        }
+      }
 
       const nextParams = new URLSearchParams();
       if (q) nextParams.set('q', (searchInput?.value || '').trim());

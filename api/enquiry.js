@@ -65,6 +65,18 @@ function isValidEmail(email) {
   return typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function sanitizeUniversityName(val) {
+  return sanitize(val, 200)
+    .replace(/\s*[-–—]*\s*virtual\s*class\s*\(.*?commission.*?\)/gi, '')
+    .replace(/\s*[-–—]*\s*\(?\s*commission\s+(is|will be)\s+paid.*$/gi, '')
+    .replace(/\s*[-–—]*\s*no commission.*$/gi, '')
+    .replace(/\s*[-–—]*\s*follow on commission.*$/gi, '')
+    .replace(/\s*[-–—]*\s*application should be sent to geebee only.*$/gi, '')
+    .replace(/\s*\(to be checked[^)]*\)/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', ['POST']);
@@ -212,6 +224,26 @@ export default async function handler(req, res) {
           message: 'Please provide your full name, a valid phone number, and an approved service.',
         });
       }
+
+      if (data.departureDate && data.returnDate) {
+        const depTime = new Date(sanitize(data.departureDate, 32)).getTime();
+        const retTime = new Date(sanitize(data.returnDate, 32)).getTime();
+        if (Number.isFinite(depTime) && Number.isFinite(retTime) && retTime < depTime) {
+          return res.status(422).json({
+            success: false,
+            message: 'Return date cannot be earlier than departure date.',
+          });
+        }
+      }
+      if (data.passengers !== undefined && data.passengers !== '') {
+        const pax = Number(data.passengers);
+        if (!Number.isInteger(pax) || pax < 1 || pax > 9) {
+          return res.status(422).json({
+            success: false,
+            message: 'Number of passengers must be between 1 and 9.',
+          });
+        }
+      }
     } else {
       const name = sanitize(data.fullName, 120);
       const phone = sanitize(data.phone, 32);
@@ -271,17 +303,19 @@ export default async function handler(req, res) {
       phone: sanitize(data.phone, 32),
       email: sanitize(data.email, 254),
       targetCountry: submissionType === 'business' ? '' : targetCountry,
-      targetUniversity: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitize(data.targetUniversity, 200) : '',
+      targetUniversity: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitizeUniversityName(data.targetUniversity) : '',
       targetDegreeLevel: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitize(data.targetDegreeLevel, 64) : '',
       proposedScope: submissionType === 'business' ? sanitize(data.proposedScope, 2000) : '',
       notes: sanitize(data.notes) || sanitize(data.message),
       message: sanitize(data.message) || sanitize(data.notes),
-      departureCity: submissionType === 'flight' ? sanitize(data.departureCity, 100) : '',
-      destinationCity: submissionType === 'flight' ? sanitize(data.destinationCity, 100) : '',
-      departureDate: submissionType === 'flight' ? sanitize(data.departureDate, 32) : '',
-      returnDate: submissionType === 'flight' ? sanitize(data.returnDate, 32) : '',
+      departureCity: (submissionType === 'flight' || submissionType === 'service' || submissionType === 'minimal') ? sanitize(data.departureCity, 100) : '',
+      destinationCity: (submissionType === 'flight' || submissionType === 'service' || submissionType === 'minimal') ? sanitize(data.destinationCity, 100) : '',
+      departureDate: (submissionType === 'flight' || submissionType === 'service' || submissionType === 'minimal') ? sanitize(data.departureDate, 32) : '',
+      returnDate: (submissionType === 'flight' || submissionType === 'service' || submissionType === 'minimal') ? sanitize(data.returnDate, 32) : '',
       tripType: submissionType === 'flight' ? sanitize(data.tripType, 24) : '',
-      passengers: submissionType === 'flight' && data.passengers ? Math.min(Math.max(parseInt(data.passengers, 10) || 1, 1), 9) : undefined,
+      passengers: (submissionType === 'flight' || submissionType === 'service' || submissionType === 'minimal') && data.passengers !== undefined && data.passengers !== ''
+        ? Math.min(Math.max(parseInt(data.passengers, 10) || 1, 1), 9)
+        : undefined,
       travelClass: submissionType === 'flight' ? sanitize(data.travelClass, 32) : '',
       passengerCategory: submissionType === 'flight' ? sanitize(data.passengerCategory, 32) : '',
       specialNotes: submissionType === 'flight' ? sanitize(data.specialNotes, 2000) : '',

@@ -3,6 +3,7 @@ import {
   type HydratedCompactUni,
   type CountryIndexMeta,
   hydrateCompactUni,
+  formatStudyLevelLabel,
 } from './university-index-shared';
 
 export type { HydratedCompactUni, CountryIndexMeta };
@@ -123,7 +124,7 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
       const badge = document.createElement('span');
       badge.className =
         'text-[10px] sm:text-[11px] font-medium bg-white text-slate-700 border border-slate-200 px-2 py-0.5 rounded';
-      badge.textContent = lvl;
+      badge.textContent = formatStudyLevelLabel(lvl);
       lvWrap.appendChild(badge);
     });
     drawer.appendChild(lvWrap);
@@ -152,8 +153,8 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
     portalLink.rel = 'noopener noreferrer';
     portalLink.className =
       'text-brand-muted hover:text-brand-navy transition-colors inline-flex items-center gap-1 py-1 px-1.5 rounded hover:bg-slate-100 text-[11px] font-medium';
-    portalLink.title = `Visit official ${u.n} portal`;
-    portalLink.textContent = 'Official Portal';
+    portalLink.title = `Visit official ${u.n} website`;
+    portalLink.textContent = 'Official Website';
     portalLink.insertAdjacentHTML(
       'beforeend',
       '<svg class="w-3 h-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>'

@@ -16,25 +16,28 @@ export function buildWhatsAppLink(options: WhatsAppLinkOptions = {}): string {
   const rawPhone = options.phone || siteConfig.whatsappNumber;
   const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
 
-  let message = 'Hello Visa Convention, ';
+  let message = 'Hello, I would like to enquire about your services.';
 
   if (options.customMessage) {
     const trimmed = options.customMessage.trim();
-    if (/^hello\s+visa\s+convention\b[,!:\s-]*/i.test(trimmed)) {
-      message = trimmed;
-    } else {
-      message += trimmed;
-    }
-  } else if (options.university && options.country) {
-    message += `I would like guidance regarding admissions and student visa processing for ${options.university} in ${options.country}.`;
-  } else if (options.country && options.service) {
-    message += `I would like guidance regarding ${options.service} for ${options.country}.`;
-  } else if (options.country) {
-    message += `I would like guidance about studying in ${options.country}.`;
+    message = trimmed || message;
+  } else if (options.university) {
+    message = `Hello, I would like application guidance for ${options.university.trim()}.`;
   } else if (options.service) {
-    message += `I would like guidance regarding ${options.service} services.`;
-  } else {
-    message += 'I would like to schedule a profile evaluation consultation at your Hanumangarh office.';
+    const svc = options.service.trim().toLowerCase();
+    if (/tourist/.test(svc)) {
+      message = 'Hello, I would like assistance with a tourist visa enquiry.';
+    } else if (/work/.test(svc)) {
+      message = 'Hello, I would like guidance on work visa documentation.';
+    } else if (/flight|ticket|reservation/.test(svc)) {
+      message = 'Hello, I would like assistance with a flight booking.';
+    } else if (/study|mbbs|phd/.test(svc)) {
+      message = 'Hello, I would like guidance on studying abroad.';
+    } else {
+      message = 'Hello, I would like to enquire about your services.';
+    }
+  } else if (options.country) {
+    message = 'Hello, I would like guidance on studying abroad.';
   }
 
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;

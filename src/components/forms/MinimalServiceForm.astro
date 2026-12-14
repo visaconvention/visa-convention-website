@@ -6,6 +6,7 @@ interface Props {
   submitButtonText: string;
   formId?: string;
   class?: string;
+  includeTravelDetails?: boolean;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   submitButtonText,
   formId = `service-form-${Math.random().toString(36).substring(2, 8)}`,
   class: className = '',
+  includeTravelDetails = false,
 } = Astro.props;
 const whatsappNumber = siteConfig.whatsappNumber;
 ---
@@ -106,6 +108,87 @@ const whatsappNumber = siteConfig.whatsappNumber;
       </p>
     </div>
 
+    {includeTravelDetails && (
+      <div class="p-3 rounded-xl bg-brand-bg/60 border border-brand-border space-y-2.5">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-brand-navy">
+          Optional Travel Details
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for={`${formId}-departure-city`} class="block text-[11px] font-semibold text-brand-navy mb-1">
+              Departure city
+            </label>
+            <input
+              type="text"
+              id={`${formId}-departure-city`}
+              name="departureCity"
+              placeholder="e.g. Delhi (DEL)"
+              class="w-full px-3 py-2 rounded-lg bg-white border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue min-h-[44px]"
+            />
+          </div>
+          <div>
+            <label for={`${formId}-destination-city`} class="block text-[11px] font-semibold text-brand-navy mb-1">
+              Destination city
+            </label>
+            <input
+              type="text"
+              id={`${formId}-destination-city`}
+              name="destinationCity"
+              placeholder="e.g. Toronto (YYZ)"
+              class="w-full px-3 py-2 rounded-lg bg-white border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue min-h-[44px]"
+            />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for={`${formId}-departure-date`} class="block text-[11px] font-semibold text-brand-navy mb-1">
+              Departure date
+            </label>
+            <input
+              type="date"
+              id={`${formId}-departure-date`}
+              name="departureDate"
+              class="w-full px-3 py-2 rounded-lg bg-white border border-brand-border text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue min-h-[44px]"
+            />
+          </div>
+          <div>
+            <label for={`${formId}-return-date`} class="block text-[11px] font-semibold text-brand-navy mb-1">
+              Return date <span class="font-normal text-brand-muted">(opt.)</span>
+            </label>
+            <input
+              type="date"
+              id={`${formId}-return-date`}
+              name="returnDate"
+              aria-describedby={`${formId}-return-date-error`}
+              class="w-full px-3 py-2 rounded-lg bg-white border border-brand-border text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue min-h-[44px]"
+            />
+            <p id={`${formId}-return-date-error`} class="hidden text-xs text-brand-red font-medium mt-1">
+              Return date must be on or after the departure date.
+            </p>
+          </div>
+          <div>
+            <label for={`${formId}-passengers`} class="block text-[11px] font-semibold text-brand-navy mb-1">
+              Passengers
+            </label>
+            <input
+              type="number"
+              id={`${formId}-passengers`}
+              name="passengers"
+              min="1"
+              max="9"
+              step="1"
+              placeholder="1"
+              aria-describedby={`${formId}-passengers-error`}
+              class="w-full px-3 py-2 rounded-lg bg-white border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue min-h-[44px]"
+            />
+            <p id={`${formId}-passengers-error`} class="hidden text-xs text-brand-red font-medium mt-1">
+              Enter 1 to 9 passengers.
+            </p>
+          </div>
+        </div>
+      </div>
+    )}
+
     <!-- 3. Message (Optional) -->
     <div>
       <label for={`${formId}-message`} class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">
@@ -182,7 +265,7 @@ const whatsappNumber = siteConfig.whatsappNumber;
         form.dataset.draftBound = '1';
 
         var TTL_MS = 24 * 60 * 60 * 1000;
-        var fields = form.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea');
+        var fields = form.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="number"], textarea');
         try {
           var savedRaw = sessionStorage.getItem(STORAGE_KEY);
           if (savedRaw) {
@@ -296,6 +379,13 @@ const whatsappNumber = siteConfig.whatsappNumber;
     const nameError = document.getElementById(`${formId}-name-error`);
     const phoneError = document.getElementById(`${formId}-phone-error`);
     const consentError = document.getElementById(`${formId}-consent-error`);
+    const depCityInput = document.getElementById(`${formId}-departure-city`);
+    const destCityInput = document.getElementById(`${formId}-destination-city`);
+    const depDateInput = document.getElementById(`${formId}-departure-date`);
+    const retDateInput = document.getElementById(`${formId}-return-date`);
+    const retDateError = document.getElementById(`${formId}-return-date-error`);
+    const passengersInput = document.getElementById(`${formId}-passengers`);
+    const passengersError = document.getElementById(`${formId}-passengers-error`);
 
     const submitBtn = document.getElementById(`${formId}-submit-btn`);
     const btnText = document.getElementById(`${formId}-btn-text`);
@@ -377,6 +467,24 @@ const whatsappNumber = siteConfig.whatsappNumber;
         setFieldVisualError(consentInput, consentError, false);
       }
 
+      const depDateVal = depDateInput ? depDateInput.value.trim() : '';
+      const retDateVal = retDateInput ? retDateInput.value.trim() : '';
+      if (depDateVal && retDateVal && retDateVal < depDateVal) {
+        setFieldVisualError(retDateInput, retDateError, true);
+        if (!firstInvalid) firstInvalid = retDateInput;
+      } else {
+        setFieldVisualError(retDateInput, retDateError, false);
+      }
+
+      const passengersRaw = passengersInput ? passengersInput.value.trim() : '';
+      const passengersNum = passengersRaw ? Number(passengersRaw) : NaN;
+      if (passengersRaw && (!Number.isInteger(passengersNum) || passengersNum < 1 || passengersNum > 9)) {
+        setFieldVisualError(passengersInput, passengersError, true);
+        if (!firstInvalid) firstInvalid = passengersInput;
+      } else {
+        setFieldVisualError(passengersInput, passengersError, false);
+      }
+
       if (firstInvalid) {
         firstInvalid.focus();
         if (announcer) announcer.textContent = 'Please fill out all required fields correctly.';
@@ -403,6 +511,11 @@ const whatsappNumber = siteConfig.whatsappNumber;
         fullName: nameVal,
         phone: phoneVal,
         message: messageInput ? messageInput.value.trim() : '',
+        ...(depCityInput?.value.trim() ? { departureCity: depCityInput.value.trim() } : {}),
+        ...(destCityInput?.value.trim() ? { destinationCity: destCityInput.value.trim() } : {}),
+        ...(depDateVal ? { departureDate: depDateVal } : {}),
+        ...(retDateVal ? { returnDate: retDateVal } : {}),
+        ...(passengersRaw && Number.isInteger(passengersNum) ? { passengers: passengersNum } : {}),
         consentGiven: true,
         website_url_check: botTrapInput ? botTrapInput.value : '',
         form_timestamp: timestampInput ? timestampInput.value : Date.now().toString(),
@@ -481,6 +594,8 @@ const whatsappNumber = siteConfig.whatsappNumber;
       setFieldVisualError(nameInput, nameError, false);
       setFieldVisualError(phoneInput, phoneError, false);
       setFieldVisualError(consentInput, consentError, false);
+      setFieldVisualError(retDateInput, retDateError, false);
+      setFieldVisualError(passengersInput, passengersError, false);
       if (timestampInput) timestampInput.value = Date.now().toString();
       form.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
       nameInput?.focus();

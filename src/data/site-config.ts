@@ -94,6 +94,7 @@ export const siteConfig = {
         { label: "Bachelor's & Master's Abroad", href: '/study-abroad/' },
         { label: 'MBBS Abroad', href: '/services/mbbs/' },
         { label: 'PhD Abroad', href: '/services/phd/' },
+        { label: 'Study Visa Guidance', href: '/services/study-visa/' },
         { label: 'University Directory', href: '/universities/' },
       ],
     },

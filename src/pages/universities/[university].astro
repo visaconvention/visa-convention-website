@@ -5,6 +5,7 @@ import EnquiryForm from '../../components/forms/EnquiryForm.astro';
 import UniversityCard from '../../components/universities/UniversityCard.astro';
 import { getDetailedProfileUniversities, getUniversitiesByCountrySlug } from '../../data/universities';
 import { getCountryBySlug } from '../../data/countries';
+import { formatStudyLevelLabel } from '../../utils/university-index-shared';
 import type { University } from '../../types';
 
 export async function getStaticPaths() {
@@ -42,6 +43,7 @@ const jsonLd = {
 <BaseLayout
   title={`${university.name} — Browse University & Request Guidance | Visa Convention`}
   description={`View location, institution type, study levels, and official website link for ${university.name} in ${university.countryName}. Request independent application guidance from Visa Convention.`}
+  whatsappContext={{ university: university.name }}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -137,7 +139,7 @@ const jsonLd = {
               <div class="flex flex-wrap gap-2">
                 {university.studyLevels.map((level) => (
                   <span class="px-3 py-1 rounded-lg text-xs font-bold bg-brand-bg text-brand-navy border border-brand-border">
-                    {level}
+                    {formatStudyLevelLabel(level)}
                   </span>
                 ))}
               </div>

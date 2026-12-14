@@ -32,7 +32,7 @@ const introClass = HeadingTag === 'h1' ? 'vc-intro' : '';
     {title}
   </HeadingTag>
   {description && (
-    <p class={`mt-2 text-sm sm:text-base text-brand-muted leading-relaxed font-normal max-w-2xl mx-auto ${introClass}`}>
+    <p class={`mt-2 text-sm sm:text-base text-brand-muted leading-relaxed font-normal max-w-2xl ${isLeft ? '' : 'mx-auto'} ${introClass}`}>
       {description}
     </p>
   )}
