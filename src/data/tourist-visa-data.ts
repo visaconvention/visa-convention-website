@@ -841,7 +841,7 @@ export function buildTouristRegionGroups(
         flagSvg: `/assets/flags/${countryCode.toLowerCase()}.svg`,
         countrySlug,
         searchTerms: Array.from(terms).join(' '),
-        hasTouristDetails: Boolean(countrySlug && DETAILED_TOURIST_SLUGS.has(countrySlug)),
+        hasTouristDetails: false,
       };
     });
 
@@ -851,4 +851,26 @@ export function buildTouristRegionGroups(
       entries,
     };
   });
+}
+
+/**
+ * Single authoritative deduplicated list of advertised Tourist Visa destinations
+ * (sorted alphabetically by canonical name, counting Russia once).
+ */
+export function getUniqueTouristDestinations(
+  groups: ReadonlyArray<TouristRegionGroup>
+): Array<{ name: string; slug: string; isoCode: string }> {
+  const seen = new Map<string, { name: string; slug: string; isoCode: string }>();
+  for (const group of groups) {
+    for (const entry of group.entries) {
+      if (entry.countrySlug && !seen.has(entry.countrySlug)) {
+        seen.set(entry.countrySlug, {
+          name: entry.canonicalName,
+          slug: entry.countrySlug,
+          isoCode: entry.countryCode,
+        });
+      }
+    }
+  }
+  return Array.from(seen.values()).sort((a, b) => a.name.localeCompare(b.name));
 }

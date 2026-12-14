@@ -8,12 +8,12 @@ interface Props {
   pageDescription: string;
   heading: string;
   tagline: string;
-  explanationHeading: string;
+  explanationHeading?: string;
   explanationParagraphs: string[];
   checklistHeading?: string;
   checklistGroups?: Array<{ title: string; items: string[] }>;
-  useCasesHeading: string;
-  useCases: string[];
+  useCasesHeading?: string;
+  useCases?: string[];
   preFormHeading?: string;
   preFormText?: string;
   serviceName: string;
@@ -72,16 +72,20 @@ const {
           </div>
 
           <!-- Service Explanation -->
-          <div class="space-y-3">
-            <h2 class="text-lg sm:text-xl font-bold text-brand-navy tracking-tight">
-              {explanationHeading}
-            </h2>
-            {explanationParagraphs.map((para) => (
-              <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
-                {para}
-              </p>
-            ))}
-          </div>
+          {explanationParagraphs.length > 0 && (
+            <div class="space-y-3">
+              {explanationHeading && (
+                <h2 class="text-lg sm:text-xl font-bold text-brand-navy tracking-tight">
+                  {explanationHeading}
+                </h2>
+              )}
+              {explanationParagraphs.map((para) => (
+                <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+                  {para}
+                </p>
+              ))}
+            </div>
+          )}
 
           <!-- Optional Document / Preparation Checklist Grouped Before Form -->
           {checklistGroups && checklistGroups.length > 0 && (
@@ -109,22 +113,26 @@ const {
             </div>
           )}
 
-          <!-- 3 Use Cases / Categories (Compact Text Items) -->
-          <div class="space-y-2.5">
-            <h2 class="text-lg sm:text-xl font-bold text-brand-navy tracking-tight">
-              {useCasesHeading}
-            </h2>
-            <div class="space-y-2">
-              {useCases.map((item) => (
-                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border/80 text-sm font-bold text-brand-navy">
-                  <svg class="w-4 h-4 text-brand-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>{item}</span>
-                </div>
-              ))}
+          <!-- Optional Use Cases -->
+          {useCases && useCases.length > 0 && (
+            <div class="space-y-2.5">
+              {useCasesHeading && (
+                <h2 class="text-lg sm:text-xl font-bold text-brand-navy tracking-tight">
+                  {useCasesHeading}
+                </h2>
+              )}
+              <div class="space-y-2">
+                {useCases.map((item) => (
+                  <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border/80 text-sm font-bold text-brand-navy">
+                    <svg class="w-4 h-4 text-brand-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         <!-- Right Column: Pre-form Intro & Compact Minimal Enquiry Form -->

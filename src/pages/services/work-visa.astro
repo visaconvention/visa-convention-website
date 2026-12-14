@@ -6,9 +6,8 @@ import DestinationAccordion, { type DestinationGroup } from '../../components/se
 import { workDestinations } from '../../data/work-visa-data';
 
 const pageTitle = 'Work Visa Documentation Assistance — Visa Convention';
-const pageDescription = 'Documentation assistance for applicants holding relevant foreign employment offers. Visa Convention does not provide overseas jobs or recruitment services.';
+const pageDescription = 'Work visa documentation assistance for applicants holding relevant employment offers. Visa Convention does not provide overseas jobs or recruitment services.';
 
-// Destination groups according to specifications: Gulf, Europe, and Other
 const destinationGroups: DestinationGroup[] = [
   {
     id: 'gulf',
@@ -20,16 +19,14 @@ const destinationGroups: DestinationGroup[] = [
         id: d.id,
         name: d.country,
         slug: d.slug,
-        streamOrAuthorityLabel: 'Permit Authority',
-        streamOrAuthorityValue: d.permitAuthority,
-        secondaryLabel: d.locations ? 'Locations / Emirates' : undefined,
-        secondaryValue: d.locations ? d.locations.join(' · ') : undefined,
-        overview: d.advisoryNote,
+        streamOrAuthorityLabel: '',
+        streamOrAuthorityValue: '',
+        overview: '',
       })),
   },
   {
     id: 'europe',
-    name: 'European Union',
+    name: 'Europe',
     count: workDestinations.filter(d => d.region === 'Europe').length,
     items: workDestinations
       .filter(d => d.region === 'Europe')
@@ -37,9 +34,9 @@ const destinationGroups: DestinationGroup[] = [
         id: d.id,
         name: d.country,
         slug: d.slug,
-        streamOrAuthorityLabel: 'Permit Authority',
-        streamOrAuthorityValue: d.permitAuthority,
-        overview: d.advisoryNote,
+        streamOrAuthorityLabel: '',
+        streamOrAuthorityValue: '',
+        overview: '',
       })),
   },
   {
@@ -52,12 +49,16 @@ const destinationGroups: DestinationGroup[] = [
         id: d.id,
         name: d.country,
         slug: d.slug,
-        streamOrAuthorityLabel: 'Permit Authority',
-        streamOrAuthorityValue: d.permitAuthority,
-        overview: d.advisoryNote,
+        streamOrAuthorityLabel: '',
+        streamOrAuthorityValue: '',
+        overview: '',
       })),
   },
 ];
+
+const workDropdownCountries = [...workDestinations]
+  .sort((a, b) => a.country.localeCompare(b.country))
+  .map((d) => ({ name: d.country, slug: d.slug }));
 ---
 
 <BaseLayout
@@ -86,29 +87,19 @@ const destinationGroups: DestinationGroup[] = [
           <p class="vc-intro text-sm sm:text-base font-bold text-brand-red bg-red-50 border border-brand-red/20 rounded-xl px-4 py-2.5 mb-3 inline-block">
             Visa Convention does not provide overseas jobs or recruitment services.
           </p>
-          <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6 font-normal">
-            We provide documentation and filing assistance for applicants who already hold a relevant employment offer or employer sponsorship. Select a destination or occupation area below to pre-fill your enquiry.
+          <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-5 font-normal max-w-[60ch]">
+            Select a destination to enquire about work visa documentation assistance.
           </p>
 
-          <!-- Streamlined Quick Jump Navigation -->
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <a
-              href="#destinations"
-              class="px-3 py-1.5 rounded-xl bg-white border border-brand-border text-xs font-bold text-brand-navy hover:border-brand-blue hover:text-brand-blue shadow-2xs transition-all flex items-center gap-1.5"
-            >
-              <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-              <span>Destinations ({workDestinations.length})</span>
-            </a>
-            <a
-              href="#enquiry"
-              class="btn-primary text-xs py-1.5 px-3.5 shadow-sm inline-flex items-center gap-1.5"
-            >
-              <span>Request Documentation Assistance</span>
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-          </div>
+          <a
+            href="#enquiry"
+            class="btn-primary text-xs sm:text-sm py-2.5 px-4 shadow-sm inline-flex items-center gap-1.5"
+          >
+            <span>Request Documentation Assistance</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
         </div>
 
         <div class="lg:col-span-5">
@@ -128,40 +119,31 @@ const destinationGroups: DestinationGroup[] = [
     </div>
   </section>
 
-  <!-- Main Two-Column Directory & Assessment Section -->
+  <!-- Main Two-Column Directory & Enquiry Section -->
   <section class="py-8 sm:py-10 max-w-[1240px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 min-[1100px]:grid-cols-12 gap-5 lg:gap-6 items-start">
-      <!-- Left Column (~70%): Destinations & Occupations Directory -->
-      <div class="min-[1100px]:col-span-8 space-y-8">
-        <!-- SECTION 01: Explore Work Visa Destinations -->
+      <div class="min-[1100px]:col-span-8 space-y-6">
         <div id="destinations" class="scroll-mt-24 space-y-4">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight mb-2">
-              Explore Work Visa Destinations
-            </h2>
-            <p class="text-sm text-brand-muted leading-relaxed">
-              {workDestinations.length} destinations across Gulf, Europe, and global regions. Select a destination to view permit authority notes and pre-fill your enquiry.
-            </p>
-          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
+            Destinations
+          </h2>
 
-          <!-- Reusable Compact Destination Accordion -->
           <DestinationAccordion
             groups={destinationGroups}
             serviceType="work"
-            searchPlaceholder="Search work destination country (e.g. UAE, Saudi Arabia, Poland, Germany)..."
+            searchPlaceholder="Search destination (e.g. UAE, Saudi Arabia, Poland, Latvia)"
             searchInputId="destination-search-input"
           />
         </div>
+      </div>
 
-        </div>
-
-      <!-- Right Column (~30%): Compact Sticky Work Visa Assessment Form -->
       <aside class="min-[1100px]:col-span-4 w-full scroll-mt-24" id="enquiry">
         <div class="min-[1100px]:sticky min-[1100px]:top-24 space-y-4">
           <EnquiryForm
             selectedService="work-visa"
+            customCountries={workDropdownCountries}
             title="Request Documentation Assistance"
-            subtitle=""
+            subtitle="Please do not include passport numbers, Aadhaar details or financial documents in your enquiry."
             buttonText="Request Documentation Assistance"
             singleColumn={true}
           />

@@ -326,7 +326,7 @@
         "Pharmacy"
       ],
       "courses": [
-        "General Medicine MD/MBBS - 5+1 Years"
+        "General Medicine MD/MBBS"
       ],
       "featured": true,
       "relationshipStatus": "listed_for_guidance",
@@ -338,7 +338,7 @@
     },
     {
       "id": "uni-university-of-wollongong",
-      "name": "University Of Wollongong",
+      "name": "University of Wollongong",
       "slug": "university-of-wollongong",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -618,7 +618,7 @@
     },
     {
       "id": "uni-the-university-of-adelaide",
-      "name": "The University Of Adelaide",
+      "name": "The University of Adelaide",
       "slug": "the-university-of-adelaide",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -646,7 +646,7 @@
     },
     {
       "id": "uni-university-of-southern-queensland",
-      "name": "University Of Southern Queensland",
+      "name": "University of Southern Queensland",
       "slug": "university-of-southern-queensland",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -758,7 +758,7 @@
     },
     {
       "id": "uni-university-of-new-england",
-      "name": "University Of New England",
+      "name": "University of New England",
       "slug": "university-of-new-england",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -786,7 +786,7 @@
     },
     {
       "id": "uni-university-of-the-sunshine-coast",
-      "name": "University Of The Sunshine Coast",
+      "name": "University of the Sunshine Coast",
       "slug": "university-of-the-sunshine-coast",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -842,7 +842,7 @@
     },
     {
       "id": "uni-swinburne-university-of-technology",
-      "name": "Swinburne University Of Technology",
+      "name": "Swinburne University of Technology",
       "slug": "swinburne-university-of-technology",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -874,7 +874,7 @@
     },
     {
       "id": "uni-university-of-tasmania",
-      "name": "University Of Tasmania",
+      "name": "University of Tasmania",
       "slug": "university-of-tasmania",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1106,7 +1106,7 @@
     },
     {
       "id": "uni-the-university-of-adelaide-college",
-      "name": "The University Of Adelaide College",
+      "name": "The University of Adelaide College",
       "slug": "the-university-of-adelaide-college",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1134,7 +1134,7 @@
     },
     {
       "id": "uni-the-university-of-newcastle-college-of-international-education",
-      "name": "The University Of Newcastle College Of International Education",
+      "name": "The University of Newcastle College of International Education",
       "slug": "the-university-of-newcastle-college-of-international-education",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1218,7 +1218,7 @@
     },
     {
       "id": "uni-university-of-western-australia",
-      "name": "University Of Western Australia",
+      "name": "University of Western Australia",
       "slug": "university-of-western-australia",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1246,7 +1246,7 @@
     },
     {
       "id": "uni-australian-institute-of-music",
-      "name": "Australian Institute Of Music",
+      "name": "Australian Institute of Music",
       "slug": "australian-institute-of-music",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1358,7 +1358,7 @@
     },
     {
       "id": "uni-college-of-health-sciences",
-      "name": "College Of Health Sciences",
+      "name": "College of Health Sciences",
       "slug": "college-of-health-sciences",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1442,7 +1442,7 @@
     },
     {
       "id": "uni-the-english-language-school-in-sydney-elsis",
-      "name": "The English Language School In Sydney (Elsis)",
+      "name": "The English Language School in Sydney (ELSIS)",
       "slug": "the-english-language-school-in-sydney-elsis",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1526,7 +1526,7 @@
     },
     {
       "id": "uni-william-angliss-institute-of-tafe",
-      "name": "William Angliss Institute Of Tafe",
+      "name": "William Angliss Institute of TAFE",
       "slug": "william-angliss-institute-of-tafe",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1582,7 +1582,7 @@
     },
     {
       "id": "uni-australian-college-of-applied-professions",
-      "name": "Australian College Of Applied Professions",
+      "name": "Australian College of Applied Professions",
       "slug": "australian-college-of-applied-professions",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1694,7 +1694,7 @@
     },
     {
       "id": "uni-eynesbury-college-academy-of-english",
-      "name": "Eynesbury College Academy Of English",
+      "name": "Eynesbury College Academy of English",
       "slug": "eynesbury-college-academy-of-english",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1890,7 +1890,7 @@
     },
     {
       "id": "uni-south-australian-institute-of-business-and-technology",
-      "name": "South Australian Institute Of Business And Technology",
+      "name": "South Australian Institute of Business and Technology",
       "slug": "south-australian-institute-of-business-and-technology",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1922,7 +1922,7 @@
     },
     {
       "id": "uni-sydney-institute-of-business-and-technology",
-      "name": "Sydney Institute Of Business And Technology",
+      "name": "Sydney Institute of Business and Technology",
       "slug": "sydney-institute-of-business-and-technology",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -1954,7 +1954,7 @@
     },
     {
       "id": "uni-university-of-canberra-college",
-      "name": "University Of Canberra College",
+      "name": "University of Canberra College",
       "slug": "university-of-canberra-college",
       "countryId": "country-australia",
       "countrySlug": "australia",
@@ -2234,7 +2234,7 @@
     },
     {
       "id": "uni-thompson-rivers-university-tru",
-      "name": "Thompson Rivers University (Tru)",
+      "name": "Thompson Rivers University (TRU)",
       "slug": "thompson-rivers-university-tru",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -2262,7 +2262,7 @@
     },
     {
       "id": "uni-university-of-the-fraser-valley",
-      "name": "University Of The Fraser Valley",
+      "name": "University of the Fraser Valley",
       "slug": "university-of-the-fraser-valley",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -2878,7 +2878,7 @@
     },
     {
       "id": "uni-cambrian-college-of-applied-arts-technology",
-      "name": "Cambrian College Of Applied Arts & Technology",
+      "name": "Cambrian College of Applied Arts & Technology",
       "slug": "cambrian-college-of-applied-arts-technology",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -2934,7 +2934,7 @@
     },
     {
       "id": "uni-college-of-new-caledonia",
-      "name": "College Of New Caledonia",
+      "name": "College of New Caledonia",
       "slug": "college-of-new-caledonia",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3130,7 +3130,7 @@
     },
     {
       "id": "uni-sheridan-college-institute-of-technology-advanced-learning",
-      "name": "Sheridan College Institute Of Technology & Advanced Learning",
+      "name": "Sheridan College Institute of Technology & Advanced Learning",
       "slug": "sheridan-college-institute-of-technology-advanced-learning",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3158,7 +3158,7 @@
     },
     {
       "id": "uni-college-of-the-rockies",
-      "name": "College Of The Rockies",
+      "name": "College of the Rockies",
       "slug": "college-of-the-rockies",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3186,7 +3186,7 @@
     },
     {
       "id": "uni-kings-university-college-at-western-university",
-      "name": "King'S University College At Western University",
+      "name": "King's University College at Western University",
       "slug": "kings-university-college-at-western-university",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3242,7 +3242,7 @@
     },
     {
       "id": "uni-centre-for-arts-technology",
-      "name": "Centre For Arts & Technology",
+      "name": "Centre for Arts & Technology",
       "slug": "centre-for-arts-technology",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3446,7 +3446,7 @@
     },
     {
       "id": "uni-university-of-saskatchewan",
-      "name": "University Of Saskatchewan",
+      "name": "University of Saskatchewan",
       "slug": "university-of-saskatchewan",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3502,7 +3502,7 @@
     },
     {
       "id": "uni-kwantlen-polytechnic-university-kpu",
-      "name": "Kwantlen Polytechnic University (Kpu)",
+      "name": "Kwantlen Polytechnic University (KPU)",
       "slug": "kwantlen-polytechnic-university-kpu",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3534,7 +3534,7 @@
     },
     {
       "id": "uni-university-of-windsor",
-      "name": "University Of Windsor",
+      "name": "University of Windsor",
       "slug": "university-of-windsor",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3646,7 +3646,7 @@
     },
     {
       "id": "uni-new-york-institute-of-technology-nyit-vancouver",
-      "name": "New York Institute Of Technology (Nyit) - Vancouver",
+      "name": "New York Institute of Technology (NYIT) - Vancouver",
       "slug": "new-york-institute-of-technology-nyit-vancouver",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3790,7 +3790,7 @@
     },
     {
       "id": "uni-canadore-college-north-bay-parry-sound-and-stanford-toronto-campuses-including-canadore-toronto-stanford-international-college",
-      "name": "Canadore College - (North Bay, Parry Sound And Stanford – Toronto Campuses) , Including Canadore @ Toronto - Stanford International College",
+      "name": "Canadore College - (North Bay, Parry Sound and Stanford – Toronto Campuses) , Including Canadore @ Toronto - Stanford International College",
       "slug": "canadore-college-north-bay-parry-sound-and-stanford-toronto-campuses-including-canadore-toronto-stanford-international-college",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3846,7 +3846,7 @@
     },
     {
       "id": "uni-university-of-victoria-ug-only-all-new-applications-will-be-sent-through-kaplan",
-      "name": "UNIVERSITY OF VICTORIA (UG ONLY)",
+      "name": "University of Victoria (UG Only)",
       "slug": "university-of-victoria-ug-only-all-new-applications-will-be-sent-through-kaplan",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3874,7 +3874,7 @@
     },
     {
       "id": "uni-university-of-victoria",
-      "name": "University Of Victoria",
+      "name": "University of Victoria",
       "slug": "university-of-victoria",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3930,7 +3930,7 @@
     },
     {
       "id": "uni-the-university-of-winnipeg",
-      "name": "The University Of Winnipeg",
+      "name": "The University of Winnipeg",
       "slug": "the-university-of-winnipeg",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3958,7 +3958,7 @@
     },
     {
       "id": "uni-concordia-university-of-edmonton",
-      "name": "Concordia University Of Edmonton",
+      "name": "Concordia University of Edmonton",
       "slug": "concordia-university-of-edmonton",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -3986,7 +3986,7 @@
     },
     {
       "id": "uni-university-of-waterloo-ug-mbet",
-      "name": "University Of Waterloo (Ug & Mbet)",
+      "name": "University of Waterloo (UG & MBET)",
       "slug": "university-of-waterloo-ug-mbet",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -4042,7 +4042,7 @@
     },
     {
       "id": "uni-university-of-northern-british-columbia",
-      "name": "University Of Northern British Columbia",
+      "name": "University of Northern British Columbia",
       "slug": "university-of-northern-british-columbia",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -4126,7 +4126,7 @@
     },
     {
       "id": "uni-university-of-lethbridge",
-      "name": "University Of Lethbridge",
+      "name": "University of Lethbridge",
       "slug": "university-of-lethbridge",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -4183,7 +4183,7 @@
     },
     {
       "id": "uni-acsenda-school-of-management",
-      "name": "Acsenda School Of Management",
+      "name": "Acsenda School of Management",
       "slug": "acsenda-school-of-management",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -4355,7 +4355,7 @@
     },
     {
       "id": "uni-cegep-de-la-gaspesie-et-des-iles-reffered-to-as-cegep-gim",
-      "name": "Cegep De La Gaspesie Et Des Iles - Reffered To As \"Cegep Gim\"",
+      "name": "Cegep de la Gaspesie et des Iles (Cegep GIM)",
       "slug": "cegep-de-la-gaspesie-et-des-iles-reffered-to-as-cegep-gim",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -4411,7 +4411,7 @@
     },
     {
       "id": "uni-northern-college-at-pures-toronto-campus",
-      "name": "Northern College At Pures - Toronto Campus",
+      "name": "Northern College at Pures - Toronto Campus",
       "slug": "northern-college-at-pures-toronto-campus",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -4439,7 +4439,7 @@
     },
     {
       "id": "uni-university-of-new-brunswick",
-      "name": "University Of New Brunswick",
+      "name": "University of New Brunswick",
       "slug": "university-of-new-brunswick",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -4663,7 +4663,7 @@
     },
     {
       "id": "uni-stanford-international-college-of-business-technology",
-      "name": "Stanford International College Of Business & Technology",
+      "name": "Stanford International College of Business & Technology",
       "slug": "stanford-international-college-of-business-technology",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -4943,7 +4943,7 @@
     },
     {
       "id": "uni-memorial-university-of-newfoundland",
-      "name": "Memorial University Of Newfoundland",
+      "name": "Memorial University of Newfoundland",
       "slug": "memorial-university-of-newfoundland",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -5055,7 +5055,7 @@
     },
     {
       "id": "uni-toronto-school-of-management-tsom",
-      "name": "Toronto School Of Management (Tsom)",
+      "name": "Toronto School of Management (TSOM)",
       "slug": "toronto-school-of-management-tsom",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -5199,7 +5199,7 @@
     },
     {
       "id": "uni-southern-alberta-institute-of-technology-sait",
-      "name": "Southern Alberta Institute Of Technology (Sait)",
+      "name": "Southern Alberta Institute of Technology (SAIT)",
       "slug": "southern-alberta-institute-of-technology-sait",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -5315,7 +5315,7 @@
     },
     {
       "id": "uni-manitoba-institute-of-trades-and-technology-mitt",
-      "name": "Manitoba Institute Of Trades And Technology (Mitt)",
+      "name": "Manitoba Institute of Trades and Technology (MITT)",
       "slug": "manitoba-institute-of-trades-and-technology-mitt",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -5347,7 +5347,7 @@
     },
     {
       "id": "uni-canadian-college-of-technology-business-cctb",
-      "name": "Canadian College Of Technology & Business (Cctb)",
+      "name": "Canadian College of Technology & Business (CCTB)",
       "slug": "canadian-college-of-technology-business-cctb",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -5431,7 +5431,7 @@
     },
     {
       "id": "uni-university-of-prince-edward-island",
-      "name": "University Of Prince Edward Island",
+      "name": "University of Prince Edward Island",
       "slug": "university-of-prince-edward-island",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -5459,7 +5459,7 @@
     },
     {
       "id": "uni-university-of-prince-edward-island-direct-tie-up",
-      "name": "University Of Prince Edward Island",
+      "name": "University of Prince Edward Island",
       "slug": "university-of-prince-edward-island-main",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -5655,7 +5655,7 @@
     },
     {
       "id": "uni-arbutus-college-of-communication-arts-business-technology",
-      "name": "Arbutus College Of Communication Arts, Business & Technology",
+      "name": "Arbutus College of Communication Arts, Business & Technology",
       "slug": "arbutus-college-of-communication-arts-business-technology",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -5963,7 +5963,7 @@
     },
     {
       "id": "uni-ciot-canadian-institute-of-osteopathic-therapy-calgary",
-      "name": "Ciot (Canadian Institute Of Osteopathic Therapy) Calgary",
+      "name": "Ciot (Canadian Institute of Osteopathic Therapy) Calgary",
       "slug": "ciot-canadian-institute-of-osteopathic-therapy-calgary",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -6047,7 +6047,7 @@
     },
     {
       "id": "uni-mentora-college-of-business-technology",
-      "name": "Mentora College Of Business & Technology",
+      "name": "Mentora College of Business & Technology",
       "slug": "mentora-college-of-business-technology",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -6103,7 +6103,7 @@
     },
     {
       "id": "uni-city-university-in-canada-through-global-education-alliance-gea",
-      "name": "City University In Canada",
+      "name": "City University in Canada",
       "slug": "city-university-in-canada-through-global-education-alliance-gea",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -6159,7 +6159,7 @@
     },
     {
       "id": "uni-university-of-calgary-continuing-education",
-      "name": "University Of Calgary - Continuing Education",
+      "name": "University of Calgary - Continuing Education",
       "slug": "university-of-calgary-continuing-education",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -6215,7 +6215,7 @@
     },
     {
       "id": "uni-fraser-international-college-fic",
-      "name": "Fraser International College (Fic)",
+      "name": "Fraser International College (FIC)",
       "slug": "fraser-international-college-fic",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -6243,7 +6243,7 @@
     },
     {
       "id": "uni-international-college-of-manitoba-icm",
-      "name": "International College Of Manitoba (Icm)",
+      "name": "International College of Manitoba (ICM)",
       "slug": "international-college-of-manitoba-icm",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -6271,7 +6271,7 @@
     },
     {
       "id": "uni-ryerson-university-international-college-ruic",
-      "name": "Ryerson University International College (Ruic)",
+      "name": "Ryerson University International College (RUIC)",
       "slug": "ryerson-university-international-college-ruic",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -6299,7 +6299,7 @@
     },
     {
       "id": "uni-toronto-metropolitan-university-international-college-tmuic",
-      "name": "Toronto Metropolitan University International College (Tmuic)",
+      "name": "Toronto Metropolitan University International College (TMUIC)",
       "slug": "toronto-metropolitan-university-international-college-tmuic",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -6327,7 +6327,7 @@
     },
     {
       "id": "uni-wilfrid-laurier-international-college-wlic",
-      "name": "Wilfrid Laurier International College (Wlic)",
+      "name": "Wilfrid Laurier International College (WLIC)",
       "slug": "wilfrid-laurier-international-college-wlic",
       "countryId": "country-canada",
       "countrySlug": "canada",
@@ -6411,7 +6411,7 @@
     },
     {
       "id": "uni-university-of-nicosia",
-      "name": "University Of Nicosia",
+      "name": "University of Nicosia",
       "slug": "university-of-nicosia",
       "countryId": "country-cyprus",
       "countrySlug": "cyprus",
@@ -7235,7 +7235,7 @@
     },
     {
       "id": "uni-essca-school-of-management",
-      "name": "Essca School Of Management",
+      "name": "Essca School of Management",
       "slug": "essca-school-of-management",
       "countryId": "country-france",
       "countrySlug": "france",
@@ -7267,7 +7267,7 @@
     },
     {
       "id": "uni-institut-superieur-de-gestion-isg",
-      "name": "Institut Superieur De Gestion (ISG)",
+      "name": "Institut Superieur de Gestion (ISG)",
       "slug": "institut-superieur-de-gestion-isg",
       "countryId": "country-france",
       "countrySlug": "france",
@@ -7499,7 +7499,7 @@
     },
     {
       "id": "uni-institut-superieur-delectronique-de-paris-isep",
-      "name": "Institut Superieur D'Electronique De Paris (Isep)",
+      "name": "Institut Superieur d'Electronique de Paris (ISEP)",
       "slug": "institut-superieur-delectronique-de-paris-isep",
       "countryId": "country-france",
       "countrySlug": "france",
@@ -7611,7 +7611,7 @@
     },
     {
       "id": "uni-galileo-global-education-atelier-de-sevres",
-      "name": "Galileo Global Education - Atelier De Sevres",
+      "name": "Galileo Global Education - Atelier de Sevres",
       "slug": "galileo-global-education-atelier-de-sevres",
       "countryId": "country-france",
       "countrySlug": "france",
@@ -7695,7 +7695,7 @@
     },
     {
       "id": "uni-galileo-global-education-institut-culinaire-de-france-bordeaux",
-      "name": "Galileo Global Education - Institut Culinaire De France (Bordeaux)",
+      "name": "Galileo Global Education - Institut Culinaire de France (Bordeaux)",
       "slug": "galileo-global-education-institut-culinaire-de-france-bordeaux",
       "countryId": "country-france",
       "countrySlug": "france",
@@ -8815,7 +8815,7 @@
     },
     {
       "id": "uni-ecole-de-commerce-de-lyon",
-      "name": "Ecole De Commerce de Lyon",
+      "name": "Ecole de Commerce de Lyon",
       "slug": "ecole-de-commerce-de-lyon",
       "countryId": "country-france",
       "countrySlug": "france",
@@ -8871,7 +8871,7 @@
     },
     {
       "id": "uni-ecole-de-conde",
-      "name": "Ecole De Conde",
+      "name": "Ecole de Conde",
       "slug": "ecole-de-conde",
       "countryId": "country-france",
       "countrySlug": "france",
@@ -8899,7 +8899,7 @@
     },
     {
       "id": "uni-ecole-de-communication-visuelle-ecv",
-      "name": "Ecole De Communication Visuelle (Ecv)",
+      "name": "Ecole de Communication Visuelle (ECV)",
       "slug": "ecole-de-communication-visuelle-ecv",
       "countryId": "country-france",
       "countrySlug": "france",
@@ -8955,7 +8955,7 @@
     },
     {
       "id": "uni-esaip-graduate-school-of-engineering",
-      "name": "Esaip Graduate School Of Engineering",
+      "name": "Esaip Graduate School of Engineering",
       "slug": "esaip-graduate-school-of-engineering",
       "countryId": "country-france",
       "countrySlug": "france",
@@ -9975,7 +9975,7 @@
     },
     {
       "id": "uni-ostfalia-university-of-applied-sciences-germany",
-      "name": "Ostfalia University Of Applied Sciences, Germany",
+      "name": "Ostfalia University of Applied Sciences, Germany",
       "slug": "ostfalia-university-of-applied-sciences-germany",
       "countryId": "country-germany",
       "countrySlug": "germany",
@@ -10151,7 +10151,7 @@
     },
     {
       "id": "uni-eurasia-institute-for-international-education-eiie",
-      "name": "Eurasia Institute For International Education (Eiie)",
+      "name": "Eurasia Institute for International Education (EIIE)",
       "slug": "eurasia-institute-for-international-education-eiie",
       "countryId": "country-germany",
       "countrySlug": "germany",
@@ -10179,7 +10179,7 @@
     },
     {
       "id": "uni-act-the-american-college-of-thessaloniki-greece",
-      "name": "Act - The American College Of Thessaloniki, Greece",
+      "name": "Act - The American College of Thessaloniki, Greece",
       "slug": "act-the-american-college-of-thessaloniki-greece",
       "countryId": "country-greece",
       "countrySlug": "greece",
@@ -10555,7 +10555,7 @@
     },
     {
       "id": "uni-university-of-limerick",
-      "name": "University Of Limerick",
+      "name": "University of Limerick",
       "slug": "university-of-limerick",
       "countryId": "country-ireland",
       "countrySlug": "ireland",
@@ -10611,7 +10611,7 @@
     },
     {
       "id": "uni-shannon-college-of-hotel-management",
-      "name": "Shannon College Of Hotel Management",
+      "name": "Shannon College of Hotel Management",
       "slug": "shannon-college-of-hotel-management",
       "countryId": "country-ireland",
       "countrySlug": "ireland",
@@ -10639,7 +10639,7 @@
     },
     {
       "id": "uni-national-college-of-ireland",
-      "name": "National College Of Ireland",
+      "name": "National College of Ireland",
       "slug": "national-college-of-ireland",
       "countryId": "country-ireland",
       "countrySlug": "ireland",
@@ -10791,7 +10791,7 @@
     },
     {
       "id": "uni-institute-of-technology-sligo-educo",
-      "name": "Institute Of Technology Sligo (Educo)",
+      "name": "Institute of Technology Sligo (Educo)",
       "slug": "institute-of-technology-sligo-educo",
       "countryId": "country-ireland",
       "countrySlug": "ireland",
@@ -10855,7 +10855,7 @@
     },
     {
       "id": "uni-institute-of-technology-carlow-through-educo-wef-15th-march-2023-all-applications-from-india-should-be-sent-directly-to-south-east-technological-university-carlow",
-      "name": "INSTITUTE OF TECHNOLOGY CARLOW",
+      "name": "Institute of Technology Carlow",
       "slug": "institute-of-technology-carlow-through-educo-wef-15th-march-2023-all-applications-from-india-should-be-sent-directly-to-south-east-technological-university-carlow",
       "countryId": "country-ireland",
       "countrySlug": "ireland",
@@ -11007,7 +11007,7 @@
     },
     {
       "id": "uni-cambridge-education-group-ceg-oncampus-ireland",
-      "name": "Cambridge Education Group (Ceg) - Oncampus Ireland",
+      "name": "Cambridge Education Group (CEG) - Oncampus Ireland",
       "slug": "cambridge-education-group-ceg-oncampus-ireland",
       "countryId": "country-ireland",
       "countrySlug": "ireland",
@@ -11751,7 +11751,7 @@
     },
     {
       "id": "uni-kudan-institute-of-japanese-language-culture",
-      "name": "Kudan Institute Of Japanese Language & Culture",
+      "name": "Kudan Institute of Japanese Language & Culture",
       "slug": "kudan-institute-of-japanese-language-culture",
       "countryId": "country-japan",
       "countrySlug": "japan",
@@ -11863,7 +11863,7 @@
     },
     {
       "id": "uni-university-of-latvia",
-      "name": "University Of Latvia",
+      "name": "University of Latvia",
       "slug": "university-of-latvia",
       "countryId": "country-latvia",
       "countrySlug": "latvia",
@@ -12149,7 +12149,7 @@
     },
     {
       "id": "uni-london-school-of-commercemalta",
-      "name": "London School Of Commerce,Malta",
+      "name": "London School of Commerce,Malta",
       "slug": "london-school-of-commercemalta",
       "countryId": "country-malta",
       "countrySlug": "malta",
@@ -12601,7 +12601,7 @@
     },
     {
       "id": "uni-the-university-of-waikato",
-      "name": "The University Of Waikato",
+      "name": "The University of Waikato",
       "slug": "the-university-of-waikato",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -12629,7 +12629,7 @@
     },
     {
       "id": "uni-the-university-of-otago",
-      "name": "The University Of Otago",
+      "name": "The University of Otago",
       "slug": "the-university-of-otago",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -12741,7 +12741,7 @@
     },
     {
       "id": "uni-new-zealand-school-of-tourism-up-education",
-      "name": "New Zealand School Of Tourism - Up Education",
+      "name": "New Zealand School of Tourism - Up Education",
       "slug": "new-zealand-school-of-tourism-up-education",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -12825,7 +12825,7 @@
     },
     {
       "id": "uni-new-zealand-institute-of-sport-acg-group-nzma-up-education",
-      "name": "New Zealand Institute Of Sport (Acg Group) - Nzma - Up Education",
+      "name": "New Zealand Institute of Sport (Acg Group) - Nzma - Up Education",
       "slug": "new-zealand-institute-of-sport-acg-group-nzma-up-education",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -12853,7 +12853,7 @@
     },
     {
       "id": "uni-elite-school-of-beauty-and-spa-cut-above-academy-up-education",
-      "name": "Elite School Of Beauty And Spa & Cut Above Academy - Up Education",
+      "name": "Elite School of Beauty and Spa & Cut Above Academy - Up Education",
       "slug": "elite-school-of-beauty-and-spa-cut-above-academy-up-education",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -12881,7 +12881,7 @@
     },
     {
       "id": "uni-auckland-institute-of-studies-formerly-ais-sthelens",
-      "name": "AUCKLAND INSTITUTE OF STUDIES (Formerly AIS ST.HELEN’S)",
+      "name": "Auckland Institute of Studies (Formerly AIS St. Helen’s)",
       "slug": "auckland-institute-of-studies-formerly-ais-sthelens",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -12909,7 +12909,7 @@
     },
     {
       "id": "uni-victoria-university-of-wellington",
-      "name": "Victoria University Of Wellington",
+      "name": "Victoria University of Wellington",
       "slug": "victoria-university-of-wellington",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -12965,7 +12965,7 @@
     },
     {
       "id": "uni-university-of-auckland",
-      "name": "University Of Auckland",
+      "name": "University of Auckland",
       "slug": "university-of-auckland",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -12993,7 +12993,7 @@
     },
     {
       "id": "uni-pacific-international-hotel-management-school-pihms",
-      "name": "Pacific International Hotel Management School (Pihms)",
+      "name": "Pacific International Hotel Management School (PIHMS)",
       "slug": "pacific-international-hotel-management-school-pihms",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -13025,7 +13025,7 @@
     },
     {
       "id": "uni-university-of-canterbury",
-      "name": "University Of Canterbury",
+      "name": "University of Canterbury",
       "slug": "university-of-canterbury",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -13081,7 +13081,7 @@
     },
     {
       "id": "uni-new-zealand-tertiary-college-nztc",
-      "name": "New Zealand Tertiary College (Nztc)",
+      "name": "New Zealand Tertiary College (NZTC)",
       "slug": "new-zealand-tertiary-college-nztc",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -13109,7 +13109,7 @@
     },
     {
       "id": "uni-new-zealand-school-of-education-nzse",
-      "name": "New Zealand School Of Education (Nzse)",
+      "name": "New Zealand School of Education (NZSE)",
       "slug": "new-zealand-school-of-education-nzse",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -13193,7 +13193,7 @@
     },
     {
       "id": "uni-international-travel-college-itc-of-new-zealand",
-      "name": "International Travel College (Itc) Of New Zealand",
+      "name": "International Travel College (ITC) of New Zealand",
       "slug": "international-travel-college-itc-of-new-zealand",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -13249,7 +13249,7 @@
     },
     {
       "id": "uni-new-zealand-institute-of-business-technology-nzibt",
-      "name": "New Zealand Institute Of Business & Technology (Nzibt)",
+      "name": "New Zealand Institute of Business & Technology (NZIBT)",
       "slug": "new-zealand-institute-of-business-technology-nzibt",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -13365,7 +13365,7 @@
     },
     {
       "id": "uni-university-of-waikato-college-study-group",
-      "name": "University Of Waikato College (Study Group)",
+      "name": "University of Waikato College (Study Group)",
       "slug": "university-of-waikato-college-study-group",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -13393,7 +13393,7 @@
     },
     {
       "id": "uni-crown-institute-of-studies",
-      "name": "Crown Institute Of Studies",
+      "name": "Crown Institute of Studies",
       "slug": "crown-institute-of-studies",
       "countryId": "country-new-zealand",
       "countrySlug": "new-zealand",
@@ -13919,7 +13919,7 @@
     },
     {
       "id": "uni-james-cook-university-jcu",
-      "name": "James Cook University (Jcu)",
+      "name": "James Cook University (JCU)",
       "slug": "james-cook-university-jcu",
       "countryId": "country-singapore",
       "countrySlug": "singapore",
@@ -14003,7 +14003,7 @@
     },
     {
       "id": "uni-s-p-jain-school-of-global-management",
-      "name": "S P Jain School Of Global Management",
+      "name": "S P Jain School of Global Management",
       "slug": "s-p-jain-school-of-global-management",
       "countryId": "country-singapore",
       "countrySlug": "singapore",
@@ -14035,7 +14035,7 @@
     },
     {
       "id": "uni-management-development-institute-of-singapore-mdis",
-      "name": "Management Development Institute Of Singapore (Mdis)",
+      "name": "Management Development Institute of Singapore (MDIS)",
       "slug": "management-development-institute-of-singapore-mdis",
       "countryId": "country-singapore",
       "countrySlug": "singapore",
@@ -14095,7 +14095,7 @@
     },
     {
       "id": "uni-nanyang-institute-of-management",
-      "name": "Nanyang Institute Of Management",
+      "name": "Nanyang Institute of Management",
       "slug": "nanyang-institute-of-management",
       "countryId": "country-singapore",
       "countrySlug": "singapore",
@@ -14127,7 +14127,7 @@
     },
     {
       "id": "uni-raffles-college-of-higher-education-singapore",
-      "name": "Raffles College Of Higher Education, Singapore",
+      "name": "Raffles College of Higher Education, Singapore",
       "slug": "raffles-college-of-higher-education-singapore",
       "countryId": "country-singapore",
       "countrySlug": "singapore",
@@ -14267,7 +14267,7 @@
     },
     {
       "id": "uni-international-management-and-sports-college-imsc-singapore",
-      "name": "International Management And Sports College (Imsc)- Singapore",
+      "name": "International Management and Sports College (IMSC)- Singapore",
       "slug": "international-management-and-sports-college-imsc-singapore",
       "countryId": "country-singapore",
       "countrySlug": "singapore",
@@ -14411,7 +14411,7 @@
     },
     {
       "id": "uni-ucam-universidad-catolica-san-antonio-de-murcia",
-      "name": "UCAM Universidad Catolica San Antonio De Murcia",
+      "name": "UCAM Universidad Catolica San Antonio de Murcia",
       "slug": "ucam-universidad-catolica-san-antonio-de-murcia",
       "countryId": "country-spain",
       "countrySlug": "spain",
@@ -14767,7 +14767,7 @@
     },
     {
       "id": "uni-universidad-europea-de-canarias-spain-uec-lg",
-      "name": "Universidad Europea De Canarias, Spain (UEC) (LG)",
+      "name": "Universidad Europea de Canarias, Spain (UEC) (LG)",
       "slug": "universidad-europea-de-canarias-spain-uec-lg",
       "countryId": "country-spain",
       "countrySlug": "spain",
@@ -14823,7 +14823,7 @@
     },
     {
       "id": "uni-fundacio-universitat-autonoma-de-barcelona-and-uab-languages",
-      "name": "Fundacio Universitat Autonoma De Barcelona and UAB Languages",
+      "name": "Fundacio Universitat Autonoma de Barcelona and UAB Languages",
       "slug": "fundacio-universitat-autonoma-de-barcelona-and-uab-languages",
       "countryId": "country-spain",
       "countrySlug": "spain",
@@ -14851,7 +14851,7 @@
     },
     {
       "id": "uni-escuela-superior-de-diseño-de-barcelona-esdesign",
-      "name": "Escuela Superior De Diseño De Barcelona (ESDESIGN)",
+      "name": "Escuela Superior de Diseño de Barcelona (ESDESIGN)",
       "slug": "escuela-superior-de-diseño-de-barcelona-esdesign",
       "countryId": "country-spain",
       "countrySlug": "spain",
@@ -15371,7 +15371,7 @@
     },
     {
       "id": "uni-university-of-derby",
-      "name": "University Of Derby",
+      "name": "University of Derby",
       "slug": "university-of-derby",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15399,7 +15399,7 @@
     },
     {
       "id": "uni-university-of-wolverhampton",
-      "name": "University Of Wolverhampton",
+      "name": "University of Wolverhampton",
       "slug": "university-of-wolverhampton",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15455,7 +15455,7 @@
     },
     {
       "id": "uni-university-of-lincoln",
-      "name": "University Of Lincoln",
+      "name": "University of Lincoln",
       "slug": "university-of-lincoln",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15483,7 +15483,7 @@
     },
     {
       "id": "uni-university-of-stirling",
-      "name": "University Of Stirling",
+      "name": "University of Stirling",
       "slug": "university-of-stirling",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15567,7 +15567,7 @@
     },
     {
       "id": "uni-university-of-essex",
-      "name": "University Of Essex",
+      "name": "University of Essex",
       "slug": "university-of-essex",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15595,7 +15595,7 @@
     },
     {
       "id": "uni-university-of-portsmouth",
-      "name": "University Of Portsmouth",
+      "name": "University of Portsmouth",
       "slug": "university-of-portsmouth",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15707,7 +15707,7 @@
     },
     {
       "id": "uni-university-of-surrey",
-      "name": "University Of Surrey",
+      "name": "University of Surrey",
       "slug": "university-of-surrey",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15735,7 +15735,7 @@
     },
     {
       "id": "uni-university-of-sunderland",
-      "name": "University Of Sunderland",
+      "name": "University of Sunderland",
       "slug": "university-of-sunderland",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15791,7 +15791,7 @@
     },
     {
       "id": "uni-university-of-bradford",
-      "name": "University Of Bradford",
+      "name": "University of Bradford",
       "slug": "university-of-bradford",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15847,7 +15847,7 @@
     },
     {
       "id": "uni-university-of-salford",
-      "name": "University Of Salford",
+      "name": "University of Salford",
       "slug": "university-of-salford",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15875,7 +15875,7 @@
     },
     {
       "id": "uni-the-university-of-south-wales",
-      "name": "The University Of South Wales",
+      "name": "The University of South Wales",
       "slug": "the-university-of-south-wales",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15903,7 +15903,7 @@
     },
     {
       "id": "uni-university-of-brighton",
-      "name": "University Of Brighton",
+      "name": "University of Brighton",
       "slug": "university-of-brighton",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -15959,7 +15959,7 @@
     },
     {
       "id": "uni-university-of-chester",
-      "name": "University Of Chester",
+      "name": "University of Chester",
       "slug": "university-of-chester",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16043,7 +16043,7 @@
     },
     {
       "id": "uni-university-of-gloucestershire",
-      "name": "University Of Gloucestershire",
+      "name": "University of Gloucestershire",
       "slug": "university-of-gloucestershire",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16127,7 +16127,7 @@
     },
     {
       "id": "uni-university-of-east-anglia",
-      "name": "University Of East Anglia",
+      "name": "University of East Anglia",
       "slug": "university-of-east-anglia",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16211,7 +16211,7 @@
     },
     {
       "id": "uni-university-of-exeter",
-      "name": "University Of Exeter",
+      "name": "University of Exeter",
       "slug": "university-of-exeter",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16239,7 +16239,7 @@
     },
     {
       "id": "uni-university-of-central-lancashire",
-      "name": "University Of Central Lancashire",
+      "name": "University of Central Lancashire",
       "slug": "university-of-central-lancashire",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16267,7 +16267,7 @@
     },
     {
       "id": "uni-university-of-bedfordshire",
-      "name": "University Of Bedfordshire",
+      "name": "University of Bedfordshire",
       "slug": "university-of-bedfordshire",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16323,7 +16323,7 @@
     },
     {
       "id": "uni-university-of-strathclyde",
-      "name": "University Of Strathclyde",
+      "name": "University of Strathclyde",
       "slug": "university-of-strathclyde",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16379,7 +16379,7 @@
     },
     {
       "id": "uni-university-of-dundee",
-      "name": "University Of Dundee",
+      "name": "University of Dundee",
       "slug": "university-of-dundee",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16407,7 +16407,7 @@
     },
     {
       "id": "uni-birkbeck-university-of-london",
-      "name": "Birkbeck, University Of London",
+      "name": "Birkbeck, University of London",
       "slug": "birkbeck-university-of-london",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16435,7 +16435,7 @@
     },
     {
       "id": "uni-university-of-southampton",
-      "name": "University Of Southampton",
+      "name": "University of Southampton",
       "slug": "university-of-southampton",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16519,7 +16519,7 @@
     },
     {
       "id": "uni-university-of-kent",
-      "name": "University Of Kent",
+      "name": "University of Kent",
       "slug": "university-of-kent",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16603,7 +16603,7 @@
     },
     {
       "id": "uni-university-of-reading",
-      "name": "University Of Reading",
+      "name": "University of Reading",
       "slug": "university-of-reading",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16631,7 +16631,7 @@
     },
     {
       "id": "uni-university-of-the-west-of-scotland",
-      "name": "University Of The West Of Scotland",
+      "name": "University of the West of Scotland",
       "slug": "university-of-the-west-of-scotland",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16659,7 +16659,7 @@
     },
     {
       "id": "uni-university-of-chichester",
-      "name": "University Of Chichester",
+      "name": "University of Chichester",
       "slug": "university-of-chichester",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16687,7 +16687,7 @@
     },
     {
       "id": "uni-university-of-plymouth",
-      "name": "University Of Plymouth",
+      "name": "University of Plymouth",
       "slug": "university-of-plymouth",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16771,7 +16771,7 @@
     },
     {
       "id": "uni-university-of-the-west-of-england",
-      "name": "University Of The West Of England",
+      "name": "University of the West of England",
       "slug": "university-of-the-west-of-england",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16799,7 +16799,7 @@
     },
     {
       "id": "uni-university-of-westminster",
-      "name": "University Of Westminster",
+      "name": "University of Westminster",
       "slug": "university-of-westminster",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16855,7 +16855,7 @@
     },
     {
       "id": "uni-queen-mary-university-of-london",
-      "name": "Queen Mary, University Of London",
+      "name": "Queen Mary, University of London",
       "slug": "queen-mary-university-of-london",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16883,7 +16883,7 @@
     },
     {
       "id": "uni-university-of-greenwich",
-      "name": "University Of Greenwich",
+      "name": "University of Greenwich",
       "slug": "university-of-greenwich",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16967,7 +16967,7 @@
     },
     {
       "id": "uni-university-of-aberdeen",
-      "name": "University Of Aberdeen",
+      "name": "University of Aberdeen",
       "slug": "university-of-aberdeen",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -16995,7 +16995,7 @@
     },
     {
       "id": "uni-university-of-east-london",
-      "name": "University Of East London",
+      "name": "University of East London",
       "slug": "university-of-east-london",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17079,7 +17079,7 @@
     },
     {
       "id": "uni-university-of-liverpool",
-      "name": "University Of Liverpool",
+      "name": "University of Liverpool",
       "slug": "university-of-liverpool",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17107,7 +17107,7 @@
     },
     {
       "id": "uni-university-of-hertfordshire",
-      "name": "University Of Hertfordshire",
+      "name": "University of Hertfordshire",
       "slug": "university-of-hertfordshire",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17135,7 +17135,7 @@
     },
     {
       "id": "uni-university-of-leeds",
-      "name": "University Of Leeds",
+      "name": "University of Leeds",
       "slug": "university-of-leeds",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17247,7 +17247,7 @@
     },
     {
       "id": "uni-university-of-huddersfield",
-      "name": "University Of Huddersfield",
+      "name": "University of Huddersfield",
       "slug": "university-of-huddersfield",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17359,7 +17359,7 @@
     },
     {
       "id": "uni-university-of-the-arts-london-ual-short-courses",
-      "name": "University Of The Arts London (Ual) Short Courses",
+      "name": "University of the Arts London (UAL) Short Courses",
       "slug": "university-of-the-arts-london-ual-short-courses",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17415,7 +17415,7 @@
     },
     {
       "id": "uni-university-of-bristol",
-      "name": "University Of Bristol",
+      "name": "University of Bristol",
       "slug": "university-of-bristol",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17443,7 +17443,7 @@
     },
     {
       "id": "uni-university-of-york",
-      "name": "University Of York",
+      "name": "University of York",
       "slug": "university-of-york",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17471,7 +17471,7 @@
     },
     {
       "id": "uni-glasgow-school-of-art",
-      "name": "Glasgow School Of Art",
+      "name": "Glasgow School of Art",
       "slug": "glasgow-school-of-art",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17559,7 +17559,7 @@
     },
     {
       "id": "uni-regents-university-london",
-      "name": "Regent'S University London",
+      "name": "Regent's University London",
       "slug": "regents-university-london",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17587,7 +17587,7 @@
     },
     {
       "id": "uni-the-university-of-nottingham",
-      "name": "The University Of Nottingham",
+      "name": "The University of Nottingham",
       "slug": "the-university-of-nottingham",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17643,7 +17643,7 @@
     },
     {
       "id": "uni-university-of-west-london",
-      "name": "University Of West London",
+      "name": "University of West London",
       "slug": "university-of-west-london",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17671,7 +17671,7 @@
     },
     {
       "id": "uni-the-university-of-sheffield",
-      "name": "The University Of Sheffield",
+      "name": "The University of Sheffield",
       "slug": "the-university-of-sheffield",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17811,7 +17811,7 @@
     },
     {
       "id": "uni-university-for-the-creative-arts",
-      "name": "University For The Creative Arts",
+      "name": "University for The Creative Arts",
       "slug": "university-for-the-creative-arts",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17839,7 +17839,7 @@
     },
     {
       "id": "uni-norwich-university-of-the-arts",
-      "name": "Norwich University Of The Arts",
+      "name": "Norwich University of the Arts",
       "slug": "norwich-university-of-the-arts",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17923,7 +17923,7 @@
     },
     {
       "id": "uni-university-of-sussex",
-      "name": "University Of Sussex",
+      "name": "University of Sussex",
       "slug": "university-of-sussex",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -17951,7 +17951,7 @@
     },
     {
       "id": "uni-st-marys-university-twickenham",
-      "name": "St. Mary'S University, Twickenham",
+      "name": "St. Mary's University, Twickenham",
       "slug": "st-marys-university-twickenham",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -18067,7 +18067,7 @@
     },
     {
       "id": "uni-university-of-winchester",
-      "name": "University Of Winchester",
+      "name": "University of Winchester",
       "slug": "university-of-winchester",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -18123,7 +18123,7 @@
     },
     {
       "id": "uni-university-of-bolton",
-      "name": "University Of Bolton",
+      "name": "University of Bolton",
       "slug": "university-of-bolton",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -18151,7 +18151,7 @@
     },
     {
       "id": "uni-the-university-of-law",
-      "name": "The University Of Law",
+      "name": "The University of Law",
       "slug": "the-university-of-law",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -18179,7 +18179,7 @@
     },
     {
       "id": "uni-the-university-of-buckingham",
-      "name": "The University Of Buckingham",
+      "name": "The University of Buckingham",
       "slug": "the-university-of-buckingham",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -18207,7 +18207,7 @@
     },
     {
       "id": "uni-queens-university-belfast",
-      "name": "Queen'S University Belfast",
+      "name": "Queen's University Belfast",
       "slug": "queens-university-belfast",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -18431,7 +18431,7 @@
     },
     {
       "id": "uni-international-college-at-robert-gordon-university",
-      "name": "International College At Robert Gordon University",
+      "name": "International College at Robert Gordon University",
       "slug": "international-college-at-robert-gordon-university",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -18571,7 +18571,7 @@
     },
     {
       "id": "uni-university-of-northampton-international-college",
-      "name": "University Of Northampton International College",
+      "name": "University of Northampton International College",
       "slug": "university-of-northampton-international-college",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -18599,7 +18599,7 @@
     },
     {
       "id": "uni-university-of-plymouth-international-college",
-      "name": "University Of Plymouth International College",
+      "name": "University of Plymouth International College",
       "slug": "university-of-plymouth-international-college",
       "countryId": "country-uk",
       "countrySlug": "united-kingdom",
@@ -18935,7 +18935,7 @@
     },
     {
       "id": "uni-university-of-california-extension-riverside-international-education-programs",
-      "name": "University Of California, Extension, Riverside (International Education Programs)",
+      "name": "University of California, Extension, Riverside (International Education Programs)",
       "slug": "university-of-california-extension-riverside-international-education-programs",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -18963,7 +18963,7 @@
     },
     {
       "id": "uni-university-of-wisconsin-eau-claire",
-      "name": "University Of Wisconsin - Eau Claire",
+      "name": "University of Wisconsin - Eau Claire",
       "slug": "university-of-wisconsin-eau-claire",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -18991,7 +18991,7 @@
     },
     {
       "id": "uni-rochester-institute-of-technology-rit",
-      "name": "Rochester Institute Of Technology (Rit)",
+      "name": "Rochester Institute of Technology (RIT)",
       "slug": "rochester-institute-of-technology-rit",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19107,7 +19107,7 @@
     },
     {
       "id": "uni-auburn-university-at-montgomery",
-      "name": "Auburn University At Montgomery",
+      "name": "Auburn University at Montgomery",
       "slug": "auburn-university-at-montgomery",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19135,7 +19135,7 @@
     },
     {
       "id": "uni-saint-peters-university",
-      "name": "Saint Peter'S University",
+      "name": "Saint Peter's University",
       "slug": "saint-peters-university",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19191,7 +19191,7 @@
     },
     {
       "id": "uni-university-of-wisconsin-stout",
-      "name": "University Of Wisconsin-Stout",
+      "name": "University of Wisconsin-Stout",
       "slug": "university-of-wisconsin-stout",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19219,7 +19219,7 @@
     },
     {
       "id": "uni-new-york-institute-of-technology-nyit-usa",
-      "name": "New York Institute Of Technology (Nyit) - USA",
+      "name": "New York Institute of Technology (NYIT) - USA",
       "slug": "new-york-institute-of-technology-nyit-usa",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19279,7 +19279,7 @@
     },
     {
       "id": "uni-university-of-michigan-flint",
-      "name": "University Of Michigan-Flint",
+      "name": "University of Michigan-Flint",
       "slug": "university-of-michigan-flint",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19335,7 +19335,7 @@
     },
     {
       "id": "uni-into-usa-university-of-arizona",
-      "name": "Into - USA - University Of Arizona",
+      "name": "Into - USA - University of Arizona",
       "slug": "into-usa-university-of-arizona",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19475,7 +19475,7 @@
     },
     {
       "id": "uni-the-university-of-new-mexico",
-      "name": "The University Of New Mexico",
+      "name": "The University of New Mexico",
       "slug": "the-university-of-new-mexico",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19503,7 +19503,7 @@
     },
     {
       "id": "uni-university-of-north-texas-commission-is-paid-for-denton-campus-only",
-      "name": "University Of North Texas - Commission Is Paid For Denton Campus Only",
+      "name": "University of North Texas - Commission Is Paid for Denton Campus Only",
       "slug": "university-of-north-texas-commission-is-paid-for-denton-campus-only",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19559,7 +19559,7 @@
     },
     {
       "id": "uni-university-of-california-san-diego-extension-ucsd-extension",
-      "name": "University Of California, San Diego Extension (Ucsd Extension)",
+      "name": "University of California, San Diego Extension (Ucsd Extension)",
       "slug": "university-of-california-san-diego-extension-ucsd-extension",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19699,7 +19699,7 @@
     },
     {
       "id": "uni-florida-international-university-fiu",
-      "name": "Florida International University (Fiu)",
+      "name": "Florida International University (FIU)",
       "slug": "florida-international-university-fiu",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19839,7 +19839,7 @@
     },
     {
       "id": "uni-the-culinary-institute-of-america-commission-will-be-paid-for-hyde-park-ny-st-helena-california-campuses",
-      "name": "The Culinary Institute Of America - Commission Will Be Paid For Hyde Park, Ny; St. Helena, California Campuses",
+      "name": "The Culinary Institute of America - Commission Will Be Paid for Hyde Park, Ny; St. Helena, California Campuses",
       "slug": "the-culinary-institute-of-america-commission-will-be-paid-for-hyde-park-ny-st-helena-california-campuses",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -19951,7 +19951,7 @@
     },
     {
       "id": "uni-university-of-nevada-reno",
-      "name": "University Of Nevada, Reno",
+      "name": "University of Nevada, Reno",
       "slug": "university-of-nevada-reno",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -20007,7 +20007,7 @@
     },
     {
       "id": "uni-university-of-cincinnati",
-      "name": "University Of Cincinnati",
+      "name": "University of Cincinnati",
       "slug": "university-of-cincinnati",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -20063,7 +20063,7 @@
     },
     {
       "id": "uni-university-of-new-haven",
-      "name": "University Of New Haven",
+      "name": "University of New Haven",
       "slug": "university-of-new-haven",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -20371,7 +20371,7 @@
     },
     {
       "id": "uni-the-university-of-tampa",
-      "name": "The University Of Tampa",
+      "name": "The University of Tampa",
       "slug": "the-university-of-tampa",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -20399,7 +20399,7 @@
     },
     {
       "id": "uni-university-of-colorado-denver",
-      "name": "University Of Colorado, Denver",
+      "name": "University of Colorado, Denver",
       "slug": "university-of-colorado-denver",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -20791,7 +20791,7 @@
     },
     {
       "id": "uni-university-of-hartford",
-      "name": "University Of Hartford",
+      "name": "University of Hartford",
       "slug": "university-of-hartford",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -20931,7 +20931,7 @@
     },
     {
       "id": "uni-university-of-connecticut-through-kaplan",
-      "name": "University Of Connecticut",
+      "name": "University of Connecticut",
       "slug": "university-of-connecticut-through-kaplan",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -20987,7 +20987,7 @@
     },
     {
       "id": "uni-indiana-tech-indiana-institute-of-technology",
-      "name": "Indiana Tech (Indiana Institute Of Technology)",
+      "name": "Indiana Tech (Indiana Institute of Technology)",
       "slug": "indiana-tech-indiana-institute-of-technology",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21019,7 +21019,7 @@
     },
     {
       "id": "uni-university-of-mount-union",
-      "name": "University Of Mount Union",
+      "name": "University of Mount Union",
       "slug": "university-of-mount-union",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21131,7 +21131,7 @@
     },
     {
       "id": "uni-suny-geneseo",
-      "name": "Suny Geneseo",
+      "name": "SUNY Geneseo",
       "slug": "suny-geneseo",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21159,7 +21159,7 @@
     },
     {
       "id": "uni-university-of-indianapolis",
-      "name": "University Of Indianapolis",
+      "name": "University of Indianapolis",
       "slug": "university-of-indianapolis",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21187,7 +21187,7 @@
     },
     {
       "id": "uni-university-of-st-francis",
-      "name": "University Of St. Francis",
+      "name": "University of St. Francis",
       "slug": "university-of-st-francis",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21271,7 +21271,7 @@
     },
     {
       "id": "uni-new-england-institute-of-technology",
-      "name": "New England Institute Of Technology",
+      "name": "New England Institute of Technology",
       "slug": "new-england-institute-of-technology",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21331,7 +21331,7 @@
     },
     {
       "id": "uni-the-university-of-maine-orono",
-      "name": "The University Of Maine, Orono",
+      "name": "The University of Maine, Orono",
       "slug": "the-university-of-maine-orono",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21359,7 +21359,7 @@
     },
     {
       "id": "uni-the-university-of-tennessee-knoxville",
-      "name": "The University Of Tennessee, Knoxville",
+      "name": "The University of Tennessee, Knoxville",
       "slug": "the-university-of-tennessee-knoxville",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21527,7 +21527,7 @@
     },
     {
       "id": "uni-university-of-mary-hardin-baylor",
-      "name": "University Of Mary Hardin-Baylor",
+      "name": "University of Mary Hardin-Baylor",
       "slug": "university-of-mary-hardin-baylor",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21583,7 +21583,7 @@
     },
     {
       "id": "uni-university-of-kansas-ug-shorelight",
-      "name": "University Of Kansas - Ug",
+      "name": "University of Kansas - Ug",
       "slug": "university-of-kansas-ug-shorelight",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21611,7 +21611,7 @@
     },
     {
       "id": "uni-university-of-central-florida-ug-shorelight",
-      "name": "University Of Central Florida - Ug",
+      "name": "University of Central Florida - Ug",
       "slug": "university-of-central-florida-ug-shorelight",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21667,7 +21667,7 @@
     },
     {
       "id": "uni-university-of-south-carolina-ug-pg-shorelight",
-      "name": "University Of South Carolina - Ug & Pg",
+      "name": "University of South Carolina - Ug & Pg",
       "slug": "university-of-south-carolina-ug-pg-shorelight",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -21891,7 +21891,7 @@
     },
     {
       "id": "uni-university-of-utah-ug-shorelight",
-      "name": "University Of Utah (Ug)",
+      "name": "University of Utah (Ug)",
       "slug": "university-of-utah-ug-shorelight",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -22143,7 +22143,7 @@
     },
     {
       "id": "uni-jacksonville-university-ug-and-pg-shorelight",
-      "name": "Jacksonville University - Ug And Pg - Shorelight",
+      "name": "Jacksonville University - Ug and Pg - Shorelight",
       "slug": "jacksonville-university-ug-and-pg-shorelight",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -22511,7 +22511,7 @@
     },
     {
       "id": "uni-university-of-southern-maine-direct",
-      "name": "UNIVERSITY OF SOUTHERN MAINE",
+      "name": "University of Southern Maine",
       "slug": "university-of-southern-maine-direct",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -22539,7 +22539,7 @@
     },
     {
       "id": "uni-suny-new-paltz",
-      "name": "Suny New Paltz",
+      "name": "SUNY New Paltz",
       "slug": "suny-new-paltz",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -22595,7 +22595,7 @@
     },
     {
       "id": "uni-university-of-wisconsin-la-crosse",
-      "name": "University Of Wisconsin-La Crosse",
+      "name": "University of Wisconsin-La Crosse",
       "slug": "university-of-wisconsin-la-crosse",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -22679,7 +22679,7 @@
     },
     {
       "id": "uni-university-of-north-carolina-at-wilmington",
-      "name": "University Of North Carolina At Wilmington",
+      "name": "University of North Carolina at Wilmington",
       "slug": "university-of-north-carolina-at-wilmington",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -22707,7 +22707,7 @@
     },
     {
       "id": "uni-suny-oswego",
-      "name": "Suny Oswego",
+      "name": "SUNY Oswego",
       "slug": "suny-oswego",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -22875,7 +22875,7 @@
     },
     {
       "id": "uni-university-of-memphis",
-      "name": "University Of Memphis",
+      "name": "University of Memphis",
       "slug": "university-of-memphis",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -22903,7 +22903,7 @@
     },
     {
       "id": "uni-the-university-of-alabama-tuscaloosa",
-      "name": "The University Of Alabama, Tuscaloosa",
+      "name": "The University of Alabama, Tuscaloosa",
       "slug": "the-university-of-alabama-tuscaloosa",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -22931,7 +22931,7 @@
     },
     {
       "id": "uni-university-of-central-oklahoma",
-      "name": "University Of Central Oklahoma",
+      "name": "University of Central Oklahoma",
       "slug": "university-of-central-oklahoma",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -23551,7 +23551,7 @@
     },
     {
       "id": "uni-elmhurst-university-direct",
-      "name": "ELMHURST UNIVERSITY",
+      "name": "Elmhurst University",
       "slug": "elmhurst-university-direct",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -23667,7 +23667,7 @@
     },
     {
       "id": "uni-the-university-of-tennessee-chattanooga",
-      "name": "The University Of Tennessee, Chattanooga",
+      "name": "The University of Tennessee, Chattanooga",
       "slug": "the-university-of-tennessee-chattanooga",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -23695,7 +23695,7 @@
     },
     {
       "id": "uni-university-of-findlay",
-      "name": "University Of Findlay",
+      "name": "University of Findlay",
       "slug": "university-of-findlay",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -23723,7 +23723,7 @@
     },
     {
       "id": "uni-university-of-central-missouri",
-      "name": "University Of Central Missouri",
+      "name": "University of Central Missouri",
       "slug": "university-of-central-missouri",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -23807,7 +23807,7 @@
     },
     {
       "id": "uni-st-georges-university-grenada-west-indies",
-      "name": "St. George'S University, Grenada, West Indies",
+      "name": "St. George's University, Grenada, West Indies",
       "slug": "st-georges-university-grenada-west-indies",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -23863,7 +23863,7 @@
     },
     {
       "id": "uni-suny-polytechnic-institute-sunyit",
-      "name": "Suny Polytechnic Institute (Sunyit)",
+      "name": "SUNY Polytechnic Institute (SUNYIT)",
       "slug": "suny-polytechnic-institute-sunyit",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24035,7 +24035,7 @@
     },
     {
       "id": "uni-suny-buffalo-state-university",
-      "name": "Suny Buffalo State University",
+      "name": "SUNY Buffalo State University",
       "slug": "suny-buffalo-state-university",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24091,7 +24091,7 @@
     },
     {
       "id": "uni-university-of-charleston-msquare-no-commission-for-applications-sent-after-30th-may-2023",
-      "name": "UNIVERSITY OF CHARLESTON",
+      "name": "University of Charleston",
       "slug": "university-of-charleston-msquare-no-commission-for-applications-sent-after-30th-may-2023",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24147,7 +24147,7 @@
     },
     {
       "id": "uni-the-university-of-north-carolina-greensboro-no-commission-for-applications-sent-after-1st-february-2022",
-      "name": "THE UNIVERSITY OF NORTH CAROLINA, GREENSBORO",
+      "name": "The University of North Carolina, Greensboro",
       "slug": "the-university-of-north-carolina-greensboro-no-commission-for-applications-sent-after-1st-february-2022",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24287,7 +24287,7 @@
     },
     {
       "id": "uni-university-of-detroit-mercy",
-      "name": "University Of Detroit Mercy",
+      "name": "University of Detroit Mercy",
       "slug": "university-of-detroit-mercy",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24343,7 +24343,7 @@
     },
     {
       "id": "uni-suny-the-college-at-brockport",
-      "name": "Suny - The College At Brockport",
+      "name": "SUNY - The College at Brockport",
       "slug": "suny-the-college-at-brockport",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24399,7 +24399,7 @@
     },
     {
       "id": "uni-university-of-missouri-st-louis-msquare",
-      "name": "University Of Missouri - St. Louis",
+      "name": "University of Missouri - St. Louis",
       "slug": "university-of-missouri-st-louis-msquare",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24483,7 +24483,7 @@
     },
     {
       "id": "uni-college-of-staten-island-city-university-of-new-york",
-      "name": "College Of Staten Island, City University Of New York",
+      "name": "College of Staten Island, City University of New York",
       "slug": "college-of-staten-island-city-university-of-new-york",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24511,7 +24511,7 @@
     },
     {
       "id": "uni-suny-university-at-albany",
-      "name": "Suny, University At Albany",
+      "name": "SUNY, University at Albany",
       "slug": "suny-university-at-albany",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24567,7 +24567,7 @@
     },
     {
       "id": "uni-missouri-university-of-science-technology-missouri-st",
-      "name": "Missouri University Of Science & Technology - Missouri S&T",
+      "name": "Missouri University of Science & Technology - Missouri S&T",
       "slug": "missouri-university-of-science-technology-missouri-st",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24739,7 +24739,7 @@
     },
     {
       "id": "uni-new-jersey-institute-of-technology-njit",
-      "name": "New Jersey Institute Of Technology (Njit)",
+      "name": "New Jersey Institute of Technology (NJIT)",
       "slug": "new-jersey-institute-of-technology-njit",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24827,7 +24827,7 @@
     },
     {
       "id": "uni-hawaii-pacific-university-through-msquare",
-      "name": "HAWAII PACIFIC UNIVERSITY",
+      "name": "Hawaii Pacific University",
       "slug": "hawaii-pacific-university-through-msquare",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24883,7 +24883,7 @@
     },
     {
       "id": "uni-university-of-houston-clear-lake",
-      "name": "University Of Houston - Clear Lake",
+      "name": "University of Houston - Clear Lake",
       "slug": "university-of-houston-clear-lake",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24911,7 +24911,7 @@
     },
     {
       "id": "uni-the-university-of-scranton",
-      "name": "The University Of Scranton",
+      "name": "The University of Scranton",
       "slug": "the-university-of-scranton",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -24967,7 +24967,7 @@
     },
     {
       "id": "uni-college-of-the-canyons-educo",
-      "name": "College Of The Canyons (Educo)",
+      "name": "College of the Canyons (Educo)",
       "slug": "college-of-the-canyons-educo",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25023,7 +25023,7 @@
     },
     {
       "id": "uni-rose-hulman-institute-of-technology-educo",
-      "name": "Rose-Hulman Institute Of Technology (Educo)",
+      "name": "Rose-Hulman Institute of Technology (Educo)",
       "slug": "rose-hulman-institute-of-technology-educo",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25111,7 +25111,7 @@
     },
     {
       "id": "uni-university-of-west-florida-educo",
-      "name": "University Of West Florida (Educo)",
+      "name": "University of West Florida (Educo)",
       "slug": "university-of-west-florida-educo",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25223,7 +25223,7 @@
     },
     {
       "id": "uni-university-of-bridgeport-through-enrollment-advisory-group-eag",
-      "name": "University Of Bridgeport",
+      "name": "University of Bridgeport",
       "slug": "university-of-bridgeport-through-enrollment-advisory-group-eag",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25251,7 +25251,7 @@
     },
     {
       "id": "uni-university-of-nebraska-at-kearney-through-enrollment-advisory-group-eag",
-      "name": "University Of Nebraska At Kearney",
+      "name": "University of Nebraska at Kearney",
       "slug": "university-of-nebraska-at-kearney-through-enrollment-advisory-group-eag",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25307,7 +25307,7 @@
     },
     {
       "id": "uni-university-of-nevada-las-vegas-educo",
-      "name": "University Of Nevada, Las Vegas (Educo)",
+      "name": "University of Nevada, Las Vegas (Educo)",
       "slug": "university-of-nevada-las-vegas-educo",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25335,7 +25335,7 @@
     },
     {
       "id": "uni-university-of-tulsa-educo",
-      "name": "University Of Tulsa (Educo)",
+      "name": "University of Tulsa (Educo)",
       "slug": "university-of-tulsa-educo",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25419,7 +25419,7 @@
     },
     {
       "id": "uni-university-of-colorado-springs-educo",
-      "name": "University Of Colorado (Springs) (Educo)",
+      "name": "University of Colorado (Springs) (Educo)",
       "slug": "university-of-colorado-springs-educo",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25447,7 +25447,7 @@
     },
     {
       "id": "uni-university-of-nebraska-omaha",
-      "name": "University Of Nebraska Omaha",
+      "name": "University of Nebraska Omaha",
       "slug": "university-of-nebraska-omaha",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25503,7 +25503,7 @@
     },
     {
       "id": "uni-university-of-california-irvine-division-of-continuing-education",
-      "name": "University Of California, Irvine - Division Of Continuing Education",
+      "name": "University of California, Irvine - Division of Continuing Education",
       "slug": "university-of-california-irvine-division-of-continuing-education",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25531,7 +25531,7 @@
     },
     {
       "id": "uni-university-of-st-thomas-minnesota-through-els",
-      "name": "University Of St. Thomas, Minnesota",
+      "name": "University of St. Thomas, Minnesota",
       "slug": "university-of-st-thomas-minnesota-through-els",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25727,7 +25727,7 @@
     },
     {
       "id": "uni-the-catholic-university-of-america",
-      "name": "The Catholic University Of America",
+      "name": "The Catholic University of America",
       "slug": "the-catholic-university-of-america",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25755,7 +25755,7 @@
     },
     {
       "id": "uni-american-university-of-the-caribbean-school-of-medicine-auc-school-of-medicine",
-      "name": "American University Of The Caribbean School Of Medicine (Auc School Of Medicine)",
+      "name": "American University of the Caribbean School of Medicine (Auc School of Medicine)",
       "slug": "american-university-of-the-caribbean-school-of-medicine-auc-school-of-medicine",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25787,7 +25787,7 @@
     },
     {
       "id": "uni-cambridge-education-group-ceg-oncampus-usa",
-      "name": "Cambridge Education Group (Ceg) - Oncampus USA",
+      "name": "Cambridge Education Group (CEG) - Oncampus USA",
       "slug": "cambridge-education-group-ceg-oncampus-usa",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25815,7 +25815,7 @@
     },
     {
       "id": "uni-oncampus-boston-ceg",
-      "name": "Oncampus Boston (Ceg)",
+      "name": "Oncampus Boston (CEG)",
       "slug": "oncampus-boston-ceg",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25843,7 +25843,7 @@
     },
     {
       "id": "uni-illinois-tech-global-education-center-ceg",
-      "name": "Illinois Tech - Global Education Center (Ceg)",
+      "name": "Illinois Tech - Global Education Center (CEG)",
       "slug": "illinois-tech-global-education-center-ceg",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -25983,7 +25983,7 @@
     },
     {
       "id": "uni-university-of-oregon-msquare-ug-only",
-      "name": "University Of Oregon - Ug Only",
+      "name": "University of Oregon - Ug Only",
       "slug": "university-of-oregon-msquare-ug-only",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26011,7 +26011,7 @@
     },
     {
       "id": "uni-community-college-of-philadelphia-msquare",
-      "name": "Community College Of Philadelphia",
+      "name": "Community College of Philadelphia",
       "slug": "community-college-of-philadelphia-msquare",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26095,7 +26095,7 @@
     },
     {
       "id": "uni-university-of-idaho",
-      "name": "University Of Idaho",
+      "name": "University of Idaho",
       "slug": "university-of-idaho",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26123,7 +26123,7 @@
     },
     {
       "id": "uni-university-of-west-alabama",
-      "name": "University Of West Alabama",
+      "name": "University of West Alabama",
       "slug": "university-of-west-alabama",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26207,7 +26207,7 @@
     },
     {
       "id": "uni-saint-marys-college-of-california",
-      "name": "Saint Mary'S College Of California",
+      "name": "Saint Mary's College of California",
       "slug": "saint-marys-college-of-california",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26263,7 +26263,7 @@
     },
     {
       "id": "uni-university-of-wisconsin-milwaukee",
-      "name": "University Of Wisconsin - Milwaukee",
+      "name": "University of Wisconsin - Milwaukee",
       "slug": "university-of-wisconsin-milwaukee",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26291,7 +26291,7 @@
     },
     {
       "id": "uni-community-college-of-spokane-msquare",
-      "name": "Community College Of Spokane",
+      "name": "Community College of Spokane",
       "slug": "community-college-of-spokane-msquare",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26347,7 +26347,7 @@
     },
     {
       "id": "uni-glasgow-caledonian-new-york-collegegcnycmsquare",
-      "name": "Glasgow Caledonian New York College(Gcnyc)",
+      "name": "Glasgow Caledonian New York College(GCNYC)",
       "slug": "glasgow-caledonian-new-york-collegegcnycmsquare",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26403,7 +26403,7 @@
     },
     {
       "id": "uni-notre-dame-de-namur-universityndnumsquare",
-      "name": "Notre Dame De Namur University(Ndnu)",
+      "name": "Notre Dame de Namur University(NDNU)",
       "slug": "notre-dame-de-namur-universityndnumsquare",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26487,7 +26487,7 @@
     },
     {
       "id": "uni-san-mateo-colleges-of-silicon-valleymsquare",
-      "name": "San Mateo Colleges Of Silicon Valley",
+      "name": "San Mateo Colleges of Silicon Valley",
       "slug": "san-mateo-colleges-of-silicon-valleymsquare",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26571,7 +26571,7 @@
     },
     {
       "id": "uni-university-of-oregon-ug-only-msquare",
-      "name": "University Of Oregon (Ug Only)",
+      "name": "University of Oregon (Ug Only)",
       "slug": "university-of-oregon-ug-only-msquare",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26599,7 +26599,7 @@
     },
     {
       "id": "uni-university-of-louisville",
-      "name": "University Of Louisville",
+      "name": "University of Louisville",
       "slug": "university-of-louisville",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26627,7 +26627,7 @@
     },
     {
       "id": "uni-avila-university-gus-inuni",
-      "name": "Avila University (Gus) (Inuni)",
+      "name": "Avila University (GUS) (InUni)",
       "slug": "avila-university-gus-inuni",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26823,7 +26823,7 @@
     },
     {
       "id": "uni-illinois-institute-of-technology-chicago-iit-chicagoillinois-institute-of-technology-chicago-iit-chicago-illinois-tech",
-      "name": "Illinois Institute Of Technology, Chicago (Iit Chicago)Illinois Institute Of Technology, Chicago (Iit Chicago) (Illinois Tech)",
+      "name": "Illinois Institute of Technology, Chicago (Iit Chicago)Illinois Institute of Technology, Chicago (Iit Chicago) (Illinois Tech)",
       "slug": "illinois-institute-of-technology-chicago-iit-chicagoillinois-institute-of-technology-chicago-iit-chicago-illinois-tech",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26855,7 +26855,7 @@
     },
     {
       "id": "uni-academy-of-art-university-san-francisco",
-      "name": "Academy Of Art University, San Francisco",
+      "name": "Academy of Art University, San Francisco",
       "slug": "academy-of-art-university-san-francisco",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -26995,7 +26995,7 @@
     },
     {
       "id": "uni-city-university-of-seattle",
-      "name": "City University Of Seattle",
+      "name": "City University of Seattle",
       "slug": "city-university-of-seattle",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -27023,7 +27023,7 @@
     },
     {
       "id": "uni-american-university-of-barbados-school-of-medicine",
-      "name": "American University Of Barbados - School Of Medicine",
+      "name": "American University of Barbados - School of Medicine",
       "slug": "american-university-of-barbados-school-of-medicine",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -27307,7 +27307,7 @@
     },
     {
       "id": "uni-lake-washington-institute-of-technology",
-      "name": "Lake Washington Institute Of Technology",
+      "name": "Lake Washington Institute of Technology",
       "slug": "lake-washington-institute-of-technology",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -27395,7 +27395,7 @@
     },
     {
       "id": "uni-drexel-university-college-of-engineering-under-qs",
-      "name": "Drexel University - College Of Engineering (Under Qs)",
+      "name": "Drexel University - College of Engineering (Under Qs)",
       "slug": "drexel-university-college-of-engineering-under-qs",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -27423,7 +27423,7 @@
     },
     {
       "id": "uni-mount-saint-marys-university-msquare",
-      "name": "Mount Saint Mary'S University",
+      "name": "Mount Saint Mary's University",
       "slug": "mount-saint-marys-university-msquare",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -27591,7 +27591,7 @@
     },
     {
       "id": "uni-american-university-of-health-sciences-auhs",
-      "name": "American University Of Health Sciences (Auhs)",
+      "name": "American University of Health Sciences (AUHS)",
       "slug": "american-university-of-health-sciences-auhs",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -27619,7 +27619,7 @@
     },
     {
       "id": "uni-university-of-central-arkansas",
-      "name": "University Of Central Arkansas",
+      "name": "University of Central Arkansas",
       "slug": "university-of-central-arkansas",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -27675,7 +27675,7 @@
     },
     {
       "id": "uni-milwaukee-school-of-engineering-msoe",
-      "name": "Milwaukee School Of Engineering (Msoe)",
+      "name": "Milwaukee School of Engineering (MSOE)",
       "slug": "milwaukee-school-of-engineering-msoe",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -27975,7 +27975,7 @@
     },
     {
       "id": "uni-texas-am-university-san-antonio-tamusa-through-tcollegedayz",
-      "name": "TEXAS A&M UNIVERSITY - SAN ANTONIO (TAMUSA)",
+      "name": "Texas A&M University - San Antonio (TAMUSA)",
       "slug": "texas-am-university-san-antonio-tamusa-through-tcollegedayz",
       "countryId": "country-usa",
       "countrySlug": "usa",
@@ -28003,7 +28003,7 @@
     },
     {
       "id": "uni-university-of-north-carolina-at-greensboro-unc-greensboro",
-      "name": "University Of North Carolina At Greensboro (Unc Greensboro)",
+      "name": "University of North Carolina at Greensboro (Unc Greensboro)",
       "slug": "university-of-north-carolina-at-greensboro-unc-greensboro",
       "countryId": "country-usa",
       "countrySlug": "usa",

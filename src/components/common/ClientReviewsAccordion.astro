@@ -71,10 +71,10 @@ const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').lengt
     )}
   </div>
 
-  <!-- Live Result Count Announcement -->
+  <!-- Screen Reader Live Result Announcement (Visual count already shown on active filter) -->
   <p
     id="client-reviews-result-count"
-    class="text-xs sm:text-sm font-medium text-brand-muted mb-4"
+    class="sr-only"
     aria-live="polite"
     aria-atomic="true"
   >

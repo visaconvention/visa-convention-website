@@ -6,8 +6,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
     slug: 'study-visa',
     title: 'Study Visa Guidance',
     heroHeadline: 'Study Visa Guidance',
-    subtitle: 'From university shortlisting to visa application and pre-departure guidance.',
-    shortDescription: 'Guidance on university selection, document preparation, and the study visa application process.',
+    subtitle: 'From university shortlisting to visa application guidance.',
+    shortDescription: '',
     badge: 'Study Abroad Advisory',
     metaTitle: 'Study Visa Guidance for 37 Destinations — Visa Convention Hanumangarh',
     metaDescription: 'Study visa documentation guidance, destination selection, and application support from our Hanumangarh office.',
@@ -53,15 +53,6 @@ export const detailedServicesData: Record<string, DetailedService> = {
     ],
     featuredInstitutions: [],
     eligibilityAndCriteria: [],
-    regulatoryCompliance: {
-      title: 'Consular Discretion & Honest Representation',
-      notice: 'Visa decisions are made exclusively by host-nation embassies and immigration departments.',
-      points: [
-        'Visa Convention does not guarantee visa approvals under any circumstance.',
-        'We strictly verify that all academic transcripts and financial documents submitted are authentic.',
-        'Embassy filing fees are paid directly to government portals and are non-refundable.',
-      ],
-    },
     stepByStepProcess: [
       { stepNumber: 1, title: 'Profile Counselling', description: 'Discuss your study plans and select target destinations.' },
       { stepNumber: 2, title: 'University Application', description: 'Submit finalised academic dossiers and secure formal conditional or unconditional offer letters.' },
@@ -75,29 +66,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { title: 'Local Hanumangarh Office', description: 'In-person consultations with our Hanumangarh office.' },
       { title: 'Flight Reservation Support', description: 'Assistance comparing itinerary holds and confirmed student fare bookings.' },
     ],
-    conditionsAndDisclaimers: [
-      'Admission acceptance is subject to university academic board review.',
-      'Visa issuance is strictly determined by immigration authorities (IRCC, UKVI, DHA, etc.).',
-      'Refund rules for payments made to universities are governed by each institution’s published policy.',
-    ],
-    faqs: [
-      {
-        question: 'When should I start the application process for my study abroad intake?',
-        answer: 'Starting several months ahead of your target intake gives time for language testing (where required), university applications, financial preparation, and embassy appointments.',
-      },
-      {
-        question: 'Can I study abroad with academic backlogs or a study gap?',
-        answer: 'Acceptance of backlogs or study gaps varies by institution and faculty. We help applicants check institutional policies and prepare honest supporting documentation.',
-      },
-      {
-        question: 'Do international students have permission to work while studying?',
-        answer: 'Student work permissions vary by country, institution, programme level, and visa conditions, and governments update these rules periodically. Confirm current official guidance from the destination country’s immigration portal (such as IRCC, GOV.UK, Department of Home Affairs, ISD, or DAAD) before working.',
-      },
-      {
-        question: 'How much money is required for a study visa?',
-        answer: 'Living-cost thresholds and financial evidence rules are set by each country’s immigration authority and updated periodically. Confirm current required amounts directly on the relevant official portal for your intake before applying.',
-      },
-    ],
+    conditionsAndDisclaimers: [],
+    faqs: [],
     publicationStatus: 'published',
   },
 
@@ -138,7 +108,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       },
     ],
     supportedCountries: [
-      { name: 'Uzbekistan', slug: 'uzbekistan', highlight: 'State medical universities (such as TSMU, SSMU) with 5+1 year structure; verify WDOMS listing and NMC FMGL rules per intake.' },
+      { name: 'Uzbekistan', slug: 'uzbekistan', highlight: 'State medical universities (such as TSMU, SSMU); verify WDOMS listing and NMC FMGL rules per intake.' },
       { name: 'Kazakhstan', slug: 'kazakhstan', highlight: 'Medical academies and faculties (KazNMU, KRMU, Astana); verify English-medium terms, WDOMS status, and NMC FMGL criteria per faculty.' },
       { name: 'Russia', slug: 'russia', highlight: 'State medical universities (Kazan, Ural, Bashkir, Orenburg); confirm medium of instruction and licensing eligibility for your intake.' },
       { name: 'Kyrgyzstan', slug: 'kyrgyzstan', highlight: 'State and international medical faculties (Osh State, Jalal-Abad); confirm WDOMS listing and current NMC compliance before applying.' },
@@ -189,11 +159,11 @@ export const detailedServicesData: Record<string, DetailedService> = {
     eligibilityAndCriteria: [],
     regulatoryCompliance: {
       title: 'National Medical Commission (NMC) Compliance Notice',
-      notice: 'Practising medicine in India is governed strictly by the National Medical Commission (NMC) Foreign Medical Graduate Licentiate (FMGL) Regulations, 2021 (https://www.nmc.org.in/).',
+      notice: 'Practising medicine in India is governed by the National Medical Commission (NMC) Foreign Medical Graduate Licentiate (FMGL) Regulations, 2021 (https://www.nmc.org.in/).',
       points: [
-        'Applicants should verify that their chosen degree structure, duration (minimum 54 months coursework + 12 months internship at the same institution), English medium, and local licensure rules satisfy FMGL Regulations, 2021 before admission.',
+        'Applicants should verify directly against the current NMC FMGL Regulations, 2021 whether their chosen programme structure, medium of instruction, internship, and licensing rules satisfy statutory criteria before enrolling.',
         'Check each medical school directly on the World Directory of Medical Schools (https://www.wdoms.org/) prior to remitting fees.',
-        'Graduates must clear all applicable statutory screening / National Exit Test (NExT) requirements to register in India.',
+        'Graduates must satisfy all applicable statutory screening and licensing rules to register in India.',
       ],
     },
     stepByStepProcess: [
@@ -208,28 +178,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { title: 'Hostel & Dining Checklist', description: 'We help candidates request written confirmation of hostel rooms and dining options before travel.' },
       { title: 'Regulatory Checklist Clarity', description: 'We assist applicants in cross-checking programmes against published NMC gazette guidelines (https://www.nmc.org.in/) before enrolment.' },
     ],
-    conditionsAndDisclaimers: [
-      'NMC licensing in India requires clearing the mandatory NExT exam upon return.',
-      'Check current official university notices directly before making any payment.',
-    ],
-    faqs: [
-      {
-        question: 'Is NEET mandatory for studying MBBS abroad?',
-        answer: 'Yes. As per the National Medical Commission (NMC) regulations, any Indian citizen wishing to pursue an undergraduate medical degree outside India must qualify for NEET-UG to be eligible to practise in India upon graduation.',
-      },
-      {
-        question: 'What is the total tuition cost for MBBS in Uzbekistan or Kazakhstan?',
-        answer: 'Tuition and hostel charges vary by university, intake, and currency exchange rate. Always confirm the official written fee schedule directly from the institution before paying any deposit.',
-      },
-      {
-        question: 'Is Indian food available in hostels abroad?',
-        answer: 'Availability varies by university and campus. We help applicants request written confirmation of hostel accommodation and dining options from the institution before travel.',
-      },
-      {
-        question: 'Can graduates practise in other countries besides India?',
-        answer: 'Eligibility for foreign licensing examinations (such as USMLE, UKMLA, or AMC) depends on the specific institution, intake, and each country’s medical regulator rules. Verify each school directly on WDOMS and with the relevant licensing body.',
-      },
-    ],
+    conditionsAndDisclaimers: [],
+    faqs: [],
     publicationStatus: 'published',
   },
 
@@ -242,7 +192,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
     shortDescription: 'Specialised support for doctoral scholars, research proposal structuring, academic supervisor outreach, and student researcher visa filing across North America, Europe, and the UK.',
     badge: 'Doctoral Studies',
     metaTitle: 'PhD Abroad Guidance & Research Fellowships — Visa Convention',
-    metaDescription: 'Expert guidance for doctoral scholars applying to funded PhD programmes abroad. Supervisor matching, research proposals, teaching assistantships, and visa dossiers.',
+    metaDescription: 'Guidance for doctoral scholars exploring PhD programmes abroad, including supervisor outreach planning, research proposal organisation, and visa documentation support.',
     heroCtaText: 'Request PhD Profile Review',
     heroCtaHref: '#enquiry',
     heroImage: '/assets/images/phd-research.jpg',
@@ -250,23 +200,23 @@ export const detailedServicesData: Record<string, DetailedService> = {
     assistanceIncludes: [
       {
         title: 'Research Proposal Structuring',
-        description: 'Refining your research statement, literature review, and methodology to meet rigorous international doctoral expectations.',
+        description: 'Organising your research statement, literature review, and methodology in line with the chosen department’s instructions.',
       },
       {
         title: 'Faculty Supervisor Identification',
-        description: 'Matching your academic domain with active principal investigators and funded laboratory groups worldwide.',
+        description: 'Identifying relevant faculty members and research groups published on official university websites.',
       },
       {
         title: 'Supervisor Outreach Strategy',
-        description: 'Structuring professional academic correspondence to introduce your profile and secure preliminary faculty interest.',
+        description: 'Structuring professional academic correspondence to introduce your profile and research interests.',
       },
       {
-        title: 'Funded Assistantships Guidance',
-        description: 'Targeting Graduate Teaching Assistantships (GTA) and Graduate Research Assistantships (GRA) offering full tuition waivers and living stipends.',
+        title: 'Institutional Funding Guidance',
+        description: 'Reviewing assistantship and funding information published directly by individual doctoral departments.',
       },
       {
         title: 'Postgraduate Researcher Visa Filing',
-        description: 'Preparing the specialised visa dossier required for doctoral researchers, including fellowship award letters and ATAS clearance.',
+        description: 'Preparing supporting documentation for doctoral researcher visa applications where applicable.',
       },
     ],
     supportedCountries: [
@@ -280,24 +230,19 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { name: 'Portugal', slug: 'portugal', highlight: 'Doctoral programmes (University of Lisbon, University of Porto).' },
     ],
     featuredInstitutions: [
-      { name: 'Technical University of Munich', country: 'Germany', city: 'Munich', notes: 'World-Leading Engineering Labs' },
-      { name: 'University of Manchester', country: 'United Kingdom', city: 'Manchester', notes: 'Pioneering Research Impact' },
-      { name: 'University of Toronto', country: 'Canada', city: 'Toronto', notes: 'Leading AI & Medical Research' },
-      { name: 'Trinity College Dublin', country: 'Ireland', city: 'Dublin', notes: 'European Research Council Fellowships' },
-      { name: 'Riga Technical University', country: 'Latvia', city: 'Riga', notes: 'Doctoral Engineering & Logistics' },
-      { name: 'Turiba University', country: 'Latvia', city: 'Riga', notes: 'Doctoral Business Administration' },
-      { name: 'Vilnius University (VU)', country: 'Lithuania', city: 'Vilnius', notes: 'Flagship Research University' },
-      { name: 'Kaunas University of Technology (KTU)', country: 'Lithuania', city: 'Kaunas', notes: 'Doctoral Technology & Informatics' },
-      { name: 'Vilnius Gediminas Technical University (Vilnius Tech)', country: 'Lithuania', city: 'Vilnius', notes: 'Doctoral Civil & Transport Engineering' },
-      { name: 'University of Lisbon', country: 'Portugal', city: 'Lisbon', notes: 'FCT Funded Doctoral Fellowships' },
-      { name: 'University of Porto', country: 'Portugal', city: 'Porto', notes: 'Doctoral Engineering & Health Sciences' },
+      { name: 'Technical University of Munich', country: 'Germany', city: 'Munich', notes: 'Research University' },
+      { name: 'University of Manchester', country: 'United Kingdom', city: 'Manchester', notes: 'Research University' },
+      { name: 'University of Toronto', country: 'Canada', city: 'Toronto', notes: 'Research University' },
+      { name: 'Trinity College Dublin', country: 'Ireland', city: 'Dublin', notes: 'Research University' },
+      { name: 'Riga Technical University', country: 'Latvia', city: 'Riga', notes: 'Engineering & Logistics' },
+      { name: 'Turiba University', country: 'Latvia', city: 'Riga', notes: 'Business Administration' },
+      { name: 'Vilnius University (VU)', country: 'Lithuania', city: 'Vilnius', notes: 'Research University' },
+      { name: 'Kaunas University of Technology (KTU)', country: 'Lithuania', city: 'Kaunas', notes: 'Technology & Informatics' },
+      { name: 'Vilnius Gediminas Technical University (Vilnius Tech)', country: 'Lithuania', city: 'Vilnius', notes: 'Civil & Transport Engineering' },
+      { name: 'University of Lisbon', country: 'Portugal', city: 'Lisbon', notes: 'Research University' },
+      { name: 'University of Porto', country: 'Portugal', city: 'Porto', notes: 'Engineering & Health Sciences' },
     ],
-    eligibilityAndCriteria: [
-      { title: 'Master’s Degree', detail: 'A recognised Master’s degree with a strong academic GPA (typically 65%–75%+ or equivalent).' },
-      { title: 'Research Statement', detail: 'A 2,000–3,500 word research proposal detailing research questions, methodology, and academic contributions.' },
-      { title: 'Academic References', detail: '2 to 3 strong academic reference letters from prior research advisors or university department heads.' },
-      { title: 'Language Proficiency', detail: 'Confirm any required qualifications directly with the chosen university.' },
-    ],
+    eligibilityAndCriteria: [],
     regulatoryCompliance: {
       title: 'Doctoral Admission & Academic Independence',
       notice: 'PhD admissions depend entirely on faculty supervisor acceptance and departmental peer review.',
@@ -317,19 +262,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { title: 'Academic Rigour', description: 'We evaluate research proposals against international academic standards.' },
       { title: 'Funding Focus', description: 'We help applicants compare official doctoral programme pages and prepare documentation.' },
     ],
-    conditionsAndDisclaimers: [
-      'Doctoral admissions are highly selective and determined solely by faculty academic committees.',
-    ],
-    faqs: [
-      {
-        question: 'Are PhD programmes abroad usually funded?',
-        answer: 'Funding availability varies by country, university, and department. Check each institution’s official doctoral programme website for current options.',
-      },
-      {
-        question: 'How long does an international PhD take to complete?',
-        answer: 'Programme duration depends on the country, institution, and research structure. Confirm exact timelines directly on each university’s official website.',
-      },
-    ],
+    conditionsAndDisclaimers: [],
+    faqs: [],
     publicationStatus: 'published',
   },
 
@@ -403,20 +337,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { title: 'Document Discrepancy Elimination', description: 'We thoroughly review bank statements and leave letters to prevent common clerical rejections.' },
       { title: 'Customised Cover Letters', description: 'Every dossier includes an articulate, factual travel statement explaining your purpose.' },
     ],
-    conditionsAndDisclaimers: [
-      'Tourist visas strictly prohibit local employment or public fund usage in host countries.',
-      'Consular fees paid to embassies or VFS are non-refundable regardless of outcome.',
-    ],
-    faqs: [
-      {
-        question: 'What is the most common reason for tourist visa refusals?',
-        answer: 'The primary reason is failure to demonstrate sufficient economic and social ties to India (under Section 214(b) for the US, or standard genuine visitor criteria for Schengen/Canada). Consular officers must be satisfied that you have compelling reasons to return home.',
-      },
-      {
-        question: 'How much bank balance is recommended for a tourist visa?',
-        answer: 'Requirements vary by destination country, length of stay, and individual circumstances. Applicants should confirm official financial guidance and show genuine funds sufficient for the planned trip.',
-      },
-    ],
+    conditionsAndDisclaimers: [],
+    faqs: [],
     publicationStatus: 'published',
   },
 
@@ -483,20 +405,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { title: 'Regulatory Precision', description: 'Ensuring your job duties match official immigration occupational classification codes.' },
       { title: 'Zero Misleading Promises', description: 'We strictly protect clients from fraudulent job offers and bogus work visa schemes.' },
     ],
-    conditionsAndDisclaimers: [
-      'Employers must hold active sponsorship licences with the respective government departments.',
-      'Visa Convention rejects fraudulent job offer letters and bogus LMIA documents.',
-    ],
-    faqs: [
-      {
-        question: 'Does Visa Convention arrange jobs or placements in foreign countries?',
-        answer: 'No. Visa Convention is an education and visa documentation advisory, not a foreign manpower recruitment agency. We assist professionals who already hold genuine employer sponsorships or qualify independently for points-tested immigration streams.',
-      },
-      {
-        question: 'What is an LMIA in Canada?',
-        answer: 'A Labour Market Impact Assessment (LMIA) is a document that an employer in Canada may need to obtain before hiring a foreign worker, demonstrating that no Canadian citizen or permanent resident was available to fill the position.',
-      },
-    ],
+    conditionsAndDisclaimers: [],
+    faqs: [],
     publicationStatus: 'published',
   },
 
@@ -562,20 +472,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { title: 'Student Baggage Guidance', description: 'We help departing scholars compare airline fare rules and baggage allowances before booking.' },
       { title: 'Legitimate Airline Hold Itineraries', description: 'Genuine, carrier-generated temporary itinerary holds without fabricated PNR strings (validity depends on fare rules).' },
     ],
-    conditionsAndDisclaimers: [
-      'Airline flight schedules and baggage rules are subject to change by respective carriers.',
-      'Confirmed airline tickets are subject to airline-specific cancellation policies.',
-    ],
-    faqs: [
-      {
-        question: 'What is the difference between Temporary Reservation Holds (Dummy Tickets) and Fake PNRs?',
-        answer: 'Visa Convention strictly refuses to generate fake tickets or fabricated PNRs, which lead to visa refusals. Through our Dummy Tickets assistance, we help arrange genuine, temporary itinerary reservations for visa documentation, while our Confirmed Tickets service handles airline-issued bookings with paid e-ticket numbers.',
-      },
-      {
-        question: 'How do students get extra luggage allowance on international flights?',
-        answer: 'Major international carriers offer special student fares that increase standard baggage allowances from 23kg to 40kg–46kg (two checked bags of 23kg each). We book directly under these student fare codes using your university offer letter and student visa.',
-      },
-    ],
+    conditionsAndDisclaimers: [],
+    faqs: [],
     publicationStatus: 'published',
   },
 
@@ -636,7 +534,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       title: 'Administrative Advisory Disclosure',
       notice: 'Visa Convention provides administrative document compilation and procedural filing support. We are an independent consultancy and not a government issuing office.',
       points: [
-        'Passport and PCC issuance decisions are the sole sole decision of the Ministry of External Affairs and police authorities.',
+        'Passport and PCC issuance decisions are the sole decision of the Ministry of External Affairs and police authorities.',
         'Apostilles and authentications are formally executed through authorised government channels.',
       ],
     },
@@ -648,19 +546,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
     whyConsultUs: [
       { title: 'Error-Free Filing', description: 'Avoid common clerical rejections and appointment rescheduling delays with meticulous pre-submission checks in Hanumangarh.' },
     ],
-    conditionsAndDisclaimers: [
-      'Document processing timelines and verifications depend entirely on respective government departments and consular authorities.',
-    ],
-    faqs: [
-      {
-        question: 'What is the difference between MEA Apostille and Embassy Attestation?',
-        answer: 'An Apostille is an international certificate recognised by Hague Apostille Convention member countries (such as Germany, the UK, and Italy). Non-Hague nations require bilateral Embassy Legalisation following state and MEA attestation.',
-      },
-      {
-        question: 'Can Visa Convention issue passports or Police Clearance Certificates?',
-        answer: 'No. Passports and PCCs are issued exclusively by the Ministry of External Affairs and Government of India police authorities. Visa Convention provides professional administrative file preparation, online application submission, and appointment booking assistance.',
-      },
-    ],
+    conditionsAndDisclaimers: [],
+    faqs: [],
     publicationStatus: 'published',
   },
 };

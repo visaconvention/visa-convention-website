@@ -79,10 +79,7 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
 
     <div class="mt-2.5 flex items-center justify-between text-xs text-brand-muted px-1">
       <span class="dest-count-announcer" aria-live="polite">
-        Showing all {totalDestinations} destinations (grouped)
-      </span>
-      <span class="hidden sm:inline text-brand-subtle">
-        Tap a country to expand details & apply to form
+        Showing {totalDestinations} {totalDestinations === 1 ? 'destination' : 'destinations'}
       </span>
     </div>
   </div>
@@ -127,7 +124,9 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
           id={`dest-group-panel-${group.id}`}
           class="dest-group-panel hidden divide-y divide-brand-border/60"
         >
-          {group.items.map((item) => (
+          {group.items.map((item) => {
+            const hasDetails = Boolean(item.streamOrAuthorityValue || item.secondaryValue || item.overview || item.notice);
+            return hasDetails ? (
             <div
               class="dest-country-item"
               data-country-name={item.name.toLowerCase()}
@@ -195,20 +194,43 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
                 <div>
                   <button
                     type="button"
-                    class="dest-select-btn inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-navy hover:bg-brand-blue text-white text-xs font-bold transition-all shadow-2xs"
+                    class="dest-select-btn inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-navy hover:bg-brand-blue text-white text-xs font-bold transition-all shadow-2xs cursor-pointer"
                     data-slug={item.slug}
                     data-name={item.name}
                     data-service={serviceType}
+                    aria-pressed="false"
                   >
-                    <span>Select {item.name} & Apply to Form</span>
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <span>Use this destination</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
                 </div>
               </div>
             </div>
-          ))}
+            ) : (
+            <div
+              class="dest-country-item px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3 hover:bg-brand-bg/35 transition-colors"
+              data-country-name={item.name.toLowerCase()}
+              data-country-slug={item.slug}
+              data-group-id={group.id}
+            >
+              <span class="text-sm sm:text-[15px] font-semibold text-brand-navy">
+                {item.name}
+              </span>
+              <button
+                type="button"
+                class="dest-select-btn inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg bg-brand-navy hover:bg-brand-blue text-white text-xs font-bold transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+                data-slug={item.slug}
+                data-name={item.name}
+                data-service={serviceType}
+                aria-pressed="false"
+              >
+                <span>Use this destination</span>
+              </button>
+            </div>
+            );
+          })}
         </div>
       </div>
     ))}
@@ -380,7 +402,7 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
           if (cleanQuery.length > 0) {
             countAnnouncer.textContent = `Found ${totalMatches} matching destination${totalMatches === 1 ? '' : 's'}`;
           } else {
-            countAnnouncer.textContent = `Showing all ${totalItems} destinations (grouped)`;
+            countAnnouncer.textContent = `Showing ${totalItems} ${totalItems === 1 ? 'destination' : 'destinations'}`;
           }
         }
       }
@@ -436,11 +458,11 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
           }
 
           if (contextBanner && contextBannerText) {
-            const serviceLabel = service === 'work' ? 'WORK VISA' : 'TOURIST VISA';
+            const serviceLabel = service === 'work' ? 'Work Visa' : 'Tourist Visa';
             const occMatch = messageField?.value.match(/\[Work Visa Occupation:\s*([^\]]+)\]/);
-            const parts = [serviceLabel, name.toUpperCase()];
-            if (occMatch?.[1]) parts.push(occMatch[1].trim().toUpperCase());
-            contextBannerText.textContent = `Enquiring for: ${parts.join(' • ')}`;
+            const parts = [serviceLabel, name];
+            if (occMatch?.[1]) parts.push(occMatch[1].trim());
+            contextBannerText.textContent = `Your Selection: ${parts.join(' • ')}`;
             contextBanner.classList.remove('hidden');
           }
 
@@ -454,6 +476,29 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
         });
       });
 
+      const containerService = selectBtns[0]?.getAttribute('data-service') || 'tourist';
+      const syncFromDropdown = () => {
+        const cs = document.getElementById('form-country') as HTMLSelectElement | null;
+        const val = cs?.value || '';
+        const cb = document.getElementById('enquiry-context-banner');
+        const cbt = document.getElementById('context-banner-text');
+        let matchedName = '';
+        selectBtns.forEach((b) => {
+          const isMatch = Boolean(val) && b.getAttribute('data-slug') === val;
+          if (isMatch) matchedName = b.getAttribute('data-name') || '';
+          b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          b.closest('.dest-country-item')?.classList.toggle('bg-[#EAF4FF]/40', isMatch);
+        });
+        if (cb && cbt) {
+          if (matchedName) {
+            cbt.textContent = `Your Selection: ${containerService === 'work' ? 'Work Visa' : 'Tourist Visa'} • ${matchedName}`;
+            cb.classList.remove('hidden');
+          } else if (!val) {
+            cb.classList.add('hidden');
+          }
+        }
+      };
+      document.getElementById('form-country')?.addEventListener('change', syncFromDropdown);
       document.addEventListener('vc:enquiry-context-cleared', () => {
         selectBtns.forEach((b) => {
           b.setAttribute('aria-pressed', 'false');
