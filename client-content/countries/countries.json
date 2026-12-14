@@ -145,7 +145,7 @@
       "flagCode": "GB",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/uk-hero.webp",
-      "shortDescription": "Historic Russell Group research universities, intensive 1-year Master’s degrees, and the 2-year post-study Graduate Route.",
+      "shortDescription": "Higher education institutions across England, Scotland, Wales, and Northern Ireland offering undergraduate, postgraduate, and research degrees.",
       "introduction": "The United Kingdom represents one of the world's most distinguished higher education ecosystems. Home to four of the world's top ten universities, the UK offers academically intensive 1-year Master's programmes that substantially reduce tuition and living expenses while maintaining rigorous global standards.",
       "whyStudyHere": [
         "Globally renowned degrees from prestigious Russell Group institutions and modern industry-aligned polytechnics.",
@@ -214,8 +214,7 @@
         "UCAS & Direct Postgraduate Portal Processing",
         "SOP & Academic CV Refinement",
         "CAS Interview Briefing & Financial Proof Auditing (28-day rule)",
-        "UKVI Visa Dossier Compilation",
-        "Graduate Route & Pre-Departure Briefing"
+        "UKVI Visa Dossier Compilation"
       ],
       "faqs": [
         {
@@ -225,10 +224,6 @@
         {
           "question": "Can I get a UK Student Visa without IELTS?",
           "answer": "Yes, several UK universities offer English language waivers for Indian applicants who scored 70% or higher in English in their 10+2 examinations (CBSE/ICSE/select state boards)."
-        },
-        {
-          "question": "How does the 2-Year Graduate Route work?",
-          "answer": "Upon successfully completing your degree in the UK, you can apply for the Graduate Route, granting you 2 years (3 years for doctoral graduates) of unrestricted work authorisation in the UK."
         }
       ],
       "relatedUniversityIds": [
@@ -261,8 +256,8 @@
       "flagCode": "AU",
       "continent": "Oceania",
       "heroImage": "/assets/images/destinations/australia-hero.webp",
-      "shortDescription": "Group of Eight research faculties, generous post-study work rights, high minimum wage, and sunny multicultural lifestyle.",
-      "introduction": "Australia consistently ranks among the most attractive international study destinations. Boasting 7 of the world's top 100 universities, Australia combines world-leading academic research with practical vocational training, strong student welfare safeguards under the ESOS Act, and extensive post-study work rights.",
+      "shortDescription": "Universities, technical institutes, and colleges across Australia; check official Department of Home Affairs rules for current study and post-study visas.",
+      "introduction": "Universities, technical institutes, and colleges across Australia; check official Department of Home Affairs rules for current study and post-study visas.",
       "whyStudyHere": [
         "World-class Group of Eight (Go8) research universities recognised globally for scientific breakthroughs.",
         "Strong consumer and educational protection under the Education Services for Overseas Students (ESOS) legislative framework.",
@@ -339,10 +334,6 @@
         {
           "question": "What is the Genuine Student (GS) requirement for Australia?",
           "answer": "The Genuine Student (GS) criterion assesses your academic progression, reasons for choosing Australia and your specific course, and how the qualification will advance your career prospects in your home country."
-        },
-        {
-          "question": "How long can I work in Australia after graduating?",
-          "answer": "Under Subclass 485, graduates of Bachelor's degrees typically receive 2 years of post-study work rights, Master's graduates receive 2 to 3 years, and Doctoral graduates receive 3 years. Studying in designated regional areas grants extra years."
         }
       ],
       "relatedUniversityIds": [
@@ -375,7 +366,7 @@
       "flagCode": "US",
       "continent": "North America",
       "heroImage": "/assets/images/destinations/usa-hero.webp",
-      "shortDescription": "World’s largest higher education ecosystem, Ivy League institutions, and up to 3-year STEM OPT practical training.",
+      "shortDescription": "Universities and colleges across the United States offering undergraduate, postgraduate, and doctoral programmes.",
       "introduction": "The United States is the premier global hub for cutting-edge scientific research, technological innovation, and entrepreneurship. With over 4,000 degree-granting colleges and universities, the US higher education system offers unparalleled academic flexibility, generous research assistantships, and up to 3 years of Optional Practical Training (STEM OPT).",
       "whyStudyHere": [
         "Home to more top 100 global universities than any other nation in the world.",
@@ -483,7 +474,7 @@
       "flagCode": "DE",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/germany-hero.webp",
-      "shortDescription": "Public technical & research universities (state & institutional non-EU tuition exceptions apply), mandatory semester contribution, and 18-month jobseeker permit.",
+      "shortDescription": "Public technical and research universities in Germany (state and institutional non-EU tuition exceptions and mandatory semester contributions apply).",
       "introduction": "Germany is Europe's leading industrial and research economy, offering internationally respected engineering, computer science, and STEM degrees. While many public universities do not charge general tuition fees for Bachelor's and consecutive Master's programmes, important regional and institutional exceptions apply for non-EU students (such as Baden-Württemberg and TUM in Bavaria), and all enrolled students pay a mandatory semester contribution (Semesterbeitrag).",
       "whyStudyHere": [
         "Most public universities charge zero tuition for Bachelor's and consecutive Master's degrees, though exceptions apply to non-EU students in Baden-Württemberg (€1,500/semester) and selected Bavarian universities such as TUM.",
@@ -615,8 +606,8 @@
       "flagCode": "IE",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/ireland-hero.webp",
-      "shortDescription": "European tech and pharma capital, native English-speaking environment, and 2-year post-study Third Level Graduate Scheme.",
-      "introduction": "Ireland is the premier European hub for global technology, pharmaceutical, and financial enterprises. As the only native English-speaking nation in the Eurozone, Ireland offers globally ranked universities, extensive research investments, and an attractive 2-year post-study work scheme (Third Level Graduate Programme).",
+      "shortDescription": "Universities and technological institutes in Ireland offering English-taught undergraduate, postgraduate, and doctoral programmes.",
+      "introduction": "Universities and technological institutes in Ireland offering English-taught undergraduate, postgraduate, and doctoral programmes.",
       "whyStudyHere": [
         "European headquarters for Google, Apple, Meta, Microsoft, Pfizer, and 9 of the top 10 global ICT leaders.",
         "Native English-speaking environment combined with full European Union student mobility.",
@@ -725,8 +716,8 @@
       "flagCode": "FR",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/france-hero.webp",
-      "shortDescription": "World-leading business schools, prestigious engineering Grandes Écoles, state housing subsidies (CAF), and 5-year post-study alumni visas.",
-      "introduction": "France is a global leader in international business management, luxury branding, aerospace engineering, and culinary arts. With subsidised tuition at public state universities and business schools holding triple-crown (AACSB, AMBA, EQUIS) credentials, France offers a 5-year post-study Schengen visitor visa for Master's alumni.",
+      "shortDescription": "Universities, business schools, and engineering Grandes Écoles across France offering English- and French-taught degrees.",
+      "introduction": "Universities, business schools, and engineering Grandes Écoles across France offering English- and French-taught degrees.",
       "whyStudyHere": [
         "Over 1,700 academic degree programmes taught entirely in English without requiring French language fluency for admission.",
         "Generous French Government housing subsidies (CAF) reimbursing up to 30%–40% of international students' monthly rent.",
@@ -800,10 +791,6 @@
         {
           "question": "Can I study in France in English without knowing French?",
           "answer": "Yes. France offers over 1,700 degree programmes taught 100% in English, particularly in business, management, data analytics, and engineering."
-        },
-        {
-          "question": "What is the 5-year post-study visa benefit for France graduates?",
-          "answer": "Indian students who complete a Master's degree or higher in France are eligible for a 5-year short-stay Schengen circulation visa, allowing seamless travel across 29 European countries."
         }
       ],
       "relatedUniversityIds": [],
@@ -834,7 +821,7 @@
       "continent": "Oceania",
       "heroImage": "/assets/images/destinations/new-zealand-hero.webp",
       "shortDescription": "All 8 state universities ranked in the global top 3%, pristine student environment, and practical vocational education pathways.",
-      "introduction": "New Zealand offers a world-class education system where 100% of its state universities rank in the top 3% globally (QS World Rankings). Known for safety, progressive teaching methodologies, and clear post-study work rights, New Zealand is an exceptional destination for students seeking quality of life and career advancement.",
+      "introduction": "All 8 state universities ranked in the global top 3%, pristine student environment, and practical vocational education pathways.",
       "whyStudyHere": [
         "All 8 state universities rank among the top 3% of universities globally according to QS rankings.",
         "Up to 3-year Post-Study Work Visa (PSWV) for degree graduates.",
@@ -902,8 +889,7 @@
         "New Zealand Universities & Te Pūkenga Polytechnic Selection",
         "Offer of Place Processing & Admission Assistance",
         "ANZ Bank Funds Transfer Scheme (FTS) Guidance",
-        "INZ Student Visa Dossier Filing & Medical Support",
-        "Post-Study Work Visa (PSWV) Advisory & Travel Ticketing"
+        "INZ Student Visa Dossier Filing & Medical Support"
       ],
       "faqs": [
         {
@@ -1435,8 +1421,8 @@
       "flagCode": "ES",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/spain-hero.webp",
-      "shortDescription": "Leading European business faculties (IE, ESADE, IESE), affordable living costs, rich cultural life, and 1-year stay-back visa.",
-      "introduction": "Spain is a top European education destination, home to three of the world's most prestigious business schools (IE, ESADE, IESE). With public universities charging modest tuition fees and an attractive 1-year post-study job search visa, Spain combines academic excellence with Mediterranean quality of life.",
+      "shortDescription": "Universities and business schools across Spain offering undergraduate, postgraduate, and research programmes.",
+      "introduction": "Universities and business schools across Spain offering undergraduate, postgraduate, and research programmes.",
       "whyStudyHere": [
         "Home to top-ranked global MBA and business faculties recognised worldwide by corporate employers.",
         "Affordable living costs compared to northern Europe, with vibrant, safe cities like Madrid, Barcelona, and Valencia.",
@@ -1642,8 +1628,8 @@
       "flagCode": "FI",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/finland.jpg",
-      "shortDescription": "World's happiest country, premier innovation ecosystem (Nokia), 2-year post-study work visa, and PR pathways.",
-      "introduction": "Ranked as the world's happiest country for seven consecutive years, Finland offers an outstanding higher education system. With universities of applied sciences and research institutions focusing on green technology, ICT, and forestry sciences, Finland provides a 2-year post-study residence permit and clear pathways to permanent residency.",
+      "shortDescription": "Research universities and universities of applied sciences across Finland offering English-taught degree programmes.",
+      "introduction": "Research universities and universities of applied sciences across Finland offering English-taught degree programmes.",
       "whyStudyHere": [
         "Ranked #1 happiest country in the world with exceptional clean environment, safety, and social equality.",
         "2-Year post-study job seeker residence permit granted to all international university graduates.",

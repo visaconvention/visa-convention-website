@@ -143,8 +143,8 @@ const jsonLd = {
               href={`/study-abroad/${country.slug}/`}
               class="text-xs font-bold text-brand-blue hover:text-brand-navy hover:underline inline-flex items-center gap-1"
             >
-              <span>Explore Student Visa Guide for {country.name}</span>
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span>Browse {country.name} Universities</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
             </a>
@@ -162,32 +162,37 @@ const jsonLd = {
         <!-- Overview & Key Info Card -->
         <div class="card-premium p-6 sm:p-7 border border-brand-border bg-white rounded-2xl shadow-xs">
           <h2 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
-            <span>Institutional Overview</span>
+            <span>Key Details</span>
           </h2>
-          <p class="text-sm text-brand-text leading-relaxed mb-6 font-normal">
-            {university.description}
-          </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-brand-border/70 text-xs">
-            <div>
-              <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Campus Location</span>
-              <span class="font-semibold text-brand-navy">{university.city}, {university.countryName}</span>
-            </div>
-            <div>
-              <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Institution Category</span>
-              <span class="font-semibold text-brand-navy">{university.institutionType || 'Higher Education'}</span>
-            </div>
-            <div>
-              <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Estimated Tuition Range</span>
-              <span class="font-semibold text-emerald-700">{university.averageTuition || university.tuitionInformation || 'Contact for schedule'}</span>
-            </div>
-            <div>
-              <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Scholarship Consideration</span>
-              <span class="font-semibold text-brand-navy">{university.scholarshipInformation ? 'Available (Merit/Need)' : 'Varies by Department'}</span>
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            {university.city && (
+              <div>
+                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Campus Location</span>
+                <span class="font-semibold text-brand-navy">{university.city}, {university.countryName}</span>
+              </div>
+            )}
+            {university.institutionType && (
+              <div>
+                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Institution Category</span>
+                <span class="font-semibold text-brand-navy">{university.institutionType}</span>
+              </div>
+            )}
+            {university.averageTuition && university.averageTuition !== 'Varies by programme' && (
+              <div>
+                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Published Fee Information</span>
+                <span class="font-semibold text-emerald-700">{university.averageTuition}</span>
+              </div>
+            )}
+            {university.scholarshipInformation && (
+              <div>
+                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Scholarship Information</span>
+                <span class="font-semibold text-brand-navy">See official website</span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -241,35 +246,33 @@ const jsonLd = {
         </div>
 
         <!-- Admission Guidance & Entry Standards -->
-        <div class="card-premium p-6 sm:p-7 border border-brand-border bg-white rounded-2xl shadow-xs">
-          <h2 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span>Admission Guidance & Eligibility</span>
-          </h2>
-          <p class="text-sm text-brand-text leading-relaxed mb-4">
-            {university.admissionInformation || 'Admission requirements depend on the chosen academic faculty, previous qualification credentials, and language test benchmarks.'}
-          </p>
-
-          <div class="bg-amber-50/60 rounded-xl p-4 border border-amber-200/60 text-xs text-amber-900 leading-relaxed">
-            <strong class="font-bold">Standard Counselling Note:</strong> Academic cutoffs, IELTS/TOEFL requirements, and portfolio prerequisites fluctuate based on applicant pool competitiveness. Visa Convention coordinates pre-screening directly with university requirements.
-          </div>
-        </div>
-
-        <!-- Tuition & Scholarships Section -->
-        {(university.tuitionInformation || university.scholarshipInformation) && (
+        {university.admissionInformation && (
           <div class="card-premium p-6 sm:p-7 border border-brand-border bg-white rounded-2xl shadow-xs">
             <h2 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
-              <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Admission Guidance</span>
+            </h2>
+            <p class="text-sm text-brand-text leading-relaxed">
+              {university.admissionInformation}
+            </p>
+          </div>
+        )}
+
+        <!-- Tuition & Scholarships Section -->
+        {(university.tuitionInformation || university.scholarshipInformation || normalizedSources.length > 0) && (
+          <div class="card-premium p-6 sm:p-7 border border-brand-border bg-white rounded-2xl shadow-xs">
+            <h2 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>Tuition & Financial Aid Advisory</span>
+              <span>{university.tuitionInformation || university.scholarshipInformation ? 'Fees & Official Sources' : 'Official Sources'}</span>
             </h2>
 
             {university.tuitionInformation && (
               <div class="mb-4">
-                <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Advisory Tuition & Fee Schedule</span>
+                <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Published Fee Schedule</span>
                 <p class="text-sm font-semibold text-emerald-800 bg-emerald-50/60 border border-emerald-200 rounded-lg p-3 leading-relaxed">
                   {university.tuitionInformation}
                 </p>
@@ -278,7 +281,7 @@ const jsonLd = {
 
             {university.scholarshipInformation && (
               <div class="mb-4">
-                <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Scholarship & Grant Opportunities</span>
+                <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Scholarship Information</span>
                 <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
                   {university.scholarshipInformation}
                 </p>
@@ -286,9 +289,9 @@ const jsonLd = {
             )}
 
             {normalizedSources.length > 0 && (
-              <div class="pt-3 border-t border-brand-border/70">
+              <div class={university.tuitionInformation || university.scholarshipInformation ? 'pt-3 border-t border-brand-border/70' : ''}>
                 <span class="block text-[11px] font-bold text-brand-navy uppercase tracking-wider mb-2">
-                  Official Sources (Reviewed {university.lastReviewed})
+                  Official Sources{university.lastReviewed ? ` (Reviewed ${university.lastReviewed})` : ''}
                 </span>
                 <div class="flex flex-wrap gap-2">
                   {normalizedSources.map((src) => (
@@ -337,7 +340,7 @@ const jsonLd = {
 
           <!-- Disclaimer Tag -->
           <div class="mt-6 pt-4 border-t border-brand-border/70 text-[11px] text-brand-muted leading-relaxed">
-            <strong class="font-bold text-brand-navy">Integrity & Source Notice:</strong> Visa Convention is an independent consultancy providing university application guidance and visa documentation assistance. Listing does not imply an official partnership, affiliation, institutional agreement, or endorsement. Indicative tuition, scholarship, and ranking indicators should always be confirmed against the institution’s official portal (reviewed {university.lastReviewed}).
+            <strong class="font-bold text-brand-navy">Independent Listing Notice:</strong> Visa Convention is an independent consultancy providing application and visa documentation guidance. Listing does not imply partnership, affiliation, or endorsement. Verify current programmes, fees, and entry requirements directly on the institution’s official website{university.lastReviewed ? ` (last reviewed ${university.lastReviewed})` : ''}.
           </div>
         </div>
       </div>

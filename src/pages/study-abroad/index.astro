@@ -5,14 +5,17 @@ import CountryCard from '../../components/countries/CountryCard.astro';
 import EmptyState from '../../components/common/EmptyState.astro';
 import EnquiryForm from '../../components/forms/EnquiryForm.astro';
 import { getPublishedCountries, getContinents } from '../../data/countries';
+import { getAllUniversities, getDistinctCountries } from '../../data/universities';
 
 const countries = getPublishedCountries();
 const continents = getContinents();
+const totalUniversities = getAllUniversities().length;
+const directoryCountriesCount = getDistinctCountries().length;
 ---
 
 <BaseLayout
   title="Explore Study Abroad Destinations — Visa Convention"
-  description={`Discover higher education opportunities across ${countries.length} study destination countries. Compare admission requirements, estimated tuition fees, work rights, and visa procedures.`}
+  description={`Browse ${countries.length} study destination guides and search ${totalUniversities} listed universities across ${directoryCountriesCount} countries for independent admissions and visa guidance.`}
 >
   <!-- Breadcrumbs -->
   <div class="max-w-[1240px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
@@ -27,7 +30,7 @@ const continents = getContinents();
           Explore Study Destinations
         </h1>
         <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed max-w-[62ch]">
-          Discover universities and education opportunities across our supported destinations. Compare verified admission prerequisites, tuition guidelines, post-study work permits, and official embassy procedures.
+          Browse {countries.length} destination guides and search listed universities across {directoryCountriesCount} countries in our <a href="/universities/" class="text-brand-blue font-semibold hover:underline">University Directory</a> ({totalUniversities} institutions). Select any country to search institutions and request independent application guidance.
         </p>
         <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
           <span class="font-bold text-brand-navy">Specialist Study Programmes:</span>
@@ -89,7 +92,7 @@ const continents = getContinents();
                       : 'bg-white border border-brand-border text-brand-navy hover:border-brand-navy'
                   }`}
                 >
-                  {isEurope ? `⭐ ${continent} (${continentCount})` : `${continent} (${continentCount})`}
+                  {`${continent} (${continentCount})`}
                 </button>
               );
             })}
@@ -98,7 +101,7 @@ const continents = getContinents();
               data-featured="true"
               class="featured-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white border border-brand-red/40 text-brand-red hover:bg-brand-red/10 shadow-2xs cursor-pointer"
             >
-              ★ Featured Only
+              Featured Only
             </button>
           </div>
         </div>

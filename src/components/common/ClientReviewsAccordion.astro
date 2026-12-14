@@ -10,6 +10,7 @@ const { reviews } = Astro.props;
 const allCount = reviews.length;
 const studyCount = reviews.filter((r) => r.serviceCategory === 'study').length;
 const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').length;
+const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').length;
 ---
 
 <div class="client-reviews-accordion-root w-full" data-initialized="false">
@@ -19,7 +20,7 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
       id="client-reviews-heading"
       class="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight leading-tight"
     >
-      Client reviews
+      Client Reviews
     </h2>
     <p
       id="client-reviews-guidance"
@@ -44,22 +45,36 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
     >
       All ({allCount})
     </button>
-    <button
-      type="button"
-      data-filter="study"
-      aria-pressed="false"
-      class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
-    >
-      Study visas ({studyCount})
-    </button>
-    <button
-      type="button"
-      data-filter="tourist"
-      aria-pressed="false"
-      class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
-    >
-      Tourist visas ({touristCount})
-    </button>
+    {studyCount > 0 && (
+      <button
+        type="button"
+        data-filter="study"
+        aria-pressed="false"
+        class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+      >
+        Study Visas ({studyCount})
+      </button>
+    )}
+    {touristCount > 0 && (
+      <button
+        type="button"
+        data-filter="tourist"
+        aria-pressed="false"
+        class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+      >
+        Tourist Visas ({touristCount})
+      </button>
+    )}
+    {jobSeekerCount > 0 && (
+      <button
+        type="button"
+        data-filter="work"
+        aria-pressed="false"
+        class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer min-h-[44px] bg-white text-brand-navy border border-brand-border hover:bg-brand-bg hover:border-brand-blue/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
+      >
+        Job Seeker Visa ({jobSeekerCount})
+      </button>
+    )}
   </div>
 
   <!-- Live Result Count Announcement -->
@@ -391,6 +406,8 @@ const touristCount = reviews.filter((r) => r.serviceCategory === 'tourist').leng
             statusEl.textContent = `Showing ${count} study visa ${count === 1 ? 'review' : 'reviews'}`;
           } else if (filterValue === 'tourist') {
             statusEl.textContent = `Showing ${count} tourist visa ${count === 1 ? 'review' : 'reviews'}`;
+          } else if (filterValue === 'work') {
+            statusEl.textContent = `Showing ${count} job seeker visa ${count === 1 ? 'review' : 'reviews'}`;
           } else {
             statusEl.textContent = `Showing ${count} ${count === 1 ? 'review' : 'reviews'}`;
           }

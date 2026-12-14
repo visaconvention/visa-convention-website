@@ -107,28 +107,36 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
   }
   drawer.appendChild(metaRow);
 
-  const typeRow = document.createElement('div');
-  typeRow.className = 'text-xs text-brand-muted flex flex-wrap items-center gap-1.5 pt-0.5';
-  const typeSpan = document.createElement('span');
-  typeSpan.className = 'font-medium text-slate-700';
-  typeSpan.textContent = u.it;
-  typeRow.appendChild(typeSpan);
-  if (u.tu) {
-    const dot = document.createElement('span');
-    dot.className = 'text-slate-300';
-    dot.textContent = '•';
-    const tuSpan = document.createElement('span');
-    tuSpan.className = 'text-emerald-700 font-semibold';
-    tuSpan.textContent = u.tu;
-    typeRow.appendChild(dot);
-    typeRow.appendChild(tuSpan);
+  if (u.it || u.tu) {
+    const typeRow = document.createElement('div');
+    typeRow.className = 'text-xs text-brand-muted flex flex-wrap items-center gap-1.5 pt-0.5';
+    if (u.it) {
+      const typeSpan = document.createElement('span');
+      typeSpan.className = 'font-medium text-slate-700';
+      typeSpan.textContent = u.it;
+      typeRow.appendChild(typeSpan);
+    }
+    if (u.tu) {
+      if (u.it) {
+        const dot = document.createElement('span');
+        dot.className = 'text-slate-300';
+        dot.textContent = '•';
+        typeRow.appendChild(dot);
+      }
+      const tuSpan = document.createElement('span');
+      tuSpan.className = 'text-emerald-700 font-semibold';
+      tuSpan.textContent = u.tu;
+      typeRow.appendChild(tuSpan);
+    }
+    drawer.appendChild(typeRow);
   }
-  drawer.appendChild(typeRow);
 
-  const descP = document.createElement('p');
-  descP.className = 'text-xs sm:text-sm text-brand-muted leading-relaxed font-normal break-words';
-  descP.textContent = u.ds;
-  drawer.appendChild(descP);
+  if (u.ds) {
+    const descP = document.createElement('p');
+    descP.className = 'text-xs sm:text-sm text-brand-muted leading-relaxed font-normal break-words';
+    descP.textContent = u.ds;
+    drawer.appendChild(descP);
+  }
 
   if (u.lv && u.lv.length > 0) {
     const lvWrap = document.createElement('div');

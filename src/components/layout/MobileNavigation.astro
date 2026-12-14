@@ -1,13 +1,11 @@
 ---
 import { siteConfig } from '../../data/site-config';
-import { getAllUniversities } from '../../data/universities';
 
 interface Props {
   currentPath?: string;
 }
 
 const { currentPath = '/' } = Astro.props;
-const totalUniversitiesCount = getAllUniversities().length;
 ---
 
 <!-- Mobile Menu Drawer Backdrop & Content -->
@@ -55,18 +53,12 @@ const totalUniversitiesCount = getAllUniversities().length;
         const active = currentPath === item.href || (hasChildren && item.children?.some(c => c.href === currentPath));
 
         if (hasChildren) {
-          const isStudyAbroad = item.label === 'Study Abroad';
           return (
             <div class="pb-2.5 border-b border-brand-border/60">
-              <div class="flex items-center justify-between py-0.5 px-1">
+              <div class="flex items-center justify-between py-1 px-1">
                 <span class="text-xs font-black uppercase tracking-wider text-brand-navy">
                   {item.label}
                 </span>
-                {isStudyAbroad && (
-                  <a href={item.href} class="text-[11px] font-bold text-brand-blue hover:underline min-h-[44px] inline-flex items-center px-2">
-                    Overview →
-                  </a>
-                )}
               </div>
               <div class="space-y-1 mt-1 pl-1">
                 {item.children?.map((child) => {
@@ -84,14 +76,6 @@ const totalUniversitiesCount = getAllUniversities().length;
                     </a>
                   );
                 })}
-                {isStudyAbroad && (
-                  <a
-                    href="/universities/"
-                    class="block px-3 py-2.5 text-xs sm:text-sm font-bold text-brand-red hover:bg-brand-bg rounded-lg transition-colors min-h-[44px] flex items-center"
-                  >
-                    Search {totalUniversitiesCount.toLocaleString('en-US')} Universities →
-                  </a>
-                )}
               </div>
             </div>
           );
@@ -121,7 +105,7 @@ const totalUniversitiesCount = getAllUniversities().length;
           href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, '')}`}
           class="p-3 rounded-xl bg-white border border-brand-border text-brand-navy hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5 min-h-[44px]"
         >
-          <span>📞 Call Us</span>
+          <span>Call Us</span>
         </a>
         <a
           href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('Hello Visa Convention, I would like to enquire about your services.')}`}
@@ -129,7 +113,7 @@ const totalUniversitiesCount = getAllUniversities().length;
           rel="noopener noreferrer"
           class="p-3 rounded-xl bg-[#25D366] text-white hover:bg-[#20ba5a] transition-colors flex items-center justify-center gap-1.5 min-h-[44px]"
         >
-          <span>💬 WhatsApp</span>
+          <span>WhatsApp</span>
         </a>
       </div>
 
@@ -137,7 +121,7 @@ const totalUniversitiesCount = getAllUniversities().length;
         href="/contact/"
         class="block w-full py-3.5 px-4 text-center rounded-xl bg-brand-red text-white font-bold text-sm hover:bg-brand-red-hover transition-colors shadow-sm min-h-[48px] flex items-center justify-center"
       >
-        Request Consultation
+        Contact Us
       </a>
     </div>
   </div>

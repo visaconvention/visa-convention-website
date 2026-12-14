@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site-config';
+
+const aboutCanonical = `${siteConfig.domain.replace(/\/$/, '')}/about/`;
 ---
 
 <BaseLayout
   title="Redirecting to About Us — Visa Convention"
-  description="This page has moved. You are being redirected to the official Visa Convention About Us and Counselling page."
-  canonicalUrl="https://visaconvention.com/about/"
+  description="This page has moved. You are being redirected to the Visa Convention About Us page."
+  canonicalUrl={aboutCanonical}
   noindex={true}
   metaRefresh="0; url=/about/"
 >

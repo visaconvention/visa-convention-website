@@ -1,13 +1,11 @@
 ---
 import { siteConfig } from '../../data/site-config';
-import { getAllUniversities } from '../../data/universities';
 
 interface Props {
   currentPath?: string;
 }
 
 const { currentPath = '/' } = Astro.props;
-const totalUniversitiesCount = getAllUniversities().length;
 
 function isActive(href: string) {
   if (href === '/') return currentPath === '/';
@@ -109,121 +107,24 @@ const twoLineLabels: Record<string, { line1: string; line2: string }> = {
             aria-hidden="true"
             class={`nav-dropdown-menu invisible absolute top-full pt-2.5 opacity-0 translate-y-1 pointer-events-none transition-[opacity,transform,visibility] duration-[180ms] ease-out z-50 ${panelClasses}`}
           >
-            <div class={`bg-white rounded-2xl shadow-xl border border-brand-border ring-1 ring-black/5 text-left ${isStudyAbroad ? 'p-4' : 'p-3 sm:p-3.5'}`}>
-              
-              {/* STUDY ABROAD PANEL */}
-              {isStudyAbroad && (
-                <>
-                  <div class="space-y-1">
-                    {item.children?.map((child) => (
-                      <a
-                        href={child.href}
-                        class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-brand-bg hover:border-brand-blue/30 border border-transparent transition-all group/item focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue"
-                      >
-                        <div class="w-7 h-7 rounded-lg bg-brand-bg text-brand-navy group-hover/item:bg-brand-navy group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5 text-xs font-bold">
-                          →
-                        </div>
-                        <div class="min-w-0 flex-1">
-                          <span class="block text-xs sm:text-sm font-bold text-brand-navy group-hover/item:text-brand-blue leading-snug">
-                            {child.label}
-                          </span>
-                          {child.description && (
-                            <span class="block text-[11px] text-brand-muted leading-tight mt-0.5 truncate">
-                              {child.description}
-                            </span>
-                          )}
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-
-                  <div class="pt-2.5 mt-2 border-t border-brand-border/70 bg-brand-bg/50 -mx-4 -mb-4 p-3 rounded-b-2xl flex items-center justify-between text-xs text-brand-muted">
-                    <span>Looking for institutions?</span>
-                    <a href="/universities/" class="font-bold text-brand-red hover:underline">
-                      Search {totalUniversitiesCount.toLocaleString('en-US')} Universities →
-                    </a>
-                  </div>
-                </>
-              )}
-
-              {/* FLIGHTS PANEL */}
-              {isFlights && (
-                <div class="space-y-1">
-                  {item.children?.map((child) => (
+            <div class="bg-white rounded-2xl shadow-xl border border-brand-border ring-1 ring-black/5 text-left p-2">
+              <div class="space-y-0.5">
+                {item.children?.map((child) => {
+                  const isChildActive = currentPath === child.href;
+                  return (
                     <a
                       href={child.href}
-                      class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-brand-bg hover:border-brand-blue/30 border border-transparent transition-all group/item focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue"
+                      class={`block px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:-outline-offset-2 ${
+                        isChildActive
+                          ? 'bg-brand-bg text-brand-navy font-bold'
+                          : 'text-brand-navy hover:bg-brand-bg hover:text-brand-blue'
+                      }`}
                     >
-                      <div class="w-7 h-7 rounded-lg bg-brand-bg text-brand-navy group-hover/item:bg-brand-navy group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5 text-xs font-bold">
-                        ✈
-                      </div>
-                      <div class="min-w-0 flex-1">
-                        <span class="block text-xs sm:text-sm font-bold text-brand-navy group-hover/item:text-brand-blue leading-snug">
-                          {child.label}
-                        </span>
-                        {child.description && (
-                          <span class="block text-[11px] text-brand-muted leading-tight mt-0.5 truncate">
-                            {child.description}
-                          </span>
-                        )}
-                      </div>
+                      {child.label}
                     </a>
-                  ))}
-                </div>
-              )}
-
-              {/* ADDITIONAL SERVICES PANEL */}
-              {isAdditionalServices && (
-                <div class="grid grid-cols-1 gap-1">
-                  {item.children?.map((child, idx) => (
-                    <a
-                      href={child.href}
-                      class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-brand-bg hover:border-brand-blue/30 border border-transparent transition-all group/item focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue"
-                    >
-                      <div class="w-6 h-6 rounded-md bg-brand-bg text-brand-navy group-hover/item:bg-brand-navy group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5 text-[11px] font-bold">
-                        0{idx + 1}
-                      </div>
-                      <div class="min-w-0 flex-1">
-                        <span class="block text-xs sm:text-sm font-bold text-brand-navy group-hover/item:text-brand-blue leading-snug">
-                          {child.label}
-                        </span>
-                        {child.description && (
-                          <span class="block text-[11px] text-brand-muted leading-tight mt-0.5 truncate">
-                            {child.description}
-                          </span>
-                        )}
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              )}
-
-              {/* ABOUT PANEL */}
-              {isAbout && (
-                <div class="space-y-1">
-                  {item.children?.map((child) => (
-                    <a
-                      href={child.href}
-                      class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-brand-bg hover:border-brand-blue/30 border border-transparent transition-all group/item focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue"
-                    >
-                      <div class="w-7 h-7 rounded-lg bg-brand-bg text-brand-navy group-hover/item:bg-brand-navy group-hover/item:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5 text-xs font-bold">
-                        ★
-                      </div>
-                      <div class="min-w-0 flex-1">
-                        <span class="block text-xs sm:text-sm font-bold text-brand-navy group-hover/item:text-brand-blue leading-snug">
-                          {child.label}
-                        </span>
-                        {child.description && (
-                          <span class="block text-[11px] text-brand-muted leading-tight mt-0.5 truncate">
-                            {child.description}
-                          </span>
-                        )}
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              )}
-
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

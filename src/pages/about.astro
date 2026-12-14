@@ -4,119 +4,91 @@ import Breadcrumbs from '../components/common/Breadcrumbs.astro';
 import { aboutData } from '../data/about';
 import { siteConfig } from '../data/site-config';
 
-const { hero, story, whyChooseUs, physicalOffice } = aboutData;
+const { hero, whoWeAre, whatWeDo, howWeWork, physicalOffice } = aboutData;
 ---
 
 <BaseLayout
-  title={`Our Story & Office — ${siteConfig.name} | Hanumangarh, Rajasthan`}
-  description="Learn about Visa Convention: our ethical visa and study abroad advisory, transparent counselling principles, and physical centre in Hanumangarh, Rajasthan."
+  title={`About Us — ${siteConfig.name} | Hanumangarh, Rajasthan`}
+  description="Learn who Visa Convention is, what services we offer, how we work, and where to find our office in Hanumangarh, Rajasthan."
 >
   <!-- Breadcrumbs -->
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
     <Breadcrumbs items={[{ label: 'About Us', href: '/about/', current: true }]} />
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- SECTION 1: OUR STORY (EDITORIAL HERO & AUTHENTIC NARRATIVE) -->
-  <!-- ========================================================================= -->
+  <!-- SECTION 1: WHO WE ARE -->
   <section class="pt-3 sm:pt-4 lg:pt-5 pb-8 sm:pb-12 bg-gradient-to-b from-white to-brand-bg border-b border-brand-border">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <!-- Left Column: Narrative -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div class="lg:col-span-7 space-y-4 text-left">
-          <div class="vc-intro inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brand-navy/5 border border-brand-navy/10 text-xs font-bold text-brand-navy uppercase tracking-wider">
-            {hero.badge}
-          </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-brand-navy tracking-tight leading-tight text-balance">
             {hero.title}
           </h1>
-          <p class="vc-intro text-base sm:text-lg font-bold text-brand-blue leading-snug">
-            {story.headline}
+          <p class="vc-intro text-base sm:text-lg font-semibold text-brand-blue leading-snug">
+            {hero.subtitle}
           </p>
           <div class="vc-intro space-y-3 text-sm sm:text-base text-brand-text leading-relaxed font-normal">
-            {story.paragraphs.map((p) => (
+            <h2 class="text-xl sm:text-2xl font-bold text-brand-navy pt-2">{whoWeAre.heading}</h2>
+            {whoWeAre.paragraphs.map((p) => (
               <p>{p}</p>
             ))}
           </div>
         </div>
 
-        <!-- Right Column: Guiding Principles Card -->
         <div class="lg:col-span-5">
-          <div class="bg-brand-navy text-white rounded-3xl p-6 sm:p-8 shadow-card relative overflow-hidden border border-brand-navy-light/40">
-            <div class="relative z-10 space-y-4">
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-red bg-white/10 px-2.5 py-1 rounded-md">
-                Guiding Transparency
-              </span>
-              <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Our Counselling Principles
-              </h2>
-              <ul class="space-y-3.5 text-xs sm:text-sm text-slate-200">
-                {story.principles.map((pr) => (
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <div>
-                      <strong class="text-white block font-bold mb-0.5">{pr.title}</strong>
-                      <span class="text-slate-300 text-xs leading-relaxed">{pr.description}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div class="bg-brand-navy text-white rounded-3xl p-6 sm:p-8 shadow-card space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              {whatWeDo.heading}
+            </h2>
+            <ul class="space-y-4 text-xs sm:text-sm text-slate-200">
+              {whatWeDo.items.map((item) => (
+                <li class="border-l-2 border-brand-red pl-3.5">
+                  <strong class="text-white block font-bold mb-1">{item.title}</strong>
+                  <span class="text-slate-300 text-xs leading-relaxed block">{item.description}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========================================================================= -->
-  <!-- SECTION 2: WHY VISA CONVENTION (CLEAR, CREDIBLE DIFFERENTIATORS) -->
-  <!-- ========================================================================= -->
-  <section class="py-8 sm:py-12 lg:py-16 bg-white border-b border-brand-border">
+  <!-- SECTION 2: HOW WE WORK -->
+  <section class="py-8 sm:py-12 lg:py-14 bg-white border-b border-brand-border">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-navy tracking-tight leading-tight mb-2">
-          {whyChooseUs.title}
+      <div class="max-w-3xl mb-6 sm:mb-8 text-left">
+        <h2 class="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight leading-tight">
+          {howWeWork.heading}
         </h2>
-        <p class="text-sm sm:text-base text-brand-muted leading-relaxed font-normal">
-          {whyChooseUs.subtitle}
-        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        {whyChooseUs.points.map((pt, idx) => (
-          <div class="p-6 sm:p-7 rounded-2xl bg-brand-bg/50 border border-brand-border hover:border-brand-blue/40 shadow-xs transition-all flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center font-bold text-sm mb-4 shadow-2xs">
-                0{idx + 1}
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-brand-navy mb-2 leading-snug">
-                {pt.title}
-              </h3>
-              <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-normal">
-                {pt.description}
-              </p>
+        {howWeWork.points.map((pt, idx) => (
+          <div class="p-6 rounded-2xl bg-brand-bg/50 border border-brand-border shadow-xs flex flex-col">
+            <div class="w-9 h-9 rounded-xl bg-brand-navy text-white flex items-center justify-center font-bold text-xs mb-4 shadow-2xs">
+              0{idx + 1}
             </div>
+            <h3 class="text-base sm:text-lg font-bold text-brand-navy mb-2 leading-snug">
+              {pt.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-normal">
+              {pt.description}
+            </p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- ========================================================================= -->
-  <!-- SECTION 3: OUR OFFICE (VERIFIED LOCATION, CONTACT & MAP DIRECTIONS) -->
-  <!-- ========================================================================= -->
-  <section class="py-8 sm:py-12 lg:py-16 bg-brand-bg" id="office">
+  <!-- SECTION 3: OUR OFFICE AND CONTACT INFORMATION -->
+  <section class="py-8 sm:py-12 lg:py-14 bg-brand-bg" id="office">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <!-- Left Column: Verified Office Info & Contact Action -->
+        <!-- Left Column: Office Info & Contact Action -->
         <div class="lg:col-span-6 space-y-6 text-left">
           <div>
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-blue bg-white px-2.5 py-1 rounded-md border border-brand-border mb-2">
-              Physical Location
-            </span>
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-navy tracking-tight leading-tight mb-2">
+            <h2 class="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight leading-tight mb-2">
               {physicalOffice.title}
             </h2>
             <p class="text-sm sm:text-base text-brand-muted leading-relaxed font-normal">

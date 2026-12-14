@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../common/Breadcrumbs.astro';
 import EnquiryForm from '../forms/EnquiryForm.astro';
 import UniversityCard from '../universities/UniversityCard.astro';
-import { getRelatedCountries } from '../../data/countries';
 import { getUniversitiesByCountrySlug, COUNTRY_UNI_PAGE_SIZE } from '../../data/universities';
 import type { Country } from '../../types';
 
@@ -50,9 +49,6 @@ function getPageWindow(current: number, total: number): Array<number | '...'> {
 }
 
 const pageWindow = getPageWindow(safePage, totalPages);
-
-// Related destination countries in the same region
-const relatedCountries = getRelatedCountries(country, 3);
 
 // Friendly flag representation
 const flagCode = country.flagCode || country.flagSvg?.split('/').pop()?.replace('.svg', '') || country.isoCode || 'GL';
@@ -325,124 +321,19 @@ const canonicalPath = safePage > 1
     </div>
   </section>
 
-  <!-- 4. Main Content & Form Grid -->
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-    <div class="grid grid-cols-1 min-[1100px]:grid-cols-12 gap-8 lg:gap-10 items-start">
-      <!-- Left Column: Available Study Pathways, Assistance & Related Destinations -->
-      <div class="min-[1100px]:col-span-8 space-y-8 sm:space-y-10">
-
-        <!-- Available Study Pathways -->
-        {country.studyLevels && country.studyLevels.length > 0 && (
-          <section>
-            <h2 class="text-xl sm:text-2xl font-bold text-brand-navy mb-4">
-              Available Study Pathways in {country.name}
-            </h2>
-            <div class="flex flex-wrap gap-2.5">
-              {country.studyLevels.map((level) => (
-                <div class="px-4 py-2 rounded-xl bg-white border border-brand-border text-xs font-bold text-brand-navy shadow-2xs flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-brand-red"></span>
-                  <span>{level}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <!-- How Visa Convention Assists -->
-        {country.servicesAvailable && country.servicesAvailable.length > 0 && (
-          <section>
-            <h2 class="text-xl sm:text-2xl font-bold text-brand-navy mb-4">
-              How Visa Convention Assists Your {country.name} Application
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              {country.servicesAvailable.map((srv, idx) => (
-                <div class="p-3.5 sm:p-4 rounded-xl bg-white border border-brand-border shadow-2xs flex items-center gap-3">
-                  <div class="w-7 h-7 rounded-lg bg-brand-bg text-brand-blue flex items-center justify-center font-bold text-xs flex-shrink-0">
-                    0{idx + 1}
-                  </div>
-                  <span class="text-xs sm:text-sm font-semibold text-brand-navy">{srv}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <!-- Compare Alternative Study Destinations -->
-        {relatedCountries.length > 0 && (
-          <section class="pt-6 border-t border-brand-border">
-            <h2 class="text-lg sm:text-xl font-bold text-brand-navy mb-4">
-              Compare Alternative Study Destinations
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {relatedCountries.map((rel) => (
-                <div class="p-3.5 rounded-xl bg-white border border-brand-border shadow-2xs flex flex-col justify-between">
-                  <div>
-                    <div class="flex items-center gap-2 mb-2">
-                      <div class="w-6 h-4.5 rounded overflow-hidden shadow-2xs border border-slate-200/90 bg-slate-50 flex items-center justify-center shrink-0">
-                        <img
-                          src={rel.flagSvg || `/assets/flags/${(rel.flagCode || rel.isoCode || 'gl').toLowerCase()}.svg`}
-                          alt={`Flag of ${rel.name}`}
-                          width="24"
-                          height="18"
-                          class="w-full h-full object-cover"
-                          loading="lazy"
-                        />
-                      </div>
-                      <span class="text-3xs font-bold uppercase text-brand-subtle block">{rel.continent}</span>
-                    </div>
-                    <h3 class="font-bold text-brand-navy text-sm mb-1">{rel.name}</h3>
-                    <p class="text-xs text-brand-muted line-clamp-2 leading-relaxed mb-3">
-                      {rel.shortDescription || rel.shortSummary}
-                    </p>
-                  </div>
-                  <a
-                    href={`/study-abroad/${rel.slug}/`}
-                    class="text-xs font-bold text-brand-blue hover:text-brand-red flex items-center gap-1 transition-colors"
-                  >
-                    <span>View Guide</span>
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </a>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-      </div>
-
-      <!-- Right Column: Sticky Consultation Form & Office Info -->
-      <div class="min-[1100px]:col-span-4" id="enquiry">
-        <div class="sticky top-28 space-y-6">
-          <EnquiryForm
-            selectedCountry={country.slug}
-            selectedService="study-visa"
-            title={`Apply for ${country.name}`}
-            subtitle="Submit your details for a factual eligibility evaluation by our counsellors."
-            buttonText={`Enquire about ${country.name}`}
-            singleColumn={true}
-          />
-
-          <!-- Fast Regional Support Box -->
-          <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-2xs text-xs text-brand-muted space-y-2.5">
-            <h3 class="font-bold text-brand-navy text-sm">
-              In-Person Counselling in Hanumangarh
-            </h3>
-            <p class="leading-relaxed">
-              Visit our office for a personalised profile assessment. Bring your academic transcripts, IELTS/PTE scorecards (if completed), and passport for immediate evaluation.
-            </p>
-            <div class="pt-2 border-t border-brand-border flex items-center justify-between">
-              <span class="font-semibold text-brand-navy">Monday – Saturday: 9:30 AM – 6:30 PM IST (Sunday Closed)</span>
-              <a href="/contact/" class="font-bold text-brand-red hover:underline">
-                Directions →
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- 4. Relevant Enquiry Form -->
+  <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12" id="enquiry">
+    <div class="max-w-2xl mx-auto">
+      <EnquiryForm
+        selectedCountry={country.slug}
+        selectedService="study-visa"
+        title={`Enquire About Studying in ${country.name}`}
+        subtitle="Share your preferred study level and contact details. Our counsellors will reply regarding application steps."
+        buttonText={`Enquire about ${country.name}`}
+        singleColumn={false}
+      />
     </div>
-  </div>
+  </section>
 </BaseLayout>
 
 <script>

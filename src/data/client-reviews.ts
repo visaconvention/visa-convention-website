@@ -259,4 +259,5 @@ export const outcomesReviewCounts = {
   all: allOutcomesReviews.length,
   study: allOutcomesReviews.filter((review) => review.serviceCategory === 'study').length,
   tourist: allOutcomesReviews.filter((review) => review.serviceCategory === 'tourist').length,
+  work: allOutcomesReviews.filter((review) => review.serviceCategory === 'work').length,
 };

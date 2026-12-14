@@ -1,11 +1,24 @@
 import type { NavItem } from '../types';
 
+const nodeEnv = (
+  globalThis as { process?: { env?: Record<string, string | undefined> } }
+).process?.env;
+
+const SITE_URL = (
+  import.meta.env?.PUBLIC_SITE_URL ||
+  nodeEnv?.PUBLIC_SITE_URL ||
+  'https://visaconvention.com'
+).replace(/\/$/, '');
+
+export const isPreviewDeployment =
+  (import.meta.env?.VERCEL_ENV || nodeEnv?.VERCEL_ENV) === 'preview';
+
 export const siteConfig = {
   name: 'Visa Convention',
   legalName: 'Visa Convention',
-  tagline: 'Premier Visa, Higher Education Abroad & Travel Consultancy',
-  shortDescription: 'Professional study visa counselling, MBBS/PhD admissions abroad, tourist/work visa facilitation, and flight reservation assistance based in Hanumangarh, Rajasthan.',
-  domain: 'https://visaconvention.com',
+  tagline: 'Visa, Study Abroad & Travel Assistance',
+  shortDescription: 'Study abroad guidance, university directory, tourist and work visa documentation assistance, and flight booking support in Hanumangarh, Rajasthan.',
+  domain: SITE_URL,
   city: 'Hanumangarh Junction',
   state: 'Rajasthan',
   country: 'India',
@@ -72,15 +85,16 @@ export const siteConfig = {
     flights: 'Flight reservation assistance facilitates genuine carrier itineraries. No fraudulent PNRs or fabricated tickets are produced under any circumstance.',
   },
 
-  // Sitewide navigation structure (Grouped by visitor intent)
+  // Sitewide navigation structure (concise labels grouped by visitor intent)
   nav: [
     {
       label: 'Study Abroad',
       href: '/study-abroad/',
       children: [
-        { label: "Bachelor's and Master's Abroad", href: '/study-abroad/', description: 'Discover international study destinations' },
-        { label: 'MBBS Abroad', href: '/services/mbbs/', description: 'WDOMS-listed faculties & NMC guidance' },
-        { label: 'PhD Abroad', href: '/services/phd/', description: 'Doctoral research and funded proposals' },
+        { label: "Bachelor's & Master's Abroad", href: '/study-abroad/' },
+        { label: 'MBBS Abroad', href: '/services/mbbs/' },
+        { label: 'PhD Abroad', href: '/services/phd/' },
+        { label: 'University Directory', href: '/universities/' },
       ],
     },
     {
@@ -95,60 +109,29 @@ export const siteConfig = {
       label: 'Flights',
       href: '/services/flight-booking/',
       children: [
-        {
-          label: 'Dummy Tickets',
-          href: '/services/dummy-tickets/',
-          description: 'Flight reservation / itinerary assistance for visa dossiers',
-        },
-        {
-          label: 'Confirmed Flight Tickets',
-          href: '/services/confirmed-flight-tickets/',
-          description: 'Confirmed flight ticket enquiries with student tariffs',
-        },
+        { label: 'Flight Reservations', href: '/services/dummy-tickets/' },
+        { label: 'Confirmed Flight Tickets', href: '/services/confirmed-flight-tickets/' },
       ],
     },
     {
       label: 'Additional Services',
       href: '/services/additional-services/',
       children: [
-        {
-          label: 'Passport Application Assistance',
-          href: '/services/passport-assistance/',
-          description: 'Fresh passport filing, renewals & PSK appointment scheduling',
-        },
-        {
-          label: 'ITR Filing Assistance',
-          href: '/services/itr-filing/',
-          description: 'Income tax returns & consular financial documentation',
-        },
-        {
-          label: 'Company Registration Assistance',
-          href: '/services/company-registration/',
-          description: 'Incorporation records & GST filing for business travellers',
-        },
-        {
-          label: 'Police Clearance Certificate (PCC)',
-          href: '/services/pcc-assistance/',
-          description: 'PCC application coordination & checklist verification',
-        },
-        {
-          label: 'Document Apostille',
-          href: '/services/document-apostille/',
-          description: 'Ministry of External Affairs (MEA) apostille & legalisations',
-        },
-        {
-          label: 'Document Translation',
-          href: '/services/document-translation/',
-          description: 'Certified translations for embassies & foreign universities',
-        },
+        { label: 'Passport Application Assistance For VISA', href: '/services/passport-assistance/' },
+        { label: 'ITR Filing For VISA', href: '/services/itr-filing/' },
+        { label: 'Company Registration For VISA', href: '/services/company-registration/' },
+        { label: 'Police Clearance Certificate (PCC) For VISA', href: '/services/pcc-assistance/' },
+        { label: 'Document Apostille For VISA', href: '/services/document-apostille/' },
+        { label: 'Document Translation For VISA', href: '/services/document-translation/' },
       ],
     },
     {
       label: 'About',
       href: '/about/',
       children: [
-        { label: 'Our Story & Office', href: '/about/', description: 'Hanumangarh advisory centre & counselling ethics' },
-        { label: 'Verified Outcomes', href: '/success-stories/', description: 'Authentic student outcomes & privacy protection' },
+        { label: 'About Us', href: '/about/' },
+        { label: 'Client Reviews', href: '/success-stories/' },
+        { label: 'Contact Us', href: '/contact/' },
       ],
     },
   ] as NavItem[],

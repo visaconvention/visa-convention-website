@@ -2,7 +2,6 @@ import type { University, StudyLevel, UniversityRelationship, PublicationStatus 
 import rawDataset from '../../client-content/universities/universities.json';
 import {
   DEFAULT_INSTITUTION_TYPE,
-  formatDefaultDescription,
   isBoilerplateDescription,
   normalizeInstitutionType,
 } from '../utils/university-index-shared';
@@ -41,10 +40,10 @@ interface RawUniversityRecord {
 }
 
 function normalizeUniversity(raw: RawUniversityRecord): University {
-  const studyLevels = (Array.isArray(raw.studyLevels) ? raw.studyLevels : ['Bachelors', 'Masters']) as StudyLevel[];
+  const studyLevels = (Array.isArray(raw.studyLevels) ? raw.studyLevels : []) as StudyLevel[];
   const subjectAreas = Array.isArray(raw.subjectAreas)
     ? raw.subjectAreas
-    : (raw.popularDisciplines || ['General Studies']);
+    : (raw.popularDisciplines || []);
   const relationshipStatus: UniversityRelationship = 'listed_for_guidance';
   const publicationStatus = (raw.publicationStatus === 'draft' ? 'draft' : 'published') as PublicationStatus;
 
@@ -55,28 +54,28 @@ function normalizeUniversity(raw: RawUniversityRecord): University {
     countryId: raw.countryId,
     countrySlug: raw.countrySlug,
     countryName: raw.countryName,
-    city: raw.city || 'Campus Location Provided on Request',
+    city: raw.city && raw.city !== 'Campus Location Provided on Request' ? raw.city : '',
     officialWebsite: raw.officialWebsite || undefined,
     institutionType: normalizeInstitutionType(raw.institutionType) || DEFAULT_INSTITUTION_TYPE,
     studyLevels,
     subjectAreas,
     courses: Array.isArray(raw.courses) ? raw.courses : [],
-    admissionInformation: raw.admissionInformation || 'Independent admissions guidance provided in accordance with institutional intake requirements.',
-    tuitionInformation: raw.tuitionInformation || raw.averageTuition || 'Tuition varies by programme and faculty.',
-    scholarshipInformation: raw.scholarshipInformation || 'Merit and need-based institutional scholarships evaluated during application.',
+    admissionInformation: raw.admissionInformation || '',
+    tuitionInformation: raw.tuitionInformation || raw.averageTuition || '',
+    scholarshipInformation: raw.scholarshipInformation || undefined,
     featured: Boolean(raw.featured),
     relationshipStatus,
     logoAsset: raw.logoAsset || undefined,
     coverImage: raw.coverImage || undefined,
     sourceLinks: Array.isArray(raw.sourceLinks) ? raw.sourceLinks : [],
-    lastReviewed: raw.lastReviewed || '2026-11-09',
+    lastReviewed: raw.lastReviewed || '',
     publicationStatus,
     hasDetailedProfile: Boolean(raw.hasDetailedProfile),
     worldRanking: raw.worldRanking || undefined,
-    averageTuition: raw.averageTuition || raw.tuitionInformation || 'Varies by programme',
+    averageTuition: raw.averageTuition && raw.averageTuition !== 'Varies by programme' ? raw.averageTuition : '',
     description: !isBoilerplateDescription(raw.description)
       ? (raw.description as string)
-      : formatDefaultDescription(raw.name, raw.countryName),
+      : '',
     popularDisciplines: subjectAreas,
     campusLocations: raw.campusLocations || (raw.city ? [raw.city] : []),
   };

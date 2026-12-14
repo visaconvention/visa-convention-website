@@ -36,8 +36,8 @@ export interface CountryIndexMeta {
 }
 
 export const DEFAULT_STUDY_LEVELS = ['Bachelors', 'Masters'];
-export const DEFAULT_SUBJECTS = ['Business', 'Science', 'Technology'];
-export const DEFAULT_CITY = 'Campus Location Provided on Request';
+export const DEFAULT_SUBJECTS: string[] = [];
+export const DEFAULT_CITY = '';
 export const DEFAULT_INSTITUTION_TYPE = 'Higher Education Institution';
 
 const BOILERPLATE_DESC_PREFIXES = [
@@ -84,8 +84,8 @@ export function normalizeInstitutionType(rawType: string | undefined): string {
   return rawType.trim();
 }
 
-export function formatDefaultDescription(name: string, countryName: string): string {
-  return `${name} (${countryName}) — listed in our directory for independent admissions counselling and student visa application guidance.`;
+export function formatDefaultDescription(_name: string, _countryName: string): string {
+  return '';
 }
 
 export function hydrateCompactUni(
@@ -101,12 +101,12 @@ export function hydrateCompactUni(
     cn: countryName,
     co: meta.continent,
     lv: Array.isArray(raw.lv) ? raw.lv : DEFAULT_STUDY_LEVELS,
-    sb: Array.isArray(raw.sb) ? raw.sb : DEFAULT_SUBJECTS,
-    ct: raw.ct || DEFAULT_CITY,
+    sb: Array.isArray(raw.sb) ? raw.sb : [],
+    ct: raw.ct || '',
     it: raw.it || DEFAULT_INSTITUTION_TYPE,
     ...(raw.tu ? { tu: raw.tu } : {}),
     ...(raw.rk ? { rk: raw.rk } : {}),
-    ds: raw.ds || formatDefaultDescription(raw.n, countryName),
+    ds: raw.ds || '',
     ...(raw.ws ? { ws: raw.ws } : {}),
     ...(raw.hd ? { hd: raw.hd } : {}),
   };

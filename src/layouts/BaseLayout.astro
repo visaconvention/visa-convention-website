@@ -4,7 +4,7 @@ import MobileNavigation from '../components/layout/MobileNavigation.astro';
 import Footer from '../components/layout/Footer.astro';
 import WhatsAppButton from '../components/common/WhatsAppButton.astro';
 import Analytics from '@vercel/analytics/astro';
-import { siteConfig } from '../data/site-config';
+import { siteConfig, isPreviewDeployment } from '../data/site-config';
 import { getLocalBusinessSchema } from '../utils/seo';
 import '../styles/global.css';
 
@@ -29,13 +29,16 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
-const cleanCanonical = canonicalUrl 
-  ? canonicalUrl.split('?')[0] 
-  : `${siteConfig.domain.replace(/\/$/, '')}${currentPath.endsWith('/') ? currentPath : currentPath + '/'}`;
+const shouldNoIndex = noindex || isPreviewDeployment;
+const baseDomain = siteConfig.domain.replace(/\/$/, '');
+const normalizedPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+const cleanCanonical = canonicalUrl
+  ? canonicalUrl.split('?')[0]
+  : `${baseDomain}${normalizedPath}`;
 
-const fullOgImage = ogImage.startsWith('http') 
-  ? ogImage 
-  : `${siteConfig.domain.replace(/\/$/, '')}${ogImage.startsWith('/') ? ogImage : '/' + ogImage}`;
+const fullOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : `${baseDomain}${ogImage.startsWith('/') ? ogImage : '/' + ogImage}`;
 
 const localBusinessSchema = getLocalBusinessSchema();
 ---
@@ -48,11 +51,7 @@ const localBusinessSchema = getLocalBusinessSchema();
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#102A53" />
-    {noindex ? (
-      <meta name="robots" content="noindex, follow" />
-    ) : (
-      <meta name="robots" content="index, follow" />
-    )}
+    <meta name="robots" content={shouldNoIndex ? 'noindex, nofollow' : 'index, follow'} />
     {metaRefresh && (
       <meta http-equiv="refresh" content={metaRefresh} />
     )}

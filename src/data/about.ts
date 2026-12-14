@@ -8,55 +8,57 @@ const directoryCountriesCount = getDistinctCountries().length;
 
 export const aboutData = {
   hero: {
-    badge: 'About Visa Convention',
-    title: 'Integrity, Precision & Truth in International Education',
-    subtitle: 'Headquartered in Hanumangarh, Rajasthan, Visa Convention was founded to bring transparent, ethical, and high-calibre visa advisory to regional students and families. We replace deceptive marketing and empty promises with factual profile screening, rigorous consular documentation, and personalised counselling.',
+    title: 'About Visa Convention',
+    subtitle: 'Independent study abroad, visa documentation, and flight reservation consultancy based in Hanumangarh, Rajasthan.',
   },
 
-  story: {
-    headline: 'Bridging Hanumangarh to Global Higher Education',
+  whoWeAre: {
+    heading: 'Who We Are',
     paragraphs: [
-      'Founded in Hanumangarh, Rajasthan, Visa Convention was established to bring structured, ethical, and transparent guidance to regional students, families, and professionals aspiring to travel or study abroad.',
-      `We reject deceptive marketing and unconditional approval claims. Every consultation begins with a factual review of academic credentials, financial prerequisites, and official embassy regulations—providing realistic guidance across ${publishedCountriesCount} destination guides.`,
+      'Visa Convention is a consultancy office in Hanumangarh Junction, Rajasthan, assisting students, families, and travellers with overseas study applications, visa documentation, and travel bookings.',
+      'We serve local applicants in person as well as clients across India and abroad by phone, WhatsApp, and email.',
     ],
-    principles: [
+  },
+
+  whatWeDo: {
+    heading: 'What We Do',
+    items: [
       {
-        title: 'Factual Eligibility Screening',
-        description: 'Applications evaluated strictly against host-nation immigration laws and university academic criteria.',
+        title: 'Study Abroad, MBBS & PhD Guidance',
+        description: `Shortlisting and application guidance across ${publishedCountriesCount} destination guides and ${publishedUniversitiesCount.toLocaleString('en-IN')} listed institutions in ${directoryCountriesCount} countries. Listing does not imply an official partnership or endorsement.`,
       },
       {
-        title: 'Independent Institutional Guidance',
-        description: `Independent application guidance covering ${publishedUniversitiesCount.toLocaleString('en-IN')} listed universities across ${directoryCountriesCount} countries without implied institutional endorsements.`,
+        title: 'Tourist & Work Visa Documentation',
+        description: 'Document checklists, application preparation, and itinerary planning for visitor visas and sponsored work permits. We do not provide overseas jobs or recruitment services.',
       },
       {
-        title: 'Transparent Remittances',
-        description: 'Tuition fees, consular charges, and travel expenses processed exclusively through authorised banking channels.',
+        title: 'Flight Bookings & Additional Services For VISA',
+        description: 'Temporary flight reservations (dummy tickets), confirmed airline-issued tickets, and visa-purpose support including passports, PCC, apostille, ITR filing, company registration, and translations.',
       },
     ],
   },
 
-  whyChooseUs: {
-    title: 'Why Families Choose Visa Convention',
-    subtitle: 'Transparent, ethical working practices designed to protect your application standing.',
+  howWeWork: {
+    heading: 'How We Work',
     points: [
       {
-        title: 'Zero Visa Guarantees & Consular Integrity',
-        description: 'Visa approval is the exclusive legal prerogative of sovereign host-country consulates. We decline requests to submit false documents or make assurances about visa decisions.',
+        title: 'Independent Advice',
+        description: 'Visa decisions belong solely to the relevant embassy or immigration authority, and admissions decisions rest with each university. We do not guarantee approvals.',
       },
       {
-        title: 'End-to-End Documentation Discipline',
-        description: 'From university application portals and APS certifications to apostille legalisations and flight holds, our step-by-step verification minimises avoidable clerical rejections and embassy queries.',
+        title: 'Document Review',
+        description: 'We check applications against published checklists before submission and decline requests to submit false or altered documents.',
       },
       {
-        title: 'Local Accountability with Global Reach',
-        description: 'Clients work directly with an accessible, physical consultancy in Hanumangarh Junction rather than distant call centres, supported by comprehensive country guides and official embassy resources.',
+        title: 'Fee Clarity',
+        description: 'Before you pay, we explain our service fee and identify separate charges payable to universities, embassies, or third-party providers. Tuition and official fees are paid through authorised channels.',
       },
     ],
   },
 
   physicalOffice: {
-    title: 'Our Physical Advisory Centre in Hanumangarh',
-    subtitle: 'Trust begins with accountability. We operate a permanent, fully equipped consultation centre welcoming walk-in students, parents, and working professionals across Northern Rajasthan.',
+    title: 'Our Office and Contact Information',
+    subtitle: 'Visit our Hanumangarh office during desk hours or contact us using the details below.',
     address: siteConfig.officeAddress,
     addressLines: siteConfig.addressLines,
     businessHours: siteConfig.businessHours,

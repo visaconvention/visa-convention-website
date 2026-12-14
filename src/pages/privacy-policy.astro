@@ -51,51 +51,41 @@ import { siteConfig } from '../data/site-config';
           When you tick the consent checkbox and submit an enquiry on our website:
         </p>
         <ul class="list-disc pl-5 space-y-1.5 text-brand-muted">
-          <li>Our enquiry endpoint (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">/api/enquiry</code>) validates your contact fields, applies honeypot and rate-limit protections, and checks that consent was actively given before accepting the request.</li>
-          <li>Accepted enquiries are forwarded to our configured advisory intake webhook (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">NOTIFICATION_WEBHOOK</code> / <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">LEAD_WEBHOOK_URL</code>) for follow-up by our Hanumangarh team (or written to local storage only when running in a writable self-hosted Node environment). If forwarding is unavailable or unconfigured, the endpoint returns an error rather than confirming delivery. Standard hosting access logs (IP address, user agent, request path, and timestamp) may also be recorded by the hosting platform for reliability and security.</li>
-          <li>We use initial enquiry data solely to respond to your request and assess the service you selected. We do not sell or rent client contact records to third-party marketing lists.</li>
-          <li>If you choose to click a Phone, Email, or WhatsApp link, you initiate communication directly with our office (<span class="font-medium text-brand-navy">{siteConfig.phone}</span> / <span class="font-medium text-brand-navy">{siteConfig.email}</span>) via that platform under its own terms.</li>
+          <li>We validate your details, apply basic spam checks, and confirm that contact consent has been actively given before accepting your request.</li>
+          <li>Accepted enquiries are forwarded securely to our office’s enquiry notification channel so a member of our Hanumangarh team can respond. If the notification service is unavailable, the form shows an error rather than confirming delivery. Standard hosting access logs (such as IP address, browser type, page requested, and time) may also be kept by the hosting provider for security and reliability.</li>
+          <li>We use initial enquiry details solely to respond to your request and advise on the service you selected. We do not sell or rent contact details to third-party marketing lists.</li>
+          <li>If you click a Phone, Email, or WhatsApp link, communication takes place directly through that provider (<span class="font-medium text-brand-navy">{siteConfig.phone}</span> / <span class="font-medium text-brand-navy">{siteConfig.email}</span>) under its own privacy terms.</li>
         </ul>
       </div>
 
       <div id="cookies-and-storage" class="scroll-mt-24">
         <h2 class="text-xl font-bold text-brand-navy mb-3">4. Cookies, Browser Storage and Analytics</h2>
-        <p class="text-brand-muted mb-3">
-          Based on inspection of the published site templates and HTTP responses:
-        </p>
         <ul class="list-disc pl-5 space-y-2 text-brand-muted">
           <li>
-            <strong>HTTP Cookies:</strong> Page HTML responses from this website set no cookies (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">Set-Cookie</code> headers are not issued by page templates).
+            <strong>Cookies:</strong> Our website pages do not set tracking cookies for advertising or cross-site profiling.
           </li>
           <li>
-            <strong>Vercel Web Analytics (Cookieless Page-View Telemetry):</strong> The site loads <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">@vercel/analytics</code> (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">/_vercel/insights/script.js</code>) to count page views and basic aggregate traffic metrics on Vercel’s infrastructure without setting tracking cookies.
+            <strong>Website Analytics:</strong> We use privacy-focused, cookieless web analytics to count page views and understand general website traffic patterns on an aggregate basis.
           </li>
           <li>
-            <strong>First-Party Browser Events (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">vc:analytics</code> &amp; <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">window.dataLayer</code>):</strong> Interactions such as selecting a service, destination, university, phone/WhatsApp action, or submitting a form emit local page events containing only non-identifying context (service, country, university, submission type, and timestamp). Personal details (names, phone numbers, email addresses, and free-text notes) are never written into these event payloads, and no external advertising pixels or Google Tag Manager containers are loaded on the site.
+            <strong>Interaction Events:</strong> Actions such as choosing a service, country, or university, clicking contact links, or completing an enquiry record non-identifying context locally in the browser. Names, phone numbers, email addresses, and free-text messages are not included in analytics data. No third-party advertising pixels or tag managers are loaded.
           </li>
           <li>
-            <strong>Browser <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">sessionStorage</code> (Tab/Session Only):</strong> Used strictly for user interface continuity until you close the browser tab or complete your submission:
-            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm">
-              <li><code class="text-xs bg-slate-100 px-1 rounded">vc_home_loaded</code>: marks a homepage visit within the current browser session so the cold-visit loading overlay is skipped on reload, anchor jumps, or Back navigation.</li>
-              <li><code class="text-xs bg-slate-100 px-1 rounded">vc_reviews_user_paused</code>: stores your manual Pause preference for the homepage client reviews carousel during the current session.</li>
-              <li><code class="text-xs bg-slate-100 px-1 rounded">vc_enquiry_count</code>, <code class="text-xs bg-slate-100 px-1 rounded">vc_flight_enquiry_count</code>, and <code class="text-xs bg-slate-100 px-1 rounded">vc_service_enquiry_count</code>: client-side duplicate-submission counters.</li>
-              <li><code class="text-xs bg-slate-100 px-1 rounded">vc_uni_dir_return</code>: remembers your search/filter position when viewing a University Profile so navigating Back restores your results.</li>
-              <li><code class="text-xs bg-slate-100 px-1 rounded">vc_enquiry_draft:*</code>, <code class="text-xs bg-slate-100 px-1 rounded">vc_minimal_draft:*</code>, and <code class="text-xs bg-slate-100 px-1 rounded">vc_flight_draft</code>: temporarily preserve form inputs if you open this Privacy Policy before submitting, and clear upon submission or session end.</li>
-            </ul>
+            <strong>Temporary Browser Storage:</strong> Your browser temporarily stores session preferences while the tab remains open—for example, remembering if you pause the homepage reviews carousel, preserving your search and filter selection when opening a university profile, keeping form drafts if you read this policy before submitting, and helping prevent accidental duplicate submissions. This clears automatically when your tab or browser session ends.
           </li>
           <li>
-            <strong>External Map Embeds (Click-to-Load):</strong> On our About page, Google Maps is not loaded automatically. Connecting to Google servers (<code class="text-xs bg-slate-100 px-1 rounded">google.com</code>, <code class="text-xs bg-slate-100 px-1 rounded">maps.googleapis.com</code>) occurs only if you click <strong>“Load Google Map”</strong> or open the direct directions link.
+            <strong>External Maps (Click-to-Load):</strong> On our About page, Google Maps is not loaded automatically. Your browser connects to Google only if you choose <strong>“Load Google Map”</strong> or open the direct directions link.
           </li>
         </ul>
       </div>
 
       <div>
-        <h2 class="text-xl font-bold text-brand-navy mb-3">5. Legal Basis, Retention, Minors &amp; Operational Confirmations</h2>
+        <h2 class="text-xl font-bold text-brand-navy mb-3">5. Legal Basis, Retention, Minors &amp; Information Awaiting Confirmation</h2>
         <p class="text-brand-muted mb-2">
-          Initial online enquiries are collected on the basis of your explicit consent (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">I agree to be contacted about this enquiry</code>) and applicable Indian data-protection law, including the Digital Personal Data Protection Act, 2023 (DPDP Act).
+          Initial online enquiries are processed on the basis of your consent (ticking <em>“I agree to be contacted about this enquiry.”</em>) and applicable Indian data-protection law, including the Digital Personal Data Protection Act, 2023 (DPDP Act).
         </p>
         <ul class="list-disc pl-5 space-y-1.5 text-brand-muted">
-          <li><strong>Retention Criteria &amp; Deletion Turnaround:</strong> Exact retention durations for enquiry logs and offline client dossiers, internal staff access roles, and deletion verification procedures are managed operationally at our Hanumangarh office and are subject to formal published confirmation.</li>
+          <li><strong>Retention Criteria &amp; Deletion Turnaround:</strong> Specific retention periods for enquiry logs and offline client files, internal staff access roles, and deletion timelines are handled at our Hanumangarh office and remain subject to formal published confirmation.</li>
           <li><strong>Applicants Under 18 Years of Age:</strong> If a prospective student is under 18 (for example, pre-university or MBBS enquiries), enquiries and subsequent documentation should be submitted or co-authorised by a parent or lawful guardian during consultation.</li>
         </ul>
       </div>

@@ -123,7 +123,7 @@ const rawCountryRegistry: CountryRegistryEntry[] = [
       approved: true,
     },
     services: { study: true, tourist: false, work: false },
-    notes: 'European technology hub with 2-year post-study stay-back.',
+    notes: 'Higher education destination offering English-taught programmes; check official Irish Immigration Service rules for post-study options.',
   },
 
   // ----------------------------------------------------

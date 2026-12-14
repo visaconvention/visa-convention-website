@@ -5,7 +5,7 @@ import ResponsivePicture from '../../components/common/ResponsivePicture.astro';
 
 // SEO Metadata
 const pageTitle = 'Flight Booking & Reservation Assistance — Visa Convention';
-const pageDescription = 'Choose between Dummy Tickets for visa itinerary planning or Confirmed Tickets for airline-issued travel bookings with Visa Convention.';
+const pageDescription = 'Choose between Flight Reservations (Dummy Tickets) for itinerary planning or Confirmed Flight Tickets for issued airline bookings with Visa Convention.';
 ---
 
 <BaseLayout
@@ -36,13 +36,13 @@ const pageDescription = 'Choose between Dummy Tickets for visa itinerary plannin
           </h1>
 
           <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed mb-6 font-normal max-w-[62ch]">
-            Select the ticketing option that fits your travel stage—temporary itinerary reservations for visa documentation or airline-issued confirmed tickets.
+            Select the option that fits your travel stage: temporary flight reservations for itinerary planning, or confirmed airline-issued tickets.
           </p>
 
           <!-- Equal Destination Links Styled as Buttons -->
           <div
             id="flight-booking-choices"
-            class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 max-w-lg"
+            class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 max-w-2xl"
             role="group"
             aria-label="Choose a flight booking option"
           >
@@ -50,7 +50,7 @@ const pageDescription = 'Choose between Dummy Tickets for visa itinerary plannin
               href="/services/dummy-tickets/"
               class="btn-secondary w-full inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
             >
-              <span>Dummy Tickets</span>
+              <span>Flight Reservations (Dummy Tickets)</span>
               <svg class="w-4 h-4 shrink-0 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -60,7 +60,7 @@ const pageDescription = 'Choose between Dummy Tickets for visa itinerary plannin
               href="/services/confirmed-flight-tickets/"
               class="btn-secondary w-full inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
             >
-              <span>Confirmed Tickets</span>
+              <span>Confirmed Flight Tickets</span>
               <svg class="w-4 h-4 shrink-0 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -85,6 +85,36 @@ const pageDescription = 'Choose between Dummy Tickets for visa itinerary plannin
             />
           </div>
         </div>
+      </div>
+
+      <!-- Clear Distinction Between Options -->
+      <div class="mt-10 pt-8 border-t border-brand-border">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mb-4">
+          Understanding Flight Options
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-white border border-brand-border">
+            <h3 class="font-bold text-brand-navy mb-1">Proposed Itinerary</h3>
+            <p class="text-brand-muted leading-relaxed text-xs sm:text-sm">
+              A written outline of intended routes, dates, and connections used for trip planning. It does not hold a seat or issue a ticket.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-brand-border">
+            <h3 class="font-bold text-brand-navy mb-1">Flight Reservation (Dummy Ticket)</h3>
+            <p class="text-brand-muted leading-relaxed text-xs sm:text-sm">
+              A temporary reservation hold showing intended flight details before buying a non-refundable fare. Hold duration depends on the carrier and booking channel.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-brand-border">
+            <h3 class="font-bold text-brand-navy mb-1">Confirmed Flight Ticket</h3>
+            <p class="text-brand-muted leading-relaxed text-xs sm:text-sm">
+              A paid ticket issued by the airline after booking completion, with a booking reference (PNR) and e-ticket number valid for travel.
+            </p>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-brand-muted leading-relaxed max-w-3xl">
+          Always check the destination embassy’s official checklist before booking; Visa Convention does not guarantee embassy acceptance of any specific itinerary or reservation format, and never creates fake tickets or fabricated PNRs.
+        </p>
       </div>
     </div>
   </section>

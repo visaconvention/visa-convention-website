@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionHeading from '../../components/common/SectionHeading.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import { detailedServicesData } from '../../data/detailed-services';
 
@@ -10,72 +9,6 @@ const servicesList = Object.values(detailedServicesData);
 const educationServices = servicesList.filter(s => ['study-visa', 'mbbs', 'phd'].includes(s.id));
 const travelServices = servicesList.filter(s => ['tourist-visa', 'flight-booking'].includes(s.id));
 const professionalServices = servicesList.filter(s => ['work-visa', 'additional-services'].includes(s.id));
-
-const comparisonMatrix = [
-  {
-    service: 'Study Visa Guidance',
-    category: 'Higher Education',
-    slug: 'study-visa',
-    audience: 'UG, Master’s & PG Diploma seekers',
-    keyDestinations: 'Canada, UK, Australia, USA, Germany, Ireland',
-    primaryDeliverable: 'Course selection, SOP audit, funds verification, visa petition',
-    regulatoryStandard: 'Host country immigration student permit rules',
-  },
-  {
-    service: 'MBBS Abroad Admissions',
-    category: 'Higher Education',
-    slug: 'mbbs',
-    audience: 'NEET-qualified 10+2 PCB students',
-    keyDestinations: 'Uzbekistan, Kazakhstan, Russia, Kyrgyzstan',
-    primaryDeliverable: 'University application filing, apostille, hostel dining checks, NExT orientation',
-    regulatoryStandard: 'NMC Foreign Medical Graduate Licentiate (FMGL) 2021 & WDOMS checks',
-  },
-  {
-    service: 'PhD Abroad Guidance',
-    category: 'Higher Education',
-    slug: 'phd',
-    audience: 'Master’s degree holders & researchers',
-    keyDestinations: 'USA, Germany, UK, Ireland, Australia',
-    primaryDeliverable: 'Research proposal review, supervisor outreach, funded assistantships',
-    regulatoryStandard: 'Departmental peer review & university research committee',
-  },
-  {
-    service: 'Tourist & Visitor Visas',
-    category: 'Travel & Visitor',
-    slug: 'tourist-visa',
-    audience: 'Tourists, family visitors, conference delegates',
-    keyDestinations: 'Schengen (29 states), USA (B1/B2), UK, Canada, Australia',
-    primaryDeliverable: 'Day-wise itinerary, ties to India audit, portal filing, biometrics',
-    regulatoryStandard: 'Consular genuine visitor & temporary stay criteria',
-  },
-  {
-    service: 'Work Visa Documentation',
-    category: 'Professional',
-    slug: 'work-visa',
-    audience: 'Skilled professionals holding documented foreign job offers',
-    keyDestinations: 'UK (Skilled Worker), Canada (LMIA/PGWP), Australia (TSS), Germany',
-    primaryDeliverable: 'Sponsorship audit, ECA guidance, police clearance, work permit filing',
-    regulatoryStandard: 'Documentation assistance only — ZERO recruitment brokering',
-  },
-  {
-    service: 'Air Ticket & Reservation',
-    category: 'Travel & Aviation',
-    slug: 'flight-booking',
-    audience: 'International students & travellers',
-    keyDestinations: 'Global routes (North America, UK, Europe, CIS, Oceania)',
-    primaryDeliverable: 'Temporary reservation holds (Dummy Tickets) and confirmed bookings with student baggage guidance',
-    regulatoryStandard: 'Genuine reservation holds and airline-issued confirmed tickets — never fake PNRs',
-  },
-  {
-    service: 'Additional Services',
-    category: 'Documentation & Filing Support',
-    slug: 'additional-services',
-    audience: 'Students, travellers & visa applicants',
-    keyDestinations: 'Hanumangarh & global consular filings',
-    primaryDeliverable: 'Passport applications, MEA apostille, PCC, ITR, company registration & certified translations',
-    regulatoryStandard: 'Administrative preparation only — official issuance solely by government authorities',
-  },
-];
 ---
 
 <BaseLayout
@@ -108,9 +41,6 @@ const comparisonMatrix = [
           </a>
           <a href="#professional" class="px-4 py-2 text-xs font-bold rounded-lg bg-white border border-brand-border text-brand-navy hover:border-brand-navy transition-colors">
             Work & Documentation (2)
-          </a>
-          <a href="#comparison" class="px-4 py-2 text-xs font-bold rounded-lg bg-brand-navy text-white hover:bg-brand-blue transition-colors">
-            Side-by-Side Matrix
           </a>
         </div>
       </div>
@@ -329,91 +259,14 @@ const comparisonMatrix = [
       </div>
     </div>
 
-    <!-- Comparative Matrix Table -->
-    <div class="mb-16 pt-8 border-t border-brand-border" id="comparison">
-      <SectionHeading
-        title="Comparative Service Matrix"
-        description="Review our distinct service streams to select the exact consultation matching your profile, qualifications, and intended destination."
-      />
-
-      <div class="overflow-x-auto rounded-2xl border border-brand-border bg-white shadow-2xs">
-        <table class="w-full text-left text-xs sm:text-sm">
-          <thead class="bg-brand-navy text-white text-xs uppercase tracking-wider font-semibold">
-            <tr>
-              <th scope="col" class="px-5 py-4">Service Stream</th>
-              <th scope="col" class="px-5 py-4">Target Applicant</th>
-              <th scope="col" class="px-5 py-4 hidden md:table-cell">Key Destinations</th>
-              <th scope="col" class="px-5 py-4">Core Deliverable</th>
-              <th scope="col" class="px-5 py-4 text-right">Details</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-brand-border">
-            {comparisonMatrix.map((row) => (
-              <tr class="hover:bg-brand-bg/50 transition-colors">
-                <td class="px-5 py-4 font-bold text-brand-navy">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-brand-red"></span>
-                    <a href={`/services/${row.slug}/`} class="hover:text-brand-blue transition-colors">
-                      {row.service}
-                    </a>
-                  </div>
-                  <span class="text-3xs font-medium text-brand-muted block mt-0.5">{row.category}</span>
-                </td>
-                <td class="px-5 py-4 text-brand-text">
-                  {row.audience}
-                </td>
-                <td class="px-5 py-4 text-brand-muted hidden md:table-cell">
-                  {row.keyDestinations}
-                </td>
-                <td class="px-5 py-4 text-brand-text text-xs">
-                  {row.primaryDeliverable}
-                </td>
-                <td class="px-5 py-4 text-right">
-                  <a
-                    href={`/services/${row.slug}/`}
-                    class="inline-block px-3 py-1.5 rounded-lg bg-brand-bg text-brand-navy font-bold text-xs hover:bg-brand-navy hover:text-white transition-colors"
-                  >
-                    Explore
-                  </a>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Mandatory Legal Disclaimers Banner -->
-    <div class="p-7 sm:p-8 rounded-2xl bg-brand-navy text-white shadow-lg border-l-4 border-brand-red">
-      <div class="flex items-start gap-4">
-        <div class="w-10 h-10 rounded-xl bg-white/10 text-amber-400 flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-        </div>
-        <div>
-          <h3 class="text-lg font-bold text-white mb-2">
-            Important Institutional & Regulatory Transparency Standards
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-            Visa Convention adheres strictly to ethical counselling practices, fair representation, and statutory transparency:
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-200">
-            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-              <strong class="text-amber-400 block mb-1">Consular Sovereignty:</strong>
-              All visa decisions are the sole and exclusive prerogative of respective sovereign government embassies and immigration departments. Visa Convention never guarantees visa approvals under any circumstance.
-            </div>
-            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-              <strong class="text-amber-400 block mb-1">Institutional Authority:</strong>
-              Admissions offers and academic scholarships are granted solely by universities based on merit. Listed universities represent institutions for which independent application guidance is provided, not formal institutional partnerships or representation.
-            </div>
-            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
-              <strong class="text-amber-400 block mb-1">Zero False Documents:</strong>
-              We do not broker or arrange foreign jobs, and we strictly refuse to create or issue fake flight tickets or fabricated PNR reservations.
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- Concise Independent Advisory Disclosure -->
+    <div class="p-6 sm:p-7 rounded-2xl bg-brand-navy text-white shadow-sm border-l-4 border-brand-red">
+      <h2 class="text-base sm:text-lg font-bold text-white mb-2">
+        Independent Advisory Notice
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-4xl">
+        Visa decisions are made solely by the relevant government embassy or immigration authority; Visa Convention cannot guarantee approvals. Admissions decisions rest with individual institutions, and listed universities do not imply official partnerships or endorsements. We do not provide overseas jobs or recruitment services, and we do not issue fake flight tickets or fabricated PNRs.
+      </p>
     </div>
   </section>
 </BaseLayout>
