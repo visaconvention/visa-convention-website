@@ -128,10 +128,10 @@ body {
   line-height: 1.6;
 }
 
-/* Supporting Intro Entrance (~220ms, <= 6px); heading, nav, and primary CTA stay visible immediately */
+/* Supporting Intro Entrance (~220ms, <= 6px); content remains visible from first paint */
 @keyframes vcIntroEnter {
   from {
-    opacity: 0;
+    opacity: 0.92;
     transform: translateY(6px);
   }
   to {
@@ -195,6 +195,7 @@ html.vc-skip-intro .vc-intro {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
 
   .btn-cta-shimmer::after {
@@ -202,30 +203,33 @@ html.vc-skip-intro .vc-intro {
   }
 }
 
-/* Progressive Scroll-Reveal System (content visible at rest; JS reveals strictly below-fold targets once) */
-.reveal-on-scroll {
+/* Progressive Scroll-Reveal System (content is always visible by default; motion enhances arrival without hiding text) */
+@keyframes vcRevealSettle {
+  from {
+    opacity: 0.94;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-on-scroll,
+html.js .vc-reveal-pending {
   opacity: 1;
   transform: none;
 }
 
-html.js .vc-reveal-pending {
-  opacity: 0;
-  transform: translate3d(0, 10px, 0);
-}
-
 html.js .vc-revealed {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition: opacity var(--motion-reveal) var(--motion-ease),
-              transform var(--motion-reveal) var(--motion-ease);
+  animation: vcRevealSettle var(--motion-reveal) var(--motion-ease) both;
 }
 
 html.js .vc-card-revealed {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition: opacity var(--motion-reveal) var(--motion-ease),
-              transform var(--motion-reveal) var(--motion-ease),
-              border-color var(--motion-fast) var(--motion-ease),
+  animation: vcRevealSettle var(--motion-reveal) var(--motion-ease) backwards;
+  transition: border-color var(--motion-fast) var(--motion-ease),
               box-shadow var(--motion-fast) var(--motion-ease);
 }
 

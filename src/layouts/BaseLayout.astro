@@ -225,17 +225,17 @@ const localBusinessSchema = getLocalBusinessSchema();
           const cards = Array.from(group.querySelectorAll<HTMLElement>('[data-stagger-card]'));
           cards.forEach((card, idx) => {
             const delayMs = animate ? Math.min(idx * 50, 200) : 0;
-            card.style.transitionDelay = `${delayMs}ms`;
+            card.style.animationDelay = `${delayMs}ms`;
             card.classList.remove('vc-reveal-pending');
             card.classList.add('revealed');
             if (animate) {
               card.classList.add('vc-card-revealed');
               window.setTimeout(() => {
-                card.style.transitionDelay = '';
+                card.style.animationDelay = '';
                 card.classList.remove('vc-card-revealed');
               }, 340 + delayMs);
             } else {
-              card.style.transitionDelay = '';
+              card.style.animationDelay = '';
             }
           });
         };
