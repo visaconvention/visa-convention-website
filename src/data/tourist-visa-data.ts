@@ -815,7 +815,12 @@ export function buildTouristRegionGroups(
     const entries: TouristRegionEntry[] = region.labels.map((displayName) => {
       const canonicalName = CANONICAL_COUNTRY_ALIASES[displayName] || displayName;
       const registryMatch = byLowerName.get(canonicalName.toLowerCase());
-      const countrySlug = registryMatch?.slug;
+      const countrySlug =
+        registryMatch?.slug ||
+        canonicalName
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '');
       const countryCode = (registryMatch?.isoCode || ISO_COUNTRY_CODES[canonicalName] || '').toUpperCase();
       if (!countryCode) {
         throw new Error(`Missing ISO country code mapping for Tourist Visa entry: "${displayName}"`);

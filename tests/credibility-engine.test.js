@@ -74,7 +74,7 @@ const partHtml = fs.readFileSync(partHtmlPath, 'utf8');
 
 assert(partHtml.includes('http-equiv="refresh"') && partHtml.includes('/about/'), 'Redirects /partnerships/ to /about/ via meta-refresh');
 assert(partHtml.includes('noindex'), 'Redirect page includes noindex directive to prevent search engine indexing of obsolete route');
-assert(partHtml.includes('https://visaconvention.com/about/'), 'Canonical points cleanly to /about/');
+assert(partHtml.includes('https://visa-convention-website.vercel.app/about/'), 'Canonical points cleanly to /about/');
 
 // Strict non-affiliation check: Zero unauthorized partner logos or claims
 assert(!partHtml.includes('<img src="/assets/partners/fake-logo') && !partHtml.includes('partner-logo-grid'), 'Strict compliance: Zero unauthorized partner logos displayed');

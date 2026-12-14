@@ -112,16 +112,16 @@ const canonicalPath = safePage > 1
 
           <!-- Action CTAs -->
           <div class="flex flex-wrap items-center gap-4">
-            <a href="#enquiry" class="btn-primary inline-flex items-center gap-2">
-              <span>Book Free Assessment for {country.name}</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+            <a href="#universities" class="btn-primary inline-flex items-center gap-2">
+              <span>Browse Universities</span>
+              <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
             </a>
-            <a href="#universities" class="btn-secondary inline-flex items-center gap-2">
-              <span>Explore Guided Universities</span>
-              <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            <a href="#enquiry" class="btn-secondary inline-flex items-center gap-2">
+              <span>Request Guidance</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
           </div>
@@ -152,7 +152,7 @@ const canonicalPath = safePage > 1
       <!-- Section Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
-          Explore Universities in {country.name}
+          Browse Universities in {country.name}
         </h2>
         <a href={`/universities/?country=${country.slug}`} class="text-xs font-bold text-brand-red hover:underline inline-flex items-center gap-1 self-start sm:self-auto">
           <span>Filter Full Catalogue to {country.name} →</span>
@@ -160,7 +160,7 @@ const canonicalPath = safePage > 1
       </div>
 
       <p class="text-xs text-brand-muted mb-5 leading-relaxed">
-        <strong>Advisory Notice:</strong> The institutions below are included in our directory for academic admissions guidance, documentation review, and student visa assistance. Applicants should verify current statutory accreditation and course recognition directly on host-country higher education registers; listing does not imply formal partnership or official endorsement.
+        Institutions are listed for independent application guidance. Inclusion does not imply an official partnership or endorsement.
       </p>
 
       {totalUniversities > 0 ? (

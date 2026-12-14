@@ -11,8 +11,8 @@
       "flagCode": "CA",
       "continent": "North America",
       "heroImage": "/assets/images/destinations/canada-hero.webp",
-      "shortDescription": "Globally ranked research universities, structured Post-Graduation Work Permit (PGWP) pathways, and multicultural student communities.",
-      "introduction": "Canada is recognised worldwide as a premier study destination, renowned for academic rigour across both research-intensive universities and applied technical colleges. Canadian degrees carry global prestige, supported by structured pathways for post-graduation employment and high standards of living.",
+      "shortDescription": "Browse listed universities and colleges in Canada (North America) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Canada (North America) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Globally recognised universities and applied polytechnic institutes offering world-class STEM and business degrees.",
         "Structured Post-Graduation Work Permit (PGWP) eligibility up to 3 years depending on programme duration and eligibility.",
@@ -89,28 +89,6 @@
         ],
         "notes": "Scholarships are competitive and evaluated directly by university admissions committees."
       },
-      "servicesAvailable": [
-        "Academic Profile Assessment & Backlog Review",
-        "Course & Institution Shortlisting across Recognised DLIs",
-        "SOP & Recommendation Letter Review",
-        "Financial Proof, GIC & Bank Loan Documentation Guidance",
-        "IRCC Study Permit & PAL/TAL Filing Support",
-        "Pre-Departure Briefing & Student Baggage Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "What is a Provincial Attestation Letter (PAL) in Canada?",
-          "answer": "A PAL (or Territorial Attestation Letter, TAL) is an official verification letter issued by the Canadian province or territory where your chosen institution is located, confirming your study permit allocation under federal intake caps. It is required for most post-secondary study permit applications unless an IRCC exemption applies."
-        },
-        {
-          "question": "Can I bring my spouse with me while studying in Canada?",
-          "answer": "Under IRCC regulations, open work permit eligibility for spouses of international students is restricted to Master's, doctoral, and specified professional or eligible programmes as updated by IRCC."
-        },
-        {
-          "question": "How long can I work in Canada after graduating?",
-          "answer": "Graduates of eligible programmes at PGWP-eligible DLIs may receive a Post-Graduation Work Permit (PGWP): Master's degrees of 8 months or longer can qualify for a 3-year PGWP, while other eligible programmes generally align with programme length (up to 3 years for programmes of 2 years or more). Current field-of-study and language requirements apply per IRCC rules."
-        }
-      ],
       "relatedUniversityIds": [
         "uni-toronto",
         "uni-ubc"
@@ -118,25 +96,11 @@
       "featured": true,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "IRCC — Study in Canada & Work Rules",
-          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html"
-        },
-        {
-          "label": "IRCC — Proof of Financial Support",
-          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
-        },
-        {
-          "label": "EduCanada Official Government Portal",
-          "url": "https://www.educanada.ca"
-        }
-      ],
-      "lastReviewed": "2026-12-05",
       "cardImage": "/assets/images/destinations/canada.jpg",
       "cardImageAlt": "Vancouver cityscape with mountains and university campuses, Canada",
       "imageObjectPosition": "center",
-      "flagSvg": "/assets/flags/ca.svg"
+      "flagSvg": "/assets/flags/ca.svg",
+      "shortSummary": "Browse listed universities and colleges in Canada (North America) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-uk",
@@ -145,8 +109,8 @@
       "flagCode": "GB",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/uk-hero.webp",
-      "shortDescription": "Higher education institutions across England, Scotland, Wales, and Northern Ireland offering undergraduate, postgraduate, and research degrees.",
-      "introduction": "The United Kingdom represents one of the world's most distinguished higher education ecosystems. Home to four of the world's top ten universities, the UK offers academically intensive 1-year Master's programmes that substantially reduce tuition and living expenses while maintaining rigorous global standards.",
+      "shortDescription": "Browse listed universities and colleges in United Kingdom (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in United Kingdom (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Globally renowned degrees from prestigious Russell Group institutions and modern industry-aligned polytechnics.",
         "Cost and time-efficient 1-year Master's degree format, allowing faster entry into the global workforce.",
@@ -209,23 +173,6 @@
         ],
         "notes": "Applications should be submitted early to qualify for competitive funding pools."
       },
-      "servicesAvailable": [
-        "Russell Group & Modern University Shortlisting",
-        "UCAS & Direct Postgraduate Portal Processing",
-        "SOP & Academic CV Refinement",
-        "CAS Interview Briefing & Financial Proof Auditing (28-day rule)",
-        "UKVI Visa Dossier Compilation"
-      ],
-      "faqs": [
-        {
-          "question": "Is the 1-year UK Master's recognised in India and globally?",
-          "answer": "Yes. The 1-year Master's degree from recognised UK universities is formally recognised by the Association of Indian Universities (AIU) and globally across employers and doctoral programmes."
-        },
-        {
-          "question": "Can I get a UK Student Visa without IELTS?",
-          "answer": "Yes, several UK universities offer English language waivers for Indian applicants who scored 70% or higher in English in their 10+2 examinations (CBSE/ICSE/select state boards)."
-        }
-      ],
       "relatedUniversityIds": [
         "uni-manchester",
         "uni-warwick"
@@ -233,21 +180,11 @@
       "featured": true,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "GOV.UK Student Visa Official Portal",
-          "url": "https://www.gov.uk/student-visa"
-        },
-        {
-          "label": "Study UK — British Council Official Guide",
-          "url": "https://study-uk.britishcouncil.org"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/united-kingdom.jpg",
       "cardImageAlt": "London historic skyline featuring the Thames and landmark universities, United Kingdom",
       "imageObjectPosition": "center",
-      "flagSvg": "/assets/flags/gb.svg"
+      "flagSvg": "/assets/flags/gb.svg",
+      "shortSummary": "Browse listed universities and colleges in United Kingdom (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-australia",
@@ -256,8 +193,8 @@
       "flagCode": "AU",
       "continent": "Oceania",
       "heroImage": "/assets/images/destinations/australia-hero.webp",
-      "shortDescription": "Universities, technical institutes, and colleges across Australia; check official Department of Home Affairs rules for current study and post-study visas.",
-      "introduction": "Universities, technical institutes, and colleges across Australia; check official Department of Home Affairs rules for current study and post-study visas.",
+      "shortDescription": "Browse listed universities and colleges in Australia (Oceania) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Australia (Oceania) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "World-class Group of Eight (Go8) research universities recognised globally for scientific breakthroughs.",
         "Strong consumer and educational protection under the Education Services for Overseas Students (ESOS) legislative framework.",
@@ -322,20 +259,6 @@
         ],
         "notes": "Early applicants are prioritised for high-tier bursaries."
       },
-      "servicesAvailable": [
-        "Group of Eight & CRICOS Course Selection",
-        "eCoE Processing & GTE/GS Statement Drafting",
-        "OSHC Medical Cover Coordination",
-        "Financial Document Auditing as per Department Guidelines",
-        "Subclass 500 Visa Filing & Biometrics Scheduling",
-        "Pre-Departure Briefing & Student Banking Setup"
-      ],
-      "faqs": [
-        {
-          "question": "What is the Genuine Student (GS) requirement for Australia?",
-          "answer": "The Genuine Student (GS) criterion assesses your academic progression, reasons for choosing Australia and your specific course, and how the qualification will advance your career prospects in your home country."
-        }
-      ],
       "relatedUniversityIds": [
         "uni-melbourne",
         "uni-sydney"
@@ -343,21 +266,11 @@
       "featured": true,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Department of Home Affairs Student Visa (Subclass 500)",
-          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
-        },
-        {
-          "label": "Study Australia Official Portal",
-          "url": "https://www.studyaustralia.gov.au"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/australia.jpg",
-      "cardImageAlt": "Sydney Harbour with Opera House and world-class universities, Australia",
+      "cardImageAlt": "Sydney Harbour with Opera House, Australia",
       "imageObjectPosition": "center",
-      "flagSvg": "/assets/flags/au.svg"
+      "flagSvg": "/assets/flags/au.svg",
+      "shortSummary": "Browse listed universities and colleges in Australia (Oceania) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-usa",
@@ -366,8 +279,8 @@
       "flagCode": "US",
       "continent": "North America",
       "heroImage": "/assets/images/destinations/usa-hero.webp",
-      "shortDescription": "Universities and colleges across the United States offering undergraduate, postgraduate, and doctoral programmes.",
-      "introduction": "The United States is the premier global hub for cutting-edge scientific research, technological innovation, and entrepreneurship. With over 4,000 degree-granting colleges and universities, the US higher education system offers unparalleled academic flexibility, generous research assistantships, and up to 3 years of Optional Practical Training (STEM OPT).",
+      "shortDescription": "Browse listed universities and colleges in United States (North America) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in United States (North America) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Home to more top 100 global universities than any other nation in the world.",
         "Unrivaled research expenditure and laboratory infrastructure in Artificial Intelligence, Biotechnology, and Aerospace.",
@@ -430,42 +343,15 @@
         ],
         "notes": "Assistantship decisions are made by academic departments."
       },
-      "servicesAvailable": [
-        "University Selection across 350+ US Institutions",
-        "Form I-20 Procurement & SEVIS Fee Coordination",
-        "DS-160 Form Filing & Biometrics Scheduling",
-        "Rigorous 1-on-1 F-1 Consular Mock Interview Preparation",
-        "STEM OPT Practical Guidance & Pre-Departure Travel Booking"
-      ],
-      "faqs": [
-        {
-          "question": "What is STEM OPT in the United States?",
-          "answer": "Optional Practical Training (OPT) allows F-1 students to work in their field of study for 12 months. Graduates with qualifying STEM degrees are eligible for a 24-month extension, giving a total of 36 months (3 years) of US work authorisation."
-        },
-        {
-          "question": "Is the GRE mandatory for MS in the USA?",
-          "answer": "Many top US universities have made the GRE optional or waived it entirely for multiple engineering, computer science, and business analytics programmes. Our advisors match your profile with both test-required and test-waived options."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": true,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "US Department of State Student Visa Overview",
-          "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"
-        },
-        {
-          "label": "Study in the States (DHS Portal)",
-          "url": "https://studyinthestates.dhs.gov"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/usa.jpg",
       "cardImageAlt": "New York City skyline featuring One World Trade Center, United States",
       "imageObjectPosition": "center 50%",
-      "flagSvg": "/assets/flags/us.svg"
+      "flagSvg": "/assets/flags/us.svg",
+      "shortSummary": "Browse listed universities and colleges in United States (North America) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-germany",
@@ -474,8 +360,8 @@
       "flagCode": "DE",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/germany-hero.webp",
-      "shortDescription": "Public technical and research universities in Germany (state and institutional non-EU tuition exceptions and mandatory semester contributions apply).",
-      "introduction": "Germany is Europe's leading industrial and research economy, offering internationally respected engineering, computer science, and STEM degrees. While many public universities do not charge general tuition fees for Bachelor's and consecutive Master's programmes, important regional and institutional exceptions apply for non-EU students (such as Baden-Württemberg and TUM in Bavaria), and all enrolled students pay a mandatory semester contribution (Semesterbeitrag).",
+      "shortDescription": "Browse listed universities and colleges in Germany (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Germany (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Most public universities charge zero tuition for Bachelor's and consecutive Master's degrees, though exceptions apply to non-EU students in Baden-Württemberg (€1,500/semester) and selected Bavarian universities such as TUM.",
         "Home to the TU9 consortium of technical universities renowned for engineering, computer science, and automotive research.",
@@ -551,53 +437,17 @@
         ],
         "notes": "DAAD scholarships require strong academic and research credentials."
       },
-      "servicesAvailable": [
-        "APS Certificate Documentation Review & Verification Guidance",
-        "Public & TU9 University Programme Shortlisting",
-        "Uni-Assist & Direct University Application Filing",
-        "German Blocked Account (Coracle/Expatrio/Fintiba) Coordination",
-        "German National Visa Dossier Audit & VFS Appointment Scheduling",
-        "Pre-Departure Briefing & City Registration (Anmeldung) Guidance"
-      ],
-      "faqs": [
-        {
-          "question": "Are all public universities in Germany free for Indian students?",
-          "answer": "Not universally. While most German federal states charge no tuition for standard Bachelor's and consecutive Master's degrees at public universities, Baden-Württemberg charges non-EU citizens €1,500 per semester (doctoral candidates exempt), and Bavaria allows public universities to set non-EU tuition—for instance, Technical University of Munich (TUM) charges €2,000–€3,000/semester for Bachelor's and €4,000–€6,000/semester for Master's for newly enrolled non-EU students. Furthermore, separate from tuition, every student must pay a mandatory semester contribution (Semesterbeitrag, typically €70–€430 per semester)."
-        },
-        {
-          "question": "What is an APS certificate and why is it mandatory?",
-          "answer": "The APS (Akademische Prüfstelle) certificate is an authenticity verification of your Indian academic documents conducted by the German Embassy in New Delhi. It is legally required before you can apply for a German student visa."
-        }
-      ],
       "relatedUniversityIds": [
         "uni-tum"
       ],
       "featured": true,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "DAAD — Finances, Tuition Exceptions & Semester Contribution",
-          "url": "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
-        },
-        {
-          "label": "DAAD — Working in Germany as an International Student",
-          "url": "https://www.daad.de/en/studying-in-germany/work-career/side-jobs/"
-        },
-        {
-          "label": "TUM Official Tuition Fees Schedule (Non-EU)",
-          "url": "https://www.tum.de/en/studies/fees/tuition"
-        },
-        {
-          "label": "German Missions in India Student Visa Information",
-          "url": "https://india.diplo.de"
-        }
-      ],
-      "lastReviewed": "2026-12-05",
       "cardImage": "/assets/images/destinations/germany.jpg",
       "cardImageAlt": "Historic German architecture and premier research university campus, Germany",
       "imageObjectPosition": "center",
-      "flagSvg": "/assets/flags/de.svg"
+      "flagSvg": "/assets/flags/de.svg",
+      "shortSummary": "Browse listed universities and colleges in Germany (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-ireland",
@@ -606,8 +456,8 @@
       "flagCode": "IE",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/ireland-hero.webp",
-      "shortDescription": "Universities and technological institutes in Ireland offering English-taught undergraduate, postgraduate, and doctoral programmes.",
-      "introduction": "Universities and technological institutes in Ireland offering English-taught undergraduate, postgraduate, and doctoral programmes.",
+      "shortDescription": "Browse listed universities and colleges in Ireland (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Ireland (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "European headquarters for Google, Apple, Meta, Microsoft, Pfizer, and 9 of the top 10 global ICT leaders.",
         "Native English-speaking environment combined with full European Union student mobility.",
@@ -670,44 +520,17 @@
         ],
         "notes": "Merit-based scholarships evaluated on academic distinction."
       },
-      "servicesAvailable": [
-        "Irish Universities & Technological Universities Selection",
-        "Direct Application Processing & SOP Review",
-        "AVATS Visa Form Submission & VFS Appointment Support",
-        "Proof of Funds Auditing (Irish Department of Justice criteria)",
-        "Stamp 2 Registration & Pre-Departure Briefing"
-      ],
-      "faqs": [
-        {
-          "question": "How long can I work in Ireland after completing my Master's?",
-          "answer": "Under the Third Level Graduate Scheme (Stamp 1G), graduates of NFQ Level 9 Master's programmes are granted 24 months (2 years) of full-time work authorisation in Ireland."
-        },
-        {
-          "question": "Why is Ireland called the Silicon Valley of Europe?",
-          "answer": "Ireland hosts the European headquarters for over 1,000 multinational giants including Google, Meta, Apple, Intel, Pfizer, and LinkedIn, creating high demand for qualified graduates."
-        }
-      ],
       "relatedUniversityIds": [
         "uni-tcd"
       ],
       "featured": true,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Immigration Service Delivery (ISD) Official Student Portal",
-          "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland"
-        },
-        {
-          "label": "Education in Ireland Official Government Portal",
-          "url": "https://www.educationinireland.com"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/ireland.jpg",
       "cardImageAlt": "Dublin cityscape and technology education hub, Ireland",
       "imageObjectPosition": "center",
-      "flagSvg": "/assets/flags/ie.svg"
+      "flagSvg": "/assets/flags/ie.svg",
+      "shortSummary": "Browse listed universities and colleges in Ireland (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-france",
@@ -716,8 +539,8 @@
       "flagCode": "FR",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/france-hero.webp",
-      "shortDescription": "Universities, business schools, and engineering Grandes Écoles across France offering English- and French-taught degrees.",
-      "introduction": "Universities, business schools, and engineering Grandes Écoles across France offering English- and French-taught degrees.",
+      "shortDescription": "Browse listed universities and colleges in France (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in France (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Over 1,700 academic degree programmes taught entirely in English without requiring French language fluency for admission.",
         "Generous French Government housing subsidies (CAF) reimbursing up to 30%–40% of international students' monthly rent.",
@@ -780,38 +603,15 @@
         ],
         "notes": "Applications open annually between December and March."
       },
-      "servicesAvailable": [
-        "Grande École & Public University Shortlisting",
-        "Campus France Dossier Compilation & Interview Briefing",
-        "VLS-TS Visa Documentation & Financial Proof Auditing",
-        "CAF Housing Allowance Application Support",
-        "Pre-Departure Briefing & Airport Arrival Coordination"
-      ],
-      "faqs": [
-        {
-          "question": "Can I study in France in English without knowing French?",
-          "answer": "Yes. France offers over 1,700 degree programmes taught 100% in English, particularly in business, management, data analytics, and engineering."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Campus France India Official Portal",
-          "url": "https://www.inde.campusfrance.org"
-        },
-        {
-          "label": "France-Visas Official Government Application Portal",
-          "url": "https://france-visas.gouv.fr"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/france.jpg",
       "cardImageAlt": "Eiffel Tower and Paris cityscape, France",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/fr.svg"
+      "flagSvg": "/assets/flags/fr.svg",
+      "shortSummary": "Browse listed universities and colleges in France (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-new-zealand",
@@ -820,8 +620,8 @@
       "flagCode": "NZ",
       "continent": "Oceania",
       "heroImage": "/assets/images/destinations/new-zealand-hero.webp",
-      "shortDescription": "All 8 state universities ranked in the global top 3%, pristine student environment, and practical vocational education pathways.",
-      "introduction": "All 8 state universities ranked in the global top 3%, pristine student environment, and practical vocational education pathways.",
+      "shortDescription": "Browse listed universities and colleges in New Zealand (Oceania) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in New Zealand (Oceania) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "All 8 state universities rank among the top 3% of universities globally according to QS rankings.",
         "Up to 3-year Post-Study Work Visa (PSWV) for degree graduates.",
@@ -885,41 +685,15 @@
         ],
         "notes": "Institutional scholarships awarded based on GPA."
       },
-      "servicesAvailable": [
-        "New Zealand Universities & Te Pūkenga Polytechnic Selection",
-        "Offer of Place Processing & Admission Assistance",
-        "ANZ Bank Funds Transfer Scheme (FTS) Guidance",
-        "INZ Student Visa Dossier Filing & Medical Support"
-      ],
-      "faqs": [
-        {
-          "question": "What is the Funds Transfer Scheme (FTS) for New Zealand?",
-          "answer": "The Funds Transfer Scheme (FTS) allows Indian students to demonstrate living fund requirements by transferring NZD 20,000 into a secure ANZ New Zealand bank account, releasing monthly living allowances upon arrival."
-        },
-        {
-          "question": "Can PhD students in New Zealand pay domestic tuition fees?",
-          "answer": "Yes! New Zealand is one of the few countries where international PhD students pay the exact same low domestic tuition fees as local citizens (approximately NZD 7,000–9,000 per year)."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Immigration New Zealand Student Visa Portal",
-          "url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/full-fee-paying-student-visa"
-        },
-        {
-          "label": "Study with New Zealand Official Government Site",
-          "url": "https://www.studywithnewzealand.govt.nz"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/new-zealand.jpg",
       "cardImageAlt": "Milford Sound fjord landscape, New Zealand",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/nz.svg"
+      "flagSvg": "/assets/flags/nz.svg",
+      "shortSummary": "Browse listed universities and colleges in New Zealand (Oceania) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-uzbekistan",
@@ -928,8 +702,8 @@
       "flagCode": "UZ",
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/uzbekistan-hero.webp",
-      "shortDescription": "Government medical universities with 5+1 year MBBS programmes; confirm current WDOMS listing, NMC FMGL 2021 criteria, hostel dining, and published fee schedules before enrolling.",
-      "introduction": "Uzbekistan is a study destination for Indian medical aspirants exploring state medical universities with English-medium MBBS options. Applicants must confirm each university and intake against the World Directory of Medical Schools (WDOMS) and published NMC FMGL Regulations, 2021 on https://www.nmc.org.in before applying.",
+      "shortDescription": "Browse listed universities and colleges in Uzbekistan (Asia) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Uzbekistan (Asia) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Degree structures follow a 54-month academic plus 12-month internship format; applicants must confirm full alignment with current NMC FMGL 2021 rules per university.",
         "Government medical universities listed in the World Directory of Medical Schools (WDOMS).",
@@ -986,43 +760,15 @@
         "opportunities": [],
         "notes": "Merit awards offered internally by universities for top clinical performers."
       },
-      "servicesAvailable": [
-        "NEET & PCB Eligibility Verification",
-        "Direct University Admission Letter Procurement (TSMU, SSMU, Bukhara)",
-        "MEA Document Apostille & Legalisation Guidance",
-        "Ministry of Foreign Affairs Visa Invitation Processing",
-        "Group Flight Departure from Delhi/Jaipur with Escort",
-        "Hostel Room Allotment & Indian Mess Enrolment Support"
-      ],
-      "faqs": [
-        {
-          "question": "Is MBBS in Uzbekistan recognised by the National Medical Commission (NMC)?",
-          "answer": "Suitability depends on the specific university, intake, and prevailing rules. Applicants must personally verify their intended institution in WDOMS and against the NMC FMGL Regulations, 2021 (https://www.nmc.org.in) before enrolling, as licensing rules require 54 months study plus a 12-month internship at the same institution in English alongside clearing NExT."
-        },
-        {
-          "question": "Is Indian food available in Uzbekistan medical universities?",
-          "answer": "Yes. Universities such as Tashkent State Medical University and Samarkand State Medical University have dedicated Indian messes run by Indian cooks, serving vegetarian and non-vegetarian meals daily."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "National Medical Commission (NMC India) FMGL Regulations",
-          "url": "https://www.nmc.org.in"
-        },
-        {
-          "label": "World Directory of Medical Schools (WDOMS)",
-          "url": "https://www.wdoms.org"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/uzbekistan.jpg",
       "cardImageAlt": "Registan Square madrasahs in Samarkand, Uzbekistan",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/uz.svg"
+      "flagSvg": "/assets/flags/uz.svg",
+      "shortSummary": "Browse listed universities and colleges in Uzbekistan (Asia) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-kazakhstan",
@@ -1031,8 +777,8 @@
       "flagCode": "KZ",
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/kazakhstan-hero.webp",
-      "shortDescription": "Established government medical universities, modern hospital networks, English-medium MBBS, and affordable living costs.",
-      "introduction": "Kazakhstan is one of Central Asia's most prominent destinations for medical education, home to prestigious state academies like Kazakh National Medical University (KazNMU). Offering modern simulation centres, high clinical bed-to-student ratios, and public medical programmes listed in global directories (check specific institutional status on WDOMS, FAIMER, and NMC portals per intake).",
+      "shortDescription": "Browse listed universities and colleges in Kazakhstan (Asia) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Kazakhstan (Asia) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Top-tier government medical universities with century-long histories of physician training.",
         "English-medium medical curriculum available (confirm current NMC FMGL 2021 criteria directly with university & NMC notices).",
@@ -1089,38 +835,15 @@
         "opportunities": [],
         "notes": "Academic performance awards granted by institutional boards."
       },
-      "servicesAvailable": [
-        "NEET Verification & Direct University Seat Allocation",
-        "Apostille & Translation of Academic Records",
-        "Migration Department Visa Support Clearance",
-        "Escorted Airport Departure from Delhi",
-        "On-Ground Hostel & Local Medical Checkup Support"
-      ],
-      "faqs": [
-        {
-          "question": "How long is the MBBS programme in Kazakhstan?",
-          "answer": "The programme spans 5 years of academic/clinical study plus a 1-year internship; applicants must verify current NMC FMGL 2021 compatibility and clinical licensing details per university before admission."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Kazakhstan Ministry of Health Official Portal",
-          "url": "https://www.gov.kz/memleket/entities/dsm"
-        },
-        {
-          "label": "WDOMS Medical Directory",
-          "url": "https://www.wdoms.org"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/kazakhstan.jpg",
       "cardImageAlt": "Almaty mountain landscape and cityscape, Kazakhstan",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/kz.svg"
+      "flagSvg": "/assets/flags/kz.svg",
+      "shortSummary": "Browse listed universities and colleges in Kazakhstan (Asia) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-kyrgyzstan",
@@ -1129,8 +852,8 @@
       "flagCode": "KG",
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/kyrgyzstan.jpg",
-      "shortDescription": "Established medical faculties training Indian doctors for over 30 years, low tuition fees, and direct flights from India.",
-      "introduction": "Kyrgyzstan has been a trusted medical education hub for Indian students for over three decades. State universities such as Osh State University feature experienced English-speaking faculty, modern anatomical laboratories, established Indian student messes, and transparent tuition structures.",
+      "shortDescription": "Browse listed universities and colleges in Kyrgyzstan (Asia) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Kyrgyzstan (Asia) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Over 30 years of experience training Indian doctors with thousands of practising alumni across India.",
         "Very economical tuition fees and living costs, making MBBS accessible to middle-income families.",
@@ -1185,34 +908,15 @@
         "opportunities": [],
         "notes": ""
       },
-      "servicesAvailable": [
-        "NEET Eligibility Audit",
-        "Institutional Admission Application Support (Osh State, Jalal-Abad)",
-        "Apostille & Document Translation",
-        "Student Visa Clearance & Escorted Departure",
-        "Hostel Room Allocation & Indian Mess Registration"
-      ],
-      "faqs": [
-        {
-          "question": "Is Osh State University recognised in India?",
-          "answer": "Applicants should verify Osh State University’s current WDOMS entry (https://www.wdoms.org) and review latest NMC FMGL Regulations, 2021 (https://www.nmc.org.in) prior to enrolment; we assist students in reviewing published eligibility criteria."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "WDOMS Medical Directory",
-          "url": "https://www.wdoms.org"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/kyrgyzstan.jpg",
       "cardImageAlt": "Tian Shan mountain peaks and alpine river valley in Ala-Archa, Kyrgyzstan",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/kg.svg"
+      "flagSvg": "/assets/flags/kg.svg",
+      "shortSummary": "Browse listed universities and colleges in Kyrgyzstan (Asia) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-russia",
@@ -1221,8 +925,8 @@
       "flagCode": "RU",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/russia-hero.webp",
-      "shortDescription": "Century-old government medical academies, advanced clinical infrastructure, and globally recognised medical degrees.",
-      "introduction": "Russia has a century-long tradition of world-class medical and engineering education. State medical academies such as Kazan Federal University and Ural State Medical University offer advanced clinical diagnostic equipment, vast hospital bed networks, and degrees recognised by medical councils worldwide.",
+      "shortDescription": "Browse listed universities and colleges in Russia (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Russia (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Centuries-old medical faculties with advanced anatomical simulation centres and vast clinical hospitals.",
         "Medical degrees require host-country recognition and clearing destination licensing exams (such as NMC NExT in India, USMLE/ECFMG, or GMC UKMLA/PLAB); verify institutional listing per intake.",
@@ -1282,34 +986,15 @@
         ],
         "notes": "Competitive application via Open Doors Olympiad or Rossotrudnichestvo."
       },
-      "servicesAvailable": [
-        "NEET Scorecard & PCB Verification",
-        "Direct University Admission & MVD Invitation Processing",
-        "Apostille & Notarised Russian Translation",
-        "Russian Student Visa Filing & Medical Support",
-        "Escorted Group Flight & Hostel Accommodation Setup"
-      ],
-      "faqs": [
-        {
-          "question": "Is Russian medical degree recognised in India?",
-          "answer": "Yes, graduates of recognised Russian state medical academies are eligible to sit for India's NExT / FMGE licensing exam, as well as USMLE and PLAB."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Study in Russia Official Government Portal",
-          "url": "https://studyinrussia.ru"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/russia.jpg",
       "cardImageAlt": "Red Square historic architectural heritage in Moscow, Russia",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/ru.svg"
+      "flagSvg": "/assets/flags/ru.svg",
+      "shortSummary": "Browse listed universities and colleges in Russia (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-italy",
@@ -1318,8 +1003,8 @@
       "flagCode": "IT",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/italy-hero.webp",
-      "shortDescription": "Historic universities, world-renowned architecture and design faculties, DSU regional scholarships, and Schengen mobility.",
-      "introduction": "Italy is home to the world's oldest university (University of Bologna, founded 1088) and boasts top-ranked faculties in architecture, industrial design, engineering, and economics. With public university tuition fees based on family income and generous regional DSU scholarships, Italy provides an extraordinarily affordable European education.",
+      "shortDescription": "Browse listed universities and colleges in Italy (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Italy (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Public university tuition fees indexed to family income (€500 to €3,000 per year).",
         "Regional DSU scholarships offering full tuition waivers and up to €7,000 annual living stipends.",
@@ -1381,38 +1066,15 @@
         ],
         "notes": "DSU scholarships are awarded based on validated family income criteria."
       },
-      "servicesAvailable": [
-        "Public University & Politecnico Programme Matching",
-        "Universitaly Pre-Enrolment & CIMEA Certificate Processing",
-        "DSU Regional Scholarship Documentation Guidance",
-        "Italian National Study Visa Dossier Preparation",
-        "Permesso di Soggiorno (Residence Permit) Guidance"
-      ],
-      "faqs": [
-        {
-          "question": "What is a DSU scholarship in Italy?",
-          "answer": "DSU (Diritto allo Studio Universitario) is a regional Italian government scholarship based on family income that waives 100% of university tuition fees and provides free canteen meals and up to €7,000 in cash stipends annually."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Universitaly Official Italian Higher Education Portal",
-          "url": "https://www.universitaly.it"
-        },
-        {
-          "label": "Italian Embassy in India Visa Information",
-          "url": "https://ambnuovadelhi.esteri.it"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/italy.jpg",
       "cardImageAlt": "Colosseum historic landmark in Rome, Italy",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/it.svg"
+      "flagSvg": "/assets/flags/it.svg",
+      "shortSummary": "Browse listed universities and colleges in Italy (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-spain",
@@ -1421,8 +1083,8 @@
       "flagCode": "ES",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/spain-hero.webp",
-      "shortDescription": "Universities and business schools across Spain offering undergraduate, postgraduate, and research programmes.",
-      "introduction": "Universities and business schools across Spain offering undergraduate, postgraduate, and research programmes.",
+      "shortDescription": "Browse listed universities and colleges in Spain (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Spain (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Home to top-ranked global MBA and business faculties recognised worldwide by corporate employers.",
         "Affordable living costs compared to northern Europe, with vibrant, safe cities like Madrid, Barcelona, and Valencia.",
@@ -1485,38 +1147,15 @@
         ],
         "notes": "Business school scholarships evaluated on GMAT/GRE and profile strength."
       },
-      "servicesAvailable": [
-        "Top Business School & Public University Application Support",
-        "UNEDasiss Credential Homologation Guidance",
-        "Spanish National Student Visa Dossier Filing",
-        "TIE (Tarjeta de Identidad de Extranjero) Appointment Briefing",
-        "Post-Study Job Search Permit Guidance"
-      ],
-      "faqs": [
-        {
-          "question": "Can international students work in Spain while studying?",
-          "answer": "Yes, under updated Spanish immigration regulations, international students holding a student residence permit are permitted to work up to 30 hours per week."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Study in Spain Official Government Portal",
-          "url": "https://www.studyinspain.info"
-        },
-        {
-          "label": "Spanish Consulate in India Visa Information",
-          "url": "https://www.exteriores.gob.es/Consulados/mumbai"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/spain.jpg",
       "cardImageAlt": "Plaza de Espana architectural landmark in Seville, Spain",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/es.svg"
+      "flagSvg": "/assets/flags/es.svg",
+      "shortSummary": "Browse listed universities and colleges in Spain (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-netherlands",
@@ -1525,8 +1164,8 @@
       "flagCode": "NL",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/netherlands-hero.webp",
-      "shortDescription": "Over 2,100 English-taught programmes, 1-year Orientation Year (Zoekjaar) work visa, and Europe's innovation hub.",
-      "introduction": "The Netherlands is Europe's pioneering destination for English-taught higher education, offering over 2,100 university programmes in English. Renowned for problem-based learning, high graduate employability, and the 1-year 'Orientation Year' (Zoekjaar) work visa, the Netherlands provides an extraordinary gateway into European industry.",
+      "shortDescription": "Browse listed universities and colleges in Netherlands (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Netherlands (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Highest English proficiency in continental Europe, with English widely used in commerce and daily life.",
         "Over 2,100 university programmes taught 100% in English across science, engineering, and economics.",
@@ -1588,38 +1227,15 @@
         ],
         "notes": "Scholarships require early submission (typically before February 1)."
       },
-      "servicesAvailable": [
-        "Studielink Registration & Programme Matching",
-        "WO & HBO University Application Filing",
-        "IND Residence Permit (VVR) University Coordination",
-        "Orientation Year (Zoekjaar) Advisory",
-        "Pre-Departure Briefing & Housing Guidance"
-      ],
-      "faqs": [
-        {
-          "question": "What is the Zoekjaar (Orientation Year) in the Netherlands?",
-          "answer": "The Orientation Year (Zoekjaar) is a 1-year residence permit granted to graduates of Dutch universities, allowing them to work in the Netherlands without any employer sponsorship requirements."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Study in NL Official Portal (Nuffic)",
-          "url": "https://www.studyinnl.org"
-        },
-        {
-          "label": "Immigration and Naturalisation Service (IND) Netherlands",
-          "url": "https://ind.nl/en"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/netherlands.jpg",
       "cardImageAlt": "Amsterdam canal houses and bridge, Netherlands",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/nl.svg"
+      "flagSvg": "/assets/flags/nl.svg",
+      "shortSummary": "Browse listed universities and colleges in Netherlands (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-finland",
@@ -1628,8 +1244,8 @@
       "flagCode": "FI",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/finland.jpg",
-      "shortDescription": "Research universities and universities of applied sciences across Finland offering English-taught degree programmes.",
-      "introduction": "Research universities and universities of applied sciences across Finland offering English-taught degree programmes.",
+      "shortDescription": "Browse listed universities and colleges in Finland (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Finland (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Ranked #1 happiest country in the world with exceptional clean environment, safety, and social equality.",
         "2-Year post-study job seeker residence permit granted to all international university graduates.",
@@ -1690,38 +1306,15 @@
         ],
         "notes": "Scholarships are awarded during the primary admission round."
       },
-      "servicesAvailable": [
-        "Studyinfo.fi Joint Application Processing",
-        "UAS Entrance Exam & SAT Advisory",
-        "Enter Finland Residence Permit Documentation",
-        "Migri Financial Compliance & Insurance Setup",
-        "Pre-Departure Briefing & Student Housing Support"
-      ],
-      "faqs": [
-        {
-          "question": "Does study time count towards Permanent Residency in Finland?",
-          "answer": "Yes! Under recent Finnish legislation, international students are granted a Continuous (A) permit, and time spent studying in Finland counts halfway towards the qualifying period for Finnish Permanent Residency (PR)."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Study in Finland Official Portal",
-          "url": "https://www.studyinfinland.fi"
-        },
-        {
-          "label": "Finnish Immigration Service (Migri)",
-          "url": "https://migri.fi/en/studying-in-finland"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/finland.jpg",
       "cardImageAlt": "Neoclassical Helsinki Cathedral standing above Senate Square in Finland",
       "imageObjectPosition": "center 30%",
-      "flagSvg": "/assets/flags/fi.svg"
+      "flagSvg": "/assets/flags/fi.svg",
+      "shortSummary": "Browse listed universities and colleges in Finland (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-sweden",
@@ -1730,8 +1323,8 @@
       "flagCode": "SE",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/sweden.jpg",
-      "shortDescription": "Home of the Nobel Prize, sustainability and innovation leaders (Spotify, Volvo, IKEA), and 1-year job search visa.",
-      "introduction": "Sweden is an innovation powerhouse, celebrated for progressive research, environmental sustainability, and egalitarian workplace culture. Home to the Nobel Prize and global industry pioneers like Spotify, Ericsson, Volvo, and IKEA, Sweden offers over 1,000 master’s programmes taught entirely in English.",
+      "shortDescription": "Browse listed universities and colleges in Sweden (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Sweden (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Consistently ranked among the world's most innovative nations in the Global Innovation Index.",
         "Home of the Nobel Prize with world-ranked institutions like Karolinska Institute, Lund, and Uppsala.",
@@ -1792,38 +1385,15 @@
         ],
         "notes": "SI scholarships require documented work and leadership experience."
       },
-      "servicesAvailable": [
-        "Universityadmissions.se Profile Management",
-        "Academic CV & Motivational Letter Review",
-        "Migrationsverket Residence Permit Application",
-        "Swedish Institute Scholarship Filing",
-        "Pre-Departure Briefing & Personnummer (ID) Guidance"
-      ],
-      "faqs": [
-        {
-          "question": "Can I work in Sweden while studying?",
-          "answer": "Yes, Sweden has no official legal restriction on the number of hours an international student may work, as long as you maintain your required academic credits."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Study in Sweden Official Government Portal",
-          "url": "https://studyinsweden.se"
-        },
-        {
-          "label": "Swedish Migration Agency (Migrationsverket)",
-          "url": "https://www.migrationsverket.se"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/sweden.jpg",
       "cardImageAlt": "Gamla Stan historic waterfront and colourful buildings in Stockholm, Sweden",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/se.svg"
+      "flagSvg": "/assets/flags/se.svg",
+      "shortSummary": "Browse listed universities and colleges in Sweden (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-switzerland",
@@ -1832,8 +1402,8 @@
       "flagCode": "CH",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/switzerland-hero.webp",
-      "shortDescription": "Global capital of hospitality management, world-leading ETH Zurich research, low public tuition, and high living standards.",
-      "introduction": "Switzerland is synonymous with precision, academic prestige, and hospitality leadership. Home to ETH Zurich (consistently ranked Europe's #1 continental university) and the world's premier hotel management academies, Switzerland offers unmatched research funding and access to international organizations.",
+      "shortDescription": "Browse listed universities and colleges in Switzerland (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Switzerland (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Home to ETH Zurich and EPFL, Europe's premier scientific institutions producing dozens of Nobel laureates.",
         "The undisputed global capital for luxury hospitality and hotel management academies.",
@@ -1894,37 +1464,15 @@
         ],
         "notes": "Highly competitive, awarded to exceptional research profiles."
       },
-      "servicesAvailable": [
-        "ETH Zurich / EPFL & Cantonal University Profile Review",
-        "Swiss Hospitality Academy Enrolment & Fee Negotiation",
-        "Cantonal Migration Dossier Compilation",
-        "Swiss National Visa Filing & Embassy Interview Briefing"
-      ],
-      "faqs": [
-        {
-          "question": "Is public university tuition in Switzerland expensive?",
-          "answer": "Surprisingly, no! Public federal universities like ETH Zurich charge around CHF 1,500 to CHF 1,800 per year. However, private hotel management academies charge international rates."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "swissuniversities Official Portal",
-          "url": "https://www.swissuniversities.ch"
-        },
-        {
-          "label": "Swiss Federal Office for Migration (SEM)",
-          "url": "https://www.sem.admin.ch"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/switzerland.jpg",
       "cardImageAlt": "Swiss Alps mountain landscape in Zermatt, Switzerland",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/ch.svg"
+      "flagSvg": "/assets/flags/ch.svg",
+      "shortSummary": "Browse listed universities and colleges in Switzerland (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-singapore",
@@ -1933,8 +1481,8 @@
       "flagCode": "SG",
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/singapore-hero.webp",
-      "shortDescription": "Asia’s premier financial hub, world top 15 universities (NUS, NTU), clean and safe global metropolis.",
-      "introduction": "Singapore is Asia's undisputed financial, logistical, and technological hub. Home to National University of Singapore (NUS) and Nanyang Technological University (NTU)—both consistently ranked among the world's top 15—Singapore offers premier Asian business networks with Western academic pedagogy in a spotless, English-speaking environment.",
+      "shortDescription": "Browse listed universities and colleges in Singapore (Asia) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Singapore (Asia) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Home to NUS and NTU, ranked among the top 15 universities globally.",
         "Asia's leading financial capital with direct access to multinational corporate regional headquarters.",
@@ -1998,33 +1546,15 @@
         ],
         "notes": "MOE Tuition Grants carry a 3-year service bond in Singapore."
       },
-      "servicesAvailable": [
-        "Autonomous University & EduTrust Institute Shortlisting",
-        "SOLAR Application & Student’s Pass Submission",
-        "Tuition Grant Scheme Advisory",
-        "ICA Medical Checkup & Formalities Guidance"
-      ],
-      "faqs": [
-        {
-          "question": "What is the MOE Tuition Grant in Singapore?",
-          "answer": "The Tuition Grant Scheme is an initiative by the Singapore Ministry of Education that subsidizes tuition fees for international students in exchange for a commitment to work for a Singapore-registered company for 3 years after graduation."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Immigration & Checkpoints Authority (ICA) Singapore",
-          "url": "https://www.ica.gov.sg/reside/STP/apply"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/singapore.jpg",
       "cardImageAlt": "Marina Bay Sands and downtown skyline, Singapore",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/sg.svg"
+      "flagSvg": "/assets/flags/sg.svg",
+      "shortSummary": "Browse listed universities and colleges in Singapore (Asia) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-austria",
@@ -2033,8 +1563,8 @@
       "flagCode": "AT",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/austria-hero.webp",
-      "shortDescription": "Renowned music and engineering faculties, high quality of life in Vienna, and affordable public university tuition in Central Europe.",
-      "introduction": "Austria is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Austria (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Austria (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Vienna consistently ranked #1 most liveable city in the world by the Economist Intelligence Unit.",
         "Modest tuition fees at public universities (approx €726 per semester for non-EU students).",
@@ -2096,38 +1626,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Austria for international higher education?",
-          "answer": "Austria provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Austria?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Austria Portal",
-          "url": "https://www.studyinaustria.at"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/austria.jpg",
       "cardImageAlt": "Vienna historic cathedral and architecture, Austria",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/at.svg"
+      "flagSvg": "/assets/flags/at.svg",
+      "shortSummary": "Browse listed universities and colleges in Austria (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-belgium",
@@ -2136,8 +1643,8 @@
       "flagCode": "BE",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/belgium.jpg",
-      "shortDescription": "Heart of the European Union, home to historic KU Leuven (consistently ranked Europe's most innovative university), and bilingual education.",
-      "introduction": "Belgium is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Belgium (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Belgium (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Seat of the European Union and NATO headquarters offering unmatched geopolitical and business internships.",
         "Home to KU Leuven, consistently ranked as Europe's most innovative university by Reuters.",
@@ -2199,38 +1706,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Belgium for international higher education?",
-          "answer": "Belgium provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Belgium?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Belgium Portal",
-          "url": "https://www.studyinbelgium.be"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/belgium.jpg",
       "cardImageAlt": "Grand Place gilded baroque guildhalls and square in Brussels, Belgium",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/be.svg"
+      "flagSvg": "/assets/flags/be.svg",
+      "shortSummary": "Browse listed universities and colleges in Belgium (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-denmark",
@@ -2239,8 +1723,8 @@
       "flagCode": "DK",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/denmark.jpg",
-      "shortDescription": "Progressive Scandinavian teaching, world-leading green technology research, and high quality of life in Copenhagen.",
-      "introduction": "Denmark is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Denmark (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Denmark (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Interactive, problem-based learning encouraging independent critical thought.",
         "Global leader in wind energy, sustainable agriculture, and life sciences.",
@@ -2302,38 +1786,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Denmark for international higher education?",
-          "answer": "Denmark provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Denmark?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Denmark Portal",
-          "url": "https://studyindenmark.dk"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/denmark.jpg",
       "cardImageAlt": "Colourful 17th-century townhouses along Nyhavn canal in Copenhagen, Denmark",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/dk.svg"
+      "flagSvg": "/assets/flags/dk.svg",
+      "shortSummary": "Browse listed universities and colleges in Denmark (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-czech-republic",
@@ -2342,8 +1803,8 @@
       "flagCode": "CZ",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/czech-republic.jpg",
-      "shortDescription": "Historic Charles University (founded 1348), economical living costs, rich engineering traditions, and vibrant student life in Prague.",
-      "introduction": "Czech Republic is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Czech Republic (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Czech Republic (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Home to Charles University in Prague, one of Central Europe's oldest and most prestigious institutions.",
         "Significantly lower living expenses compared to Western European capitals.",
@@ -2405,38 +1866,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Czech Republic for international higher education?",
-          "answer": "Czech Republic provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Czech Republic?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Czech Republic Portal",
-          "url": "https://www.studyin.cz"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/czech-republic.jpg",
       "cardImageAlt": "Charles Bridge and Prague Castle across the Vltava River in Prague, Czech Republic",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/cz.svg"
+      "flagSvg": "/assets/flags/cz.svg",
+      "shortSummary": "Browse listed universities and colleges in Czech Republic (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-hungary",
@@ -2445,8 +1883,8 @@
       "flagCode": "HU",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/hungary.jpg",
-      "shortDescription": "Stipendium Hungaricum scholarship opportunities, historical medical academies (Semmelweis), and affordable student living in Budapest.",
-      "introduction": "Hungary is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Hungary (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Hungary (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Stipendium Hungaricum government scholarship programme offering tuition waivers and monthly stipends.",
         "Long-standing reputation for medical, veterinary, and dentistry education (Semmelweis University).",
@@ -2508,38 +1946,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Hungary for international higher education?",
-          "answer": "Hungary provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Hungary?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Hungary Portal",
-          "url": "https://studyinhungary.hu"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/hungary.jpg",
       "cardImageAlt": "Gothic revival Hungarian Parliament Building along the Danube River in Budapest",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/hu.svg"
+      "flagSvg": "/assets/flags/hu.svg",
+      "shortSummary": "Browse listed universities and colleges in Hungary (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-poland",
@@ -2548,8 +1963,8 @@
       "flagCode": "PL",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/poland.jpg",
-      "shortDescription": "Rapidly expanding economy, top technical universities (Warsaw, Krakow), low tuition fees, and rich academic heritage.",
-      "introduction": "Poland is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Poland (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Poland (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "One of the most economical study destinations in the European Union.",
         "Over 800 accredited English-medium degree programmes across technical and medical fields.",
@@ -2611,38 +2026,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Poland for international higher education?",
-          "answer": "Poland provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Poland?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Poland Portal",
-          "url": "https://study.gov.pl"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/poland.jpg",
       "cardImageAlt": "Warsaw Old Town Market Square with ornate historic merchant houses in Poland",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/pl.svg"
+      "flagSvg": "/assets/flags/pl.svg",
+      "shortSummary": "Browse listed universities and colleges in Poland (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-portugal",
@@ -2651,8 +2043,8 @@
       "flagCode": "PT",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/portugal.jpg",
-      "shortDescription": "Sunny Atlantic climate, historic University of Coimbra, welcoming culture, and accessible European residency pathways.",
-      "introduction": "Portugal is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Portugal (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Portugal (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Warm climate, exceptional safety (ranked #7 safest country in the world), and low living expenses.",
         "University of Coimbra, one of the world's oldest continuous universities (founded 1290).",
@@ -2714,38 +2106,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Portugal for international higher education?",
-          "answer": "Portugal provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Portugal?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Portugal Portal",
-          "url": "https://www.studyinportugal.edu.pt"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/portugal.jpg",
       "cardImageAlt": "Ribeira waterfront and historic Dom Luis I Bridge in Porto, Portugal",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/pt.svg"
+      "flagSvg": "/assets/flags/pt.svg",
+      "shortSummary": "Browse listed universities and colleges in Portugal (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-greece",
@@ -2754,8 +2123,8 @@
       "flagCode": "GR",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/greece.jpg",
-      "shortDescription": "Birthplace of philosophy and democratic thought, English-medium programmes, Mediterranean lifestyle, and low tuition fees.",
-      "introduction": "Greece is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Greece (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Greece (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Cradle of Western civilization with profound traditions in philosophy, mathematics, and navigation.",
         "Growing offering of English-medium undergraduate and postgraduate degrees.",
@@ -2817,38 +2186,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Greece for international higher education?",
-          "answer": "Greece provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Greece?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Greece Portal",
-          "url": "https://studyingreece.edu.gr"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/greece.jpg",
       "cardImageAlt": "Parthenon temple atop the ancient Acropolis in Athens, Greece",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/gr.svg"
+      "flagSvg": "/assets/flags/gr.svg",
+      "shortSummary": "Browse listed universities and colleges in Greece (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-cyprus",
@@ -2857,8 +2203,8 @@
       "flagCode": "CY",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/cyprus.jpg",
-      "shortDescription": "English-speaking Mediterranean island, straightforward admission processing, affordable fees, and modern university campuses.",
-      "introduction": "Cyprus is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Cyprus (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Cyprus (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "English widely spoken as a legacy of British administration.",
         "Modern universities with flexible admission criteria and year-round intakes.",
@@ -2920,38 +2266,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Cyprus for international higher education?",
-          "answer": "Cyprus provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Cyprus?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Cyprus Portal",
-          "url": "https://www.highereducation.ac.cy"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/cyprus.jpg",
       "cardImageAlt": "Mediterranean coastal cliffs and turquoise waters in Cyprus",
       "imageObjectPosition": "center 40%",
-      "flagSvg": "/assets/flags/cy.svg"
+      "flagSvg": "/assets/flags/cy.svg",
+      "shortSummary": "Browse listed universities and colleges in Cyprus (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-malta",
@@ -2960,8 +2283,8 @@
       "flagCode": "MT",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/malta.jpg",
-      "shortDescription": "Official English-speaking EU island nation, British academic heritage, thriving gaming and finance sectors, and Schengen access.",
-      "introduction": "Malta is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Malta (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Malta (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Official English-speaking country in the European Union.",
         "British educational model with qualifications recognised across the Commonwealth and EU.",
@@ -3023,38 +2346,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Malta for international higher education?",
-          "answer": "Malta provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Malta?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Malta Portal",
-          "url": "https://education.gov.mt"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/malta.jpg",
       "cardImageAlt": "Historic Grand Harbour and Valletta baroque fortifications in Malta",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/mt.svg"
+      "flagSvg": "/assets/flags/mt.svg",
+      "shortSummary": "Browse listed universities and colleges in Malta (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-latvia",
@@ -3063,8 +2363,8 @@
       "flagCode": "LV",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/latvia.jpg",
-      "shortDescription": "Baltic technology and aviation hub, affordable European education, English-taught engineering programmes, and doctoral opportunities.",
-      "introduction": "Latvia is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Latvia (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Latvia (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Strong engineering, aviation, and transport logistics faculties (Riga Technical University).",
         "Economical living expenses with modern student dormitories in Riga.",
@@ -3126,38 +2426,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Latvia for international higher education?",
-          "answer": "Latvia provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Latvia?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Latvia Portal",
-          "url": "https://www.studyinlatvia.lv"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/latvia.jpg",
       "cardImageAlt": "Gothic House of the Black Heads and historic Old Town square in Riga, Latvia",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/lv.svg"
+      "flagSvg": "/assets/flags/lv.svg",
+      "shortSummary": "Browse listed universities and colleges in Latvia (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-romania",
@@ -3166,8 +2443,8 @@
       "flagCode": "RO",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/romania.jpg",
-      "shortDescription": "European IT and medical education hub, high-speed internet infrastructure, low cost of living, and English-taught faculties.",
-      "introduction": "Romania is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Romania (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Romania (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "One of the fastest-growing technology ecosystems in Eastern Europe with top internet speeds.",
         "Established medical, dental, and pharmacy programmes taught in English.",
@@ -3229,38 +2506,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Romania for international higher education?",
-          "answer": "Romania provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Romania?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Romania Portal",
-          "url": "https://studyinromania.gov.ro"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/romania.jpg",
       "cardImageAlt": "Neo-Renaissance Peleș Castle nestled in the Carpathian Mountains of Romania",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/ro.svg"
+      "flagSvg": "/assets/flags/ro.svg",
+      "shortSummary": "Browse listed universities and colleges in Romania (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-croatia",
@@ -3269,8 +2523,8 @@
       "flagCode": "HR",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/croatia.jpg",
-      "shortDescription": "Newest Schengen member state, scenic Adriatic coastline, University of Zagreb research programmes, and European degree recognition.",
-      "introduction": "Croatia is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Croatia (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Croatia (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Full member of the Schengen Area and Eurozone with seamless European mobility.",
         "University of Zagreb, the oldest continuously operating university in South-Eastern Europe.",
@@ -3332,38 +2586,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Croatia for international higher education?",
-          "answer": "Croatia provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Croatia?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Croatia Portal",
-          "url": "https://www.studyincroatia.hr"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/croatia.jpg",
       "cardImageAlt": "Dubrovnik historic walled city overlooking the Adriatic Sea in Croatia",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/hr.svg"
+      "flagSvg": "/assets/flags/hr.svg",
+      "shortSummary": "Browse listed universities and colleges in Croatia (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-georgia",
@@ -3372,8 +2603,8 @@
       "flagCode": "GE",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/georgia.jpg",
-      "shortDescription": "Popular destination for English-medium MBBS and aviation degrees, high hospitality standards, and straightforward visa processing.",
-      "introduction": "Georgia is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Georgia (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Georgia (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Medical study destination (verify specific university WDOMS listing and statutory licensing rules before enrolling).",
         "English proficiency proof varies by institution; some programmes accept MOI/interview in lieu of IELTS.",
@@ -3435,38 +2666,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Georgia for international higher education?",
-          "answer": "Georgia provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Georgia?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Georgia Portal",
-          "url": "https://geoconsul.gov.ge"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/georgia.jpg",
       "cardImageAlt": "Historic Tbilisi Old Town with cliffside houses and Narikala Fortress in Georgia",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/ge.svg"
+      "flagSvg": "/assets/flags/ge.svg",
+      "shortSummary": "Browse listed universities and colleges in Georgia (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-japan",
@@ -3475,8 +2683,8 @@
       "flagCode": "JP",
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/japan-hero.webp",
-      "shortDescription": "Technological innovation leader, prestigious Imperial Universities (Tokyo, Kyoto), MEXT government scholarships, and high safety.",
-      "introduction": "Japan is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Japan (Asia) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Japan (Asia) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "World-class technological faculties in robotics, automotive engineering, and artificial intelligence.",
         "MEXT Government Scholarships offering full tuition remission, round-trip airfare, and monthly stipends.",
@@ -3538,38 +2746,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Japan for international higher education?",
-          "answer": "Japan provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Japan?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Japan Portal",
-          "url": "https://www.studyinjapan.go.jp"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/japan.jpg",
       "cardImageAlt": "Mount Fuji and cherry blossoms over Tokyo, Japan",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/jp.svg"
+      "flagSvg": "/assets/flags/jp.svg",
+      "shortSummary": "Browse listed universities and colleges in Japan (Asia) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-south-korea",
@@ -3578,8 +2763,8 @@
       "flagCode": "KR",
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/south-korea-hero.webp",
-      "shortDescription": "Global technology and cultural giant (Samsung, LG, K-Wave), SKY universities, GKS government scholarships, and STEM employment.",
-      "introduction": "South Korea is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in South Korea (Asia) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in South Korea (Asia) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Global leader in semiconductor manufacturing, electronic displays, and telecommunications.",
         "Global Korea Scholarship (GKS) offering fully funded undergraduate and graduate fellowships.",
@@ -3641,38 +2826,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose South Korea for international higher education?",
-          "answer": "South Korea provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in South Korea?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in South Korea Portal",
-          "url": "https://www.studyinkorea.go.kr"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/south-korea.jpg",
       "cardImageAlt": "Gyeongbokgung Palace architecture in Seoul, South Korea",
       "imageObjectPosition": "center 35%",
-      "flagSvg": "/assets/flags/kr.svg"
+      "flagSvg": "/assets/flags/kr.svg",
+      "shortSummary": "Browse listed universities and colleges in South Korea (Asia) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-mauritius",
@@ -3681,8 +2843,8 @@
       "flagCode": "MU",
       "continent": "Africa",
       "heroImage": "/assets/images/destinations/mauritius.jpg",
-      "shortDescription": "Bilingual tropical island nation, branch campuses of British and Australian universities, visa-free access, and financial hub.",
-      "introduction": "Mauritius is an established destination for international higher education, offering higher education degree programmes subject to national quality assurance frameworks, modern campus infrastructure, and supportive student welfare frameworks.",
+      "shortDescription": "Browse listed universities and colleges in Mauritius (Africa) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Mauritius (Africa) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Branch campuses of international universities offering UK and Australian degrees at a fraction of the cost.",
         "Close cultural and diplomatic affinity with India with visa-free travel for tourist/exploratory visits.",
@@ -3744,38 +2906,15 @@
         ],
         "notes": "Applications should be submitted early to meet scholarship deadlines."
       },
-      "servicesAvailable": [
-        "Academic Assessment & Eligibility Review",
-        "Institution Shortlisting & Application Processing",
-        "SOP & Recommendation Letter Review",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airline Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Why choose Mauritius for international higher education?",
-          "answer": "Mauritius provides high academic standards, internationally recognised qualifications under the European or regional frameworks, affordable tuition fees, and rich cultural immersion."
-        },
-        {
-          "question": "Can international students work while studying in Mauritius?",
-          "answer": "Yes, international students holding a valid study residence permit are generally permitted to work part-time within government-regulated hourly limits during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [],
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Mauritius Portal",
-          "url": "https://education.govmu.org"
-        }
-      ],
-      "lastReviewed": "2026-11-09",
       "cardImage": "/assets/images/destinations/mauritius.jpg",
       "cardImageAlt": "UNESCO World Heritage Le Morne Brabant mountain rising above the Indian Ocean lagoon in Mauritius",
       "imageObjectPosition": "center 40%",
-      "flagSvg": "/assets/flags/mu.svg"
+      "flagSvg": "/assets/flags/mu.svg",
+      "shortSummary": "Browse listed universities and colleges in Mauritius (Africa) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-moldova",
@@ -3784,8 +2923,8 @@
       "flagCode": "MD",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/moldova.jpg",
-      "shortDescription": "Eastern European hub for affordable medical and technical higher education recognised globally.",
-      "introduction": "Moldova offers recognised medical and technical degree programmes with English-language instruction, established hospital clinical networks, and economical tuition structures for international students.",
+      "shortDescription": "Browse listed universities and colleges in Moldova (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Moldova (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Affordable government medical university tuition fees with recognised clinical degrees.",
         "English-medium general medicine programmes complying with international health directives.",
@@ -3840,18 +2979,6 @@
         "opportunities": [],
         "notes": "Tuition structures are kept economical directly by government ministries."
       },
-      "servicesAvailable": [
-        "Eligibility Assessment & Document Verification",
-        "Ministry Invitation Processing",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airport Welcoming"
-      ],
-      "faqs": [
-        {
-          "question": "Are Moldovan medical degrees recognised by NMC and WHO?",
-          "answer": "Nicolae Testemițanu State University of Medicine and Pharmacy appears in public international directories such as WDOMS; applicants must confirm current WDOMS details and latest NMC FMGL Regulations, 2021 compliance on https://www.nmc.org.in before applying."
-        }
-      ],
       "relatedUniversityIds": [
         "uni-technical-university-of-moldova",
         "uni-nicolae-testemitanu-state-medical-university"
@@ -3859,16 +2986,10 @@
       "featured": false,
       "active": true,
       "publicationStatus": "draft",
-      "sourceLinks": [
-        {
-          "label": "Ministry of Education and Research of Moldova",
-          "url": "https://mec.gov.md/en"
-        }
-      ],
-      "lastReviewed": "2026-11-10",
       "cardImage": "/assets/images/destinations/moldova.jpg",
       "cardImageAlt": "Moldova destination landmark",
-      "flagSvg": "/assets/flags/md.svg"
+      "flagSvg": "/assets/flags/md.svg",
+      "shortSummary": "Browse listed universities and colleges in Moldova (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-lithuania",
@@ -3877,8 +2998,8 @@
       "flagCode": "LT",
       "continent": "Europe",
       "heroImage": "/assets/images/destinations/lithuania.jpg",
-      "shortDescription": "Baltic innovation centre offering premier English-taught degrees, medical schools, and funded doctoral research positions.",
-      "introduction": "Lithuania is an advanced European Union and Schengen member state offering high-standard higher education across world-ranked research universities, medical academies, and technical institutions.",
+      "shortDescription": "Browse listed universities and colleges in Lithuania (Europe) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Lithuania (Europe) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "European Higher Education Area degrees structured under Bologna / ECTS standards (confirm professional recognition per career path).",
         "English-medium medical and health science programmes (LSMU) with modern university hospitals.",
@@ -3939,19 +3060,6 @@
         ],
         "notes": "State scholarship applications open annually in February."
       },
-      "servicesAvailable": [
-        "Academic Counselling & Institutional Shortlisting",
-        "Application & Motivation Letter Review",
-        "MIGRIS Mediation Letter Coordination",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Student Ticketing"
-      ],
-      "faqs": [
-        {
-          "question": "Can international students work in Lithuania during their studies?",
-          "answer": "Yes, international students holding a valid Lithuanian Temporary Residence Permit (TRP) are legally permitted to work up to 20 hours per week during academic semesters."
-        }
-      ],
       "relatedUniversityIds": [
         "uni-vilnius-university",
         "uni-kaunas-university-of-technology",
@@ -3968,21 +3076,11 @@
       "featured": false,
       "active": true,
       "publicationStatus": "published",
-      "sourceLinks": [
-        {
-          "label": "Official Study in Lithuania Portal",
-          "url": "https://www.studyinlithuania.lt"
-        },
-        {
-          "label": "Lithuanian Migration Department (MIGRIS)",
-          "url": "https://www.migracija.lt"
-        }
-      ],
-      "lastReviewed": "2026-12-05",
       "cardImage": "/assets/images/destinations/lithuania.jpg",
       "cardImageAlt": "Vilnius Old Town rooftops and baroque churches, Lithuania",
       "flagSvg": "/assets/flags/lt.svg",
-      "imageObjectPosition": "center 35%"
+      "imageObjectPosition": "center 35%",
+      "shortSummary": "Browse listed universities and colleges in Lithuania (Europe) and send an enquiry for independent application guidance."
     },
     {
       "id": "country-azerbaijan",
@@ -3991,8 +3089,8 @@
       "flagCode": "AZ",
       "continent": "Asia",
       "heroImage": "/assets/images/destinations/azerbaijan.jpg",
-      "shortDescription": "Emerging destination for English-taught medical education, modern Caspian campus facilities, and economical living.",
-      "introduction": "Azerbaijan is an emerging centre for international higher education, offering English-medium degree programmes in medicine, petroleum engineering, and international business.",
+      "shortDescription": "Browse listed universities and colleges in Azerbaijan (Asia) and send an enquiry for independent application guidance.",
+      "introduction": "Browse listed universities and colleges in Azerbaijan (Asia) and send an enquiry for independent application guidance.",
       "whyStudyHere": [
         "Affordable government medical university tuition fees with recognised clinical degrees.",
         "English-medium general medicine programmes complying with international health directives.",
@@ -4047,34 +3145,16 @@
         "opportunities": [],
         "notes": "State university tuition rates are fixed and highly competitive."
       },
-      "servicesAvailable": [
-        "Eligibility Assessment & Document Verification",
-        "State Migration Service Invitation Processing",
-        "Embassy Visa Dossier Compilation",
-        "Pre-Departure Briefing & Airport Welcoming"
-      ],
-      "faqs": [
-        {
-          "question": "Is Azerbaijan Medical University recognised internationally?",
-          "answer": "Yes, Azerbaijan Medical University is listed in the World Directory of Medical Schools (WDOMS) and recognised by the Ministry of Science and Education of Azerbaijan."
-        }
-      ],
       "relatedUniversityIds": [
         "uni-azerbaijan-medical-university"
       ],
       "featured": false,
       "active": true,
       "publicationStatus": "draft",
-      "sourceLinks": [
-        {
-          "label": "Ministry of Science and Education of the Republic of Azerbaijan",
-          "url": "https://edu.gov.az/en"
-        }
-      ],
-      "lastReviewed": "2026-11-10",
       "cardImage": "/assets/images/destinations/azerbaijan.jpg",
       "cardImageAlt": "Azerbaijan destination landmark",
-      "flagSvg": "/assets/flags/az.svg"
+      "flagSvg": "/assets/flags/az.svg",
+      "shortSummary": "Browse listed universities and colleges in Azerbaijan (Asia) and send an enquiry for independent application guidance."
     }
   ]
 }

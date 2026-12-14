@@ -2544,7 +2544,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Hosting provider recommendation (Cloudflare Pages as primary, Netlify Edge as secondary).
   - Client ownership governance protocols ensuring zero agency lock-in.
   - Step-by-step Git-connected deployment instructions and build settings.
-  - DNS configuration, custom domain mapping (`visaconvention.com`), SSL/TLS 1.3 full strict rules, and zero-downtime rollback runbook.
+  - DNS configuration, custom domain mapping (`visa-convention-website.vercel.app`), SSL/TLS 1.3 full strict rules, and zero-downtime rollback runbook.
 - **Operations & Maintenance Manual (`MAINTENANCE.md`):**
   - Comprehensive guide for non-developers and webmasters to manage destination countries, add/remove universities, modify service content, and manage customer inquiries.
   - Explanation of the university threshold rule (bare directory listings vs. rich interactive profiles).
@@ -2599,7 +2599,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Crawl Policy & Robots.txt (`public/robots.txt`):**
   - Universal crawler allowance (`User-agent: *`, `Allow: /`).
   - Private directory protection (`Disallow: /api/`, `Disallow: /design-system/`).
-  - Absolute reference to `https://visaconvention.com/sitemap.xml`.
+  - Absolute reference to `https://visa-convention-website.vercel.app/sitemap.xml`.
 - **Global Schema.org JSON-LD Structured Data Engine (`src/utils/seo.ts`):**
   - Multi-type entity schema combining `LocalBusiness`, `ProfessionalService`, and `EducationalOrganization` on the homepage.
   - Anchored to verified Hanumangarh NAP, PIN code `335512`, and GeoCoordinates (`29.5816, 74.3218`).

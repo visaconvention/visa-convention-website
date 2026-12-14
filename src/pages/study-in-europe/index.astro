@@ -4,7 +4,6 @@ import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import CountryCard from '../../components/countries/CountryCard.astro';
 import { getPublishedCountries } from '../../data/countries';
 
-// Filter published European countries
 const allCountries = getPublishedCountries();
 const europeCountries = allCountries.filter(
   (c) => c.continent.toLowerCase() === 'europe'
@@ -12,145 +11,43 @@ const europeCountries = allCountries.filter(
 ---
 
 <BaseLayout
-  title="Study in Europe — European University Admissions & Student Visas | Visa Convention"
-  description={`Explore higher education across ${europeCountries.length} European countries. Independent advisory for public universities in Germany, UK, Ireland, France, Italy, and NMC-compliant medical programmes.`}
+  title="Study in Europe — Browse European Destinations & Universities | Visa Convention"
+  description={`Explore ${europeCountries.length} European study destinations and browse universities for independent application guidance.`}
 >
   <!-- Breadcrumbs -->
   <div class="site-container page-header-gap pb-2 sm:pb-3">
     <Breadcrumbs
       items={[
         { label: 'Home', href: '/' },
+        { label: 'Study Abroad', href: '/study-abroad/' },
         { label: 'Study in Europe', href: '/study-in-europe/', current: true },
       ]}
     />
   </div>
 
   <!-- Hero Header Section -->
-  <section class="pt-3 sm:pt-4 lg:pt-5 pb-8 sm:pb-12 bg-gradient-to-b from-[#EAF4FF] via-white to-brand-bg border-b border-brand-border">
+  <section class="pt-3 sm:pt-4 lg:pt-5 pb-6 sm:pb-8 bg-gradient-to-b from-[#EAF4FF] via-white to-brand-bg border-b border-brand-border">
     <div class="site-container">
       <div class="max-w-3xl text-left">
         <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-[1.1] mb-3 text-balance">
-          Study in Europe: <span class="text-brand-red">{europeCountries.length} Supported Nations</span>
+          Study in Europe
         </h1>
 
-        <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed mb-6 max-w-[64ch]">
-          Comprehensive guidance for admissions across {europeCountries.length} European destinations—from public higher education across continental Europe (including largely fee-exempt public programmes in Germany alongside state and institutional non-EU tuition exceptions such as Baden-Württemberg and TUM) to research institutions in the United Kingdom, Ireland, and recognised medical faculties across Europe.
+        <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed mb-5 max-w-[62ch]">
+          Explore European study destinations and find universities that match your academic interests.
         </p>
 
-        <!-- Key Pillars Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2">
-          <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-brand-border shadow-2xs">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Destinations</span>
-            <span class="text-lg sm:text-xl font-black text-brand-navy">{europeCountries.length} Nations</span>
-          </div>
-          <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-brand-border shadow-2xs">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Public Tuition</span>
-            <span class="text-lg sm:text-xl font-black text-brand-navy">Varied Fee Tiers</span>
-          </div>
-          <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-brand-border shadow-2xs">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Post-Study Options</span>
-            <span class="text-lg sm:text-xl font-black text-brand-navy">Country-Specific Rules</span>
-          </div>
-          <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-brand-border shadow-2xs">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Mobility</span>
-            <span class="text-lg sm:text-xl font-black text-brand-navy">29 Schengen</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Educational Pathways in Europe -->
-  <section class="py-8 sm:py-12 bg-white border-b border-brand-border">
-    <div class="site-container">
-      <div class="text-left mb-6">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
-          Structured European Study Pathways
-        </h2>
-        <p class="mt-2 text-sm sm:text-base text-brand-muted max-w-2xl">
-          Choose from recognised academic streams tailored to your academic background, budget, and long-term career aspirations.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Pathway 1: Public Universities & State Fee Exceptions -->
-        <div class="card-premium p-6 rounded-2xl bg-brand-bg border border-brand-border flex flex-col justify-between text-left">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center font-bold text-lg mb-4">
-              🏛️
-            </div>
-            <h3 class="text-lg font-bold text-brand-navy mb-2">Public Higher Education Tiers</h3>
-            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              Most public universities in Germany, Austria, France, and Italy offer low or fee-exempt Bachelor’s and consecutive Master’s tuition alongside mandatory semester contributions (such as Germany’s €70–€430/semester <em>Semesterbeitrag</em>). Exceptions include non-EU tuition in Baden-Württemberg (€1,500/sem) and Bavaria (e.g. TUM €2,000–€6,000/sem).
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-brand-border/60 flex flex-wrap items-center justify-between gap-2">
-            <a href="/study-abroad/germany/" class="text-xs font-bold text-brand-red hover:underline">
-              Explore Germany Guide →
-            </a>
-            <a
-              href="https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[11px] font-semibold text-brand-blue hover:underline"
-            >
-              Source: DAAD Finances ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- Pathway 2: English-Taught Degrees -->
-        <div class="card-premium p-6 rounded-2xl bg-brand-bg border border-brand-border flex flex-col justify-between text-left">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center font-bold text-lg mb-4">
-              🇬🇧
-            </div>
-            <h3 class="text-lg font-bold text-brand-navy mb-2">UK & Anglophone Degrees</h3>
-            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              Russell Group institutions in the United Kingdom and technological universities in Ireland offer 1-year Master’s and 3-year Bachelor’s degrees.
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-brand-border/60">
-            <a href="/study-abroad/united-kingdom/" class="text-xs font-bold text-brand-red hover:underline">
-              Explore UK Admissions →
-            </a>
-          </div>
-        </div>
-
-        <!-- Pathway 3: Medical & MBBS Abroad -->
-        <div class="card-premium p-6 rounded-2xl bg-brand-bg border border-brand-border flex flex-col justify-between text-left">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-brand-red text-white flex items-center justify-center font-bold text-lg mb-4">
-              🩺
-            </div>
-            <h3 class="text-lg font-bold text-brand-navy mb-2">MBBS & Medical Faculties</h3>
-            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              English-medium medical programmes in Central and Eastern Europe; applicants should check current WDOMS and NMC FMGL eligibility per faculty and intake.
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-brand-border/60">
-            <a href="/services/mbbs/" class="text-xs font-bold text-brand-red hover:underline">
-              Explore Medical Programmes →
-            </a>
-          </div>
-        </div>
-
-        <!-- Pathway 4: Doctoral & Funded Research -->
-        <div class="card-premium p-6 rounded-2xl bg-brand-bg border border-brand-border flex flex-col justify-between text-left">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-brand-navy-light text-white flex items-center justify-center font-bold text-lg mb-4">
-              🔬
-            </div>
-            <h3 class="text-lg font-bold text-brand-navy mb-2">Doctoral (PhD) Research</h3>
-            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              Guidance on research proposals, faculty supervisor outreach, and funded research assistantships across European universities.
-            </p>
-          </div>
-          <div class="pt-4 mt-4 border-t border-brand-border/60">
-            <a href="/services/phd/" class="text-xs font-bold text-brand-red hover:underline">
-              Explore PhD Advisory →
-            </a>
-          </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/universities/?region=europe" class="btn-primary text-sm inline-flex items-center gap-2">
+            <span>Browse European Universities</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/services/phd/" class="btn-secondary text-sm inline-flex items-center gap-2">
+            <span>PhD Abroad</span>
+          </a>
+          <a href="/services/mbbs/" class="btn-secondary text-sm inline-flex items-center gap-2">
+            <span>MBBS Abroad</span>
+          </a>
         </div>
       </div>
     </div>
@@ -159,55 +56,45 @@ const europeCountries = allCountries.filter(
   <!-- European Destination Directory -->
   <section class="py-8 sm:py-12 bg-brand-bg" id="destinations">
     <div class="site-container">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 text-left">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 text-left gap-3">
         <div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
-            Supported European Nations ({europeCountries.length})
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
+            European Destinations ({europeCountries.length})
           </h2>
-          <p class="mt-2 text-sm sm:text-base text-brand-muted max-w-2xl">
-            Select any destination to review verified admissions prerequisites, tuition ranges, visa steps, and living costs.
+          <p class="mt-1.5 text-sm text-brand-muted">
+            Select a country to browse listed universities and send an enquiry.
           </p>
-        </div>
-
-        <div class="mt-4 sm:mt-0">
-          <a
-            href="/universities/?region=europe"
-            class="btn-primary text-xs inline-flex items-center gap-1.5"
-          >
-            <span>Search European Universities</span>
-            <span>→</span>
-          </a>
         </div>
       </div>
 
       <!-- Quick Search Bar -->
-      <div class="mb-8 max-w-md">
-        <label for="europe-search-input" class="sr-only">Search European countries</label>
+      <div class="mb-6 max-w-md">
+        <label for="europe-search-input" class="sr-only">Search European destinations</label>
         <div class="relative">
           <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-brand-muted">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
           <input
             type="text"
             id="europe-search-input"
-            placeholder="Search European destinations (e.g. Germany, UK, France)..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-brand-border bg-white text-xs sm:text-sm text-brand-navy placeholder:text-brand-muted focus:outline-none focus:ring-2 focus:ring-brand-blue shadow-2xs"
+            placeholder="Search European destinations (e.g. Germany, UK, France)"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-brand-border bg-white text-sm text-brand-navy placeholder:text-brand-muted focus:outline-none focus:ring-2 focus:ring-brand-blue shadow-2xs"
           />
         </div>
       </div>
 
-      <!-- Country Cards Grid (Equal Heights, 5 columns on desktop >=1200px, 3 on tablet, 2 on mobile) -->
+      <!-- Country Cards Grid -->
       <div id="europe-countries-grid" class="country-directory-grid grid grid-cols-2 md:grid-cols-3 min-[1200px]:grid-cols-5 gap-3 sm:gap-4 items-stretch">
         {europeCountries.map((country) => (
           <CountryCard country={country} class="europe-card-item" />
         ))}
       </div>
 
-      <div id="no-europe-results" class="hidden py-12 text-center bg-white rounded-2xl border border-brand-border p-8 mt-6">
-        <p class="text-base font-bold text-brand-navy">No European country found matching your search.</p>
-        <p class="text-xs text-brand-muted mt-1">Try another search term or explore all destinations in our main directory.</p>
+      <div id="no-europe-results" class="hidden py-10 text-center bg-white rounded-2xl border border-brand-border p-8 mt-6">
+        <p class="text-base font-bold text-brand-navy">No matching destinations found.</p>
+        <p class="text-xs sm:text-sm text-brand-muted mt-1">Try another search term or view all study destinations.</p>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
@@ -217,59 +104,13 @@ const europeCountries = allCountries.filter(
             Clear Search
           </button>
           <a href="/study-abroad/" class="btn-outline text-xs !min-h-[44px] py-2.5 px-5 bg-white">
-            View All {allCountries.length} Study Destinations
+            View All Study Destinations
           </a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- European Visa & Procedural Compliance Info -->
-  <section class="py-8 sm:py-12 bg-white border-t border-brand-border">
-    <div class="site-container">
-      <div class="max-w-3xl text-left mb-6">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
-          European Visa Compliance & Mandatory Clearances
-        </h2>
-        <p class="mt-2 text-sm sm:text-base text-brand-muted">
-          European consulates enforce rigorous authentication procedures. Our team ensures every record complies with official host-country mandates.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-brand-bg rounded-2xl p-6 border border-brand-border/80 text-left">
-          <div class="w-8 h-8 rounded-lg bg-brand-navy text-white flex items-center justify-center font-bold text-xs mb-3">
-            🇩🇪
-          </div>
-          <h3 class="text-base font-bold text-brand-navy mb-2">German APS & Blocked Account</h3>
-          <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-            Mandatory transcript evaluation via the Akademische Prüfstelle in New Delhi and authorised Sperrkonto deposit setup prior to embassy filing.
-          </p>
-        </div>
-
-        <div class="bg-brand-bg rounded-2xl p-6 border border-brand-border/80 text-left">
-          <div class="w-8 h-8 rounded-lg bg-brand-navy text-white flex items-center justify-center font-bold text-xs mb-3">
-            🇬🇧
-          </div>
-          <h3 class="text-base font-bold text-brand-navy mb-2">UK CAS & Financial Vetting</h3>
-          <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-            Strict verification of Confirmation of Acceptance for Studies (CAS) issuance and UKVI 28-day consecutive bank balance compliance.
-          </p>
-        </div>
-
-        <div class="bg-brand-bg rounded-2xl p-6 border border-brand-border/80 text-left">
-          <div class="w-8 h-8 rounded-lg bg-brand-navy text-white flex items-center justify-center font-bold text-xs mb-3">
-            🇪🇺
-          </div>
-          <h3 class="text-base font-bold text-brand-navy mb-2">Schengen Long-Stay (Type D)</h3>
-          <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-            Apostille authentication of academic credentials, medical insurance coverage, and accommodation proof for EU national student visas.
-          </p>
-        </div>
-      </div>
-
-      <p class="mt-6 text-center text-xs text-brand-muted">
-        Statutory Notice: Visa decisions are the sole prerogative of sovereign embassies and immigration authorities. Visa Convention provides counselling without guaranteeing visa outcomes.
+      <p class="mt-8 text-xs text-brand-muted leading-relaxed max-w-3xl">
+        Institutions are listed for independent application guidance. Inclusion does not imply an official partnership or endorsement. Visa decisions are made solely by the relevant immigration authorities.
       </p>
     </div>
   </section>
@@ -291,7 +132,7 @@ const europeCountries = allCountries.filter(
         let visible = 0;
 
         cards.forEach((card) => {
-          const name = card.getAttribute('data-country-name') || '';
+          const name = (card.getAttribute('data-country-name') || '').toLowerCase();
           if (!query || name.includes(query)) {
             (card as HTMLElement).style.display = '';
             visible++;

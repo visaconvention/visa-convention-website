@@ -128,7 +128,7 @@ export const servicesData: Service[] = [
     id: 'tourist-visa',
     slug: 'tourist-visa',
     title: 'Tourist & Visitor Visa Assistance',
-    subtitle: 'Meticulous Documentation & Itinerary Planning for Global Leisure & Family Visits',
+    subtitle: 'Document preparation and itinerary planning for leisure and family visits',
     shortDescription: 'End-to-end guidance for tourist, visitor, and family visa applications, including documentation audit, cover letters, and appointment scheduling.',
     iconName: 'Compass',
     targetAudience: [

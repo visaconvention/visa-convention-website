@@ -23,7 +23,7 @@ export const statutoryWorkDisclaimer = {
     'Visa Convention does not guarantee job placement, foreign salaries, overtime payments, or employment contracts.',
     'Under Indian law (Emigration Act, 1983), overseas recruitment must be conducted exclusively through registered Recruiting Agents (RAs) holding valid licences from the Ministry of External Affairs or through direct government-to-government bilateral agreements.',
     'We assist candidates who ALREADY hold a genuine, verified job offer or sponsorship from an authorised employer abroad, or who qualify independently for points-tested immigration streams.',
-    'We charge advisory fees exclusively for visa documentation processing, dossier organisation, and appointment facilitation — never placement commissions or recruitment fees.',
+    'We charge advisory fees exclusively for visa documentation processing, document preparation, and appointment facilitation — never placement commissions or recruitment fees.',
   ],
 };
 
@@ -145,7 +145,7 @@ export const workDestinations: WorkDestination[] = [
     advisoryNote: 'Requires an official Voivode Work Permit (Zezwolenie na prace, Typ A) issued to the Polish employer before National D-06 visa filing.',
   },
 
-  // Other Global Destinations (2 Countries)
+  // Other Destinations (2 Countries)
   {
     id: 'work-israel',
     country: 'Israel',

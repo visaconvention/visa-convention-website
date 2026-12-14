@@ -8,7 +8,7 @@ import { countryRegistry } from '../../data/country-registry';
 import ResponsivePicture from '../../components/common/ResponsivePicture.astro';
 
 const pageTitle = 'Tourist & Visitor Visa Assistance — Visa Convention Hanumangarh';
-const pageDescription = 'Explore tourist destinations across Asia, Europe, North America, South America, and Oceania, review listed consular dossier guidance, and submit an assessment enquiry.';
+const pageDescription = 'Select from 96 tourist visa destinations across Asia, Europe, North America, South America, and Oceania to send an enquiry to our Hanumangarh office.';
 
 // Format detailed tourist destinations with official flag paths (preserving vetted 27-country details)
 const destinations = touristDestinations.map((d) => ({
@@ -76,7 +76,7 @@ const distinctCountryCount = new Set(
               href="#enquiry"
               class="btn-primary text-xs py-1.5 px-3.5 !min-h-[44px] shadow-sm inline-flex items-center gap-1.5"
             >
-              <span>Request Assessment</span>
+              <span>Request Guidance</span>
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
@@ -172,12 +172,12 @@ const distinctCountryCount = new Set(
 
         <!-- Results Count Header -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-brand-border/70">
-          <span class="text-xs text-brand-muted" aria-live="polite">
-            Showing <strong id="tourist-visible-count" class="text-brand-navy">{totalDisplayedEntries}</strong> entries across <strong id="tourist-visible-regions" class="text-brand-navy">{regionGroups.length}</strong> region(s)
+          <span id="tourist-results-status" class="text-xs font-medium text-brand-navy" aria-live="polite">
+            Showing {distinctCountryCount} {distinctCountryCount === 1 ? 'destination' : 'destinations'}
           </span>
         </div>
 
-        <!-- Selection Confirmation Strip (Shown for interactive selections that don't have a dossier details card) -->
+        <!-- Selection Confirmation Strip -->
         <div
           id="tourist-selection-banner"
           class="hidden p-3.5 sm:p-4 rounded-2xl bg-[#EAF4FF] border border-brand-blue/30 flex flex-wrap items-center justify-between gap-3"
@@ -187,13 +187,13 @@ const distinctCountryCount = new Set(
           <div class="text-xs sm:text-sm text-brand-navy">
             <span class="font-bold">Selected destination:</span>
             <span id="tourist-selection-name" class="font-extrabold text-brand-blue ml-1"></span>
-            <span class="text-brand-muted ml-1">— pre-selected in the assessment form.</span>
+            <span class="text-brand-muted ml-1">— added to your enquiry form.</span>
           </div>
           <a
             href="#enquiry"
             class="btn-primary text-xs py-2 px-3.5 !min-h-[38px] shadow-2xs inline-flex items-center gap-1.5 shrink-0"
           >
-            <span>Proceed to Assessment</span>
+            <span>Proceed to Enquiry</span>
             <span aria-hidden="true">↓</span>
           </a>
         </div>
@@ -247,7 +247,7 @@ const distinctCountryCount = new Set(
               href="#enquiry"
               class="btn-primary text-xs py-2 px-4 shadow-2xs inline-flex items-center gap-1.5"
             >
-              <span>Proceed to Assessment</span>
+              <span>Proceed to Enquiry</span>
               <span aria-hidden="true">↓</span>
             </a>
           </div>
@@ -405,7 +405,7 @@ const distinctCountryCount = new Set(
         <div class="min-[1100px]:sticky min-[1100px]:top-24 space-y-4">
           <EnquiryForm
             selectedService="tourist-visa"
-            title="Tourist Visa Assessment"
+            title="Tourist Visa Enquiry"
             subtitle=""
             buttonText="Send tourist visa enquiry"
             singleColumn={true}
@@ -423,8 +423,7 @@ const distinctCountryCount = new Set(
     const groupButtons = document.querySelectorAll('.tourist-group-btn');
     const regionSections = document.querySelectorAll('.tourist-region-section');
     const toggleButtons = document.querySelectorAll('.tourist-region-toggle');
-    const visibleCountEl = document.getElementById('tourist-visible-count');
-    const visibleRegionsEl = document.getElementById('tourist-visible-regions');
+    const resultsStatusEl = document.getElementById('tourist-results-status');
     const emptyState = document.getElementById('tourist-empty-state');
     const regionsContainer = document.getElementById('tourist-regions-container');
     const resetEmptyBtn = document.getElementById('tourist-reset-search-btn') || (emptyState ? emptyState.querySelector('a, button') : null);
@@ -505,7 +504,7 @@ const distinctCountryCount = new Set(
 
     function filterDestinations() {
       let totalVisibleEntries = 0;
-      let visibleRegionCount = 0;
+      const visibleCanonicalNames = new Set();
 
       if (searchClearBtn) {
         searchClearBtn.classList.toggle('hidden', currentQuery.length === 0);
@@ -521,13 +520,23 @@ const distinctCountryCount = new Set(
         let regionVisibleCount = 0;
 
         itemsInRegion.forEach((item) => {
-          const searchTerms = item.getAttribute('data-search-terms') || '';
-          const matchesQuery = !currentQuery || searchTerms.includes(currentQuery);
+          const searchTerms = (item.getAttribute('data-search-terms') || '').toLowerCase();
+          const canonical = item.getAttribute('data-canonical-name') || '';
+          let matchesQuery = !currentQuery;
+          if (currentQuery) {
+            if (currentQuery.length <= 2) {
+              // Exact token match for short ISO/alias codes (e.g. "uk" matches United Kingdom, not Ukraine)
+              matchesQuery = searchTerms.split(/\s+/).includes(currentQuery);
+            } else {
+              matchesQuery = searchTerms.includes(currentQuery);
+            }
+          }
 
           if (matchesRegionFilter && matchesQuery) {
             item.classList.remove('hidden');
             regionVisibleCount++;
             totalVisibleEntries++;
+            if (canonical) visibleCanonicalNames.add(canonical);
           } else {
             item.classList.add('hidden');
           }
@@ -544,18 +553,19 @@ const distinctCountryCount = new Set(
           setRegionExpanded(regionId, userExpandedRegions.has(regionId));
         }
 
-        if (showRegion) {
-          visibleRegionCount++;
-        }
-
         if (regionCountBadge) {
           regionCountBadge.textContent =
             !currentQuery ? totalInRegion : `${regionVisibleCount} of ${totalInRegion}`;
         }
       });
 
-      if (visibleCountEl) visibleCountEl.textContent = String(totalVisibleEntries);
-      if (visibleRegionsEl) visibleRegionsEl.textContent = String(visibleRegionCount);
+      const uniqueCount = visibleCanonicalNames.size;
+      if (resultsStatusEl) {
+        resultsStatusEl.textContent =
+          uniqueCount === 0
+            ? 'No matching destinations found'
+            : `Showing ${uniqueCount} ${uniqueCount === 1 ? 'destination' : 'destinations'}`;
+      }
       if (emptyState) emptyState.classList.toggle('hidden', totalVisibleEntries > 0);
       if (regionsContainer) regionsContainer.classList.toggle('hidden', totalVisibleEntries === 0);
     }
@@ -597,7 +607,7 @@ const distinctCountryCount = new Set(
       }
 
       if (contextBanner && contextBannerText && canonicalName) {
-        contextBannerText.textContent = `Enquiring for: TOURIST VISA • ${canonicalName.toUpperCase()}`;
+        contextBannerText.textContent = `Your Selection: Tourist Visa • ${canonicalName}`;
         contextBanner.classList.remove('hidden');
       }
 

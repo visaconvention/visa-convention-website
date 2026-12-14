@@ -8,8 +8,8 @@ import { detailedServicesData } from '../../data/detailed-services';
 const mbbsService = detailedServicesData['mbbs'];
 if (!mbbsService) throw new Error('Detailed service data not found for mbbs');
 
-const pageTitle = 'MBBS Abroad Admissions Guidance — Universities & Eligibility | Visa Convention';
-const pageDescription = 'Admissions and documentation guidance for MBBS abroad in Uzbekistan, Kazakhstan, Russia, Kyrgyzstan, and Europe, with WDOMS & NMC checklist support.';
+const pageTitle = 'MBBS Abroad — Medical Universities & Application Guidance | Visa Convention';
+const pageDescription = 'Explore medical universities abroad and receive guidance on university selection, admission documentation and the application process.';
 
 // Preserve all 34 approved universities for application guidance
 const universities = mbbsService.featuredInstitutions || [];
@@ -68,8 +68,8 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
           <p class="vc-intro text-lg sm:text-xl font-semibold text-brand-blue mb-4 leading-snug">
             Admissions & Documentation Guidance for International Medical Programmes
           </p>
-          <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
-            Independent admission guidance for Indian medical aspirants exploring medical universities in Uzbekistan, Kazakhstan, Russia, Kyrgyzstan, and Europe, with help reviewing WDOMS listings, NMC FMGL 2021 criteria, institutional tuition schedules, and FMGE/NExT planning.
+          <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6 max-w-[62ch]">
+            Explore medical universities abroad and receive guidance on university selection, admission documentation and the application process.
           </p>
 
           <!-- CTA Buttons -->
@@ -78,8 +78,8 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
               href="#enquiry"
               class="btn-primary inline-flex items-center gap-2"
             >
-              <span>Check MBBS Eligibility & Fees</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span>Request MBBS Guidance</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
@@ -87,8 +87,8 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
               href="#universities"
               class="btn-secondary inline-flex items-center gap-2"
             >
-              <span>Explore {mbbsCountries.length} Destination Countries</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span>Browse Universities</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
@@ -159,7 +159,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
                 </h3>
               </div>
               <p class="text-xs text-brand-muted mt-0.5" id="mbbs-selected-country-subheading">
-                Click any medical university to pre-fill your evaluation request.
+                Select a medical university to include it in your enquiry.
               </p>
             </div>
             <button
@@ -175,7 +175,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
 
           <!-- University Cards Grid (Compact responsive auto-fill columns) -->
           <div class="institution-directory-grid" id="mbbs-universities-grid">
-            {universities.map((uni, idx) => (
+            {universities.map((uni) => (
               <button
                 type="button"
                 aria-pressed="false"
@@ -188,11 +188,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
                   <!-- Location Badge -->
                   <span class="flex items-center justify-between gap-2 mb-2">
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-brand-bg text-brand-navy border border-brand-border/60">
-                      <span aria-hidden="true">📍</span>
                       <span>{uni.country}{uni.city ? ` • ${uni.city}` : ''}</span>
-                    </span>
-                    <span class="text-[10px] font-bold text-brand-muted/70">
-                      #{idx + 1}
                     </span>
                   </span>
 
@@ -266,7 +262,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
         <div class="min-[1100px]:sticky min-[1100px]:top-24 space-y-4">
           <EnquiryForm
             selectedService="mbbs"
-            title="Request MBBS Admission Assessment"
+            title="Request MBBS Guidance"
             subtitle=""
             buttonText="Send MBBS enquiry"
             singleColumn={true}
@@ -336,7 +332,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
 
         // Update heading
         if (headingEl) {
-          headingEl.textContent = `Guided Medical Universities in ${countryName} (${visibleCount})`;
+          headingEl.textContent = `Medical Universities in ${countryName} (${visibleCount})`;
         }
 
         // Sync enquiry form country dropdown

@@ -97,37 +97,15 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
     countryBadge.appendChild(citySpan);
   }
   metaRow.appendChild(countryBadge);
-
-  if (u.rk) {
-    const rankSpan = document.createElement('span');
-    rankSpan.className =
-      'flex-shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200';
-    rankSpan.textContent = u.rk;
-    metaRow.appendChild(rankSpan);
-  }
   drawer.appendChild(metaRow);
 
-  if (u.it || u.tu) {
+  if (u.it) {
     const typeRow = document.createElement('div');
     typeRow.className = 'text-xs text-brand-muted flex flex-wrap items-center gap-1.5 pt-0.5';
-    if (u.it) {
-      const typeSpan = document.createElement('span');
-      typeSpan.className = 'font-medium text-slate-700';
-      typeSpan.textContent = u.it;
-      typeRow.appendChild(typeSpan);
-    }
-    if (u.tu) {
-      if (u.it) {
-        const dot = document.createElement('span');
-        dot.className = 'text-slate-300';
-        dot.textContent = '•';
-        typeRow.appendChild(dot);
-      }
-      const tuSpan = document.createElement('span');
-      tuSpan.className = 'text-emerald-700 font-semibold';
-      tuSpan.textContent = u.tu;
-      typeRow.appendChild(tuSpan);
-    }
+    const typeSpan = document.createElement('span');
+    typeSpan.className = 'font-medium text-slate-700';
+    typeSpan.textContent = u.it;
+    typeRow.appendChild(typeSpan);
     drawer.appendChild(typeRow);
   }
 

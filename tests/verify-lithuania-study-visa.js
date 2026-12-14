@@ -403,7 +403,7 @@ async function main() {
       await page.select('#form-country', 'lithuania');
       await page.type('#form-full-name', 'QA Test Applicant');
       await page.type('#form-phone', '9876543210');
-      await page.type('#form-email', 'qa-test@visaconvention.com');
+      await page.type('#form-email', 'qa-test@example.invalid');
       await page.click('#form-consent');
       await page.click('#enquiry-submit-btn');
       await page.waitForFunction(() => !document.getElementById('enquiry-success-view')?.classList.contains('hidden'), { timeout: 5000 });

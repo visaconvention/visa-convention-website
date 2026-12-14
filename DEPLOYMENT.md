@@ -67,7 +67,7 @@ Under **Settings** $\rightarrow$ **Environment Variables**, add the following:
 
 | Variable Name | Production Value | Description |
 | :--- | :--- | :--- |
-| **`PUBLIC_SITE_URL`** | `https://visaconvention.com` | Canonical production domain for sitemaps and Open Graph |
+| **`PUBLIC_SITE_URL`** | `https://visa-convention-website.vercel.app` | Canonical production domain for sitemaps and Open Graph |
 | **`NODE_VERSION`** | `20.18.0` | Enforces LTS Node.js build runtime |
 | **`LEAD_WEBHOOK_URL`** | *(Optional client CRM / Zapier endpoint)* | Secure serverless lead notification target |
 
@@ -81,12 +81,12 @@ Under **Settings** $\rightarrow$ **Environment Variables**, add the following:
 
 ## 4. Custom Domain Binding & DNS Configuration
 
-Once the preview URL is verified, bind the official domain (`visaconvention.com`):
+Once the preview URL is verified, bind the official domain (`visa-convention-website.vercel.app`):
 
 ### Option A: Cloudflare as DNS Provider (Recommended)
-1. Add the domain `visaconvention.com` to Cloudflare DNS.
+1. Add the domain `visa-convention-website.vercel.app` to Cloudflare DNS.
 2. In the Pages project, navigate to **Custom Domains** $\rightarrow$ **Set up a domain**.
-3. Enter `visaconvention.com` and `www.visaconvention.com`.
+3. Enter `visa-convention-website.vercel.app` and `visa-convention-website.vercel.app`.
 4. Cloudflare automatically provisions the CNAME and Apex flattening records with automated SSL.
 
 ### Option B: External DNS Provider (e.g., Namecheap, GoDaddy)
@@ -102,7 +102,7 @@ Configure the following DNS records at your registrar:
 ## 5. Security & HTTPS Hardening
 
 Ensure the following security rules are active in your hosting dashboard:
-1. **Always Use HTTPS:** Redirect all incoming HTTP requests (`http://visaconvention.com/*` $\rightarrow$ `https://visaconvention.com/*`) with status 301.
+1. **Always Use HTTPS:** Redirect all incoming HTTP requests (`http://visa-convention-website.vercel.app/*` $\rightarrow$ `https://visa-convention-website.vercel.app/*`) with status 301.
 2. **Minimum TLS Version:** Set to **TLS 1.2** or **TLS 1.3**.
 3. **HTTP Strict Transport Security (HSTS):** Enable with `max-age=31536000; includeSubDomains; preload`.
 4. **Security Headers:**

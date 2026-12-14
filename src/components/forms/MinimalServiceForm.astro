@@ -33,7 +33,7 @@ const whatsappNumber = siteConfig.whatsappNumber;
       <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
-      <span>Enquiry Transmission Error</span>
+      <span>Unable to send your enquiry</span>
     </div>
     <p id={`${formId}-error-message`}>
       We could not deliver your request. Please connect with our team directly via WhatsApp or Telephone.
@@ -245,10 +245,10 @@ const whatsappNumber = siteConfig.whatsappNumber;
       Reference ID: VC-SRV-PENDING
     </span>
     <h3 class="text-xl sm:text-2xl font-bold text-emerald-950">
-      Assistance Request Delivered
+      Enquiry received
     </h3>
     <p class="text-xs sm:text-sm text-emerald-900 max-w-md mx-auto leading-relaxed">
-      Thank you! Your request for <strong>{serviceName}</strong> has reached the Visa Convention advisory desk. An advisor will contact you shortly via WhatsApp or phone.
+      Thank you! Your request for <strong>{serviceName}</strong> has reached our office. Our team will contact you shortly via WhatsApp or phone.
     </p>
 
     <div class="pt-2 border-t border-emerald-200 max-w-sm mx-auto flex items-center justify-center gap-4 text-xs font-semibold text-emerald-950">
@@ -257,7 +257,7 @@ const whatsappNumber = siteConfig.whatsappNumber;
         id={`${formId}-reset-btn`}
         class="text-brand-blue hover:underline cursor-pointer py-1"
       >
-        ← Submit Another Request
+        ← Send Another Enquiry
       </button>
       <span>•</span>
       <a

@@ -51,7 +51,7 @@ All deliverables are fully contained within the project repository:
 To maintain full governance, Visa Convention management must retain direct billing and administrative control over:
 
 1. **Domain Registrar (e.g., Cloudflare Registrar, Namecheap, GoDaddy):**
-   - The registered domain (e.g., `visaconvention.com`) must be registered in the name of Visa Convention.
+   - The registered domain (e.g., `visa-convention-website.vercel.app`) must be registered in the name of Visa Convention.
    - Auto-renewal must be enabled with the company's credit card to prevent domain expiration.
 2. **Hosting Provider Account (Cloudflare Pages or Netlify):**
    - Created using Visa Convention’s official administrative email (`visaconvention064@gmail.com`).

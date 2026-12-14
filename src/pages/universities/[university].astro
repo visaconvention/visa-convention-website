@@ -8,11 +8,7 @@ import { getCountryBySlug } from '../../data/countries';
 import type { University } from '../../types';
 
 export async function getStaticPaths() {
-  // CRITICAL THRESHOLD RULE:
-  // Strictly generate static profile pages ONLY for curated universities with rich profiles.
-  // Bare directory records (~975 institutions) are kept exclusively in /universities/ directory.
   const detailedUniversities = getDetailedProfileUniversities();
-  
   return detailedUniversities.map((university) => ({
     params: { university: university.slug },
     props: { university },
@@ -26,41 +22,27 @@ interface Props {
 const { university } = Astro.props;
 const country = getCountryBySlug(university.countrySlug);
 
-const normalizedSources = (
-  Array.isArray(university.sourceLinks) && university.sourceLinks.length > 0
-    ? university.sourceLinks.map((link) =>
-        typeof link === 'object' ? link : { label: `${university.name} Official Reference`, url: link }
-      )
-    : university.officialWebsite
-      ? [{ label: `${university.name} Official Portal`, url: university.officialWebsite }]
-      : []
-);
-
-// Related institutions from the same country (excluding this one)
 const relatedInCountry = getUniversitiesByCountrySlug(university.countrySlug)
   .filter((u) => u.id !== university.id)
   .slice(0, 3);
 
-// Schema.org Structured Data
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": university.name,
-  "url": university.officialWebsite || undefined,
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": university.city,
-    "addressCountry": university.countryName
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: university.name,
+  url: university.officialWebsite || undefined,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: university.city || undefined,
+    addressCountry: university.countryName,
   },
-  "description": university.description,
 };
 ---
 
 <BaseLayout
-  title={`${university.name} — Admission & Visa Guidance | Visa Convention`}
-  description={`Apply to ${university.name} in ${university.city}, ${university.countryName}. Admission requirements, tuition advisory, and student visa guidance from Visa Convention.`}
+  title={`${university.name} — Browse University & Request Guidance | Visa Convention`}
+  description={`View location, institution type, study levels, and official website link for ${university.name} in ${university.countryName}. Request independent application guidance from Visa Convention.`}
 >
-  <!-- Schema.org EducationalOrganization -->
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3 flex flex-wrap items-center justify-between gap-2">
@@ -82,13 +64,12 @@ const jsonLd = {
   </div>
 
   <!-- Hero Banner -->
-  <section class="pt-3 sm:pt-4 lg:pt-5 pb-8 sm:pb-12 bg-gradient-to-b from-white to-brand-bg border-b border-brand-border">
+  <section class="pt-3 sm:pt-4 lg:pt-5 pb-8 sm:pb-10 bg-gradient-to-b from-white to-brand-bg border-b border-brand-border">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl text-left">
-        <!-- Badges Row -->
-        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <div class="flex flex-wrap items-center gap-2.5 mb-3">
           {country && country.publicationStatus === 'published' ? (
-            <a 
+            <a
               href={`/study-abroad/${university.countrySlug}/`}
               class="px-3.5 py-1 text-xs font-bold tracking-wider uppercase rounded-md bg-brand-bg text-brand-blue border border-brand-blue/20 hover:border-brand-blue transition-colors"
             >
@@ -101,29 +82,18 @@ const jsonLd = {
               {university.city && <span class="text-brand-muted font-normal"> • {university.city}</span>}
             </span>
           )}
-          
-          <span class="px-3 py-1 text-xs font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-            {university.institutionType || 'Higher Education Institution'}
-          </span>
 
-
-
-          {university.worldRanking && (
-            <span class="px-3 py-1 text-xs font-bold rounded-md bg-amber-50 text-amber-900 border border-amber-200">
-              {university.worldRanking}
+          {university.institutionType && (
+            <span class="px-3 py-1 text-xs font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+              {university.institutionType}
             </span>
           )}
         </div>
 
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-4">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-5">
           {university.name}
         </h1>
 
-        <p class="text-base sm:text-lg text-brand-muted leading-relaxed font-normal mb-8">
-          {university.description || `Comprehensive student admissions counselling, eligibility pre-screening, and visa paperwork preparation for ${university.name}.`}
-        </p>
-
-        <!-- Action Links -->
         <div class="flex flex-wrap items-center gap-4">
           {university.officialWebsite && (
             <a
@@ -132,13 +102,13 @@ const jsonLd = {
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-brand-navy border border-brand-border text-xs font-bold hover:bg-brand-bg shadow-xs transition-colors"
             >
-              <span>Visit Official University Portal</span>
-              <svg class="w-3.5 h-3.5 text-brand-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span>Visit Official Website</span>
+              <svg class="w-3.5 h-3.5 text-brand-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </a>
           )}
-          {country && (
+          {country && country.publicationStatus === 'published' && (
             <a
               href={`/study-abroad/${country.slug}/`}
               class="text-xs font-bold text-brand-blue hover:text-brand-navy hover:underline inline-flex items-center gap-1"
@@ -154,156 +124,69 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- University Details & Counseling Form -->
+  <!-- University Details & Enquiry Form -->
   <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
-      <!-- Left Column: Academic & Admission Breakdown -->
-      <div class="lg:col-span-7 space-y-8">
-        <!-- Overview & Key Info Card -->
-        <div class="card-premium p-6 sm:p-7 border border-brand-border bg-white rounded-2xl shadow-xs">
-          <h2 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-            <span>Key Details</span>
-          </h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Key Details -->
+        <div class="card-premium p-6 border border-brand-border bg-white rounded-2xl shadow-xs">
+          <h2 class="text-xl font-bold text-brand-navy mb-4">Key Details</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div>
+              <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Country</span>
+              <span class="font-semibold text-brand-navy">{university.countryName}</span>
+            </div>
             {university.city && (
               <div>
-                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Campus Location</span>
-                <span class="font-semibold text-brand-navy">{university.city}, {university.countryName}</span>
+                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">City</span>
+                <span class="font-semibold text-brand-navy">{university.city}</span>
               </div>
             )}
             {university.institutionType && (
               <div>
-                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Institution Category</span>
+                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Institution Type</span>
                 <span class="font-semibold text-brand-navy">{university.institutionType}</span>
               </div>
             )}
-            {university.averageTuition && university.averageTuition !== 'Varies by programme' && (
-              <div>
-                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Published Fee Information</span>
-                <span class="font-semibold text-emerald-700">{university.averageTuition}</span>
-              </div>
-            )}
-            {university.scholarshipInformation && (
-              <div>
-                <span class="block text-brand-muted uppercase font-bold text-[10px] tracking-wider mb-1">Scholarship Information</span>
-                <span class="font-semibold text-brand-navy">See official website</span>
-              </div>
-            )}
           </div>
         </div>
 
-        <!-- Study Levels & Program Offerings -->
-        <div class="card-premium p-6 sm:p-7 border border-brand-border bg-white rounded-2xl shadow-xs">
-          <h2 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-            </svg>
-            <span>Study Levels & Degree Programmes</span>
-          </h2>
-          
-          <div class="mb-5">
-            <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">Available Degree Levels:</span>
-            <div class="flex flex-wrap gap-2">
-              {university.studyLevels.map((level) => (
-                <span class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-bg text-brand-navy border border-brand-border">
-                  {level} Programmes
-                </span>
-              ))}
-            </div>
-          </div>
+        <!-- Study Levels & Subject Areas -->
+        {(university.studyLevels.length > 0 || (university.courses && university.courses.length > 0) || (university.subjectAreas && university.subjectAreas.length > 0)) && (
+          <div class="card-premium p-6 border border-brand-border bg-white rounded-2xl shadow-xs space-y-5">
+            <h2 class="text-xl font-bold text-brand-navy">Study Levels & Disciplines</h2>
 
-          {university.courses && university.courses.length > 0 && (
-            <div class="pt-4 border-t border-brand-border/70">
-              <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-3">Popular Academic Courses:</span>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {university.courses.map((course) => (
-                  <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-brand-navy flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
-                    <span>{course}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {university.subjectAreas && university.subjectAreas.length > 0 && (
-            <div class="pt-4 border-t border-brand-border/70 mt-4">
-              <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-3">Subject Domains:</span>
-              <div class="flex flex-wrap gap-1.5">
-                {university.subjectAreas.map((subj) => (
-                  <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-xs font-medium">
-                    {subj}
+            {university.studyLevels.length > 0 && (
+              <div class="flex flex-wrap gap-2">
+                {university.studyLevels.map((level) => (
+                  <span class="px-3 py-1 rounded-lg text-xs font-bold bg-brand-bg text-brand-navy border border-brand-border">
+                    {level}
                   </span>
                 ))}
               </div>
-            </div>
-          )}
-        </div>
+            )}
 
-        <!-- Admission Guidance & Entry Standards -->
-        {university.admissionInformation && (
-          <div class="card-premium p-6 sm:p-7 border border-brand-border bg-white rounded-2xl shadow-xs">
-            <h2 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
-              <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              <span>Admission Guidance</span>
-            </h2>
-            <p class="text-sm text-brand-text leading-relaxed">
-              {university.admissionInformation}
-            </p>
-          </div>
-        )}
-
-        <!-- Tuition & Scholarships Section -->
-        {(university.tuitionInformation || university.scholarshipInformation || normalizedSources.length > 0) && (
-          <div class="card-premium p-6 sm:p-7 border border-brand-border bg-white rounded-2xl shadow-xs">
-            <h2 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
-              <svg class="w-5 h-5 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>{university.tuitionInformation || university.scholarshipInformation ? 'Fees & Official Sources' : 'Official Sources'}</span>
-            </h2>
-
-            {university.tuitionInformation && (
-              <div class="mb-4">
-                <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Published Fee Schedule</span>
-                <p class="text-sm font-semibold text-emerald-800 bg-emerald-50/60 border border-emerald-200 rounded-lg p-3 leading-relaxed">
-                  {university.tuitionInformation}
-                </p>
+            {university.courses && university.courses.length > 0 && (
+              <div class="pt-4 border-t border-brand-border/70">
+                <h3 class="text-xs font-bold text-brand-navy uppercase tracking-wider mb-3">Selected Programmes</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {university.courses.map((course) => (
+                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-brand-navy">
+                      {course}
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
 
-            {university.scholarshipInformation && (
-              <div class="mb-4">
-                <span class="block text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Scholarship Information</span>
-                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                  {university.scholarshipInformation}
-                </p>
-              </div>
-            )}
-
-            {normalizedSources.length > 0 && (
-              <div class={university.tuitionInformation || university.scholarshipInformation ? 'pt-3 border-t border-brand-border/70' : ''}>
-                <span class="block text-[11px] font-bold text-brand-navy uppercase tracking-wider mb-2">
-                  Official Sources{university.lastReviewed ? ` (Reviewed ${university.lastReviewed})` : ''}
-                </span>
-                <div class="flex flex-wrap gap-2">
-                  {normalizedSources.map((src) => (
-                    <a
-                      href={src.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-bg text-brand-blue hover:text-brand-red border border-brand-border transition-colors"
-                    >
-                      <span>{src.label}</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
+            {university.subjectAreas && university.subjectAreas.length > 0 && (
+              <div class="pt-4 border-t border-brand-border/70">
+                <h3 class="text-xs font-bold text-brand-navy uppercase tracking-wider mb-2.5">Subject Areas</h3>
+                <div class="flex flex-wrap gap-1.5">
+                  {university.subjectAreas.map((subj) => (
+                    <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-xs font-medium">
+                      {subj}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -311,77 +194,45 @@ const jsonLd = {
           </div>
         )}
 
-        <!-- How Visa Convention Assists Applicants -->
-        <div class="card-premium p-6 sm:p-7 border border-brand-border bg-white rounded-2xl shadow-xs">
-          <h2 class="text-xl font-bold text-brand-navy mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <span>How Visa Convention Guides Your Application</span>
-          </h2>
-          <ul class="space-y-3 text-xs sm:text-sm text-brand-text">
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-brand-bg text-brand-blue flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">1</span>
-              <span><strong>Academic Profile Screening:</strong> Verification of your marks, backlog status, and eligibility against {university.name}'s specific faculty thresholds.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-brand-bg text-brand-blue flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">2</span>
-              <span><strong>SOP & Recommendation Review:</strong> Professional editing and alignment of your statement of purpose to meet host-university standards.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-brand-bg text-brand-blue flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">3</span>
-              <span><strong>Offer Acceptance & Fee Remittance:</strong> Guiding tuition deposit payments through official institutional banking channels.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-brand-bg text-brand-blue flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">4</span>
-              <span><strong>Student Visa Documentation:</strong> Comprehensive file preparation for the embassy/high commission, including financial justification and genuine student compliance.</span>
-            </li>
-          </ul>
-
-          <!-- Disclaimer Tag -->
-          <div class="mt-6 pt-4 border-t border-brand-border/70 text-[11px] text-brand-muted leading-relaxed">
-            <strong class="font-bold text-brand-navy">Independent Listing Notice:</strong> Visa Convention is an independent consultancy providing application and visa documentation guidance. Listing does not imply partnership, affiliation, or endorsement. Verify current programmes, fees, and entry requirements directly on the institution’s official website{university.lastReviewed ? ` (last reviewed ${university.lastReviewed})` : ''}.
-          </div>
-        </div>
+        <p class="text-xs text-brand-muted leading-relaxed">
+          Institutions are listed for independent application guidance. Inclusion does not imply an official partnership or endorsement.
+        </p>
       </div>
 
-      <!-- Right Column: Sticky Consultation Form -->
-      <aside class="lg:col-span-5">
+      <!-- Sticky Enquiry Form -->
+      <aside class="lg:col-span-5" id="enquiry">
         <div class="sticky top-24">
           <EnquiryForm
             selectedCountry={university.countrySlug}
             selectedService="study-visa"
             selectedUniversity={university.name}
-            title={`Apply to ${university.name}`}
-            subtitle={`Connect with our Hanumangarh counselling office for preliminary eligibility screening and admission steps for ${university.name}.`}
+            title={`Enquire about ${university.name}`}
+            subtitle="Send your contact details for independent application guidance."
+            buttonText="Request Application Guidance"
           />
         </div>
       </aside>
     </div>
   </section>
 
-  <!-- Related Universities Section -->
   {relatedInCountry.length > 0 && (
     <section class="py-8 sm:py-12 bg-brand-bg border-t border-brand-border">
       <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between mb-6">
-          <div class="text-left">
-            <h2 class="text-2xl font-bold text-brand-navy">
-              Other Institutions in {university.countryName}
-            </h2>
-          </div>
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-2xl font-bold text-brand-navy">
+            Other Universities in {university.countryName}
+          </h2>
           <a
             href={`/universities/?country=${university.countrySlug}`}
             class="text-xs font-bold text-brand-blue hover:text-brand-navy hover:underline hidden sm:inline-flex items-center gap-1"
           >
-            <span>View all in {university.countryName}</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <span>Browse all in {university.countryName}</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
           </a>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
           {relatedInCountry.map((relatedUni) => (
             <UniversityCard university={relatedUni} />
           ))}

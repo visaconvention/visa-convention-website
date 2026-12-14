@@ -214,7 +214,7 @@ All code, schemas, and assets developed for Visa Convention pass through a stric
 | :---: | :--- | :--- | :--- | :---: |
 | **T09-01** | Contact Page Title & Meta | Brand-aligned title and description | Verified on `dist/contact/index.html` | **PASS** |
 | **T09-02** | Physical Address & Hours | Full Hanumangarh address, hours, PIN code | Main Market, Hanumangarh RJ 335512 present | **PASS** |
-| **T09-03** | Electronic Mail Coordinates | Verified email addresses for general & admissions | `info@` and `admissions@visaconvention.com` | **PASS** |
+| **T09-03** | Electronic Mail Coordinates | Verified email addresses for general & admissions | `info@` and `admissions@visa-convention-website.vercel.app` | **PASS** |
 | **T09-04** | Privacy Guarantee on Web Forms | Zero passport scans or bank records requested | Prominent data privacy guarantee banner | **PASS** |
 | **T09-05** | WhatsApp Contact Channel Link | Direct click-to-chat link with approved phone number | `wa.me/919876543210` with prefilled context text | **PASS** |
 | **T09-06** | Sitewide Floating WhatsApp Widget | Non-intrusive floating button on all layouts | Verified in `WhatsAppButton.astro` across viewports | **PASS** |
@@ -248,12 +248,12 @@ All code, schemas, and assets developed for Visa Convention pass through a stric
 | **T10-01** | Robots.txt File Existence | `dist/robots.txt` exists on disk | Verified in `dist/robots.txt` | **PASS** |
 | **T10-02** | Robots.txt Universal Access | `User-agent: *` and `Allow: /` declared | Verified | **PASS** |
 | **T10-03** | Robots.txt Private Endpoint Blocks | Disallows `/api/` and `/design-system/` | Verified | **PASS** |
-| **T10-04** | Robots.txt Sitemap Link | Explicit `Sitemap: https://visaconvention.com/sitemap.xml` | Verified | **PASS** |
+| **T10-04** | Robots.txt Sitemap Link | Explicit `Sitemap: https://visa-convention-website.vercel.app/sitemap.xml` | Verified | **PASS** |
 | **T10-05** | XML Sitemap Conformance | Valid XML declaration and sitemaps.org namespace | Verified in `dist/sitemap.xml` | **PASS** |
 | **T10-06** | XML Sitemap Production Scale | $\ge$ 60 production URLs indexed | 63 active production endpoints indexed | **PASS** |
 | **T10-07** | Sitemap 1:1 Static Resolution | 100% of sitemap URLs map to physical static HTML files | All 63 URLs map directly to files on disk | **PASS** |
 | **T10-08** | Sitemap Metadata Completeness | Valid `<lastmod>`, `<changefreq>`, and `<priority>` | 100% of entries contain valid tags | **PASS** |
-| **T10-09** | Homepage Priority Staging | Priority 1.00 and daily changefreq | Verified on `https://visaconvention.com/` | **PASS** |
+| **T10-09** | Homepage Priority Staging | Priority 1.00 and daily changefreq | Verified on `https://visa-convention-website.vercel.app/` | **PASS** |
 | **T10-10** | Social Sharing Brand Assets | Physical 1200x630 cards in JPG & PNG format | Verified at `/assets/brand/og-image.*` | **PASS** |
 | **T10-11** | Unique Page Titles | 0 missing titles; 0 duplicate titles across production | 63/63 unique page titles verified | **PASS** |
 | **T10-12** | Unique Meta Descriptions | 0 missing descriptions; 0 duplicates across production | 63/63 unique descriptions verified | **PASS** |

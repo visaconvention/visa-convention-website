@@ -66,7 +66,7 @@ const whatsAppUrl = buildWhatsAppLink({
 
           <!-- Working Hours -->
           <div class="space-y-1.5 pt-4 border-t border-brand-border/70">
-            <strong class="block text-xs font-bold uppercase tracking-wider text-brand-muted">Counselling & Desk Hours</strong>
+            <strong class="block text-xs font-bold uppercase tracking-wider text-brand-muted">Office Hours</strong>
             <p class="text-sm text-brand-navy font-semibold">
               {siteConfig.businessHours}
             </p>
@@ -75,7 +75,7 @@ const whatsAppUrl = buildWhatsAppLink({
 
           <!-- Phone & WhatsApp Direct Links -->
           <div class="space-y-3 pt-4 border-t border-brand-border/70">
-            <strong class="block text-xs font-bold uppercase tracking-wider text-brand-muted">Direct Advisory Channels</strong>
+            <strong class="block text-xs font-bold uppercase tracking-wider text-brand-muted">Call or WhatsApp</strong>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <a
@@ -144,27 +144,14 @@ const whatsAppUrl = buildWhatsAppLink({
             </div>
           </div>
         </div>
-
-        <!-- Initial Enquiry Data Handling Box -->
-        <div class="p-6 rounded-3xl bg-slate-900 text-white space-y-3">
-          <h3 class="font-bold text-sm text-emerald-400 flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <span>What This Form Collects vs. Later Documents</span>
-          </h3>
-          <p class="text-xs text-slate-300 leading-relaxed font-normal">
-            This initial form collects only your selected service, contact details, optional destination, and message. Please leave passport scans, Aadhaar numbers, and financial documents out of this form; any supporting documents required for a paid engagement are handled separately during consultation under our <a href="/privacy-policy/" class="text-emerald-300 underline hover:text-white">Privacy Policy</a>.
-          </p>
-        </div>
       </div>
 
       <!-- Right Column: Interactive Multi-Service Enquiry Form -->
       <div class="lg:col-span-7">
         <EnquiryForm
           title="Request a consultation"
-          subtitle="Tell us which service you need and how we can contact you. Please leave passport scans, Aadhaar numbers and financial documents out of this form."
-          buttonText="Send consultation request"
+          subtitle="Please do not include passport numbers, Aadhaar details or financial documents in your enquiry."
+          buttonText="Send enquiry"
         />
       </div>
     </div>

@@ -7,7 +7,7 @@ const nodeEnv = (
 const SITE_URL = (
   import.meta.env?.PUBLIC_SITE_URL ||
   nodeEnv?.PUBLIC_SITE_URL ||
-  'https://visaconvention.com'
+  'https://visa-convention-website.vercel.app'
 ).replace(/\/$/, '');
 
 export const isPreviewDeployment =
@@ -117,12 +117,12 @@ export const siteConfig = {
       label: 'Additional Services',
       href: '/services/additional-services/',
       children: [
-        { label: 'Passport Application Assistance For VISA', href: '/services/passport-assistance/' },
+        { label: 'Passport Application Assistance', href: '/services/passport-assistance/' },
         { label: 'ITR Filing For VISA', href: '/services/itr-filing/' },
         { label: 'Company Registration For VISA', href: '/services/company-registration/' },
-        { label: 'Police Clearance Certificate (PCC) For VISA', href: '/services/pcc-assistance/' },
-        { label: 'Document Apostille For VISA', href: '/services/document-apostille/' },
-        { label: 'Document Translation For VISA', href: '/services/document-translation/' },
+        { label: 'Police Clearance Certificate (PCC)', href: '/services/pcc-assistance/' },
+        { label: 'Document Apostille', href: '/services/document-apostille/' },
+        { label: 'Document Translation', href: '/services/document-translation/' },
       ],
     },
     {

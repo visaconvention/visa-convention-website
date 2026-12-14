@@ -3,11 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import EnquiryForm from '../../components/forms/EnquiryForm.astro';
 import DestinationAccordion, { type DestinationGroup } from '../../components/services/DestinationAccordion.astro';
-import OccupationAccordion from '../../components/services/OccupationAccordion.astro';
-import { 
-  workDestinations,
-  occupationalCategories 
-} from '../../data/work-visa-data';
+import { workDestinations } from '../../data/work-visa-data';
 
 const pageTitle = 'Work Visa Documentation Assistance — Visa Convention';
 const pageDescription = 'Documentation assistance for applicants holding relevant foreign employment offers. Visa Convention does not provide overseas jobs or recruitment services.';
@@ -48,7 +44,7 @@ const destinationGroups: DestinationGroup[] = [
   },
   {
     id: 'other',
-    name: 'Other Global Destinations',
+    name: 'Other Destinations',
     count: workDestinations.filter(d => d.region === 'Other').length,
     items: workDestinations
       .filter(d => d.region === 'Other')
@@ -104,18 +100,11 @@ const destinationGroups: DestinationGroup[] = [
               <span>Destinations ({workDestinations.length})</span>
             </a>
             <a
-              href="#occupations"
-              class="px-3 py-1.5 rounded-xl bg-white border border-brand-border text-xs font-bold text-brand-navy hover:border-brand-blue hover:text-brand-blue shadow-2xs transition-all flex items-center gap-1.5"
-            >
-              <span class="w-2 h-2 rounded-full bg-brand-red"></span>
-              <span>Occupational Areas</span>
-            </a>
-            <a
               href="#enquiry"
               class="btn-primary text-xs py-1.5 px-3.5 shadow-sm inline-flex items-center gap-1.5"
             >
-              <span>Verify Eligibility</span>
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span>Request Documentation Assistance</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
@@ -164,30 +153,16 @@ const destinationGroups: DestinationGroup[] = [
           />
         </div>
 
-        <!-- SECTION 02: Occupational Focus Areas -->
-        <div id="occupations" class="scroll-mt-24 pt-6 border-t border-brand-border space-y-4">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight mb-2">
-              Occupational Focus Areas
-            </h2>
-            <p class="text-sm text-brand-muted leading-relaxed">
-              12 trade and skilled work categories supported by Visa Convention for candidates with documented employer sponsorship. Select any occupation to review prerequisites and populate your assessment form.
-            </p>
-          </div>
-
-          <!-- Compact 2-Column Occupation Grid -->
-          <OccupationAccordion occupations={occupationalCategories} />
         </div>
-      </div>
 
       <!-- Right Column (~30%): Compact Sticky Work Visa Assessment Form -->
       <aside class="min-[1100px]:col-span-4 w-full scroll-mt-24" id="enquiry">
         <div class="min-[1100px]:sticky min-[1100px]:top-24 space-y-4">
           <EnquiryForm
             selectedService="work-visa"
-            title="Request Work Visa Documentation Guidance"
+            title="Request Documentation Assistance"
             subtitle=""
-            buttonText="Send work visa enquiry"
+            buttonText="Request Documentation Assistance"
             singleColumn={true}
           />
         </div>

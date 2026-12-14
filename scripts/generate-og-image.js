@@ -171,7 +171,7 @@ const html = `
       <div class="tag"><div class="tag-dot"></div> 1,015+ Universities</div>
       <div class="tag"><div class="tag-dot"></div> Zero Hidden Fees</div>
     </div>
-    <div>visaconvention.com</div>
+    <div>visa-convention-website.vercel.app</div>
   </div>
 </body>
 </html>

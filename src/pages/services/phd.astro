@@ -9,8 +9,8 @@ import ResponsivePicture from '../../components/common/ResponsivePicture.astro';
 const phdService = detailedServicesData['phd'];
 if (!phdService) throw new Error('Detailed service data not found for phd');
 
-const pageTitle = 'PhD Abroad Guidance — Latvia, Lithuania & Portugal | Visa Convention';
-const pageDescription = 'Specialised doctoral research proposal and admissions guidance for 7 universities in Latvia, Lithuania, and Portugal.';
+const pageTitle = 'PhD Abroad — Doctoral Destinations & Guidance | Visa Convention';
+const pageDescription = 'Explore doctoral study destinations, browse listed universities, and send an enquiry for independent PhD application guidance.';
 
 // Strictly approved PhD destinations (3 countries with SVG flags)
 const approvedCountries = [
@@ -107,8 +107,8 @@ const approvedUniversities = [
           <p class="vc-intro text-lg sm:text-xl font-semibold text-brand-blue mb-4 leading-snug">
             Doctoral Research Guidance in Latvia, Lithuania & Portugal
           </p>
-          <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
-            Documentation assistance, research statement structuring, and application guidance for doctoral candidates exploring listed universities across Latvia, Lithuania, and Portugal.
+          <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed mb-6 max-w-[60ch]">
+            Explore doctoral destinations and send an enquiry for independent PhD application guidance.
           </p>
 
           <!-- CTA Buttons -->
@@ -117,8 +117,8 @@ const approvedUniversities = [
               href="#enquiry"
               class="btn-primary inline-flex items-center gap-2"
             >
-              <span>Request PhD Profile Review</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span>Request PhD Guidance</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
@@ -126,8 +126,8 @@ const approvedUniversities = [
               href="#universities"
               class="btn-secondary inline-flex items-center gap-2"
             >
-              <span>Explore 3 Destination Countries ({approvedUniversities.length} Universities)</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span>Browse Universities</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
@@ -158,7 +158,7 @@ const approvedUniversities = [
   <!-- Main Two-Column Directory & Assessment Section -->
   <section id="universities" class="py-8 sm:py-10 max-w-[1240px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 min-[1100px]:grid-cols-12 gap-5 lg:gap-6 items-start">
-      <!-- Left Column (~70%): PhD Destination Countries & Guided Doctoral Universities -->
+      <!-- Left Column (~70%): PhD Destination Countries & Doctoral Universities -->
       <div class="min-[1100px]:col-span-8 space-y-6">
         <!-- Section Header -->
         <div>
@@ -166,7 +166,7 @@ const approvedUniversities = [
             Universities for doctoral study
           </h2>
           <p class="text-xs sm:text-sm text-brand-muted mt-1">
-            Select a destination country to display doctoral institutions across Latvia, Lithuania, and Portugal ({approvedUniversities.length} universities across 3 countries). Listing indicates application guidance scope, not institutional affiliation.
+            Select a destination to view listed doctoral universities. Inclusion does not imply an official partnership or endorsement.
           </p>
         </div>
 
@@ -192,7 +192,7 @@ const approvedUniversities = [
                 </h3>
               </div>
               <p class="text-xs text-brand-muted mt-0.5" id="phd-selected-country-subheading">
-                Click any doctoral institution to pre-fill your PhD evaluation request.
+                Select a university to include it in your enquiry.
               </p>
             </div>
             <button
@@ -208,7 +208,7 @@ const approvedUniversities = [
 
           <!-- University Cards Grid (Compact responsive auto-fill columns) -->
           <div class="institution-directory-grid" id="phd-university-grid">
-            {approvedUniversities.map((uni, idx) => (
+            {approvedUniversities.map((uni) => (
               <button
                 type="button"
                 aria-pressed="false"
@@ -221,12 +221,9 @@ const approvedUniversities = [
                   <!-- Location Pill -->
                   <span class="flex items-center justify-between gap-2 mb-2.5">
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-brand-bg text-brand-navy font-bold text-xs border border-brand-border/60">
-                      <span aria-hidden="true">📍</span>
                       <span>{uni.country} • {uni.city}</span>
                     </span>
-                    <span class="text-3xs font-bold text-brand-muted/70 uppercase">
-                      PhD #{idx + 1}
-                    </span>
+                    
                   </span>
 
                   <!-- University Name in Full -->
@@ -259,7 +256,7 @@ const approvedUniversities = [
           <EnquiryForm
             selectedService="phd"
             allowedCountries={['latvia', 'lithuania', 'portugal']}
-            title="Request PhD Profile Assessment"
+            title="Request PhD Guidance"
             subtitle=""
             buttonText="Send PhD enquiry"
             singleColumn={true}

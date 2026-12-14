@@ -32,8 +32,8 @@ export const aboutData = {
         description: 'Document checklists, application preparation, and itinerary planning for visitor visas and sponsored work permits. We do not provide overseas jobs or recruitment services.',
       },
       {
-        title: 'Flight Bookings & Additional Services For VISA',
-        description: 'Temporary flight reservations (dummy tickets), confirmed airline-issued tickets, and visa-purpose support including passports, PCC, apostille, ITR filing, company registration, and translations.',
+        title: 'Flight Bookings & Additional Services',
+        description: 'Temporary flight reservations (dummy tickets), confirmed airline-issued tickets, and supporting document services including passports, PCC, apostille, ITR Filing For VISA, Company Registration For VISA, and translations.',
       },
     ],
   },

@@ -14,17 +14,11 @@ const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').lengt
 ---
 
 <div class="client-reviews-accordion-root w-full" data-initialized="false">
-  <!-- Section Heading & First-Visit Guidance -->
-  <div class="mb-5 text-left">
-    <h2
-      id="client-reviews-heading"
-      class="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight leading-tight"
-    >
-      Client Reviews
-    </h2>
+  <!-- First-Visit Guidance -->
+  <div class="mb-4 text-left">
     <p
       id="client-reviews-guidance"
-      class="mt-1.5 text-sm text-brand-muted font-normal leading-relaxed"
+      class="text-sm text-brand-muted font-normal leading-relaxed"
     >
       Select a review to read the full story.
     </p>
@@ -105,7 +99,7 @@ const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').lengt
           data-review-id={review.id}
           data-expanded="false"
         >
-          <h3 class="m-0">
+          <h2 class="m-0">
             <button
               type="button"
               id={triggerId}
@@ -163,7 +157,7 @@ const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').lengt
                 {review.fullText}
               </span>
             </button>
-          </h3>
+          </h2>
 
           <!-- Expanded Full Account Panel (Hidden from view & assistive technology when collapsed) -->
           <div

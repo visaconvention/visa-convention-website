@@ -5,20 +5,20 @@ export const detailedServicesData: Record<string, DetailedService> = {
     id: 'study-visa',
     slug: 'study-visa',
     title: 'Study Visa Guidance',
-    heroHeadline: 'Admissions & Study Visa Guidance for 37 Destinations',
+    heroHeadline: 'Study Visa Guidance',
     subtitle: 'From university shortlisting to visa application and pre-departure guidance.',
-    shortDescription: 'Independent student counselling covering realistic university shortlisting, SOP and LOR reviews, financial documentation checks, and embassy interview preparation.',
+    shortDescription: 'Guidance on university selection, document preparation, and the study visa application process.',
     badge: 'Study Abroad Advisory',
     metaTitle: 'Study Visa Guidance for 37 Destinations — Visa Convention Hanumangarh',
-    metaDescription: 'Independent study visa counselling, university shortlisting, scholarship guidance, and visa dossier preparation across 37 destination guides including Canada, UK, Australia, USA, and Germany.',
-    heroCtaText: 'Book Free Study Visa Assessment',
+    metaDescription: 'Study visa documentation guidance, destination selection, and application support from our Hanumangarh office.',
+    heroCtaText: 'Request Study Visa Guidance',
     heroCtaHref: '#enquiry',
     heroImage: '/assets/images/services/service-study-visa.jpg',
     heroImageAlt: 'International university graduates celebrating outdoors at sunset',
     assistanceIncludes: [
       {
-        title: 'One-on-One Academic Assessment',
-        description: 'Comprehensive review of your past academic performance, backlog history, standardised language scores (IELTS/PTE/TOEFL), and career ambitions.',
+        title: 'Application Planning',
+        description: 'Discussion of your study goals, preferred countries, and chosen programmes.',
       },
       {
         title: 'Course & Institution Shortlisting',
@@ -29,12 +29,12 @@ export const detailedServicesData: Record<string, DetailedService> = {
         description: 'Personalised drafting and review support for Statements of Purpose (SOP), Letters of Recommendation (LOR), and academic CVs.',
       },
       {
-        title: 'Scholarship & Fee Assistance',
-        description: 'Identification of institutional entrance scholarships, fee waiver deadlines, and authorised international wire transfer pathways.',
+        title: 'Official Application Support',
+        description: 'Guidance on official university application portals and payment channels.',
       },
       {
-        title: 'Embassy Visa Dossier Audit',
-        description: 'Meticulous verification of financial proof (GIC, blocked accounts, bank loans), sponsorship affidavits, and genuine study intent declarations.',
+        title: 'Visa Documents Review',
+        description: 'General guidance on organising supporting visa documents.',
       },
       {
         title: 'Mock Interview Briefing',
@@ -46,25 +46,13 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { name: 'United Kingdom', slug: 'united-kingdom', highlight: 'Undergraduate, postgraduate, and research degrees; check official GOV.UK rules for current Graduate Route eligibility.' },
       { name: 'Australia', slug: 'australia', highlight: 'Universities and vocational colleges; check official Department of Home Affairs rules for current student and post-study options.' },
       { name: 'United States', slug: 'usa', highlight: 'Universities and colleges across the USA; check official USCIS and institutional guidelines for practical training options.' },
-      { name: 'Germany', slug: 'germany', highlight: 'Public technical and research universities (state/institutional non-EU tuition exceptions and mandatory semester contributions apply).' },
+      { name: 'Germany', slug: 'germany', highlight: 'Public technical, applied, and research universities across Germany.' },
       { name: 'Ireland', slug: 'ireland', highlight: 'Universities and technological institutes offering English-taught programmes; confirm current ISD rules for post-study stays.' },
       { name: 'New Zealand', slug: 'new-zealand', highlight: 'Universities and vocational institutes; verify current Immigration New Zealand rules for student and work pathways.' },
       { name: 'France & Europe', slug: 'france', highlight: 'Business schools, engineering schools, and public universities across Europe.' },
     ],
-    featuredInstitutions: [
-      { name: 'University of Toronto', country: 'Canada', city: 'Toronto', website: 'https://www.utoronto.ca', notes: 'Public Research University' },
-      { name: 'University of British Columbia', country: 'Canada', city: 'Vancouver', website: 'https://www.ubc.ca', notes: 'Public Research University' },
-      { name: 'University of Manchester', country: 'United Kingdom', city: 'Manchester', website: 'https://www.manchester.ac.uk', notes: 'Russell Group Member' },
-      { name: 'University of Melbourne', country: 'Australia', city: 'Melbourne', website: 'https://www.unimelb.edu.au', notes: 'Group of Eight Research University' },
-      { name: 'Technical University of Munich', country: 'Germany', city: 'Munich', website: 'https://www.tum.de', notes: 'TU9 Engineering University' },
-      { name: 'Trinity College Dublin', country: 'Ireland', city: 'Dublin', website: 'https://www.tcd.ie', notes: 'Historic EU Research University' },
-    ],
-    eligibilityAndCriteria: [
-      { title: 'Academic Prerequisites', detail: 'Previous academic qualifications (10+2, diploma, or degree) vary by institution, country, and programme.' },
-      { title: 'Language Proficiency', detail: 'Valid test scores (where required by the institution or immigration authority, such as IELTS, PTE, or TOEFL).' },
-      { title: 'Financial Evidence', detail: 'Verifiable funds, education loans, or sponsorship meeting the current official rules of the destination country.' },
-      { title: 'Genuine Intent', detail: 'Clear academic and career progression explaining the chosen programme.' },
-    ],
+    featuredInstitutions: [],
+    eligibilityAndCriteria: [],
     regulatoryCompliance: {
       title: 'Consular Discretion & Honest Representation',
       notice: 'Visa decisions are made exclusively by host-nation embassies and immigration departments.',
@@ -75,22 +63,22 @@ export const detailedServicesData: Record<string, DetailedService> = {
       ],
     },
     stepByStepProcess: [
-      { stepNumber: 1, title: 'Profile Counselling', description: 'Evaluate academic transcripts, budget, backlogs, and select target study destinations.' },
+      { stepNumber: 1, title: 'Profile Counselling', description: 'Discuss your study plans and select target destinations.' },
       { stepNumber: 2, title: 'University Application', description: 'Submit finalised academic dossiers and secure formal conditional or unconditional offer letters.' },
-      { stepNumber: 3, title: 'Financial Setup', description: 'Fulfil deposit requirements, GIC/Blocked account funding, and sponsor affidavit auditing.' },
+      { stepNumber: 3, title: 'Financial Setup', description: 'Coordinate supporting documents based on current official guidance.' },
       { stepNumber: 4, title: 'Visa Petition Filing', description: 'Submit official visa application, schedule biometrics, and prepare mock interviews.' },
       { stepNumber: 5, title: 'Pre-Departure Briefing', description: 'Arrange forex card, student baggage airline ticketing, and campus arrival guidelines.' },
     ],
     whyConsultUs: [
       { title: '37 Destination Guides', description: 'Independent advice across 37 destination guides (and 39 institution-directory countries) rather than pushing single-country quotas.' },
       { title: 'Transparent Fee Breakdown', description: 'Consultancy fees are explained separately from university and embassy charges before payment.' },
-      { title: 'Local Hanumangarh Office', description: 'In-person consultations with our Hanumangarh advisory desk.' },
+      { title: 'Local Hanumangarh Office', description: 'In-person consultations with our Hanumangarh office.' },
       { title: 'Flight Reservation Support', description: 'Assistance comparing itinerary holds and confirmed student fare bookings.' },
     ],
     conditionsAndDisclaimers: [
       'Admission acceptance is subject to university academic board review.',
       'Visa issuance is strictly determined by immigration authorities (IRCC, UKVI, DHA, etc.).',
-      'Tuition deposit refund rules are governed exclusively by institutional policies.',
+      'Refund rules for payments made to universities are governed by each institution’s published policy.',
     ],
     faqs: [
       {
@@ -118,24 +106,20 @@ export const detailedServicesData: Record<string, DetailedService> = {
     slug: 'mbbs',
     title: 'MBBS Abroad Admissions',
     heroHeadline: 'Guidance for International Medical Degrees (MBBS Abroad)',
-    subtitle: 'English-Medium MBBS / MD Application Guidance & Tuition Review',
+    subtitle: 'Guidance on medical university selection, admission documentation and the application process',
     shortDescription: 'Guidance for Indian medical aspirants exploring international medical universities in Uzbekistan, Kazakhstan, Russia, Kyrgyzstan, and Europe, including checklist help for reviewing WDOMS listings, NMC FMGL 2021 rules, and FMGE/NExT planning.',
     badge: 'Medical Admissions',
     metaTitle: 'MBBS Abroad Admissions Guidance — Universities & Eligibility | Visa Convention',
-    metaDescription: 'Admissions and documentation guidance for MBBS abroad in Uzbekistan, Kazakhstan, Russia, and Kyrgyzstan, with tuition, hostel, and regulatory checklist information.',
-    heroCtaText: 'Check MBBS Eligibility & Fees',
+    metaDescription: 'Explore medical universities abroad and receive guidance on university selection, admission documentation and the application process.',
+    heroCtaText: 'Request MBBS Guidance',
     heroCtaHref: '#enquiry',
     heroImage: '/assets/images/mbbs-education.jpg',
     heroImageAlt: 'Medical practitioner in white coat with stethoscope for MBBS abroad guidance',
     assistanceIncludes: [
       {
-        title: 'Institutional Tuition Remittance Guidance',
-        description: 'Students remit tuition directly to official institutional bank accounts; we assist you in checking published university fee schedules, hostel fees, and written refund terms prior to payment.',
-      },
+        title: 'Application Guidance', description: 'Assistance preparing applications for selected medical universities and reviewing official institutional instructions.', },
       {
-        title: 'Institutional Scholarship Programmes',
-        description: 'Guidance checking institutional fee-concession notices or government-quota criteria published by medical faculties for international applicants.',
-      },
+        title: 'Documentation Preparation', description: 'Support organising required academic and personal documents before submission.', },
       {
         title: 'Accommodation & Indian Food Facilities',
         description: 'Assisting applicants in requesting documented hostel capacity, security rules, and on-campus Indian dining availability prior to departure.',
@@ -202,12 +186,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { name: 'Lithuanian University of Health Sciences (LSMU)', country: 'Lithuania', city: 'Kaunas', notes: 'Health Sciences University in Kaunas' },
       { name: 'Azerbaijan Medical University', country: 'Azerbaijan', city: 'Baku', notes: 'State Medical Faculty in Baku' },
     ],
-    eligibilityAndCriteria: [
-      { title: 'Academic Criteria', detail: 'Minimum 50% aggregate in Physics, Chemistry, and Biology (PCB) in 10+2 (40% for SC/ST/OBC category).' },
-      { title: 'NEET Qualification', detail: 'Valid NEET-UG qualifying scorecard in the current year or within the permitted validity window as per NMC guidelines.' },
-      { title: 'Age Limit', detail: 'Must be at least 17 years of age on or before December 31 of the admission year.' },
-      { title: 'Medical Fitness', detail: 'Official medical fitness certificate, including certified negative report for HIV and hepatitis.' },
-    ],
+    eligibilityAndCriteria: [],
     regulatoryCompliance: {
       title: 'National Medical Commission (NMC) Compliance Notice',
       notice: 'Practising medicine in India is governed strictly by the National Medical Commission (NMC) Foreign Medical Graduate Licentiate (FMGL) Regulations, 2021 (https://www.nmc.org.in/).',
@@ -218,20 +197,20 @@ export const detailedServicesData: Record<string, DetailedService> = {
       ],
     },
     stepByStepProcess: [
-      { stepNumber: 1, title: 'NEET & PCB Verification', description: 'Confirm 10+2 mark sheet and NEET scorecard eligibility.' },
-      { stepNumber: 2, title: 'University Shortlisting', description: 'Compare published tuition fees, hostel arrangements, and WDOMS/NMC criteria.' },
+      { stepNumber: 1, title: 'Initial Discussion', description: 'Share your preferred country and medical study plans.' },
+      { stepNumber: 2, title: 'University Shortlisting', description: 'Review listed universities and check official WDOMS and NMC notices.' },
       { stepNumber: 3, title: 'Admission Letter & Apostille', description: 'Apply for formal admission letter and complete document apostille via MEA India.' },
       { stepNumber: 4, title: 'Ministry Invitation & Visa', description: 'Submit required immigration invitation paperwork and student visa application.' },
       { stepNumber: 5, title: 'Pre-Departure Orientation', description: 'Receive departure briefing, arrival instructions, and hostel check-in notes.' },
     ],
     whyConsultUs: [
-      { title: 'Direct Institutional Fees', description: 'Tuition fees are paid directly to the institution’s official bank account.' },
+      { title: 'Direct Official Payments', description: 'Payments are made directly to official university or authority channels.' },
       { title: 'Hostel & Dining Checklist', description: 'We help candidates request written confirmation of hostel rooms and dining options before travel.' },
       { title: 'Regulatory Checklist Clarity', description: 'We assist applicants in cross-checking programmes against published NMC gazette guidelines (https://www.nmc.org.in/) before enrolment.' },
     ],
     conditionsAndDisclaimers: [
       'NMC licensing in India requires clearing the mandatory NExT exam upon return.',
-      'Tuition fee figures are set by respective foreign universities and subject to currency exchange rate variations.',
+      'Check current official university notices directly before making any payment.',
     ],
     faqs: [
       {
@@ -259,7 +238,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
     slug: 'phd',
     title: 'PhD Abroad Guidance',
     heroHeadline: 'Doctoral Research Proposals & Funded Assistantships in World Universities',
-    subtitle: 'Strategic Guidance for Research Fellowships, GTA/GRA Funding & Supervisor Alignment',
+    subtitle: 'Guidance on doctoral destinations and application documentation',
     shortDescription: 'Specialised support for doctoral scholars, research proposal structuring, academic supervisor outreach, and student researcher visa filing across North America, Europe, and the UK.',
     badge: 'Doctoral Studies',
     metaTitle: 'PhD Abroad Guidance & Research Fellowships — Visa Convention',
@@ -317,7 +296,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { title: 'Master’s Degree', detail: 'A recognised Master’s degree with a strong academic GPA (typically 65%–75%+ or equivalent).' },
       { title: 'Research Statement', detail: 'A 2,000–3,500 word research proposal detailing research questions, methodology, and academic contributions.' },
       { title: 'Academic References', detail: '2 to 3 strong academic reference letters from prior research advisors or university department heads.' },
-      { title: 'Language Proficiency', detail: 'IELTS Academic (7.0+ typical) or TOEFL iBT (100+ typical) for teaching assistantship eligibility.' },
+      { title: 'Language Proficiency', detail: 'Confirm any required qualifications directly with the chosen university.' },
     ],
     regulatoryCompliance: {
       title: 'Doctoral Admission & Academic Independence',
@@ -336,7 +315,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
     ],
     whyConsultUs: [
       { title: 'Academic Rigour', description: 'We evaluate research proposals against international academic standards.' },
-      { title: 'Funding Focus', description: 'We prioritise programmes that provide tuition remission and living stipends.' },
+      { title: 'Funding Focus', description: 'We help applicants compare official doctoral programme pages and prepare documentation.' },
     ],
     conditionsAndDisclaimers: [
       'Doctoral admissions are highly selective and determined solely by faculty academic committees.',
@@ -344,11 +323,11 @@ export const detailedServicesData: Record<string, DetailedService> = {
     faqs: [
       {
         question: 'Are PhD programmes abroad usually funded?',
-        answer: 'Yes, in countries like the United States, Germany, and the UK, the majority of STEM doctoral candidates receive institutional funding via Graduate Research Assistantships (GRA), Teaching Assistantships (GTA), or research council grants that waive tuition and pay a monthly living stipend.',
+        answer: 'Funding availability varies by country, university, and department. Check each institution’s official doctoral programme website for current options.',
       },
       {
         question: 'How long does an international PhD take to complete?',
-        answer: 'Doctoral programmes in the UK, Europe, and Australia typically take 3 to 4 years, whereas PhD programmes in the United States and Canada typically take 4 to 6 years because they incorporate coursework before research candidacy.',
+        answer: 'Programme duration depends on the country, institution, and research structure. Confirm exact timelines directly on each university’s official website.',
       },
     ],
     publicationStatus: 'published',
@@ -358,8 +337,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
     id: 'tourist-visa',
     slug: 'tourist-visa',
     title: 'Tourist & Visitor Visa Assistance',
-    heroHeadline: 'Meticulous Documentation & Itinerary Planning for Global Leisure & Family Visits',
-    subtitle: 'Consular Dossier Preparation with Zero Ambiguity and Complete Veracity',
+    heroHeadline: 'Document Preparation & Itinerary Planning for Leisure & Family Visits',
+    subtitle: 'Clear document preparation for visitor and family visit visas',
     shortDescription: 'Guidance on visitor visas, family visit invitations, and tourism dossiers for Schengen, the UK, the USA, Canada, and Australia.',
     badge: 'Travel & Visitor Advisory',
     metaTitle: 'Tourist & Visitor Visa Assistance — Visa Convention Hanumangarh',
@@ -462,7 +441,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       },
       {
         title: 'Educational Credential Assessment (ECA)',
-        description: 'Guiding academic credential evaluations through official bodies like WES (Canada), ACS (Australia), or ECCTIS (UK).',
+        description: 'Guiding academic profile review through official bodies like WES (Canada), ACS (Australia), or ECCTIS (UK).',
       },
       {
         title: 'Work Permit Application Dossier',
@@ -482,7 +461,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
     eligibilityAndCriteria: [
       { title: 'Confirmed Foreign Job Offer', detail: 'A genuine, written job offer or sponsorship from an authorised employer in the destination country.' },
       { title: 'Relevant Experience & Degrees', detail: 'Documented work history matching the occupational skill classification code (NOC/SOC/ANZSCO).' },
-      { title: 'Language Competence', detail: 'Meeting the mandatory language benchmark specified by the national work permit stream (IELTS General / PTE).' },
+      { title: 'Language Competence', detail: 'Confirming applicable documentary prerequisites with the relevant immigration authority.' },
       { title: 'Police Clearance (PCC)', detail: 'Clean criminal record check issued by the Regional Passport Office (RPO).' },
     ],
     regulatoryCompliance: {
@@ -603,21 +582,21 @@ export const detailedServicesData: Record<string, DetailedService> = {
   'additional-services': {
     id: 'additional-services',
     slug: 'additional-services',
-    title: 'Additional Services For VISA',
-    heroHeadline: 'Additional Services For VISA',
-    subtitle: 'Passport, ITR, Company Registration, PCC, Apostille & Translation Support For VISA',
+    title: 'Additional Services',
+    heroHeadline: 'Additional Services',
+    subtitle: 'Passport, ITR Filing For VISA, Company Registration For VISA, PCC, Apostille & Translation',
     shortDescription: 'Supporting documentation prepared specifically for visa applications, including passport, ITR filing, company registration, PCC, MEA apostille, and certified translation assistance.',
-    badge: 'Documentation For VISA',
-    metaTitle: 'Additional Services For VISA — Visa Convention',
-    metaDescription: 'Visa-focused documentation assistance: Passport, ITR Filing, Company Registration, PCC, Document Apostille, and Document Translation For VISA.',
-    heroCtaText: 'Request Additional Services For VISA',
+    badge: 'Supporting Documents',
+    metaTitle: 'Additional Services — Visa Convention',
+    metaDescription: 'Supporting document services: Passport Application Assistance, ITR Filing For VISA, Company Registration For VISA, Police Clearance Certificate (PCC), Document Apostille, and Document Translation.',
+    heroCtaText: 'Request Additional Services',
     heroCtaHref: '#enquiry',
     heroImage: '',
-    heroImageAlt: 'Additional Services For VISA',
+    heroImageAlt: 'Additional Services',
     assistanceIncludes: [
       {
         id: 'passport-assistance',
-        title: 'Passport Application Assistance For VISA',
+        title: 'Passport Application Assistance',
         description: 'Assistance with fresh passport applications, renewals, re-issues, and corrections through Passport Seva ahead of visa filing.',
       },
       {
@@ -632,17 +611,17 @@ export const detailedServicesData: Record<string, DetailedService> = {
       },
       {
         id: 'pcc-assistance',
-        title: 'Police Clearance Certificate (PCC) For VISA',
+        title: 'Police Clearance Certificate (PCC)',
         description: 'Application preparation and appointment coordination for work, long-stay study, and residence visa PCC files.',
       },
       {
         id: 'document-apostille',
-        title: 'Document Apostille For VISA',
+        title: 'Document Apostille',
         description: 'Preparation and Ministry of External Affairs (MEA) apostille coordination for visa and overseas admission documents.',
       },
       {
         id: 'document-translation',
-        title: 'Document Translation For VISA',
+        title: 'Document Translation',
         description: 'Certified translation support for academic, civil, legal, and financial records required in visa submissions.',
       },
     ],
@@ -657,7 +636,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       title: 'Administrative Advisory Disclosure',
       notice: 'Visa Convention provides administrative document compilation and procedural filing support. We are an independent consultancy and not a government issuing office.',
       points: [
-        'Passport and PCC issuance decisions are the sole sovereign prerogative of the Ministry of External Affairs and police authorities.',
+        'Passport and PCC issuance decisions are the sole sole decision of the Ministry of External Affairs and police authorities.',
         'Apostilles and authentications are formally executed through authorised government channels.',
       ],
     },

@@ -4,7 +4,7 @@ import masterData from '../../client-content/countries/countries.json';
 // Helper to normalize and map raw JSON records to the validated Country model
 function normalizeCountry(raw: any): Country {
   const tuitionRange = typeof raw.costInformation === 'object' && raw.costInformation !== null
-    ? raw.costInformation.tuitionRange || 'Advisory Fee Structure'
+    ? ''
     : typeof raw.costInformation === 'string'
       ? raw.costInformation
       : 'Varies by Programme';
@@ -49,7 +49,7 @@ function normalizeCountry(raw: any): Country {
     admissionGuidance: raw.admissionGuidance,
     visaGuidance: raw.visaGuidance,
     costInformation: raw.costInformation,
-    scholarshipInformation: raw.scholarshipInformation,
+    scholarshipInformation: undefined,
     servicesAvailable: Array.isArray(raw.servicesAvailable) ? raw.servicesAvailable : [],
     faqs: Array.isArray(raw.faqs) ? raw.faqs : [],
     relatedUniversityIds: Array.isArray(raw.relatedUniversityIds) ? raw.relatedUniversityIds : [],

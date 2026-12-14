@@ -98,7 +98,7 @@ async function runAudit() {
     assert(robotsTxt.includes('Allow: /'), 'robots.txt allows root path');
     assert(robotsTxt.includes('Disallow: /api/'), 'robots.txt disallows /api/');
     assert(robotsTxt.includes('Disallow: /design-system/'), 'robots.txt disallows /design-system/');
-    assert(robotsTxt.includes('Sitemap: https://visaconvention.com/sitemap.xml'), 'robots.txt references official sitemap URL');
+    assert(robotsTxt.includes('Sitemap: https://visa-convention-website.vercel.app/sitemap.xml'), 'robots.txt references official sitemap URL');
   }
 
   // =========================================================================
@@ -121,7 +121,7 @@ async function runAudit() {
     let allLocsExist = true;
     let missingLoc = '';
     for (const loc of locMatches) {
-      const urlPath = loc.replace('https://visaconvention.com', '');
+      const urlPath = loc.replace('https://visa-convention-website.vercel.app', '');
       let diskPath = path.join(DIST_DIR, urlPath);
       if (diskPath.endsWith('/') || !path.extname(diskPath)) {
         diskPath = path.join(diskPath, 'index.html');
@@ -206,7 +206,7 @@ async function runAudit() {
       missingCanonicalCount++;
     } else {
       const c = canonicalMatch[1];
-      if (!c.startsWith('https://visaconvention.com') || c.includes('?') || c.includes('#')) {
+      if (!c.startsWith('https://visa-convention-website.vercel.app') || c.includes('?') || c.includes('#')) {
         invalidCanonicalCount++;
       }
     }

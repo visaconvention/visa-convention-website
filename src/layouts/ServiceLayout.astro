@@ -68,19 +68,25 @@ const pageDescription = isDetailed && detailed?.metaDescription
                 href={detailed?.heroCtaHref ?? '#enquiry'}
                 class="btn-primary inline-flex items-center gap-2"
               >
-                <span>{detailed?.heroCtaText ?? 'Book Free Consultation'}</span>
+                <span>{detailed?.heroCtaText ?? 'Request Guidance'}</span>
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
               <a
-                href="#process"
+                href="/study-abroad/"
                 class="btn-secondary inline-flex items-center gap-2"
               >
-                <span>View Process Roadmap</span>
+                <span>Explore Study Destinations</span>
                 <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>
+              </a>
+              <a
+                href="/universities/"
+                class="btn-outline inline-flex items-center gap-2"
+              >
+                <span>Browse Universities</span>
               </a>
             </div>
           </div>
@@ -125,7 +131,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
               href="#process"
               class="btn-secondary inline-flex items-center gap-2"
             >
-              <span>View Process Roadmap</span>
+              <span>How It Works</span>
               <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
@@ -198,7 +204,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
                       href={`/study-abroad/${dest.slug}/`}
                       class="text-xs font-bold text-brand-blue hover:text-brand-red self-start sm:self-center flex-shrink-0 flex items-center gap-1 transition-colors"
                     >
-                      <span>Explore Country</span>
+                      <span>Browse Universities</span>
                       <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
                       </svg>
@@ -268,40 +274,6 @@ const pageDescription = isDetailed && detailed?.metaDescription
             </div>
           </section>
         )}
-
-        <!-- SECTION 4: Admission & Eligibility Criteria -->
-        <section>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
-            Eligibility & Documentation Criteria
-          </h2>
-
-          {detailed?.eligibilityAndCriteria ? (
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {detailed.eligibilityAndCriteria.map((item) => (
-                <div class="p-5 rounded-xl bg-white border border-brand-border shadow-2xs">
-                  <div class="flex items-center gap-2 mb-2">
-                    <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <h3 class="font-bold text-sm text-brand-navy">{item.title}</h3>
-                  </div>
-                  <p class="text-xs text-brand-muted leading-relaxed pl-6">{item.detail}</p>
-                </div>
-              ))}
-            </div>
-          ) : baseService ? (
-            <div class="p-6 rounded-2xl bg-white border border-brand-border space-y-3">
-              {baseService.eligibilityChecklist.map((check: string) => (
-                <div class="flex items-start gap-3 text-sm text-brand-text">
-                  <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span>{check}</span>
-                </div>
-              ))}
-            </div>
-          ) : null}
-        </section>
 
         <!-- SECTION 5: Mandatory Regulatory & Compliance Disclosures -->
         {detailed?.regulatoryCompliance ? (
@@ -407,23 +379,10 @@ const pageDescription = isDetailed && detailed?.metaDescription
           <EnquiryForm
             selectedService={service.slug}
             title={`Enquire: ${service.title}`}
-            subtitle="Submit your details for a factual preliminary eligibility evaluation by our counsellors."
+            subtitle="Please do not include passport numbers, Aadhaar details or financial documents in your enquiry."
             buttonText={`Enquire about ${service.title}`}
             singleColumn={true}
           />
-
-          <!-- Form Collection & Later Documentation Disclosure -->
-          <div class="p-4 rounded-2xl bg-slate-50 border border-brand-border text-xs text-brand-muted space-y-2 leading-relaxed">
-            <h3 class="font-bold text-brand-navy text-xs uppercase tracking-wider">
-              What This Form Collects vs. Later Documents
-            </h3>
-            <p>
-              <strong>Collected now:</strong> Only your selected service, name, phone/WhatsApp number, and optional email, destination, or message so a counsellor can reach you.
-            </p>
-            <p>
-              <strong>Requested later (never online here):</strong> Academic transcripts/mark sheets, test scorecards, passport copy, or financial proofs—reviewed in confidence only during one-to-one counselling.
-            </p>
-          </div>
 
           <!-- Direct Office Contact Card -->
           <div class="p-6 rounded-2xl bg-white border border-brand-border shadow-2xs space-y-4">

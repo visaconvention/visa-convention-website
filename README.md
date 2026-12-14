@@ -10,7 +10,7 @@
 - **Client Organization:** Visa Convention Overseas Consultants
 - **Headquarters:** Shop No.115, Durga Market, Street No.04, behind Bus Stand, Durga Colony, Junction, Hanumangarh, Rajasthan 335512
 - **Primary Channels:** Telephone: `+91 96803-95539` | WhatsApp: `+91 96803-95539` | Email: `visaconvention064@gmail.com`
-- **Canonical Production Domain:** `https://visaconvention.com`
+- **Canonical Production Domain:** `https://visa-convention-website.vercel.app`
 
 ### Commercial Purpose
 The website serves as the primary corporate presence and digital counseling portal for Visa Convention. It is engineered to establish institutional trust, eliminate low-budget visa agency tropes, facilitate multi-criteria higher education discovery across 35+ destination countries, and capture verified student and business enquiries with complete regulatory compliance.
@@ -144,7 +144,7 @@ cp .env.example .env
 
 | Variable Name | Required | Default / Example | Purpose |
 | :--- | :---: | :--- | :--- |
-| **`PUBLIC_SITE_URL`** | No | `https://visaconvention.com` | Base URL used for canonical link tags, Open Graph meta tags, and XML sitemap URLs. |
+| **`PUBLIC_SITE_URL`** | No | `https://visa-convention-website.vercel.app` | Base URL used for canonical link tags, Open Graph meta tags, and XML sitemap URLs. |
 | **`NODE_VERSION`** | No | `20.18.0` | Enforces the Node.js runtime version on cloud build platforms. |
 | **`LEAD_WEBHOOK_URL`** | No | `""` (Empty string) | Optional URL for an external CRM, Zapier, or Make webhook. When defined, form submissions are forwarded via HTTP POST. |
 
@@ -371,7 +371,7 @@ node tests/e2e-comprehensive-audit.test.js
    - **Build Command:** `npm run build`
    - **Build Output Directory:** `dist`
    - **Node.js Version:** `20.18.0`
-3. Bind custom domain (`visaconvention.com` and `www.visaconvention.com`).
+3. Bind custom domain (`visa-convention-website.vercel.app` and `visa-convention-website.vercel.app`).
 4. Enable Full (Strict) SSL/TLS encryption.
 
 ### Client Account Ownership Guarantee

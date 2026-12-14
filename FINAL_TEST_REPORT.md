@@ -79,7 +79,7 @@ The following 18-point pre-flight checklist has been systematically inspected an
 Before configuring live DNS on the client's registrar, the following operational details require final confirmation from Visa Convention management:
 
 1. **Domain Registration & Ownership:**  
-   *Action:* Client must confirm registration of `visaconvention.com` (or target domain) under their direct registrar account.
+   *Action:* Client must confirm registration of `visa-convention-website.vercel.app` (or target domain) under their direct registrar account.
 2. **Hosting Provider Provisioning:**  
    *Action:* Client must create their free Cloudflare Pages or Netlify account using their corporate administrative email.
 3. **Official Phone & WhatsApp Numbers:**  
