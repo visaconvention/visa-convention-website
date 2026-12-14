@@ -282,7 +282,7 @@ const pageDescription = `Choose from ${distinctCountryCount} tourist visa destin
             selectedService="tourist-visa"
             customCountries={uniqueDestinations}
             title="Tourist Visa Enquiry"
-            subtitle="Please do not include passport numbers, Aadhaar details or financial documents in your enquiry."
+            subtitle="Fill in your details and select your destination to enquire."
             buttonText="Send tourist visa enquiry"
             singleColumn={true}
           />
@@ -372,8 +372,8 @@ const pageDescription = `Choose from ${distinctCountryCount} tourist visa destin
           serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
         }
 
-        // 3. Synchronise dropdown value directly
-        if (countrySelect && countrySelect.value !== selectedSlug) {
+        // 3. Synchronise dropdown value directly unless caller owns country compatibility during service switch
+        if (opts.clearSelect !== false && countrySelect && countrySelect.value !== selectedSlug) {
           countrySelect.value = selectedSlug;
         }
 
@@ -388,8 +388,8 @@ const pageDescription = `Choose from ${distinctCountryCount} tourist visa destin
           }
         }
 
-        // 5. Synchronise enquiry form context banner
-        if (contextBanner && contextBannerText) {
+        // 5. Synchronise enquiry form context banner (skip when another service owns banner)
+        if (opts.clearSelect !== false && contextBanner && contextBannerText) {
           if (selectedSlug && canonicalName && (!serviceSelect || serviceSelect.value === 'tourist-visa')) {
             contextBannerText.textContent = `Your Selection: Tourist Visa • ${canonicalName}`;
             contextBanner.classList.remove('hidden');
@@ -558,6 +558,15 @@ const pageDescription = `Choose from ${distinctCountryCount} tourist visa destin
 
     document.addEventListener('vc:enquiry-context-cleared', () => {
       syncSelectedDestination('');
+    });
+
+    document.addEventListener('vc:service-changed', (evt) => {
+      const detail = evt?.detail || {};
+      if (detail.service !== 'tourist-visa') {
+        syncSelectedDestination('', { clearSelect: false });
+      } else if (detail.country) {
+        syncSelectedDestination(detail.country);
+      }
     });
 
     // Respect initial URL ?country= preselection if present

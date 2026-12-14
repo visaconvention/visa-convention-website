@@ -16,14 +16,14 @@ const travelServices = [
   {
     id: 'reservation-hold',
     title: 'Flight Reservation Hold',
-    subtitle: 'Verifiable GDS airline reservation hold for embassy / visa application dossiers',
-    badge: 'Visa Dossier',
+    subtitle: 'Temporary airline reservation hold for itinerary planning (not an issued e-ticket)',
+    badge: 'Reservation Hold',
   },
   {
     id: 'confirmed-ticket',
     title: 'Confirmed Flight Ticket',
-    subtitle: 'Direct issuance of confirmed e-tickets after visa grant with student baggage codes',
-    badge: 'Post-Visa Grant',
+    subtitle: 'Paid airline-issued e-ticket with booking reference and applicable fare rules',
+    badge: 'Issued Ticket',
   },
 ];
 ---
@@ -47,10 +47,10 @@ const travelServices = [
       <svg class="w-4 h-4 text-red-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
-      <span>Transmission Notice</span>
+      <span>Unable to send your enquiry</span>
     </div>
     <p id="flight-delivery-error-message">
-      We were unable to transmit your travel request. Please connect directly with our travel desk via WhatsApp or telephone.
+      We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.
     </p>
     <div class="pt-2 flex items-center gap-4 font-semibold">
       <a
@@ -331,9 +331,13 @@ const travelServices = [
         id="flight-special-notes"
         name="specialNotes"
         rows="2"
-        placeholder="e.g., Dates flexible by ±2 days; require 40kg–46kg student luggage allowance; holding conditional offer letter from UK university..."
+        aria-describedby="flight-notes-hint"
+        placeholder="e.g. flexible dates or transit preferences"
         class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
       ></textarea>
+      <p id="flight-notes-hint" class="text-[11px] text-brand-muted mt-1 leading-relaxed">
+        Please leave out passport numbers, Aadhaar details and financial information.
+      </p>
     </div>
 
     <!-- 8. PRIVACY & STATUTORY CONSENT -->
@@ -394,12 +398,10 @@ const travelServices = [
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
       </svg>
     </div>
-    <span class="inline-block px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md bg-emerald-200 text-emerald-900" id="flight-success-ref-badge">
-      Reference ID: VC-FLT-PENDING
-    </span>
-    <h3 class="text-2xl font-bold text-emerald-950">
-      Flight Request Received
-    </h3>
+    <span class="hidden inline-block px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md bg-emerald-200 text-emerald-900" id="flight-success-ref-badge"></span>
+    <h2 class="text-2xl font-bold text-emerald-950">
+      Enquiry received
+    </h2>
     <p class="text-xs sm:text-sm text-emerald-900 max-w-md mx-auto leading-relaxed" id="flight-success-summary-text">
       Thank you! Our travel desk in Hanumangarh has received your route details and will follow up during office hours (Monday–Saturday, 9:30 AM – 6:30 PM IST).
     </p>
@@ -715,9 +717,11 @@ const travelServices = [
       // 10. Disable submit button & show loading state
       if (submitBtn) {
         submitBtn.disabled = true;
-        if (submitText) submitText.textContent = 'Verifying Airline Schedules...';
+        if (submitText) submitText.textContent = 'Sending enquiry...';
       }
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
       try {
         const response = await fetch('/api/enquiry', {
           method: 'POST',
@@ -726,15 +730,16 @@ const travelServices = [
             'Accept': 'application/json',
           },
           body: JSON.stringify(payload),
+          signal: controller.signal,
         });
 
+        const data = await response.json().catch(() => null);
         if (!response.ok) {
-          throw new Error(`Server returned HTTP ${response.status}`);
+          throw new Error(data?.message || `Server returned HTTP ${response.status}`);
         }
 
-        const data = await response.json();
-        if (!data.success) {
-          throw new Error(data.message || 'Transmission rejected by server.');
+        if (!data || !data.success) {
+          throw new Error(data?.message || 'We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.');
         }
 
         // Increment rate limit count and clear draft
@@ -745,8 +750,15 @@ const travelServices = [
         form.classList.add('hidden');
         if (successView) {
           successView.classList.remove('hidden');
+          const verifiedLeadId = typeof data.leadId === 'string' ? data.leadId.trim() : '';
           if (successBadge) {
-            successBadge.textContent = `Reference ID: ${data.leadId || 'VC-FLT-' + Date.now().toString().slice(-6)}`;
+            if (verifiedLeadId) {
+              successBadge.textContent = `Reference ID: ${verifiedLeadId}`;
+              successBadge.classList.remove('hidden');
+            } else {
+              successBadge.textContent = '';
+              successBadge.classList.add('hidden');
+            }
           }
 
           const routeDisplay = document.getElementById('success-route-display');
@@ -757,15 +769,16 @@ const travelServices = [
           if (dateDisplay) dateDisplay.textContent = `${departureDate}${isRoundTrip && returnDate ? ' to ' + returnDate : ''}`;
           if (serviceDisplay) {
             const labelMap: Record<string, string> = {
-              'reservation-hold': 'Flight Reservation Hold (Visa File)',
-              'confirmed-ticket': 'Confirmed Ticket Enquiry',
+              'reservation-hold': 'Flight Reservations (Dummy Tickets)',
+              'confirmed-ticket': 'Confirmed Flight Tickets',
             };
             serviceDisplay.textContent = labelMap[selectedService || ''] || selectedService || 'Flight Assistance';
           }
 
           const waLink = document.getElementById('flight-success-whatsapp-link') as HTMLAnchorElement | null;
           if (waLink) {
-            const waMsg = `Hello Visa Convention Travel Desk, I just submitted flight assistance request ${data.leadId || ''} (${departureCity} to ${destinationCity} on ${departureDate}). Could you please share the available airline schedules and baggage options?`;
+            const refPart = verifiedLeadId ? ` ${verifiedLeadId}` : '';
+            const waMsg = `Hello Visa Convention Travel Desk, I just submitted flight enquiry${refPart} (${departureCity} to ${destinationCity} on ${departureDate}). Could you please share the available options?`;
             waLink.href = `https://wa.me/919680395539?text=${encodeURIComponent(waMsg)}`;
           }
 
@@ -773,14 +786,18 @@ const travelServices = [
         }
       } catch (err: any) {
         console.error('Flight enquiry transmission error:', err);
+        const msg = err?.name === 'AbortError'
+          ? 'The connection timed out before we could confirm receipt. Please contact us by phone or WhatsApp before sending again.'
+          : (err?.message || 'We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.');
         if (errorBanner && errorMessage) {
           errorBanner.classList.remove('hidden');
-          errorMessage.textContent = `Unable to transmit flight request (${err.message || 'Connection error'}). Please message our Hanumangarh travel desk on WhatsApp or call us directly.`;
+          errorMessage.textContent = msg;
         }
         if (announcer) {
-          announcer.textContent = 'Flight enquiry submission failed. Please call or message on WhatsApp.';
+          announcer.textContent = msg;
         }
       } finally {
+        clearTimeout(timeoutId);
         if (submitBtn) {
           submitBtn.disabled = false;
           if (submitText) submitText.textContent = 'Request flight reservation';
@@ -802,16 +819,23 @@ const travelServices = [
       'flight-email',
       'flight-special-notes',
     ];
+    const FLIGHT_DRAFT_TTL = 24 * 60 * 60 * 1000;
     try {
       const savedFlightRaw = sessionStorage.getItem('vc_flight_draft');
       if (savedFlightRaw) {
-        const savedFlight = JSON.parse(savedFlightRaw);
-        draftFieldIds.forEach((id) => {
-          const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
-          if (el && typeof savedFlight[id] === 'string' && !el.value) {
-            el.value = savedFlight[id];
-          }
-        });
+        const parsedFlight = JSON.parse(savedFlightRaw);
+        const isFresh = parsedFlight && typeof parsedFlight.ts === 'number' && (Date.now() - parsedFlight.ts < FLIGHT_DRAFT_TTL);
+        if (!isFresh) {
+          sessionStorage.removeItem('vc_flight_draft');
+        } else if (parsedFlight.data) {
+          const savedFlight = parsedFlight.data;
+          draftFieldIds.forEach((id) => {
+            const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+            if (el && typeof savedFlight[id] === 'string' && !el.value) {
+              el.value = savedFlight[id];
+            }
+          });
+        }
       }
     } catch (_) {}
 
@@ -823,7 +847,7 @@ const travelServices = [
           if (el && el.value) data[id] = el.value;
         });
         if (Object.keys(data).length > 0) {
-          sessionStorage.setItem('vc_flight_draft', JSON.stringify(data));
+          sessionStorage.setItem('vc_flight_draft', JSON.stringify({ ts: Date.now(), data }));
         } else {
           sessionStorage.removeItem('vc_flight_draft');
         }

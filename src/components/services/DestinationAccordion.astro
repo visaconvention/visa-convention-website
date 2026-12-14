@@ -199,6 +199,7 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
                     data-name={item.name}
                     data-service={serviceType}
                     aria-pressed="false"
+                    aria-label={`Use ${item.name} for ${serviceType === 'work' ? 'work visa' : 'tourist visa'} enquiry`}
                   >
                     <span>Use this destination</span>
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -225,6 +226,7 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
                 data-name={item.name}
                 data-service={serviceType}
                 aria-pressed="false"
+                aria-label={`Use ${item.name} for ${serviceType === 'work' ? 'work visa' : 'tourist visa'} enquiry`}
               >
                 <span>Use this destination</span>
               </button>
@@ -504,6 +506,18 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
           b.setAttribute('aria-pressed', 'false');
           b.closest('.dest-country-item')?.classList.remove('bg-[#EAF4FF]/40');
         });
+      });
+      document.addEventListener('vc:service-changed', (evt: Event) => {
+        const detail = (evt as CustomEvent)?.detail || {};
+        const expectedService = containerService === 'work' ? 'work-visa' : 'tourist-visa';
+        if (detail.service !== expectedService) {
+          selectBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.closest('.dest-country-item')?.classList.remove('bg-[#EAF4FF]/40');
+          });
+        } else {
+          syncFromDropdown();
+        }
       });
     });
   }

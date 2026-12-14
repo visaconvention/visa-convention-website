@@ -6,8 +6,15 @@
  * and fail-closed delivery verification (never confirms success if delivery fails).
  */
 
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
+import {
+  SERVICE_IDS,
+  MINIMAL_ALLOWED_SERVICES,
+  FLIGHT_ALLOWED_SERVICES,
+  isCountryAllowedForService,
+} from './enquiry-rules.js';
 
 // Best-effort in-memory per-IP rate limiting (sliding 10-minute window per instance)
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -40,13 +47,14 @@ function getClientIp(req) {
   return req?.socket?.remoteAddress || 'unknown';
 }
 
-// Sanitize user inputs safely to prevent HTML/script injection
-function sanitize(val) {
+// Sanitize user inputs safely to prevent HTML/script injection and bound length
+function sanitize(val, maxLen = 2000) {
   if (typeof val !== 'string') return '';
   return val
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
     .replace(/[<>]/g, '')
     .trim()
-    .slice(0, 2000);
+    .slice(0, maxLen);
 }
 
 function hasValidPhone(phone) {
@@ -112,40 +120,80 @@ export default async function handler(req, res) {
       });
     }
 
-    // 2. Strict server-side field validation aligned with client forms
-    const submissionType = sanitize(data.submissionType) || 'student';
+    // 2. Strict server-side field validation aligned with client forms & compatibility rules
+    const ALLOWED_SUBMISSION_TYPES = new Set(['student', 'business', 'flight', 'service', 'minimal']);
+    const submissionType = sanitize(data.submissionType, 32) || 'student';
+    if (!ALLOWED_SUBMISSION_TYPES.has(submissionType)) {
+      return res.status(422).json({
+        success: false,
+        code: 'INVALID_SUBMISSION_TYPE',
+        message: 'Invalid enquiry type submitted.',
+      });
+    }
+
+    const service = sanitize(data.service, 100);
+    const targetCountry = sanitize(data.targetCountry, 80);
 
     if (submissionType === 'business') {
-      const org = sanitize(data.organizationName);
-      const contact = sanitize(data.contactPerson);
-      const email = sanitize(data.email);
-      const phone = sanitize(data.phone);
+      const org = sanitize(data.organizationName, 160);
+      const contact = sanitize(data.contactPerson, 120);
+      const email = sanitize(data.email, 254);
+      const phone = sanitize(data.phone, 32);
 
+      if (service !== 'business-partnership') {
+        return res.status(422).json({
+          success: false,
+          code: 'INVALID_SERVICE',
+          message: 'Please select a valid business enquiry service.',
+        });
+      }
       if (!org || org.length < 2 || !contact || contact.length < 2 || !isValidEmail(email) || !hasValidPhone(phone)) {
         return res.status(422).json({
           success: false,
-          message: 'Please provide organization name, contact person, valid email, and phone number.',
+          message: 'Please provide organisation name, contact person, valid email address, and phone number.',
+        });
+      }
+      if (targetCountry) {
+        return res.status(422).json({
+          success: false,
+          code: 'INCOMPATIBLE_DESTINATION',
+          message: 'Business enquiries do not accept a personal destination country.',
         });
       }
     } else if (submissionType === 'flight') {
-      const name = sanitize(data.fullName);
-      const phone = sanitize(data.phone);
-      const service = sanitize(data.service);
-      const departureCity = sanitize(data.departureCity);
-      const destinationCity = sanitize(data.destinationCity);
-      const departureDate = sanitize(data.departureDate);
-      const tripType = sanitize(data.tripType) || 'round-trip';
+      const name = sanitize(data.fullName, 120);
+      const phone = sanitize(data.phone, 32);
+      const email = sanitize(data.email, 254);
+      const departureCity = sanitize(data.departureCity, 100);
+      const destinationCity = sanitize(data.destinationCity, 100);
+      const departureDate = sanitize(data.departureDate, 32);
+      const tripType = sanitize(data.tripType, 24) || 'round-trip';
 
-      if (!name || name.length < 2 || !hasValidPhone(phone) || !service || !departureCity || !destinationCity || !departureDate) {
+      if (!FLIGHT_ALLOWED_SERVICES.has(service)) {
+        return res.status(422).json({
+          success: false,
+          code: 'INVALID_SERVICE',
+          message: 'Please select a valid flight assistance service.',
+        });
+      }
+
+      if (!name || name.length < 2 || !hasValidPhone(phone) || !departureCity || !destinationCity || !departureDate) {
         return res.status(422).json({
           success: false,
           message: 'Missing or invalid flight booking fields (name, valid phone, service, origin, destination, departure date).',
         });
       }
 
+      if (email && !isValidEmail(email)) {
+        return res.status(422).json({
+          success: false,
+          message: 'Please enter a valid email address or leave the optional email field blank.',
+        });
+      }
+
       if (tripType === 'round-trip' && data.returnDate) {
         const depTime = new Date(departureDate).getTime();
-        const retTime = new Date(sanitize(data.returnDate)).getTime();
+        const retTime = new Date(sanitize(data.returnDate, 32)).getTime();
         if (Number.isFinite(depTime) && Number.isFinite(retTime) && retTime < depTime) {
           return res.status(422).json({
             success: false,
@@ -154,23 +202,30 @@ export default async function handler(req, res) {
         }
       }
     } else if (submissionType === 'service' || submissionType === 'minimal') {
-      const name = sanitize(data.fullName);
-      const phone = sanitize(data.phone);
-      const service = sanitize(data.service);
+      const name = sanitize(data.fullName, 120);
+      const phone = sanitize(data.phone, 32);
 
-      if (!name || name.length < 2 || !hasValidPhone(phone) || !service) {
+      if (!name || name.length < 2 || !hasValidPhone(phone) || !service || !MINIMAL_ALLOWED_SERVICES.has(service)) {
         return res.status(422).json({
           success: false,
-          message: 'Please provide your full name, a valid phone number, and selected service.',
+          code: 'INVALID_SERVICE',
+          message: 'Please provide your full name, a valid phone number, and an approved service.',
         });
       }
     } else {
-      const name = sanitize(data.fullName);
-      const phone = sanitize(data.phone);
-      const email = sanitize(data.email);
-      const service = sanitize(data.service);
+      const name = sanitize(data.fullName, 120);
+      const phone = sanitize(data.phone, 32);
+      const email = sanitize(data.email, 254);
 
-      if (!name || name.length < 2 || !hasValidPhone(phone) || !service) {
+      if (!SERVICE_IDS.includes(service) || service === 'business-partnership') {
+        return res.status(422).json({
+          success: false,
+          code: 'INVALID_SERVICE',
+          message: 'Please select an approved service category.',
+        });
+      }
+
+      if (!name || name.length < 2 || !hasValidPhone(phone)) {
         return res.status(422).json({
           success: false,
           message: 'Please provide your full name, a valid phone number, and your requested service.',
@@ -183,9 +238,17 @@ export default async function handler(req, res) {
           message: 'Please enter a valid email address or leave the optional email field blank.',
         });
       }
+
+      if (targetCountry && !isCountryAllowedForService(service, targetCountry)) {
+        return res.status(422).json({
+          success: false,
+          code: 'INCOMPATIBLE_DESTINATION',
+          message: 'The selected destination is not available for this service. Please choose a listed destination or Other Destination.',
+        });
+      }
     }
 
-    // 3. Build sanitized payload with non-PII tracking reference
+    // 3. Build sanitized payload with collision-resistant backend-generated reference
     const leadPrefix =
       submissionType === 'flight'
         ? 'VC-FLT'
@@ -194,33 +257,34 @@ export default async function handler(req, res) {
           : submissionType === 'service' || submissionType === 'minimal'
             ? 'VC-SRV'
             : 'VC-LEAD';
-    const leadId = `${leadPrefix}-${Date.now().toString().slice(-6)}`;
+    const uniqueToken = crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase();
+    const leadId = `${leadPrefix}-${uniqueToken}`;
     const timestamp = new Date().toISOString();
 
     const sanitizedLead = {
       leadId,
       submissionType,
-      service: sanitize(data.service) || 'general',
-      fullName: sanitize(data.fullName),
-      organizationName: sanitize(data.organizationName),
-      contactPerson: sanitize(data.contactPerson),
-      phone: sanitize(data.phone),
-      email: sanitize(data.email),
-      targetCountry: sanitize(data.targetCountry),
-      targetUniversity: sanitize(data.targetUniversity),
-      targetDegreeLevel: sanitize(data.targetDegreeLevel),
-      proposedScope: sanitize(data.proposedScope),
+      service,
+      fullName: submissionType === 'business' ? '' : sanitize(data.fullName, 120),
+      organizationName: submissionType === 'business' ? sanitize(data.organizationName, 160) : '',
+      contactPerson: submissionType === 'business' ? sanitize(data.contactPerson, 120) : '',
+      phone: sanitize(data.phone, 32),
+      email: sanitize(data.email, 254),
+      targetCountry: submissionType === 'business' ? '' : targetCountry,
+      targetUniversity: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitize(data.targetUniversity, 200) : '',
+      targetDegreeLevel: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitize(data.targetDegreeLevel, 64) : '',
+      proposedScope: submissionType === 'business' ? sanitize(data.proposedScope, 2000) : '',
       notes: sanitize(data.notes) || sanitize(data.message),
       message: sanitize(data.message) || sanitize(data.notes),
-      departureCity: sanitize(data.departureCity),
-      destinationCity: sanitize(data.destinationCity),
-      departureDate: sanitize(data.departureDate),
-      returnDate: sanitize(data.returnDate),
-      tripType: sanitize(data.tripType),
-      passengers: data.passengers ? Math.min(Math.max(parseInt(data.passengers, 10) || 1, 1), 9) : 1,
-      travelClass: sanitize(data.travelClass),
-      passengerCategory: sanitize(data.passengerCategory),
-      specialNotes: sanitize(data.specialNotes),
+      departureCity: submissionType === 'flight' ? sanitize(data.departureCity, 100) : '',
+      destinationCity: submissionType === 'flight' ? sanitize(data.destinationCity, 100) : '',
+      departureDate: submissionType === 'flight' ? sanitize(data.departureDate, 32) : '',
+      returnDate: submissionType === 'flight' ? sanitize(data.returnDate, 32) : '',
+      tripType: submissionType === 'flight' ? sanitize(data.tripType, 24) : '',
+      passengers: submissionType === 'flight' && data.passengers ? Math.min(Math.max(parseInt(data.passengers, 10) || 1, 1), 9) : undefined,
+      travelClass: submissionType === 'flight' ? sanitize(data.travelClass, 32) : '',
+      passengerCategory: submissionType === 'flight' ? sanitize(data.passengerCategory, 32) : '',
+      specialNotes: submissionType === 'flight' ? sanitize(data.specialNotes, 2000) : '',
       receivedAt: timestamp,
     };
 
@@ -272,7 +336,8 @@ export default async function handler(req, res) {
       return res.status(502).json({
         success: false,
         code: 'DELIVERY_FAILED',
-        message: 'We could not deliver your request to the advisory desk right now. Your details have been kept on screen — please retry or message us on WhatsApp or phone.',
+        deliveryStatus: 'delivery_failed',
+        message: 'We couldn’t send your enquiry right now. Your details are still on screen — please try again or contact us by phone or WhatsApp.',
       });
     }
 
@@ -281,20 +346,22 @@ export default async function handler(req, res) {
       return res.status(503).json({
         success: false,
         code: 'DELIVERY_NOT_CONFIGURED',
+        deliveryStatus: 'delivery_unconfigured',
         message: 'Online enquiry forwarding is currently unavailable. Please contact our Hanumangarh office directly on WhatsApp (+91 96803 95539) or telephone.',
       });
     }
 
-    console.log(`[Enquiry API] Delivered ${leadId} (${submissionType}, stage=${webhookDelivered ? 'webhook' : 'local'})`);
+    console.log(`[Enquiry API] Accepted ${leadId} (${submissionType}, stage=${webhookDelivered ? 'webhook' : 'local'})`);
 
     return res.status(200).json({
       success: true,
       leadId,
       service: sanitizedLead.service,
       deliveryStage: webhookDelivered ? 'webhook_accepted' : 'local_disk_recorded',
+      deliveryStatus: webhookDelivered ? 'accepted_forwarded' : 'local_recorded',
       message: webhookDelivered
-        ? 'Enquiry accepted and forwarded to the Visa Convention advisory desk.'
-        : 'Enquiry recorded in local storage.',
+        ? 'Your enquiry has been accepted and forwarded to the Visa Convention team.'
+        : 'Your enquiry has been recorded in local storage.',
     });
   } catch {
     console.error('[Enquiry API] Unexpected server error.');

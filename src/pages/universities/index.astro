@@ -24,7 +24,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
 <BaseLayout
   title="Global University Directory — Visa Convention"
-  description={`Search and filter ${totalUniversitiesCount} international institutions across ${totalCountriesCount} countries where Visa Convention provides admissions and student visa guidance.`}
+  description={`Search and filter ${totalUniversitiesCount.toLocaleString('en-US')} international institutions across ${totalCountriesCount} countries where Visa Convention provides admissions and student visa guidance.`}
 >
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
     <Breadcrumbs items={[{ label: 'Universities', href: '/universities/', current: true }]} />
@@ -34,7 +34,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     <SectionHeading
       as="h1"
       title="Global University Directory"
-      description={`Browse ${totalUniversitiesCount} international institutions across ${totalCountriesCount} countries where Visa Convention provides independent admissions and student visa guidance.`}
+      description={`Browse ${totalUniversitiesCount.toLocaleString('en-US')} international institutions across ${totalCountriesCount} countries where Visa Convention provides independent admissions and student visa guidance.`}
       align="left"
     />
 
@@ -64,9 +64,9 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         <!-- Results Status Bar -->
         <div class="bg-slate-50 border border-brand-border rounded-xl px-4 py-3 mb-6 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex items-center gap-2">
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
             <span id="university-count-label" class="font-bold text-brand-navy" aria-live="polite">
-              Showing 1–{initialUniversities.length} of {totalUniversitiesCount} institutions
+              Showing 1–{initialUniversities.length} of {totalUniversitiesCount.toLocaleString('en-US')} institutions
             </span>
           </div>
 

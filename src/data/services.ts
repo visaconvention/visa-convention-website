@@ -21,17 +21,17 @@ export const servicesData: Service[] = [
       'Biometric appointment scheduling and visa interview briefing',
     ],
     stepByStepProcess: [
-      { stepNumber: 1, title: 'Profile Evaluation', description: 'Review academic records, backlogs, test scores (IELTS/PTE/TOEFL), and financial viability.' },
+      { stepNumber: 1, title: 'Initial Consultation', description: 'Discuss your academic background, goals, and preferred study destinations.' },
       { stepNumber: 2, title: 'Shortlisting & Application', description: 'Select 3–5 institutions matching your budget and academic goals, then submit formal admission files.' },
       { stepNumber: 3, title: 'Offer Letter & Acceptance', description: 'Secure conditional or unconditional offer letters and fulfil university acceptance prerequisites.' },
       { stepNumber: 4, title: 'Financial & Visa Dossier', description: 'Organise required proof of funds, sponsorship affidavits, and official visa application forms.' },
       { stepNumber: 5, title: 'Filing & Pre-Departure', description: 'Submit visa petition to the designated consulate, monitor processing, and complete travel briefing upon approval.' },
     ],
     eligibilityChecklist: [
-      'Recognised secondary school or undergraduate degree transcripts',
-      'Valid English language test scores (IELTS / PTE / TOEFL / Duolingo where accepted)',
-      'Valid passport with at least 18 months validity remaining',
-      'Verifiable financial proof covering tuition and living expenses as required by host nation',
+      'Academic transcripts and certificates requested by your chosen institution',
+      'Language qualifications specified directly by the university or authority',
+      'Valid passport',
+      'Supporting financial documents requested under current official guidance',
     ],
     disclaimer: 'Visa issuance is subject strictly to immigration authorities. Visa Convention facilitates honest, diligent documentation without guaranteeing embassy outcomes.',
     faqs: [

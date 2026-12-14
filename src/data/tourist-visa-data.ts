@@ -696,7 +696,7 @@ const REGION_DISPLAY_SPEC: ReadonlyArray<{
   },
 ];
 
-const DETAILED_TOURIST_SLUGS = new Set(touristDestinations.map((d) => d.slug));
+// Full unique tourist destination directory (derived from region groups below).
 
 const ISO_COUNTRY_CODES: Record<string, string> = {
   // Asia

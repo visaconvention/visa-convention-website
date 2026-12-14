@@ -104,6 +104,7 @@ const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').lengt
               type="button"
               id={triggerId}
               class="review-accordion-trigger group block w-full px-4 sm:px-6 py-4 text-left focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:-outline-offset-2 cursor-pointer"
+              aria-labelledby={labelId}
               aria-expanded="false"
               aria-controls={panelId}
             >

@@ -18,12 +18,6 @@ const whatsappNumber = siteConfig.whatsappNumber;
 ---
 
 <div class={`bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border border-brand-border shadow-card ${className}`} id={`${formId}-container`}>
-  <!-- Selected Service Identification -->
-  <div class="mb-3.5 px-3 py-2 rounded-xl bg-brand-bg border border-brand-blue/25 flex items-center justify-between gap-2 text-xs">
-    <span class="font-bold text-brand-muted uppercase tracking-wider text-[10px]">Requested Service</span>
-    <span class="font-extrabold text-brand-navy">{serviceName}</span>
-  </div>
-
   <!-- Screen Reader Live Announcer for Accessibility -->
   <div role="alert" aria-live="polite" class="sr-only" id={`${formId}-announcer`}></div>
 
@@ -36,7 +30,7 @@ const whatsappNumber = siteConfig.whatsappNumber;
       <span>Unable to send your enquiry</span>
     </div>
     <p id={`${formId}-error-message`}>
-      We could not deliver your request. Please connect with our team directly via WhatsApp or Telephone.
+      We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.
     </p>
     <div class="pt-1 flex flex-wrap gap-2">
       <a
@@ -121,9 +115,13 @@ const whatsappNumber = siteConfig.whatsappNumber;
         id={`${formId}-message`}
         name="message"
         rows="3"
+        aria-describedby={`${formId}-message-hint`}
         placeholder="Any questions or additional information?"
         class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[80px] min-h-[72px] max-h-[140px] resize-y"
       ></textarea>
+      <p id={`${formId}-message-hint`} class="text-[11px] text-brand-muted mt-1 leading-relaxed">
+        Please leave out passport numbers, Aadhaar details and financial information.
+      </p>
     </div>
 
     <!-- Mandatory Consent Checkbox -->
@@ -183,17 +181,23 @@ const whatsappNumber = siteConfig.whatsappNumber;
         if (!form || form.dataset.draftBound === '1') return;
         form.dataset.draftBound = '1';
 
+        var TTL_MS = 24 * 60 * 60 * 1000;
         var fields = form.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea');
         try {
           var savedRaw = sessionStorage.getItem(STORAGE_KEY);
           if (savedRaw) {
-            var saved = JSON.parse(savedRaw);
-            fields.forEach(function (el) {
-              var key = el.name || el.id;
-              if (key && typeof saved[key] === 'string' && !el.value && el.tabIndex !== -1) {
-                el.value = saved[key];
-              }
-            });
+            var parsed = JSON.parse(savedRaw);
+            var isFresh = parsed && typeof parsed.ts === 'number' && (Date.now() - parsed.ts < TTL_MS);
+            if (!isFresh) {
+              sessionStorage.removeItem(STORAGE_KEY);
+            } else if (parsed.data) {
+              fields.forEach(function (el) {
+                var key = el.name || el.id;
+                if (key && typeof parsed.data[key] === 'string' && !el.value && el.tabIndex !== -1) {
+                  el.value = parsed.data[key];
+                }
+              });
+            }
           }
         } catch (_) {}
 
@@ -207,7 +211,7 @@ const whatsappNumber = siteConfig.whatsappNumber;
               }
             });
             if (Object.keys(payload).length > 0) {
-              sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+              sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ts: Date.now(), data: payload }));
             } else {
               sessionStorage.removeItem(STORAGE_KEY);
             }
@@ -241,9 +245,7 @@ const whatsappNumber = siteConfig.whatsappNumber;
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
       </svg>
     </div>
-    <span class="inline-block px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md bg-emerald-200 text-emerald-900" id={`${formId}-success-ref`}>
-      Reference ID: VC-SRV-PENDING
-    </span>
+    <span class="hidden inline-block px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md bg-emerald-200 text-emerald-900" id={`${formId}-success-ref`}></span>
     <h2 class="text-xl sm:text-2xl font-bold text-emerald-950">
       Enquiry received
     </h2>
@@ -421,10 +423,19 @@ const whatsappNumber = siteConfig.whatsappNumber;
 
         if (response.ok && result && result.success) {
           try { sessionStorage.removeItem('vc_minimal_draft:' + window.location.pathname); } catch (_) {}
-          const leadId = result.leadId || `VC-SRV-${Date.now().toString().slice(-6)}`;
-          if (successRef) successRef.textContent = `Reference ID: ${leadId}`;
+          const leadId = typeof result.leadId === 'string' ? result.leadId.trim() : '';
+          if (successRef) {
+            if (leadId) {
+              successRef.textContent = `Reference ID: ${leadId}`;
+              successRef.classList.remove('hidden');
+            } else {
+              successRef.textContent = '';
+              successRef.classList.add('hidden');
+            }
+          }
           if (waConfirmLink) {
-            const waMsg = `Hello Visa Convention, I just submitted an enquiry for ${serviceName} (Ref: ${leadId}). Could you please share the next steps?`;
+            const refPart = leadId ? ` (Ref: ${leadId})` : '';
+            const waMsg = `Hello Visa Convention, I just submitted an enquiry for ${serviceName}${refPart}. Could you please share the next steps?`;
             waConfirmLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
           }
 
@@ -435,15 +446,15 @@ const whatsappNumber = siteConfig.whatsappNumber;
             successView.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
             successView.focus();
           }
-          if (announcer) announcer.textContent = `Your request for ${serviceName} has been delivered successfully.`;
+          if (announcer) announcer.textContent = `Enquiry received for ${serviceName}.`;
         } else {
-          throw new Error(result?.message || 'Submission could not be completed. Please try again.');
+          throw new Error(result?.message || 'We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.');
         }
       } catch (err) {
         console.error('Service form error:', err);
         const msg = err?.name === 'AbortError'
-          ? `Request timed out while sending your ${serviceName} enquiry. Your entered details remain intact; you can retry below or contact us directly.`
-          : `${err?.message || 'We could not deliver your request.'} Your entered details remain intact; you can retry below or contact us directly via WhatsApp or Telephone.`;
+          ? 'The connection timed out before we could confirm receipt. Please wait a moment or contact us by phone or WhatsApp before sending again.'
+          : (err?.message || 'We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.');
         if (errorMessage) {
           errorMessage.textContent = msg;
         }

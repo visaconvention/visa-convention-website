@@ -2,14 +2,16 @@
 import { countriesData } from '../../data/countries';
 import { countryRegistry } from '../../data/country-registry';
 import { siteConfig } from '../../data/site-config';
+import {
+  GENERAL_COUNTRIES,
+  getAllowedCountriesForService,
+} from '../../../api/enquiry-rules.js';
 
 interface Props {
   selectedService?: string;
   selectedCountry?: string;
   selectedUniversity?: string;
   selectedDegreeLevel?: string;
-  selectedCategory?: string;
-  selectedOccupation?: string;
   allowedCountries?: string[];
   customCountries?: Array<{ slug: string; name: string }>;
   customServiceOptions?: Array<{ id: string; label: string }>;
@@ -26,12 +28,10 @@ const {
   selectedCountry = '',
   selectedUniversity = '',
   selectedDegreeLevel = '',
-  selectedCategory = '',
-  selectedOccupation = '',
   allowedCountries,
   customCountries,
   customServiceOptions,
-  title = 'Send an Enquiry',
+  title = 'Send an enquiry',
   subtitle = 'Fill in your details and our team will review your enquiry and contact you.',
   buttonText = 'Send enquiry',
   headingLevel = 'h2',
@@ -55,21 +55,24 @@ const serviceOptions = customServiceOptions && customServiceOptions.length > 0
       { id: 'business-partnership', label: 'Business & Institutional Enquiry (B2B)' },
     ];
 
-// Combine and deduplicate country registry list for the dropdown
+// Combine and deduplicate country registry list as fallback
 const allDropdownCountries = countryRegistry && countryRegistry.length > 0
   ? [...countryRegistry].sort((a, b) => a.name.localeCompare(b.name))
   : countriesData;
 
+const ruleInitialCountries = selectedService ? getAllowedCountriesForService(selectedService) : GENERAL_COUNTRIES;
 const dropdownCountries = customCountries && customCountries.length > 0
   ? customCountries
   : allowedCountries && allowedCountries.length > 0
     ? allDropdownCountries.filter((c) => allowedCountries.includes(c.slug))
-    : allDropdownCountries;
+    : ruleInitialCountries.length > 0
+      ? ruleInitialCountries
+      : allDropdownCountries;
 ---
 
 <div class={`bg-white rounded-2xl ${singleColumn ? 'p-4 sm:p-5' : 'p-4 sm:p-5 lg:p-6'} border border-brand-border shadow-card ${className}`} id="enquiry-card-container">
   <div class="mb-4 sm:mb-5">
-    <HeadingTag class="text-xl sm:text-2xl font-bold text-brand-navy tracking-tight mb-1.5 leading-snug">
+    <HeadingTag id="enquiry-form-heading" class="text-xl sm:text-2xl font-bold text-brand-navy tracking-tight mb-1.5 leading-snug">
       {title}
     </HeadingTag>
     {subtitle && subtitle.trim() !== '' && (
@@ -91,7 +94,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
       <span id="delivery-error-headline">Unable to send your enquiry</span>
     </div>
     <p id="delivery-error-message">
-      We could not deliver your assessment request. Please check your internet connection, or connect with our counsellors directly via WhatsApp or Telephone.
+      We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.
     </p>
     <div class="pt-1 flex flex-wrap gap-2">
       <a
@@ -139,7 +142,17 @@ const dropdownCountries = customCountries && customCountries.length > 0
     </button>
   </div>
 
-  <form id="visa-enquiry-form" class="space-y-3 sm:space-y-3.5" method="POST" action="/api/enquiry" data-default-service={selectedService} data-default-country={selectedCountry} novalidate>
+  <form
+    id="visa-enquiry-form"
+    class="space-y-3 sm:space-y-3.5"
+    method="POST"
+    action="/api/enquiry"
+    data-default-service={selectedService}
+    data-default-country={selectedCountry}
+    data-default-heading={title}
+    data-default-button-text={buttonText}
+    novalidate
+  >
     <!-- Invisible Honeypot Field for Bot Spam Mitigation -->
     <div class="hidden" aria-hidden="true">
       <label for="form-bot-trap">Do not fill this field</label>
@@ -253,7 +266,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
             class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           >
             <option value="">Select Country...</option>
-            {dropdownCountries.map((c) => (
+            {dropdownCountries.map((c: { slug: string; name: string }) => (
               <option value={c.slug} selected={c.slug === selectedCountry}>
                 {c.name}
               </option>
@@ -286,9 +299,13 @@ const dropdownCountries = customCountries && customCountries.length > 0
           id="form-message"
           name="notes"
           rows="3"
+          aria-describedby="form-message-hint"
           placeholder="Write your message or questions here…"
           class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
         ></textarea>
+        <p id="form-message-hint" class="text-[11px] text-brand-muted mt-1 leading-relaxed">
+          Please leave out passport numbers, Aadhaar details and financial information.
+        </p>
       </div>
     </div>
 
@@ -374,9 +391,13 @@ const dropdownCountries = customCountries && customCountries.length > 0
           id="form-business-scope"
           name="business_scope"
           rows="3"
-          placeholder="Describe your organisation, student volume, regional presence, and enquiry details..."
+          aria-describedby="form-business-scope-hint form-business-scope-error"
+          placeholder="Describe your organisation, regional presence, and enquiry details…"
           class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
         ></textarea>
+        <p id="form-business-scope-hint" class="text-[11px] text-brand-muted mt-1 leading-relaxed">
+          Please leave out passport numbers, Aadhaar details and financial information.
+        </p>
         <p id="form-business-scope-error" class="hidden text-xs text-brand-red font-medium mt-1">
           Please describe the nature of your enquiry.
         </p>
@@ -453,27 +474,39 @@ const dropdownCountries = customCountries && customCountries.length > 0
           'form-business-scope',
         ];
 
+        var TTL_MS = 24 * 60 * 60 * 1000;
         try {
           var savedRaw = sessionStorage.getItem(DRAFT_KEY);
           if (savedRaw) {
-            var saved = JSON.parse(savedRaw);
-            if (saved['form-service']) {
-              var srvEl = document.getElementById('form-service');
-              if (srvEl && !srvEl.value) {
-                srvEl.value = saved['form-service'];
-                srvEl.dispatchEvent(new Event('change', { bubbles: true }));
-              } else if (srvEl && saved['form-service'] === 'business-partnership') {
-                srvEl.value = 'business-partnership';
-                srvEl.dispatchEvent(new Event('change', { bubbles: true }));
+            var parsed = JSON.parse(savedRaw);
+            var isFresh = parsed && typeof parsed.ts === 'number' && (Date.now() - parsed.ts < TTL_MS);
+            if (!isFresh) {
+              sessionStorage.removeItem(DRAFT_KEY);
+            } else if (parsed.data) {
+              var saved = parsed.data;
+              if (saved['form-service']) {
+                var srvEl = document.getElementById('form-service');
+                if (srvEl && !srvEl.value) {
+                  srvEl.value = saved['form-service'];
+                  srvEl.dispatchEvent(new Event('change', { bubbles: true }));
+                } else if (srvEl && saved['form-service'] === 'business-partnership') {
+                  srvEl.value = 'business-partnership';
+                  srvEl.dispatchEvent(new Event('change', { bubbles: true }));
+                }
               }
+              fieldIds.forEach(function (id) {
+                if (id === 'form-service') return;
+                var el = document.getElementById(id);
+                if (el && !el.disabled && typeof saved[id] === 'string' && !el.value) {
+                  if (id === 'form-country') {
+                    var optExists = Array.from(el.options || []).some(function (o) { return o.value === saved[id]; });
+                    if (optExists) el.value = saved[id];
+                  } else {
+                    el.value = saved[id];
+                  }
+                }
+              });
             }
-            fieldIds.forEach(function (id) {
-              if (id === 'form-service') return;
-              var el = document.getElementById(id);
-              if (el && typeof saved[id] === 'string' && !el.value) {
-                el.value = saved[id];
-              }
-            });
           }
         } catch (_) {}
 
@@ -482,12 +515,12 @@ const dropdownCountries = customCountries && customCountries.length > 0
             var data = {};
             fieldIds.forEach(function (id) {
               var el = document.getElementById(id);
-              if (el && el.value) {
+              if (el && !el.disabled && el.value) {
                 data[id] = el.value;
               }
             });
             if (Object.keys(data).length > 0) {
-              sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+              sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ ts: Date.now(), data: data }));
             } else {
               sessionStorage.removeItem(DRAFT_KEY);
             }
@@ -525,9 +558,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
       </svg>
     </div>
-    <span class="inline-block px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md bg-emerald-200 text-emerald-900" id="success-ref-badge">
-      Reference ID: VC-2026-PENDING
-    </span>
+    <span class="hidden inline-block px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md bg-emerald-200 text-emerald-900" id="success-ref-badge"></span>
     <h2 class="text-2xl font-bold text-emerald-950">
       Enquiry received
     </h2>
@@ -561,6 +592,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
 
 <script>
   import { trackEnquirySubmission, trackServiceSelect, trackCountrySelect } from '../../utils/analytics';
+  import { SERVICE_DESTINATIONS, SERVICE_HEADINGS } from '../../../api/enquiry-rules.js';
 
   function ensureSelectOption(select: HTMLSelectElement | null, value: string, label?: string) {
     if (!select || !value) return;
@@ -597,6 +629,65 @@ const dropdownCountries = customCountries && customCountries.length > 0
 
     let isSubmitting = false;
     const defaultService = form.getAttribute('data-default-service') || '';
+    const defaultHeading = form.getAttribute('data-default-heading') || 'Send an enquiry';
+    const defaultButtonText = form.getAttribute('data-default-button-text') || 'Send enquiry';
+    const headingEl = document.getElementById('enquiry-form-heading');
+    const serviceRules: {
+      destinations: Record<string, Array<{ slug: string; name: string }>>;
+      headings: Record<string, string>;
+    } = {
+      destinations: SERVICE_DESTINATIONS,
+      headings: SERVICE_HEADINGS,
+    };
+    const studyServiceSet = new Set(['study-visa', 'mbbs', 'phd']);
+
+    function setSectionDisabled(container: HTMLElement | null, disabled: boolean) {
+      if (!container) return;
+      container.querySelectorAll('input, select, textarea').forEach((el) => {
+        (el as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).disabled = disabled;
+      });
+    }
+
+    function repopulateCountriesForService(activeService: string, preferredSlug?: string) {
+      if (!countrySelect) return '';
+      const map = serviceRules.destinations || {};
+      const list = activeService && map[activeService]
+        ? map[activeService]
+        : (map['additional-services'] || []);
+      const prevVal = preferredSlug !== undefined ? preferredSlug : countrySelect.value;
+
+      // Clear and rebuild deterministically from authoritative rules
+      countrySelect.innerHTML = '';
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Select Country...';
+      countrySelect.appendChild(placeholder);
+
+      for (const c of list) {
+        const opt = document.createElement('option');
+        opt.value = c.slug;
+        opt.textContent = c.name;
+        countrySelect.appendChild(opt);
+      }
+
+      if (activeService !== 'business-partnership') {
+        const otherOpt = document.createElement('option');
+        otherOpt.value = 'other';
+        otherOpt.textContent = 'Other Destination';
+        countrySelect.appendChild(otherOpt);
+      }
+
+      const stillValid = Boolean(prevVal) && (prevVal === 'other' || list.some((c) => c.slug === prevVal));
+      countrySelect.value = stillValid ? prevVal : '';
+      return countrySelect.value;
+    }
+
+    function clearBranchErrors(ids: string[]) {
+      ids.forEach((pair) => {
+        const [fieldId, errId] = pair.split(':');
+        setFieldError(fieldId, errId, false);
+      });
+    }
 
     // Stamp load timestamp
     if (timestampField) {
@@ -630,13 +721,17 @@ const dropdownCountries = customCountries && customCountries.length > 0
         degreeInput.value = "Master's";
       }
     }
-    if (paramCountry && countrySelect) {
+
+    const initialService = serviceSelect?.value || defaultService || '';
+    if (countrySelect && paramService && paramService !== defaultService) {
+      repopulateCountriesForService(initialService, paramCountry || '');
+    } else if (paramCountry && countrySelect) {
       ensureSelectOption(countrySelect, paramCountry);
     }
-    if (paramUni && universityInput) {
+    if (paramUni && universityInput && (!initialService || studyServiceSet.has(initialService))) {
       universityInput.value = paramUni;
     }
-    if (paramLevel && degreeInput) {
+    if (paramLevel && degreeInput && (!initialService || studyServiceSet.has(initialService))) {
       degreeInput.value = paramLevel;
     }
 
@@ -712,30 +807,96 @@ const dropdownCountries = customCountries && customCountries.length > 0
       }
       contextBanner?.classList.add('hidden');
       document.dispatchEvent(new CustomEvent('vc:enquiry-context-cleared'));
-      syncServiceMode();
+      syncServiceMode(false);
     });
 
-    // Toggle business vs standard candidate fields
-    function syncServiceMode() {
-      const isBusiness = serviceSelect?.value === 'business-partnership';
+    // Single authoritative service-change synchroniser across all EnquiryForm pages
+    let lastServiceValue = serviceSelect?.value || defaultService || '';
+    function syncServiceMode(fromUserChange = false) {
+      const currentService = serviceSelect?.value || '';
+      const isBusiness = currentService === 'business-partnership';
+      const switchedService = fromUserChange && currentService !== lastServiceValue;
+
       if (businessFields && standardFields) {
         businessFields.classList.toggle('hidden', !isBusiness);
         standardFields.classList.toggle('hidden', isBusiness);
+        setSectionDisabled(businessFields, !isBusiness);
+        setSectionDisabled(standardFields, isBusiness);
       }
-      if (serviceSelect?.value) {
-        trackServiceSelect(serviceSelect.value);
-      }
+
       if (isBusiness) {
+        clearBranchErrors([
+          'form-full-name:form-name-error',
+          'form-phone:form-phone-error',
+          'form-email:form-email-error',
+        ]);
+        if (countrySelect) countrySelect.value = '';
+        if (universityInput) universityInput.value = '';
+        if (degreeInput) degreeInput.value = '';
+        contextBanner?.classList.add('hidden');
+      } else {
+        clearBranchErrors([
+          'form-business-org:form-business-org-error',
+          'form-business-contact:form-business-contact-error',
+          'form-business-email:form-business-email-error',
+          'form-business-phone:form-business-phone-error',
+          'form-business-scope:form-business-scope-error',
+        ]);
+        if (switchedService) {
+          const prevCountry = countrySelect?.value || '';
+          const nextCountry = repopulateCountriesForService(currentService, prevCountry);
+          if (!studyServiceSet.has(currentService)) {
+            if (universityInput) universityInput.value = '';
+            if (degreeInput) degreeInput.value = '';
+          }
+          if (nextCountry !== prevCountry) {
+            contextBanner?.classList.add('hidden');
+          }
+        }
+      }
+
+      // Synchronise heading & submit button copy when service diverges from page default
+      if (headingEl) {
+        if (!currentService || currentService === defaultService) {
+          headingEl.textContent = defaultHeading;
+        } else {
+          headingEl.textContent = serviceRules.headings?.[currentService] || 'Send an enquiry';
+        }
+      }
+      if (submitBtn && submitText && !isSubmitting) {
+        const activeBtnLabel = (!currentService || currentService === defaultService)
+          ? defaultButtonText
+          : 'Send enquiry';
+        submitBtn.setAttribute('data-original-text', activeBtnLabel);
+        submitText.textContent = activeBtnLabel;
+      }
+
+      if (switchedService) {
+        if (currentService && !isBusiness && countrySelect?.value) {
+          refreshContextBanner();
+        } else {
+          contextBanner?.classList.add('hidden');
+        }
+        document.dispatchEvent(new CustomEvent('vc:service-changed', {
+          detail: { service: currentService, country: countrySelect?.value || '' },
+        }));
+      } else if (isBusiness) {
         refreshContextBanner();
       } else if (contextBanner && !contextBanner.classList.contains('hidden')) {
         refreshContextBanner();
       }
+
+      if (currentService) {
+        trackServiceSelect(currentService);
+      }
+      lastServiceValue = currentService;
     }
 
-    serviceSelect?.addEventListener('change', syncServiceMode);
+    serviceSelect?.addEventListener('change', () => syncServiceMode(true));
     countrySelect?.addEventListener('change', () => {
       if (countrySelect.value) trackCountrySelect(countrySelect.value);
-      if (defaultService !== 'tourist-visa') {
+      const isTouristPageDefault = defaultService === 'tourist-visa' && serviceSelect?.value === 'tourist-visa';
+      if (!isTouristPageDefault) {
         refreshContextBanner();
       }
     });
@@ -800,11 +961,18 @@ const dropdownCountries = customCountries && customCountries.length > 0
     submitAnotherBtn?.addEventListener('click', () => {
       form.reset();
       if (defaultService && serviceSelect) serviceSelect.value = defaultService;
+      repopulateCountriesForService(serviceSelect?.value || defaultService || '', '');
+      if (successBadge) {
+        successBadge.textContent = '';
+        successBadge.classList.add('hidden');
+      }
       form.classList.remove('hidden');
       if (successView) successView.classList.add('hidden');
       if (errorBanner) errorBanner.classList.add('hidden');
+      if (contextBanner) contextBanner.classList.add('hidden');
       if (timestampField) timestampField.value = Date.now().toString();
-      syncServiceMode();
+      syncServiceMode(false);
+      document.dispatchEvent(new CustomEvent('vc:enquiry-context-cleared'));
       serviceSelect?.focus();
     });
 
@@ -915,7 +1083,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
       isSubmitting = true;
       if (submitBtn) {
         submitBtn.disabled = true;
-        if (submitText) submitText.textContent = 'Transmitting to Advisory Desk...';
+        if (submitText) submitText.textContent = 'Sending enquiry...';
       }
 
       const controller = new AbortController();
@@ -961,37 +1129,47 @@ const dropdownCountries = customCountries && customCountries.length > 0
           submissionType: payload.submissionType,
         });
 
-        // Show success
+        // Clear draft synchronously on accepted submission
+        try { sessionStorage.removeItem('vc_enquiry_draft:' + window.location.pathname); } catch (_) {}
+
+        // Show success (strictly display genuine backend-issued leadId; never fabricate client-side IDs)
         errorBanner?.classList.add('hidden');
         form.classList.add('hidden');
         if (contextBanner) contextBanner.classList.add('hidden');
         if (successView) {
           successView.classList.remove('hidden');
+          const verifiedLeadId = typeof data.leadId === 'string' ? data.leadId.trim() : '';
           if (successBadge) {
-            successBadge.textContent = `Reference ID: ${data.leadId || 'VC-' + Date.now().toString().slice(-6)}`;
+            if (verifiedLeadId) {
+              successBadge.textContent = `Reference ID: ${verifiedLeadId}`;
+              successBadge.classList.remove('hidden');
+            } else {
+              successBadge.textContent = '';
+              successBadge.classList.add('hidden');
+            }
           }
           successView.setAttribute('tabindex', '-1');
           successView.focus();
         }
       } catch (err: any) {
-        console.error('Submission delivery failure:', err);
+        console.error('Enquiry delivery failure:', err?.message || 'Error');
         const friendlyErr = err?.name === 'AbortError'
-          ? 'The request timed out. You can try submitting again below or contact our Hanumangarh desk directly.'
-          : `${err.message || 'Network or server error.'} You can retry below or contact our Hanumangarh counselling desk directly via WhatsApp or Telephone.`;
+          ? 'The connection timed out before we could confirm receipt. Please contact us by phone or WhatsApp before sending again.'
+          : (err?.message || 'We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.');
         // CRITICAL INTEGRITY: Do not claim success if delivery fails; preserve all entered values!
         if (errorBanner && errorMessage) {
           errorBanner.classList.remove('hidden');
-          errorMessage.textContent = `Unable to deliver submission (${friendlyErr})`;
+          errorMessage.textContent = friendlyErr;
         }
         if (announcer) {
-          announcer.textContent = 'Enquiry delivery failed. Your entered details remain intact; you can retry or contact our office directly.';
+          announcer.textContent = friendlyErr;
         }
       } finally {
         clearTimeout(timeoutId);
         isSubmitting = false;
         if (submitBtn) {
           submitBtn.disabled = false;
-          if (submitText) submitText.textContent = submitBtn.getAttribute('data-original-text') || 'Submit Assessment Request';
+          if (submitText) submitText.textContent = submitBtn.getAttribute('data-original-text') || 'Send enquiry';
         }
       }
     });

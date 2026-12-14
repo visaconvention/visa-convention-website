@@ -22,7 +22,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       },
       {
         title: 'Course & Institution Shortlisting',
-        description: 'Independent selection of universities and colleges across 39 countries in our institution directory matching your academic background, budget, and study goals (without tied quotas or institutional exclusivity).',
+        description: 'Independent selection of universities and colleges across 39 countries in our institution directory aligned with your study goals.',
       },
       {
         title: 'SOP & Documentation Refinement',
@@ -91,8 +91,8 @@ export const detailedServicesData: Record<string, DetailedService> = {
       {
         title: 'Documentation Preparation', description: 'Support organising required academic and personal documents before submission.', },
       {
-        title: 'Accommodation & Indian Food Facilities',
-        description: 'Assisting applicants in requesting documented hostel capacity, security rules, and on-campus Indian dining availability prior to departure.',
+        title: 'Pre-Departure Checklist',
+        description: 'Sharing general checklists covering document organisation, travel planning, and questions to ask your chosen institution directly.',
       },
       {
         title: 'Integrated FMGE / NExT Planning',
@@ -171,11 +171,11 @@ export const detailedServicesData: Record<string, DetailedService> = {
       { stepNumber: 2, title: 'University Shortlisting', description: 'Review listed universities and check official WDOMS and NMC notices.' },
       { stepNumber: 3, title: 'Admission Letter & Apostille', description: 'Apply for formal admission letter and complete document apostille via MEA India.' },
       { stepNumber: 4, title: 'Ministry Invitation & Visa', description: 'Submit required immigration invitation paperwork and student visa application.' },
-      { stepNumber: 5, title: 'Pre-Departure Orientation', description: 'Receive departure briefing, arrival instructions, and hostel check-in notes.' },
+      { stepNumber: 5, title: 'Pre-Departure Briefing', description: 'Review travel documents, departure plans, and campus arrival instructions published by your university.' },
     ],
     whyConsultUs: [
       { title: 'Direct Official Payments', description: 'Payments are made directly to official university or authority channels.' },
-      { title: 'Hostel & Dining Checklist', description: 'We help candidates request written confirmation of hostel rooms and dining options before travel.' },
+      { title: 'Questions Checklist', description: 'We share questions applicants can ask their chosen university directly about campus housing, fees, and student services before enrolment.' },
       { title: 'Regulatory Checklist Clarity', description: 'We assist applicants in cross-checking programmes against published NMC gazette guidelines (https://www.nmc.org.in/) before enrolment.' },
     ],
     conditionsAndDisclaimers: [],
@@ -296,7 +296,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
       },
       {
         title: 'Family & Sponsor Invitations',
-        description: 'Structuring sponsorship declarations, host proof of status, and accommodation undertakings for family visits.',
+        description: 'Organising supporting documentation for family visits and invitation letters.',
       },
       {
         title: 'Portal Filing & Biometrics Booking',
@@ -348,7 +348,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
     title: 'Work Visa & Permit Guidance',
     heroHeadline: 'Administrative Documentation & Compliance for Sponsored Foreign Employment',
     subtitle: 'Regulatory Guidance for Candidates Holding Valid Foreign Job Offers or Points Eligibility',
-    shortDescription: 'Guidance on work permit paperwork, points-based immigration eligibility, and regulatory compliance for candidates holding confirmed foreign job offers or skilled qualifications.',
+    shortDescription: 'Documentation assistance for applicants holding relevant employment offers.',
     badge: 'Work Permit Compliance',
     metaTitle: 'Work Visa & Permit Guidance — Visa Convention Hanumangarh',
     metaDescription: 'Regulatory documentation assistance for UK Skilled Worker, Canada Work Permits, Australia TSS, and European Blue Cards. Strict compliance: document filing only.',
@@ -397,7 +397,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
     },
     stepByStepProcess: [
       { stepNumber: 1, title: 'Offer Letter Verification', description: 'Review employer sponsorship licence, job classification code, and prevailing wage thresholds.' },
-      { stepNumber: 2, title: 'Credentials & PCC', description: 'Complete official educational credential assessments and obtain police clearances.' },
+      { stepNumber: 2, title: 'Documents & PCC', description: 'Organise supporting identity, experience, and police clearance documentation.' },
       { stepNumber: 3, title: 'Dossier Submission', description: 'File official work permit petition with the destination immigration department.' },
       { stepNumber: 4, title: 'Biometrics & Processing', description: 'Attend visa appointment and track application through official government queues.' },
     ],
@@ -483,7 +483,7 @@ export const detailedServicesData: Record<string, DetailedService> = {
     title: 'Additional Services',
     heroHeadline: 'Additional Services',
     subtitle: 'Passport, ITR Filing For VISA, Company Registration For VISA, PCC, Apostille & Translation',
-    shortDescription: 'Supporting documentation prepared specifically for visa applications, including passport, ITR filing, company registration, PCC, MEA apostille, and certified translation assistance.',
+    shortDescription: 'Supporting documentation prepared specifically for visa applications, including passport, ITR filing, company registration, PCC, MEA apostille, and translation assistance.',
     badge: 'Supporting Documents',
     metaTitle: 'Additional Services — Visa Convention',
     metaDescription: 'Supporting document services: Passport Application Assistance, ITR Filing For VISA, Company Registration For VISA, Police Clearance Certificate (PCC), Document Apostille, and Document Translation.',

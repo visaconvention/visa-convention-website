@@ -1,267 +1,156 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
-import { detailedServicesData } from '../../data/detailed-services';
 
-const servicesList = Object.values(detailedServicesData);
-
-// Category breakdown for structured navigation
-const educationServices = servicesList.filter(s => ['study-visa', 'mbbs', 'phd'].includes(s.id));
-const travelServices = servicesList.filter(s => ['tourist-visa', 'flight-booking'].includes(s.id));
-const professionalServices = servicesList.filter(s => ['work-visa', 'additional-services'].includes(s.id));
+const services = [
+  {
+    slug: '/services/study-visa/',
+    title: 'Study Visa Guidance',
+    description: 'Course shortlisting, university applications, and student visa documentation guidance across our 37 destination guides and 39-country institution directory.',
+    action: 'Explore Study Visa Guidance',
+    image: '/assets/images/services/service-study-visa.jpg',
+    imageAlt: 'University graduates celebrating outdoors at sunset',
+    imageClass: 'object-center',
+  },
+  {
+    slug: '/services/mbbs/',
+    title: 'MBBS Abroad',
+    description: 'Application guidance for international medical universities, including checklists to verify WDOMS listings and published NMC rules.',
+    action: 'Explore MBBS Abroad',
+    image: '/assets/images/mbbs-education.jpg',
+    imageAlt: 'Medical practitioner in white coat with stethoscope',
+    imageClass: 'object-center',
+  },
+  {
+    slug: '/services/phd/',
+    title: 'PhD Abroad',
+    description: 'Support for doctoral applicants with research proposal organisation, faculty outreach planning, and visa documentation.',
+    action: 'Explore PhD Abroad',
+    image: '/assets/images/phd-research.jpg',
+    imageAlt: 'Doctoral scholar researching in a university library',
+    imageClass: 'object-center',
+  },
+  {
+    slug: '/services/tourist-visa/',
+    title: 'Tourist Visa',
+    description: 'Documentation guidance and application preparation for short-stay tourist and family visit visas across 96 destinations.',
+    action: 'Browse Tourist Visa Destinations',
+    image: '/assets/images/services/service-tourist-visa.jpg',
+    imageAlt: 'International travel destination skyline at sunset',
+    imageClass: 'object-center',
+  },
+  {
+    slug: '/services/work-visa/',
+    title: 'Work Visa Documentation Assistance',
+    description: 'Documentation assistance for applicants who already hold a relevant employment offer. We do not provide overseas jobs or recruitment services.',
+    action: 'Explore Work Visa Assistance',
+    image: '/assets/images/services/service-work-visa.jpg',
+    imageAlt: 'Skilled engineering professionals in a workshop',
+    imageClass: 'object-top',
+  },
+  {
+    slug: '/services/flight-booking/',
+    title: 'Flight Booking & Reservations',
+    description: 'Choose between temporary flight reservation holds for itinerary planning and confirmed airline-issued tickets.',
+    action: 'Compare Flight Options',
+    image: '/assets/images/flight-hero-aviation.jpg',
+    imageAlt: 'Commercial passenger aircraft wing above sunset clouds',
+    imageClass: 'object-center',
+  },
+  {
+    slug: '/services/additional-services/',
+    title: 'Additional Services',
+    description: 'Supporting visa documents including Passport Application Assistance, ITR Filing For VISA, Company Registration For VISA, PCC, Document Apostille, and Document Translation.',
+    action: 'Browse Additional Services',
+    image: '',
+    imageAlt: '',
+    imageClass: 'object-center',
+  },
+];
 ---
 
 <BaseLayout
-  title="Our Services — Visa Convention | Official Consultancy"
-  description="Explore Visa Convention services: Study Visas, MBBS Abroad, PhD Guidance, Tourist Visas, Work Visa Documentation, Flight Booking, and Additional Documentation Support."
+  title="Services — Visa Convention Hanumangarh"
+  description="Explore Visa Convention services: Study Visa, MBBS Abroad, PhD Abroad, Tourist Visa, Work Visa Documentation Assistance, Flight Booking, and Additional Services."
 >
-  <!-- Breadcrumbs -->
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-2 sm:pb-3">
     <Breadcrumbs items={[{ label: 'Services', href: '/services/', current: true }]} />
   </div>
 
-  <!-- Hero Header -->
-  <section class="pt-3 sm:pt-4 lg:pt-5 pb-8 sm:pb-12 bg-gradient-to-b from-white to-brand-bg border-b border-brand-border">
+  <section class="pt-3 sm:pt-4 lg:pt-5 pb-8 sm:pb-10 bg-gradient-to-b from-white to-brand-bg border-b border-brand-border">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl text-left">
+      <div class="max-w-2xl text-left">
         <h1 class="text-3xl sm:text-5xl font-black text-brand-navy tracking-tight leading-tight mb-3">
-          Visa, Education & Travel Services
+          Our Services
         </h1>
-        <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed mb-6">
-          Compare each service stream below to see who it fits, what our counselling desk helps prepare, and how to submit an enquiry.
+        <p class="vc-intro text-base sm:text-lg text-brand-muted leading-relaxed">
+          Choose the service you need to view details and send an enquiry.
         </p>
-
-        <!-- Quick Jump Filter Badges -->
-        <div class="flex flex-wrap items-center gap-2">
-          <a href="#education" class="px-4 py-2 text-xs font-bold rounded-lg bg-white border border-brand-border text-brand-navy hover:border-brand-navy transition-colors">
-            Study & Medical (3)
-          </a>
-          <a href="#travel" class="px-4 py-2 text-xs font-bold rounded-lg bg-white border border-brand-border text-brand-navy hover:border-brand-navy transition-colors">
-            Travel & Ticketing (2)
-          </a>
-          <a href="#professional" class="px-4 py-2 text-xs font-bold rounded-lg bg-white border border-brand-border text-brand-navy hover:border-brand-navy transition-colors">
-            Work & Documentation (2)
-          </a>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Service Cards Section -->
   <section class="py-8 sm:py-12 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8" id="all-services">
-    
-    <!-- Group 1: International Higher Education -->
-    <div class="mb-10 sm:mb-12" id="education">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4 sm:mb-6">
-        Academic & Medical Study Abroad
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {educationServices.map((service) => (
-          <div class="card-premium p-7 sm:p-8 flex flex-col justify-between group">
-            <div>
-              {service.heroImage && (
-                <div class="relative aspect-video w-full overflow-hidden rounded-xl mb-5 border border-brand-border bg-brand-bg">
-                  <img
-                    src={service.heroImage}
-                    alt={service.heroImageAlt || service.title}
-                    width="1672"
-                    height="941"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </div>
-              )}
-              <div class="mb-3">
-                <span class="inline-block px-2.5 py-1 text-3xs font-bold uppercase tracking-wider rounded-md bg-brand-bg text-brand-blue border border-brand-blue/20">
-                  {service.badge}
-                </span>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((service) => (
+        <a
+          href={service.slug}
+          class="card-premium p-5 sm:p-6 flex flex-col justify-between group hover:border-brand-navy/40 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 transition-colors"
+        >
+          <div>
+            {service.image ? (
+              <div class="relative aspect-video w-full overflow-hidden rounded-xl mb-4 border border-brand-border bg-brand-bg">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width="800"
+                  height="450"
+                  class={`w-full h-full object-cover ${service.imageClass} group-hover:scale-[1.02] transition-transform duration-200`}
+                  loading="lazy"
+                />
               </div>
-
-              <h3 class="text-xl font-bold text-brand-navy group-hover:text-brand-red transition-colors mb-2.5 leading-snug">
-                {service.title}
-              </h3>
-              <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-5">
-                {service.shortDescription}
-              </p>
-
-              <!-- Highlights -->
-              <div class="space-y-2 mb-6 pt-4 border-t border-brand-border/60">
-                <h4 class="text-2xs font-bold uppercase text-brand-navy tracking-wider">Key Guidance Inclusions:</h4>
-                {service.assistanceIncludes.slice(0, 3).map((item) => (
-                  <div class="flex items-start gap-2 text-xs text-brand-text">
-                    <span class="text-brand-red font-bold">•</span>
-                    <span class="font-medium">{item.title}</span>
+            ) : (
+              <div class="relative aspect-video w-full overflow-hidden rounded-xl mb-4 border border-brand-border bg-gradient-to-br from-[#F5F8FC] via-white to-[#EAF4FF] flex items-center justify-center p-5" aria-hidden="true">
+                <div class="grid grid-cols-3 gap-3 w-full max-w-[200px]">
+                  <div class="aspect-square rounded-2xl bg-white border border-brand-border shadow-2xs flex items-center justify-center text-brand-navy">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
                   </div>
-                ))}
+                  <div class="aspect-square rounded-2xl bg-brand-navy text-white shadow-2xs flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  </div>
+                  <div class="aspect-square rounded-2xl bg-white border border-brand-border shadow-2xs flex items-center justify-center text-brand-red">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                    </svg>
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
 
-            <div class="pt-5 border-t border-brand-border">
-              <a
-                href={`/services/${service.slug}/`}
-                class="inline-flex items-center justify-between w-full text-xs font-bold text-brand-navy group-hover:text-brand-red transition-colors"
-              >
-                <span>View Full Service Details</span>
-                <svg class="w-4 h-4 vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-brand-navy group-hover:text-brand-blue transition-colors mb-2 leading-snug">
+              {service.title}
+            </h2>
+            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-4">
+              {service.description}
+            </p>
           </div>
-        ))}
-      </div>
+
+          <div class="pt-3.5 border-t border-brand-border flex items-center justify-between text-xs sm:text-sm font-bold text-brand-navy group-hover:text-brand-red transition-colors">
+            <span>{service.action}</span>
+            <svg class="w-4 h-4 shrink-0 vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+      ))}
     </div>
 
-    <!-- Group 2: Travel & Ticketing -->
-    <div class="mb-10 sm:mb-12" id="travel">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4 sm:mb-6">
-        Tourist Visas & Flight Reservations
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {travelServices.map((service) => (
-          <div class="card-premium p-7 sm:p-8 flex flex-col justify-between group">
-            <div>
-              {service.heroImage && (
-                <div class="relative aspect-video w-full overflow-hidden rounded-xl mb-5 border border-brand-border bg-brand-bg">
-                  <img
-                    src={service.heroImage}
-                    alt={service.heroImageAlt || service.title}
-                    width="1672"
-                    height="941"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </div>
-              )}
-              <div class="mb-3">
-                <span class="inline-block px-2.5 py-1 text-3xs font-bold uppercase tracking-wider rounded-md bg-brand-bg text-brand-red border border-brand-red/20">
-                  {service.badge}
-                </span>
-              </div>
-
-              <h3 class="text-xl font-bold text-brand-navy group-hover:text-brand-red transition-colors mb-2.5 leading-snug">
-                {service.title}
-              </h3>
-              <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-5">
-                {service.shortDescription}
-              </p>
-
-              <!-- Highlights -->
-              <div class="space-y-2 mb-6 pt-4 border-t border-brand-border/60">
-                <h4 class="text-2xs font-bold uppercase text-brand-navy tracking-wider">Key Guidance Inclusions:</h4>
-                {service.assistanceIncludes.slice(0, 3).map((item) => (
-                  <div class="flex items-start gap-2 text-xs text-brand-text">
-                    <span class="text-brand-red font-bold">•</span>
-                    <span class="font-medium">{item.title}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div class="pt-5 border-t border-brand-border">
-              <a
-                href={`/services/${service.slug}/`}
-                class="inline-flex items-center justify-between w-full text-xs font-bold text-brand-navy group-hover:text-brand-red transition-colors"
-              >
-                <span>View Full Service Details</span>
-                <svg class="w-4 h-4 vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Group 3: Professional & Pre-Departure -->
-    <div class="mb-10 sm:mb-12" id="professional">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4 sm:mb-6">
-        Work Permits & Auxiliary Student Support
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {professionalServices.map((service) => (
-          <div class="card-premium p-7 sm:p-8 flex flex-col justify-between group">
-            <div>
-              {service.heroImage ? (
-                <div class="relative aspect-video w-full overflow-hidden rounded-xl mb-5 border border-brand-border bg-brand-bg">
-                  <img
-                    src={service.heroImage}
-                    alt={service.heroImageAlt || service.title}
-                    width="1672"
-                    height="941"
-                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </div>
-              ) : (
-                <div class="relative aspect-video w-full overflow-hidden rounded-xl mb-5 border border-brand-border bg-gradient-to-br from-[#F5F8FC] via-white to-[#EAF4FF] flex items-center justify-center p-5" aria-hidden="true">
-                  <div class="grid grid-cols-3 gap-3 w-full max-w-[220px]">
-                    <div class="aspect-square rounded-2xl bg-white border border-brand-border shadow-2xs flex items-center justify-center text-brand-navy">
-                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                    </div>
-                    <div class="aspect-square rounded-2xl bg-brand-navy text-white shadow-2xs flex items-center justify-center">
-                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                      </svg>
-                    </div>
-                    <div class="aspect-square rounded-2xl bg-white border border-brand-border shadow-2xs flex items-center justify-center text-brand-red">
-                      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              )}
-              <div class="mb-3">
-                <span class="inline-block px-2.5 py-1 text-3xs font-bold uppercase tracking-wider rounded-md bg-brand-bg text-emerald-700 border border-emerald-300">
-                  {service.badge}
-                </span>
-              </div>
-
-              <h3 class="text-xl font-bold text-brand-navy group-hover:text-brand-red transition-colors mb-2.5 leading-snug">
-                {service.title}
-              </h3>
-              <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-5">
-                {service.shortDescription}
-              </p>
-
-              <!-- Highlights -->
-              <div class="space-y-2 mb-6 pt-4 border-t border-brand-border/60">
-                <h4 class="text-2xs font-bold uppercase text-brand-navy tracking-wider">Key Guidance Inclusions:</h4>
-                {service.assistanceIncludes.slice(0, 3).map((item) => (
-                  <div class="flex items-start gap-2 text-xs text-brand-text">
-                    <span class="text-brand-red font-bold">•</span>
-                    <span class="font-medium">{item.title}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div class="pt-5 border-t border-brand-border">
-              <a
-                href={`/services/${service.slug}/`}
-                class="inline-flex items-center justify-between w-full text-xs font-bold text-brand-navy group-hover:text-brand-red transition-colors"
-              >
-                <span>View Full Service Details</span>
-                <svg class="w-4 h-4 vc-arrow group-hover:translate-x-[2px] transition-transform duration-[140ms]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Concise Independent Advisory Disclosure -->
-    <div class="p-6 sm:p-7 rounded-2xl bg-brand-navy text-white shadow-sm border-l-4 border-brand-red">
-      <h2 class="text-base sm:text-lg font-bold text-white mb-2">
+    <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-brand-navy text-white border-l-4 border-brand-red">
+      <h2 class="text-base font-bold text-white mb-1.5">
         Independent Advisory Notice
       </h2>
       <p class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-4xl">
