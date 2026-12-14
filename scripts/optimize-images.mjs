@@ -61,6 +61,26 @@ const heroImages = [
     outSlug: 'phd-research',
     widths: [640, 960, 1280],
   },
+  {
+    src: 'public/assets/images/services/service-study-visa.jpg',
+    outSlug: 'service-study-visa',
+    widths: [400, 640, 800],
+  },
+  {
+    src: 'public/assets/images/services/service-tourist-visa.jpg',
+    outSlug: 'service-tourist-visa',
+    widths: [400, 640, 800],
+  },
+  {
+    src: 'public/assets/images/mbbs-education.jpg',
+    outSlug: 'mbbs-education',
+    widths: [400, 640, 800],
+  },
+  {
+    src: 'public/assets/images/services/service-work-visa.jpg',
+    outSlug: 'service-work-visa',
+    widths: [400, 640, 800],
+  },
 ];
 
 async function generateVariants(items, outDirRel) {

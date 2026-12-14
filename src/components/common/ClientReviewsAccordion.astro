@@ -103,7 +103,7 @@ const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').lengt
             <button
               type="button"
               id={triggerId}
-              class="review-accordion-trigger group block w-full px-4 sm:px-6 py-4 text-left focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:-outline-offset-2 cursor-pointer"
+              class="review-accordion-trigger group block w-full px-4 sm:px-6 pt-4 pb-1.5 text-left focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:-outline-offset-2 cursor-pointer"
               aria-labelledby={labelId}
               aria-expanded="false"
               aria-controls={panelId}
@@ -152,13 +152,13 @@ const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').lengt
                   </svg>
                 </span>
               </span>
-
-              <!-- Collapsed Single-Line Preview (CSS handles fitting & ellipsis only when overflowing) -->
-              <span class="review-preview mt-1.5 block w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-xs sm:text-sm text-brand-muted font-normal leading-normal">
-                {review.fullText}
-              </span>
             </button>
           </h2>
+
+          <!-- Collapsed Single-Line Preview outside button (keeps trigger accessible name concise; click delegates to trigger) -->
+          <p class="review-preview m-0 px-4 sm:px-6 pb-4 w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-xs sm:text-sm text-brand-muted font-normal leading-normal cursor-pointer">
+            {review.fullText}
+          </p>
 
           <!-- Expanded Full Account Panel (Hidden from view & assistive technology when collapsed) -->
           <div
@@ -213,6 +213,10 @@ const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').lengt
       inset 3px 0 0 #2367a4,
       inset 0 1px 0 rgba(35, 103, 164, 0.22),
       inset 0 -1px 0 rgba(35, 103, 164, 0.22);
+  }
+
+  .client-review-item[data-expanded='true'] .review-accordion-trigger {
+    padding-bottom: 1rem;
   }
 
   .client-review-item[data-expanded='true'] .review-accordion-chevron-box {
@@ -335,7 +339,14 @@ const jobSeekerCount = reviews.filter((r) => r.serviceCategory === 'work').lengt
     // Single-open accordion row toggling with scroll-position anchoring
     items.forEach((item) => {
       const trigger = item.querySelector<HTMLButtonElement>('.review-accordion-trigger');
+      const preview = item.querySelector<HTMLElement>('.review-preview');
       if (!trigger) return;
+
+      if (preview) {
+        preview.addEventListener('click', () => {
+          trigger.click();
+        });
+      }
 
       trigger.addEventListener('click', () => {
         const isCurrentlyExpanded = trigger.getAttribute('aria-expanded') === 'true';

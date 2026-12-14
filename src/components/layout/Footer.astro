@@ -39,12 +39,12 @@ const currentYear = new Date().getFullYear();
         <h2 class="text-xs font-bold uppercase tracking-wider text-gray-200">
           Quick Links
         </h2>
-        <ul class="space-y-1.5 text-xs text-gray-300">
-          <li><a href="/study-abroad/" class="inline-block hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">Study Abroad</a></li>
-          <li><a href="/services/" class="inline-block hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">Visa Services</a></li>
-          <li><a href="/universities/" class="inline-block hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">University Directory</a></li>
-          <li><a href="/about/" class="inline-block hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">About Us</a></li>
-          <li><a href="/contact/" class="inline-block hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">Contact</a></li>
+        <ul class="space-y-0 text-xs text-gray-300">
+          <li><a href="/study-abroad/" class="min-h-[24px] inline-flex items-center hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">Study Abroad</a></li>
+          <li><a href="/services/" class="min-h-[24px] inline-flex items-center hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">Visa Services</a></li>
+          <li><a href="/universities/" class="min-h-[24px] inline-flex items-center hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">University Directory</a></li>
+          <li><a href="/about/" class="min-h-[24px] inline-flex items-center hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">About Us</a></li>
+          <li><a href="/contact/" class="min-h-[24px] inline-flex items-center hover:text-white transition-[color,transform] duration-[150ms] ease-out active:scale-[0.985]">Contact</a></li>
         </ul>
       </div>
 
@@ -60,7 +60,7 @@ const currentYear = new Date().getFullYear();
             ))}
           </div>
           <p>
-            Phone: <a href={siteConfig.phoneTel} aria-label={`Call Visa Convention at ${siteConfig.phone}`} class="text-white hover:underline font-semibold">Call {siteConfig.phone}</a>
+            Phone: <a href={siteConfig.phoneTel} class="text-white hover:underline font-semibold">Call {siteConfig.phone}</a>
           </p>
           <p>
             Email: <a href={`mailto:${siteConfig.email}`} aria-label={`Send an email to ${siteConfig.email}`} class="text-white hover:underline font-semibold">{siteConfig.email}</a>
