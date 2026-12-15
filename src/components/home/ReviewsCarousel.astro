@@ -170,15 +170,20 @@ function getStarCount(rating?: number): number {
         <span id="reviews-position-label" class="text-xs font-medium text-brand-muted tabular-nums">
           1 of {reviews.length}
         </span>
-        <div id="reviews-dots" class="flex items-center gap-1.5" role="group" aria-label="Choose review slide">
+        <div id="reviews-dots" class="flex items-center gap-0" role="group" aria-label="Choose review slide">
           {reviews.map((review, idx) => (
             <button
               type="button"
-              class={`reviews-dot w-2.5 h-2.5 rounded-full transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 ${idx === 0 ? 'bg-brand-navy' : 'bg-slate-300 hover:bg-slate-400'}`}
+              class="reviews-dot inline-flex items-center justify-center w-7 h-7 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-0"
               data-review-dot={idx}
               aria-label={`Show review ${idx + 1}: ${review.author}`}
               aria-current={idx === 0 ? 'true' : 'false'}
-            />
+            >
+              <span
+                class={`reviews-dot-circle block w-2.5 h-2.5 rounded-full transition-colors ${idx === 0 ? 'bg-brand-navy' : 'bg-slate-300 hover:bg-slate-400'}`}
+                aria-hidden="true"
+              />
+            </button>
           ))}
         </div>
       </div>
@@ -335,9 +340,12 @@ function getStarCount(rating?: number): number {
         dot.classList.toggle('hidden', disabled);
         const isCurrent = idx === clamped;
         dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
-        dot.classList.toggle('bg-brand-navy', isCurrent);
-        dot.classList.toggle('bg-slate-300', !isCurrent);
-        dot.classList.toggle('hover:bg-slate-400', !isCurrent);
+        const circle = dot.querySelector('.reviews-dot-circle');
+        if (circle) {
+          circle.classList.toggle('bg-brand-navy', isCurrent);
+          circle.classList.toggle('bg-slate-300', !isCurrent);
+          circle.classList.toggle('hover:bg-slate-400', !isCurrent);
+        }
       });
     }
 
