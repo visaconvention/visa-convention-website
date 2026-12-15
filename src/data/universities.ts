@@ -84,7 +84,7 @@ function normalizeUniversity(raw: RawUniversityRecord): University {
 export const universitiesData: University[] = ((rawDataset as any).universities || []).map(normalizeUniversity);
 
 /**
- * Returns all published universities (total ~985 institutions).
+ * Returns all published institutions from the directory dataset.
  */
 export function getAllUniversities(): University[] {
   return universitiesData.filter(u => u.publicationStatus === 'published');
@@ -151,16 +151,4 @@ export function getDistinctCountries(): { id: string; slug: string; name: string
   }
 
   return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
-}
-
-/**
- * Retrieve distinct study levels across all published universities.
- */
-export function getDistinctStudyLevels(): string[] {
-  const set = new Set<string>();
-  for (const u of universitiesData) {
-    if (u.publicationStatus !== 'published') continue;
-    u.studyLevels.forEach(lvl => set.add(lvl));
-  }
-  return Array.from(set).sort();
 }

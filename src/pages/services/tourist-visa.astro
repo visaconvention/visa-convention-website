@@ -163,7 +163,7 @@ const pageDescription = `Choose from ${distinctCountryCount} tourist visa destin
         <div id="tourist-empty-state" class="hidden my-4">
           <EmptyState
             title="No matching destinations found"
-            description="Try another search term or select All Regions."
+            description="Try another destination or clear your filters."
             actionLabel="Reset Search"
             actionType="button"
             actionId="tourist-reset-search-btn"
@@ -225,46 +225,21 @@ const pageDescription = `Choose from ${distinctCountryCount} tourist visa destin
                 <ul class="tourist-region-list grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 items-stretch list-none p-0 m-0">
                   {region.entries.map((entry) => (
                     <li
-                      class="tourist-entry-item min-w-0 flex"
-                      data-display-name={entry.displayName}
-                      data-canonical-name={entry.canonicalName}
-                      data-country-code={entry.countryCode}
-                      data-country-slug={entry.countrySlug}
-                      data-region={region.id}
-                      data-search-terms={entry.searchTerms}
+                      class="tourist-entry-item"
+                      data-q={entry.searchTerms}
                     >
                       <button
                         type="button"
-                        class="tourist-country-btn group w-full min-h-[44px] pl-2 pr-2 py-2 rounded-xl border border-brand-border bg-brand-bg/35 hover:bg-[#EAF4FF] hover:border-brand-navy active:scale-[0.99] transition-colors duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-blue text-left flex items-center justify-between gap-1 cursor-pointer"
+                        class="tourist-country-btn"
                         data-dest-slug={entry.countrySlug}
                         data-dest-name={entry.canonicalName}
-                        data-display-name={entry.displayName}
                         aria-pressed="false"
                       >
-                        <span class="flex items-center gap-1.5 min-w-0 flex-1">
-                          <img
-                            src={entry.flagSvg}
-                            alt=""
-                            aria-hidden="true"
-                            width="16"
-                            height="12"
-                            loading="lazy"
-                            decoding="async"
-                            class="tourist-country-flag w-4 h-3 rounded-[2px] object-cover border border-slate-300/70 shrink-0"
-                          />
-                          <span class="tourist-entry-label text-xs sm:text-sm font-semibold text-brand-navy group-hover:text-brand-blue leading-snug break-words whitespace-normal min-w-0">
-                            {entry.displayName}
-                          </span>
+                        <span class="tv-l">
+                          <img src={entry.flagSvg} alt="" aria-hidden="true" width="16" height="12" loading="lazy" decoding="async" class="tv-f" />
+                          <span class="tv-n">{entry.displayName}</span>
                         </span>
-                        <svg
-                          class="w-3 h-3 text-brand-blue/70 group-hover:text-brand-blue shrink-0"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          aria-hidden="true"
-                        >
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M9 5l7 7-7 7" />
-                        </svg>
+                        <span class="tv-a" aria-hidden="true">›</span>
                       </button>
                     </li>
                   ))}
@@ -291,6 +266,29 @@ const pageDescription = `Choose from ${distinctCountryCount} tourist visa destin
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  #tourist-regions-container .tourist-entry-item { min-width: 0; display: flex; }
+  #tourist-regions-container .tourist-entry-item.hidden { display: none; }
+  #tourist-regions-container .tourist-country-btn {
+    width: 100%; min-height: 44px; padding: 0.5rem; border-radius: 0.75rem;
+    border: 1px solid var(--color-brand-border, #d8e1ec);
+    background-color: rgba(245, 248, 252, 0.35);
+    display: flex; align-items: center; justify-content: space-between; gap: 0.25rem;
+    text-align: left; cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+  #tourist-regions-container .tourist-country-btn:hover { background-color: #eaf4ff; border-color: #102a53; }
+  #tourist-regions-container .tourist-country-btn:focus-visible { outline: 2px solid #2367a4; outline-offset: 2px; }
+  #tourist-regions-container .tourist-country-btn[aria-pressed="true"] {
+    background-color: #eaf4ff; border-color: #102a53; box-shadow: 0 0 0 2px rgba(35, 103, 164, 0.3);
+  }
+  #tourist-regions-container .tv-l { display: flex; align-items: center; gap: 0.375rem; min-width: 0; flex: 1; }
+  #tourist-regions-container .tv-f { width: 1rem; height: 0.75rem; border-radius: 2px; object-fit: cover; border: 1px solid rgba(203, 213, 225, 0.7); flex-shrink: 0; }
+  #tourist-regions-container .tv-n { font-size: 0.8125rem; font-weight: 600; color: #102a53; line-height: 1.3; overflow-wrap: anywhere; min-width: 0; }
+  #tourist-regions-container .tourist-country-btn:hover .tv-n { color: #2367a4; }
+  #tourist-regions-container .tv-a { color: rgba(35, 103, 164, 0.75); font-size: 1rem; font-weight: 700; line-height: 1; flex-shrink: 0; }
+</style>
 
 <script is:inline>
   function initTouristVisaDirectory() {
@@ -423,14 +421,22 @@ const pageDescription = `Choose from ${distinctCountryCount} tourist visa destin
         let regionVisibleCount = 0;
 
         itemsInRegion.forEach((item) => {
-          const searchTerms = (item.getAttribute('data-search-terms') || '').toLowerCase();
-          const canonical = item.getAttribute('data-canonical-name') || '';
-          let matchesQuery = !currentQuery;
-          if (currentQuery) {
-            matchesQuery =
-              currentQuery.length <= 2
-                ? searchTerms.split(/\s+/).includes(currentQuery)
-                : searchTerms.includes(currentQuery);
+          const btn = item.querySelector('.tourist-country-btn');
+          const searchTerms = (item.getAttribute('data-q') || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          const canonical = btn ? btn.getAttribute('data-dest-name') || '' : '';
+          const normQ = currentQuery.replace(/\b([a-zA-Z])\.(?=[a-zA-Z]\b|\s|$)/g, '$1').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          let matchesQuery = !normQ;
+          if (normQ) {
+            const qTokens = normQ.split(' ').filter(Boolean);
+            const termTokens = searchTerms.split(' ').filter(Boolean);
+            const aliasMap = { uk: 'united kingdom', gb: 'united kingdom', usa: 'united states', us: 'united states', uae: 'united arab emirates', czechia: 'czech republic' };
+            if (aliasMap[normQ]) {
+              matchesQuery = searchTerms.includes(aliasMap[normQ]) || termTokens.includes(normQ);
+            } else if (normQ.length <= 3 && qTokens.length === 1) {
+              matchesQuery = termTokens.includes(normQ);
+            } else {
+              matchesQuery = qTokens.every((qt) => qt.length <= 2 ? termTokens.includes(qt) : searchTerms.includes(qt));
+            }
           }
 
           if (matchesRegionFilter && matchesQuery) {
@@ -459,10 +465,13 @@ const pageDescription = `Choose from ${distinctCountryCount} tourist visa destin
 
       const uniqueCount = visibleCanonicalNames.size;
       if (resultsStatusEl) {
-        resultsStatusEl.textContent =
-          uniqueCount === 0
-            ? 'No matching destinations found'
-            : `Showing ${uniqueCount} ${uniqueCount === 1 ? 'destination' : 'destinations'}`;
+        if (uniqueCount === 0) {
+          resultsStatusEl.textContent = '';
+          resultsStatusEl.parentElement?.classList.add('hidden');
+        } else {
+          resultsStatusEl.parentElement?.classList.remove('hidden');
+          resultsStatusEl.textContent = `Showing ${uniqueCount} ${uniqueCount === 1 ? 'destination' : 'destinations'}`;
+        }
       }
       if (emptyState) emptyState.classList.toggle('hidden', totalVisibleEntries > 0);
       regionsContainer.classList.toggle('hidden', totalVisibleEntries === 0);

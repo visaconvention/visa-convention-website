@@ -22,17 +22,17 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 ---
 
 <BaseLayout
-  title="University Directory | Visa Convention"
+  title="University & College Directory | Visa Convention"
   description={`Search ${totalUniversitiesCount.toLocaleString('en-US')} institutions across ${totalCountriesCount} countries for independent application guidance.`}
 >
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 page-header-gap pb-1.5 sm:pb-2.5">
-    <Breadcrumbs items={[{ label: 'Universities', href: '/universities/', current: true }]} />
+    <Breadcrumbs items={[{ label: 'Directory', href: '/universities/', current: true }]} />
   </div>
 
   <section class="pt-2 sm:pt-3 lg:pt-4 pb-8 sm:pb-12 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="mb-4 sm:mb-5 text-left">
       <h1 class="text-2xl sm:text-4xl font-black text-brand-navy tracking-tight leading-tight">
-        University Directory
+        University &amp; College Directory
       </h1>
       <p class="vc-intro mt-1.5 text-sm sm:text-base text-brand-muted leading-relaxed">
         Search {totalUniversitiesCount.toLocaleString('en-US')} institutions across {totalCountriesCount} countries.
@@ -68,7 +68,6 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
             Page <strong id="current-page-badge" class="font-semibold text-brand-blue">1</strong> of <strong id="total-pages-badge" class="font-semibold text-brand-navy">{totalInitialPages}</strong>
           </span>
         </div>
-        <p id="directory-classification-notice" class="hidden text-xs text-brand-muted bg-brand-blue-light/60 border border-brand-blue/20 rounded-lg px-3.5 py-2 mb-4 leading-relaxed"></p>
 
         <h2 class="sr-only">Institutions</h2>
         <!-- Cards Container (SSR renders initial 24 cards; dynamic filtering renders 24-card pages from compact index) -->
@@ -89,8 +88,8 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         <div id="no-results-view" class="hidden py-10">
           <EmptyState
             title="No institutions found"
-            description="No matching listings found. Try another search or clear your filters."
-            actionLabel="Clear Filters"
+            description="Try another name or change your filters."
+            actionLabel="Clear filters"
             actionType="button"
             actionId="no-results-reset-btn"
           />
@@ -142,12 +141,12 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     restoreUniversityReturnState,
     type HydratedCompactUni,
   } from '../../utils/university-card-dom';
+  import { searchAndRankInstitutions, normalizeSearchQuery } from '../../utils/search';
 
   function setupUniversityDirectory() {
     const gridEl = document.getElementById('university-grid');
     const searchInput = document.getElementById('university-search-input') as HTMLInputElement | null;
     const countryFilter = document.getElementById('filter-country') as HTMLSelectElement | null;
-    const degreeFilter = document.getElementById('filter-degree') as HTMLSelectElement | null;
     const detailedOnlyCheckbox = document.getElementById('filter-detailed-only') as HTMLInputElement | null;
     const europeBtn = document.getElementById('filter-europe-btn');
     const resetBtn = document.getElementById('reset-filters-btn');
@@ -177,6 +176,7 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     let filteredData: HydratedCompactUni[] = [];
     let europeOnly = false;
     let hasFilteredOrPaginated = false;
+    let filterSeq = 0;
 
     bindUniversityGridInteractions(gridEl);
 
@@ -203,7 +203,6 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     function updateMobileFilterBadge() {
       const activeCount =
         (countryFilter && countryFilter.value !== 'all' ? 1 : 0) +
-        (degreeFilter && degreeFilter.value !== 'all' ? 1 : 0) +
         (detailedOnlyCheckbox?.checked ? 1 : 0) +
         (europeOnly ? 1 : 0);
       if (mobileBadge) {
@@ -214,15 +213,22 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
     function readParamsIntoControls() {
       const urlParams = new URLSearchParams(window.location.search);
-      // Gracefully ignore legacy ?subject= parameter while preserving valid filters
+      // Gracefully ignore legacy ?subject= and ?level= parameters while preserving valid filters
+      let cleanedParams = false;
       if (urlParams.has('subject')) {
         urlParams.delete('subject');
+        cleanedParams = true;
+      }
+      if (urlParams.has('level')) {
+        urlParams.delete('level');
+        cleanedParams = true;
+      }
+      if (cleanedParams) {
         const cleaned = `${window.location.pathname}${urlParams.toString() ? '?' + urlParams.toString() : ''}`;
         try { window.history.replaceState({}, '', cleaned); } catch {}
       }
       const initialCountry = urlParams.get('country');
       const initialQuery = urlParams.get('q') || urlParams.get('search');
-      const initialDegree = urlParams.get('level');
       const initialDetailed = urlParams.get('detailed') === '1';
       const initialRegion = urlParams.get('region') || urlParams.get('continent');
       const pageParam = parseInt(urlParams.get('page') || '1', 10);
@@ -232,7 +238,6 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
       if (countryFilter) countryFilter.value = initialCountry ? initialCountry.toLowerCase() : 'all';
       if (searchInput) searchInput.value = initialQuery || '';
-      if (degreeFilter) degreeFilter.value = initialDegree ? initialDegree.toLowerCase() : 'all';
       if (detailedOnlyCheckbox) detailedOnlyCheckbox.checked = initialDetailed;
       currentPage = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
       updateMobileFilterBadge();
@@ -240,7 +245,6 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       return Boolean(
         initialCountry ||
           initialQuery ||
-          initialDegree ||
           initialDetailed ||
           europeOnly ||
           currentPage > 1
@@ -301,13 +305,9 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       const slice = filteredData.slice(startIndex, endIndex);
 
       if (hasFilteredOrPaginated) {
-        const activeDegree =
-          degreeFilter && degreeFilter.value !== 'all'
-            ? degreeFilter.selectedOptions?.[0]?.textContent?.trim() || degreeFilter.value
-            : '';
         const frag = document.createDocumentFragment();
         for (let i = 0; i < slice.length; i++) {
-          frag.appendChild(buildUniversityCardElement(slice[i], activeDegree));
+          frag.appendChild(buildUniversityCardElement(slice[i]));
         }
         gridEl!.replaceChildren(frag);
       }
@@ -355,7 +355,6 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
       const query = (searchInput?.value || '').trim();
       const selectedCountry = countryFilter?.value || 'all';
-      const selectedDegree = degreeFilter?.value || 'all';
       const detailedOnly = detailedOnlyCheckbox?.checked;
       let hasAny = false;
 
@@ -371,14 +370,6 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
         const countryText = countryFilter?.selectedOptions[0]?.text.split('(')[0].trim() || selectedCountry;
         chipsBar.appendChild(createChip(`Country: ${countryText}`, () => {
           if (countryFilter) countryFilter.value = 'all';
-          void applyFilters(true);
-        }));
-      }
-      if (selectedDegree !== 'all') {
-        hasAny = true;
-        const degLabel = degreeFilter?.selectedOptions[0]?.textContent?.trim() || selectedDegree;
-        chipsBar.appendChild(createChip(`Level: ${degLabel}`, () => {
-          if (degreeFilter) degreeFilter.value = 'all';
           void applyFilters(true);
         }));
       }
@@ -415,12 +406,10 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
       const params = new URLSearchParams();
       const query = (searchInput?.value || '').trim();
       const selectedCountry = countryFilter?.value || 'all';
-      const selectedDegree = degreeFilter?.value || 'all';
       const detailedOnly = detailedOnlyCheckbox?.checked || false;
 
       if (query) params.set('q', query);
       if (selectedCountry !== 'all') params.set('country', selectedCountry);
-      if (selectedDegree !== 'all') params.set('level', selectedDegree);
       if (detailedOnly) params.set('detailed', '1');
       if (europeOnly) params.set('region', 'europe');
       if (currentPage > 1) params.set('page', String(currentPage));
@@ -445,62 +434,40 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
     }
 
     async function applyFilters(resetPageTo1: boolean, syncUrl = true) {
+      const seq = ++filterSeq;
       hasFilteredOrPaginated = true;
       if (resetPageTo1) currentPage = 1;
       updateMobileFilterBadge();
 
       const data = await ensureData();
-      const query = (searchInput?.value || '').trim().toLowerCase();
+      if (seq !== filterSeq) return; // Discard stale async results during rapid typing
+
+      const rawQuery = (searchInput?.value || '').trim();
+      const normQuery = normalizeSearchQuery(rawQuery);
       const selectedCountry = (countryFilter?.value || 'all').toLowerCase();
-      const selectedDegree = (degreeFilter?.value || 'all').toLowerCase();
       const detailedOnly = detailedOnlyCheckbox?.checked || false;
 
-      filteredData = data.filter((u) => {
-        const name = u.n.toLowerCase();
-        const countrySlug = u.cs.toLowerCase();
-        const countryName = u.cn.toLowerCase();
-        const city = (u.ct || '').toLowerCase();
-        const levels = u.lv.join(' ').toLowerCase();
-        const isDetailed = u.hd === 1;
-
-        const matchesQuery =
-          !query ||
-          name.includes(query) ||
-          city.includes(query) ||
-          countryName.includes(query);
-
+      const preFiltered = data.filter((u) => {
         const matchesCountry =
           selectedCountry === 'all' ||
-          countrySlug === selectedCountry ||
-          countryName.includes(selectedCountry);
-
-        const matchesDegree = selectedDegree === 'all' || levels.includes(selectedDegree);
-        const matchesDetailed = !detailedOnly || isDetailed;
+          u.cs.toLowerCase() === selectedCountry;
+        const matchesDetailed = !detailedOnly || u.hd === 1;
         const matchesRegion = !europeOnly || u.co === 'europe';
-
-        return matchesQuery && matchesCountry && matchesDegree && matchesDetailed && matchesRegion;
+        return matchesCountry && matchesDetailed && matchesRegion;
       });
+
+      filteredData = normQuery
+        ? searchAndRankInstitutions(preFiltered, rawQuery)
+        : preFiltered;
 
       renderCurrentPageDom();
       updateActiveChips();
-
-      const noticeEl = document.getElementById('directory-classification-notice');
-      if (noticeEl) {
-        if (selectedDegree !== 'all') {
-          noticeEl.textContent = 'Showing institutions with recorded study levels. Other listed institutions may also offer this degree.';
-          noticeEl.classList.remove('hidden');
-        } else {
-          noticeEl.classList.add('hidden');
-          noticeEl.textContent = '';
-        }
-      }
       if (syncUrl) updateUrlState();
     }
 
     function clearAllFilters() {
       if (searchInput) searchInput.value = '';
       if (countryFilter) countryFilter.value = 'all';
-      if (degreeFilter) degreeFilter.value = 'all';
       if (detailedOnlyCheckbox) detailedOnlyCheckbox.checked = false;
       europeOnly = false;
       updateEuropeBtnStyle();
@@ -520,7 +487,6 @@ const initialUniversities = universities.slice(0, PAGE_SIZE);
 
     searchInput?.addEventListener('input', () => void applyFilters(true));
     countryFilter?.addEventListener('change', () => void applyFilters(true));
-    degreeFilter?.addEventListener('change', () => void applyFilters(true));
     detailedOnlyCheckbox?.addEventListener('change', () => void applyFilters(true));
     europeBtn?.addEventListener('click', () => {
       europeOnly = !europeOnly;

@@ -38,8 +38,8 @@ for (const { name, re } of FORBIDDEN_UNI_PATTERNS) {
   check(`Dataset free of ${name}`, hits.length === 0, hits.map((h) => `${h.id} (${h.name})`).slice(0, 5).join(', '));
 }
 
-// Exact cleaned counts (983 published, 30 drafts = 1,013 total)
-check('Published university count matches cleaned dataset (983)', pubUnis.length === 983, `found ${pubUnis.length}`);
+// Exact cleaned counts (976 published, 37 drafts = 1,013 total)
+check('Published university count matches cleaned dataset (976)', pubUnis.length === 976, `found ${pubUnis.length}`);
 check('Total university records match cleaned dataset (1013)', uniRaw.universities.length === 1013, `found ${uniRaw.universities.length}`);
 
 // Duplicate detection (same country + normalised name)
@@ -62,16 +62,32 @@ for (const u of pubUnis) {
 }
 check('Unique published institution slugs', dupSlugs.length === 0, dupSlugs.slice(0, 5).join(', '));
 
-// Non-university aggregator providers isolated as draft
-const aggregatorIds = ['uni-shorelight-usa', 'uni-kaplan-usa', 'uni-into-usa', 'uni-study-group-usa', 'uni-oxford-international-education-group', 'uni-edunation-pathway'];
-const leakedAggregators = pubUnis.filter((u) => aggregatorIds.includes(u.id));
-check('Non-university aggregators excluded from published list', leakedAggregators.length === 0, leakedAggregators.map((u) => u.id).join(', '));
+// Non-university aggregators, closed colleges & misclassified offshore campuses excluded from published list
+const excludedIds = [
+  'uni-shorelight-usa', 'uni-kaplan-usa', 'uni-into-usa', 'uni-study-group-usa',
+  'uni-oxford-international-education-group', 'uni-edunation-pathway',
+  'uni-presentation-college-msqaure', 'uni-english-as-second-language-program-esl',
+  'uni-gobritanya-education-travel-leisure-limited', 'uni-university-bridge-collegesolved-llc',
+  'uni-american-university-of-the-caribbean-school-of-medicine',
+  'uni-american-university-of-barbados-school-of-medicine',
+  'uni-st-georges-university-grenada-west-indies',
+];
+const leakedExcluded = pubUnis.filter((u) => excludedIds.includes(u.id));
+check('Excluded/closed/misclassified records absent from published list', leakedExcluded.length === 0, leakedExcluded.map((u) => u.id).join(', '));
 
-// Approved 11 Lithuanian institutions preserved & study levels populated
+// Medicine Hat College & Technical University of Moldova must NOT carry MBBS classification
+const mhc = pubUnis.find((u) => u.id === 'uni-medicine-hat-college');
+const utm = pubUnis.find((u) => u.id === 'uni-technical-university-of-moldova');
+check('Medicine Hat College preserved without MBBS', Boolean(mhc) && !(mhc.studyLevels || []).includes('MBBS'));
+check('Technical University of Moldova preserved without MBBS', Boolean(utm) && !(utm.studyLevels || []).includes('MBBS'));
+
+// Zero synthetic default ["Bachelors","Masters"] remaining on non-detailed published records
+const syntheticDefaults = pubUnis.filter((u) => !u.hasDetailedProfile && Array.isArray(u.studyLevels) && u.studyLevels.length === 2 && u.studyLevels[0] === 'Bachelors' && u.studyLevels[1] === 'Masters');
+check('Zero synthetic default [Bachelors, Masters] on non-detailed records', syntheticDefaults.length === 0, `found ${syntheticDefaults.length}`);
+
+// Approved 11 Lithuanian institutions preserved & study levels explicitly kept on verified records
 const ltUnis = pubUnis.filter((u) => u.countrySlug === 'lithuania');
 check('All 11 Lithuanian institutions preserved', ltUnis.length === 11, `found ${ltUnis.length}`);
-check('Zero Lithuanian records with empty studyLevels', ltUnis.every((u) => Array.isArray(u.studyLevels) && u.studyLevels.length > 0));
-check('Lithuania Bachelor’s filter returns verified set (>=8)', ltUnis.filter((u) => u.studyLevels.includes('Bachelors')).length >= 8);
 
 // 2. Built dist/ verification (public JSON, HTML pages, canonicals, sitemap, robots)
 if (fs.existsSync('dist')) {
@@ -84,7 +100,8 @@ if (fs.existsSync('dist')) {
     for (const term of ['commission', 'geebee', 'sub-agent', 'backlogs', 'application should be sent', 'to be checked', 'applymalta', 'shorelight', 'kaplan', 'msquare']) {
       check(`Public JSON free of "${term}"`, !new RegExp(term, 'i').test(rawIdx));
     }
-    check('Public JSON omits tuition (tu) and ranking (rk) fields', parsedIdx.every((r) => !('tu' in r) && !('rk' in r)));
+    check('Public JSON omits tuition (tu), ranking (rk), studyLevels (lv), subjects (sb)', parsedIdx.every((r) => !('tu' in r) && !('rk' in r) && !('lv' in r) && !('sb' in r)));
+    check('Public JSON contains no Medicine Hat MBBS or Presentation College', !/presentation college|collegesolved|gobritanya|english as second language program/i.test(rawIdx));
   }
 
   // Check Latvia HTML specifically
@@ -103,12 +120,30 @@ if (fs.existsSync('dist')) {
   const fbHtml = fs.readFileSync('dist/services/flight-booking/index.html', 'utf8');
   check('Flight Booking landing page contains zero forms', !/<form\b/i.test(fbHtml));
   check('Flight Booking heading is concise', /<h1[^>]*>\s*Flight Booking\s*<\/h1>/i.test(fbHtml));
+  check('Flight Booking uses "Flight Reservations (Dummy Tickets)" heading', fbHtml.includes('Flight Reservations (Dummy Tickets)'));
 
   const uniDirHtml = fs.readFileSync('dist/universities/index.html', 'utf8');
+  check('University directory uses inclusive heading', uniDirHtml.includes('University &amp; College Directory') || uniDirHtml.includes('University & College Directory'));
   check('University directory has mobile collapsible filters toggle', uniDirHtml.includes('id="mobile-filters-toggle"'));
   check('University directory has concise search placeholder', uniDirHtml.includes('Search by university, college or city'));
   check('University directory completely removes subject filter UI', !/filter-subject|All Disciplines|Computer Science &amp; IT|Computer Science & IT/i.test(uniDirHtml));
+  check('University directory completely removes study-level filter UI', !/id="filter-degree"|All Study Levels|country-uni-level/i.test(uniDirHtml));
   check('University directory hides generic "Higher Education Institution"', !uniDirHtml.includes('Higher Education Institution'));
+
+  const mbbsHtml = fs.readFileSync('dist/services/mbbs/index.html', 'utf8');
+  check('MBBS page excludes Technical University of Moldova', !mbbsHtml.includes('Technical University of Moldova'));
+
+  const studyVisaHtml = fs.readFileSync('dist/services/study-visa/index.html', 'utf8');
+  check('Study Visa page uses simplified terminology',
+    studyVisaHtml.includes('Application Document Review') &&
+    studyVisaHtml.includes('Visa Application Assistance') &&
+    studyVisaHtml.includes('Interview Preparation') &&
+    studyVisaHtml.includes('Pre-departure Guidance') &&
+    !/SOP &amp; Documentation Refinement|Visa Petition Filing|Financial Setup|Mock Interview Briefing|Graduate Route|\bIRCC\b|\bUSCIS\b/i.test(studyVisaHtml));
+
+  const tvSizeKB = Math.round(fs.statSync('dist/services/tourist-visa/index.html').size / 1024);
+  console.log(`Tourist Visa HTML size: ${tvSizeKB} KB`);
+  check('Tourist Visa HTML size reduced below 200 KB', tvSizeKB < 200, `${tvSizeKB} KB`);
 
   const workHtml = fs.readFileSync('dist/services/work-visa/index.html', 'utf8');
   check('Work Visa preserves non-recruitment disclosure', workHtml.includes('Visa Convention does not provide overseas jobs or recruitment services.'));
@@ -163,7 +198,7 @@ if (fs.existsSync('dist')) {
   }
   check('All public HTML forms use neutral placeholders', badPlaceholderFiles.length === 0, badPlaceholderFiles.slice(0, 5).join(', '));
 
-  const badSubjectFilterFiles = (() => {
+  const badFilterFiles = (() => {
     const hits = [];
     const walkS = (d) => {
       for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
@@ -171,14 +206,28 @@ if (fs.existsSync('dist')) {
         if (ent.isDirectory()) walkS(fp);
         else if (ent.name.endsWith('.html')) {
           const content = fs.readFileSync(fp, 'utf8');
-          if (/id="filter-subject"|All Disciplines/i.test(content)) hits.push(fp);
+          if (/id="filter-subject"|id="filter-degree"|id="country-uni-level"|All Disciplines|All Study Levels/i.test(content)) hits.push(fp);
         }
       }
     };
     walkS('dist');
     return hits;
   })();
-  check('Zero built HTML files contain subject filter', badSubjectFilterFiles.length === 0, badSubjectFilterFiles.slice(0, 5).join(', '));
+  check('Zero built HTML files contain subject or study-level filter', badFilterFiles.length === 0, badFilterFiles.slice(0, 5).join(', '));
+
+  const badConfirmWaFiles = (() => {
+    const hits = [];
+    const walkW = (d) => {
+      for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
+        const fp = path.join(d, ent.name);
+        if (ent.isDirectory()) walkW(fp);
+        else if (ent.name.endsWith('.html') && /Confirm on WhatsApp/i.test(fs.readFileSync(fp, 'utf8'))) hits.push(fp);
+      }
+    };
+    walkW('dist');
+    return hits;
+  })();
+  check('Zero built HTML files contain "Confirm on WhatsApp"', badConfirmWaFiles.length === 0, badConfirmWaFiles.slice(0, 5).join(', '));
 
   const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
   check('Sitemap uses approved production origin only', sitemap.includes('https://visa-convention-website.vercel.app') && !/visaconvention\.com/i.test(sitemap));

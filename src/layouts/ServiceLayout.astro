@@ -13,9 +13,10 @@ interface Props {
 const { service } = Astro.props;
 
 // Published country slugs set to prevent broken links to draft/future country routes
-const publishedCountrySlugs = new Set(
-  countriesData.filter(c => c.publicationStatus === 'published').map(c => c.slug)
+const publishedCountriesBySlug = new Map(
+  countriesData.filter(c => c.publicationStatus === 'published').map(c => [c.slug, c])
 );
+const publishedCountrySlugs = new Set(publishedCountriesBySlug.keys());
 
 // Helper to determine if we have the full DetailedService schema
 const isDetailed = 'assistanceIncludes' in service;
@@ -63,30 +64,30 @@ const pageDescription = isDetailed && detailed?.metaDescription
             </p>
 
             <!-- CTA Row -->
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex flex-wrap items-center gap-3">
               <a
                 href={detailed?.heroCtaHref ?? '#enquiry'}
-                class="btn-primary inline-flex items-center gap-2"
+                class="btn-primary text-sm px-4 py-2.5 inline-flex items-center gap-2 whitespace-nowrap"
               >
                 <span>{detailed?.heroCtaText ?? 'Request Guidance'}</span>
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
               <a
                 href="/study-abroad/"
-                class="btn-secondary inline-flex items-center gap-2"
+                class="btn-secondary text-sm px-4 py-2.5 inline-flex items-center gap-2 whitespace-nowrap"
               >
-                <span>Explore Study Destinations</span>
-                <svg class="w-4 h-4 vc-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <span>Study Destinations</span>
+                <svg class="w-4 h-4 vc-arrow shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>
               </a>
               <a
                 href="/universities/"
-                class="btn-outline inline-flex items-center gap-2"
+                class="btn-outline text-sm px-4 py-2.5 inline-flex items-center gap-2 whitespace-nowrap"
               >
-                <span>Browse Universities</span>
+                <span>Browse Directory</span>
               </a>
             </div>
           </div>
@@ -151,7 +152,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
         <!-- SECTION 1: What Assistance Includes -->
         <section>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
-            What Our Guidance Includes
+            How We Can Help
           </h2>
 
           {detailed?.assistanceIncludes ? (
@@ -182,15 +183,27 @@ const pageDescription = isDetailed && detailed?.metaDescription
         {detailed?.supportedCountries && detailed.supportedCountries.length > 0 && (
           <section>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
-              Supported Countries & Key Pathways
+              Browse Study Destinations
             </h2>
             <div class="space-y-3">
-              {detailed.supportedCountries.map((dest) => (
+              {detailed.supportedCountries.map((dest) => {
+                const cMeta = dest.slug ? publishedCountriesBySlug.get(dest.slug) : undefined;
+                const flagPath = cMeta?.flagSvg || (cMeta?.isoCode ? `/assets/flags/${cMeta.isoCode.toLowerCase()}.svg` : '');
+                return (
                 <div class="p-4 rounded-xl bg-white border border-brand-border shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-full bg-brand-bg text-brand-navy flex items-center justify-center font-bold text-xs flex-shrink-0">
-                      🌍
-                    </div>
+                    {flagPath && (
+                      <img
+                        src={flagPath}
+                        alt=""
+                        aria-hidden="true"
+                        width="24"
+                        height="18"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-6 h-[18px] rounded-[3px] object-cover border border-slate-200 shrink-0"
+                      />
+                    )}
                     <div>
                       <h3 class="font-bold text-brand-navy text-sm sm:text-base">{dest.name}</h3>
                       <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">{dest.highlight}</p>
@@ -212,7 +225,8 @@ const pageDescription = isDetailed && detailed?.metaDescription
                     </span>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}
@@ -309,7 +323,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
         <!-- SECTION 6: Step-by-Step Application Roadmap -->
         <section id="process">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
-            Step-by-Step Application Process
+            Application Process
           </h2>
 
           <div class="relative pl-6 border-l-2 border-brand-border space-y-6">
@@ -333,7 +347,7 @@ const pageDescription = isDetailed && detailed?.metaDescription
         </section>
 
         <!-- SECTION 7: Why Consult Visa Convention -->
-        {detailed?.whyConsultUs && (
+        {detailed?.whyConsultUs && detailed.whyConsultUs.length > 0 && (
           <section>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
               Why Consult Visa Convention

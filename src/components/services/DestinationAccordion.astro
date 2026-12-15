@@ -252,6 +252,8 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
 </div>
 
 <script>
+  import { matchesDestinationQuery } from '../../utils/search';
+
   // Shared Destination Accordion Interaction Script
   function initDestinationAccordions() {
     const containers = document.querySelectorAll('.destination-accordion-container');
@@ -357,7 +359,7 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
 
           itemsInGroup.forEach((country) => {
             const name = country.getAttribute('data-country-name') || '';
-            const matches = !cleanQuery || name.includes(cleanQuery);
+            const matches = !cleanQuery || matchesDestinationQuery(name, cleanQuery);
 
             country.classList.toggle('hidden', !matches);
             if (matches) groupMatches++;

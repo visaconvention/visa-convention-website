@@ -2,12 +2,8 @@ export interface RawCompactUni {
   n: string;
   s: string;
   cs: string;
-  lv?: string[];
-  sb?: string[];
   ct?: string;
   it?: string;
-  tu?: string;
-  rk?: string;
   ds?: string;
   ws?: string;
   hd?: number;
@@ -19,12 +15,8 @@ export interface HydratedCompactUni {
   cs: string;
   cn: string;
   co: string;
-  lv: string[];
-  sb: string[];
   ct: string;
   it: string;
-  tu?: string;
-  rk?: string;
   ds: string;
   ws?: string;
   hd?: number;
@@ -35,8 +27,6 @@ export interface CountryIndexMeta {
   continent: string;
 }
 
-export const DEFAULT_STUDY_LEVELS = ['Bachelors', 'Masters'];
-export const DEFAULT_SUBJECTS: string[] = [];
 export const DEFAULT_CITY = '';
 export const DEFAULT_INSTITUTION_TYPE = 'Higher Education Institution';
 
@@ -59,14 +49,6 @@ const BOILERPLATE_INST_TYPES = new Set([
   'Accredited Higher Education Institution',
   DEFAULT_INSTITUTION_TYPE,
 ]);
-
-export function sameStringArray(a: string[] | undefined, b: string[]): boolean {
-  if (!Array.isArray(a) || a.length !== b.length) return false;
-  for (let i = 0; i < b.length; i++) {
-    if (a[i] !== b[i]) return false;
-  }
-  return true;
-}
 
 export function isBoilerplateDescription(desc: string | undefined): boolean {
   if (!desc || !desc.trim()) return true;
@@ -100,19 +82,14 @@ export function hydrateCompactUni(
   countryMetaBySlug: Record<string, CountryIndexMeta>
 ): HydratedCompactUni {
   const meta = countryMetaBySlug[raw.cs] || { name: raw.cs, continent: 'other' };
-  const countryName = meta.name;
   return {
     n: raw.n,
     s: raw.s,
     cs: raw.cs,
-    cn: countryName,
+    cn: meta.name,
     co: meta.continent,
-    lv: Array.isArray(raw.lv) ? raw.lv : DEFAULT_STUDY_LEVELS,
-    sb: Array.isArray(raw.sb) ? raw.sb : [],
     ct: raw.ct || '',
     it: raw.it || DEFAULT_INSTITUTION_TYPE,
-    ...(raw.tu ? { tu: raw.tu } : {}),
-    ...(raw.rk ? { rk: raw.rk } : {}),
     ds: raw.ds || '',
     ...(raw.ws ? { ws: raw.ws } : {}),
     ...(raw.hd ? { hd: raw.hd } : {}),

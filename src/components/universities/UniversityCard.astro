@@ -1,6 +1,6 @@
 ---
 import type { University } from '../../types';
-import { DEFAULT_INSTITUTION_TYPE, formatStudyLevelLabel } from '../../utils/university-index-shared';
+import { DEFAULT_INSTITUTION_TYPE } from '../../utils/university-index-shared';
 
 interface Props {
   university: University;
@@ -17,7 +17,6 @@ const dataAttrs = showFiltersDataAttrs ? {
   'data-country-slug': university.countrySlug.toLowerCase(),
   'data-country-name': university.countryName.toLowerCase(),
   'data-city': (university.city || '').toLowerCase(),
-  'data-levels': university.studyLevels.join(',').toLowerCase(),
   'data-detailed': university.hasDetailedProfile ? 'true' : 'false',
 } : {};
 
@@ -25,7 +24,6 @@ const showSpecificType = Boolean(university.institutionType && university.instit
 const hasMeaningfulDetails = Boolean(
   showSpecificType ||
   (university.description && university.description.trim()) ||
-  (university.studyLevels && university.studyLevels.length > 0) ||
   university.officialWebsite ||
   university.hasDetailedProfile ||
   (university.city && university.city !== university.countryName)
@@ -102,24 +100,6 @@ const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[
       <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-normal break-words">
         {university.description}
       </p>
-    )}
-
-    <!-- Study Levels Badges -->
-    {university.studyLevels && university.studyLevels.length > 0 && (
-      <div class="flex flex-wrap gap-1.5 pt-1">
-        {university.studyLevels.map((level) => (
-          <span class="text-[10px] sm:text-[11px] font-medium bg-white text-slate-700 border border-slate-200 px-2 py-0.5 rounded">
-            {formatStudyLevelLabel(level)}
-          </span>
-        ))}
-      </div>
-    )}
-
-    <!-- Disciplines / Subject Areas -->
-    {university.subjectAreas && university.subjectAreas.length > 0 && (
-      <div class="text-xs text-brand-muted">
-        <span class="font-semibold text-brand-navy">Disciplines:</span> {university.subjectAreas.join(', ')}
-      </div>
     )}
 
     <!-- Bottom Action Bar & Navigation -->

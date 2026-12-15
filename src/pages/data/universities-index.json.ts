@@ -3,11 +3,8 @@ import { getAllUniversities } from '../../data/universities';
 import {
   DEFAULT_CITY,
   DEFAULT_INSTITUTION_TYPE,
-  DEFAULT_STUDY_LEVELS,
-  DEFAULT_SUBJECTS,
   isBoilerplateDescription,
   normalizeInstitutionType,
-  sameStringArray,
   type RawCompactUni,
 } from '../../utils/university-index-shared';
 
@@ -21,12 +18,6 @@ export const GET: APIRoute = async () => {
       cs: uni.countrySlug,
     };
 
-    if (!sameStringArray(uni.studyLevels, DEFAULT_STUDY_LEVELS)) {
-      record.lv = uni.studyLevels;
-    }
-    if (!sameStringArray(uni.subjectAreas, DEFAULT_SUBJECTS)) {
-      record.sb = uni.subjectAreas;
-    }
     if (
       uni.city &&
       uni.city !== DEFAULT_CITY &&

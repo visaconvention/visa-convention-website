@@ -1,20 +1,11 @@
 ---
 interface Props {
   countries: Array<{ id: string; slug: string; name: string; count?: number }>;
-  studyLevels?: Array<string | { value: string; label: string }>;
   class?: string;
 }
 
 const {
   countries,
-  studyLevels = [
-    { value: 'bachelors', label: "Bachelor's" },
-    { value: 'masters', label: "Master's" },
-    { value: 'doctorate', label: 'Doctorate' },
-    { value: 'mbbs', label: 'MBBS / Medicine' },
-    { value: 'diploma', label: 'Diploma' },
-    { value: 'foundation', label: 'Foundation' },
-  ],
   class: className = '',
 } = Astro.props;
 ---
@@ -53,23 +44,11 @@ const {
         type="button"
         class="text-xs text-brand-red font-semibold hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 rounded px-1 min-h-[24px]"
       >
-        Clear Filters
+        Clear filters
       </button>
     </div>
 
-    <!-- Europe Quick Filter -->
-    <div class="pb-3 border-b border-brand-border/60">
-      <button
-        id="filter-europe-btn"
-        type="button"
-        aria-pressed="false"
-        class="w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl border border-brand-blue/30 bg-brand-blue-light/50 hover:bg-brand-blue-light text-brand-navy font-bold text-xs transition-all shadow-2xs cursor-pointer"
-      >
-        <span>European institutions only</span>
-      </button>
-    </div>
-
-    <!-- Country Filter -->
+    <!-- Country Filter (Primary Control) -->
     <div>
       <label for="filter-country" class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1.5">
         Destination Country
@@ -87,24 +66,20 @@ const {
       </select>
     </div>
 
-    <!-- Study Level Filter -->
+    <!-- Europe Quick Filter -->
     <div>
-      <label for="filter-degree" class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1.5">
-        Study Level
-      </label>
-      <select
-        id="filter-degree"
-        class="w-full min-h-[44px] bg-brand-bg rounded-lg border border-brand-border px-3 py-2 text-xs font-medium text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue"
+      <button
+        id="filter-europe-btn"
+        type="button"
+        aria-pressed="false"
+        class="w-full min-h-[44px] flex items-center justify-center px-3 py-2 rounded-xl border border-brand-blue/30 bg-brand-blue-light/50 hover:bg-brand-blue-light text-brand-navy font-bold text-xs transition-all shadow-2xs cursor-pointer"
       >
-        <option value="all">All Study Levels</option>
-        {studyLevels.map((lvl) => (
-          <option value={typeof lvl === 'string' ? lvl.toLowerCase() : lvl.value}>{typeof lvl === 'string' ? lvl : lvl.label}</option>
-        ))}
-      </select>
+        European institutions only
+      </button>
     </div>
 
-    <!-- Profile Depth Checkbox Filter -->
-    <div class="pt-2 border-t border-brand-border/60">
+    <!-- Secondary Option: Detailed Profiles -->
+    <div class="pt-3 border-t border-brand-border/60">
       <label class="flex items-center gap-2 text-xs text-brand-navy cursor-pointer select-none min-h-[32px]">
         <input
           type="checkbox"
@@ -121,7 +96,7 @@ const {
       type="button"
       class="lg:hidden w-full min-h-[44px] py-2 rounded-xl border border-red-200 bg-red-50 text-xs font-bold text-brand-red hover:bg-red-100 cursor-pointer"
     >
-      Clear Filters
+      Clear filters
     </button>
   </div>
 </div>

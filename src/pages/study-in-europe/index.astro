@@ -117,6 +117,8 @@ const europeCountries = allCountries.filter(
 
   <!-- Client-side Search Script -->
   <script>
+    import { matchesDestinationQuery } from '../../utils/search';
+
     function initEuropeDirectorySearch() {
       const searchInput = document.getElementById('europe-search-input') as HTMLInputElement | null;
       const resetBtn = document.getElementById('europe-reset-search-btn');
@@ -128,12 +130,12 @@ const europeCountries = allCountries.filter(
       searchInput.dataset.bound = 'true';
 
       const applySearch = (rawQuery: string) => {
-        const query = rawQuery.trim().toLowerCase();
+        const query = rawQuery.trim();
         let visible = 0;
 
         cards.forEach((card) => {
-          const name = (card.getAttribute('data-country-name') || '').toLowerCase();
-          if (!query || name.includes(query)) {
+          const name = card.getAttribute('data-country-name') || '';
+          if (!query || matchesDestinationQuery(name, query)) {
             (card as HTMLElement).style.display = '';
             visible++;
           } else {

@@ -4,7 +4,6 @@ import Breadcrumbs from '../common/Breadcrumbs.astro';
 import EnquiryForm from '../forms/EnquiryForm.astro';
 import UniversityCard from '../universities/UniversityCard.astro';
 import { getUniversitiesByCountrySlug, COUNTRY_UNI_PAGE_SIZE } from '../../data/universities';
-import { formatStudyLevelLabel } from '../../utils/university-index-shared';
 import type { Country } from '../../types';
 
 interface Props {
@@ -22,10 +21,6 @@ const startIndex = (safePage - 1) * COUNTRY_UNI_PAGE_SIZE;
 const endIndex = Math.min(startIndex + COUNTRY_UNI_PAGE_SIZE, totalUniversities);
 const pageUniversities = allUniversities.slice(startIndex, endIndex);
 const showPagination = totalUniversities > COUNTRY_UNI_PAGE_SIZE;
-
-const distinctCountryLevels = Array.from(
-  new Set(allUniversities.flatMap((u) => u.studyLevels))
-).sort();
 
 function pageUrl(pageNum: number): string {
   return pageNum <= 1
@@ -152,7 +147,7 @@ const canonicalPath = safePage > 1
         <div class="space-y-4">
           <h2 class="sr-only">Institutions in {country.name}</h2>
           {showPagination && (
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-white p-3 rounded-xl border border-brand-border shadow-2xs">
+            <div class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-brand-border shadow-2xs">
               <div class="relative flex-1 min-w-0">
                 <label for="country-uni-search" class="sr-only">Filter institutions in {country.name}</label>
                 <input
@@ -163,36 +158,23 @@ const canonicalPath = safePage > 1
                   class="w-full min-h-[44px] pl-3 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-brand-border bg-brand-bg/40 text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue"
                 />
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <label for="country-uni-level" class="sr-only">Filter by study level</label>
-                <select
-                  id="country-uni-level"
-                  class="min-h-[44px] px-3 py-2 text-xs font-semibold rounded-lg border border-brand-border bg-white text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue"
-                >
-                  <option value="all">All Study Levels</option>
-                  {distinctCountryLevels.map((lvl) => (
-                    <option value={lvl.toLowerCase()}>{formatStudyLevelLabel(lvl)}</option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  id="country-uni-reset"
-                  class="hidden min-h-[44px] px-3 py-2 text-xs font-bold text-brand-red bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 cursor-pointer"
-                >
-                  Clear Filters
-                </button>
-              </div>
+              <button
+                type="button"
+                id="country-uni-reset"
+                class="hidden min-h-[44px] px-3 py-2 text-xs font-bold text-brand-red bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 cursor-pointer shrink-0"
+              >
+                Clear filters
+              </button>
             </div>
           )}
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-brand-muted">
             <p id="country-uni-count" class="font-medium text-brand-navy" aria-live="polite">
               {showPagination
-                ? `Showing ${startIndex + 1}–${endIndex} of ${totalUniversities} listed institutions in ${country.name} (Page ${safePage} of ${totalPages})`
-                : `Showing all ${totalUniversities} listed institutions in ${country.name}`}
+                ? `Showing ${startIndex + 1}–${endIndex} of ${totalUniversities} institutions (Page ${safePage} of ${totalPages})`
+                : `${totalUniversities} ${totalUniversities === 1 ? 'institution' : 'institutions'}`}
             </p>
           </div>
-          <p id="country-uni-level-notice" class="hidden text-xs text-brand-muted bg-brand-blue-light/60 border border-brand-blue/20 rounded-lg px-3.5 py-2 leading-relaxed"></p>
 
           <div
             id="country-uni-grid"
@@ -212,13 +194,14 @@ const canonicalPath = safePage > 1
           </div>
 
           <div id="country-uni-empty" class="hidden p-6 rounded-xl bg-white border border-brand-border text-center text-xs sm:text-sm text-brand-muted space-y-2">
-            <p class="font-bold text-brand-navy">No matching institutions found in {country.name}.</p>
+            <p class="font-bold text-brand-navy">No institutions found</p>
+            <p class="text-xs text-brand-muted">Try another name or change your filters.</p>
             <button
               type="button"
               id="country-uni-empty-reset"
               class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold cursor-pointer hover:bg-brand-navy-dark"
             >
-              Show All {totalUniversities} Institutions
+              Clear filters
             </button>
           </div>
 
@@ -340,6 +323,7 @@ const canonicalPath = safePage > 1
     restoreUniversityReturnState,
     type HydratedCompactUni,
   } from '../../utils/university-card-dom';
+  import { searchAndRankInstitutions, normalizeSearchQuery } from '../../utils/search';
 
   function setupCountryUniversityDirectory() {
     const gridEl = document.getElementById('country-uni-grid');
@@ -349,14 +333,13 @@ const canonicalPath = safePage > 1
     restoreUniversityReturnState(gridEl);
 
     const searchInput = document.getElementById('country-uni-search') as HTMLInputElement | null;
-    const levelSelect = document.getElementById('country-uni-level') as HTMLSelectElement | null;
     const resetBtn = document.getElementById('country-uni-reset') as HTMLButtonElement | null;
     const emptyResetBtn = document.getElementById('country-uni-empty-reset') as HTMLButtonElement | null;
     const emptyBox = document.getElementById('country-uni-empty');
     const countLabel = document.getElementById('country-uni-count');
     const paginationNav = document.getElementById('country-uni-pagination');
 
-    if (!searchInput && !levelSelect) return;
+    if (!searchInput) return;
     if (gridEl.dataset.vcCountryFilterBound === 'true') return;
     gridEl.dataset.vcCountryFilterBound = 'true';
 
@@ -374,6 +357,7 @@ const canonicalPath = safePage > 1
 
     let countryUnis: HydratedCompactUni[] | null = null;
     let filteredPage = 1;
+    let filterSeq = 0;
 
     async function ensureCountryUnis(): Promise<HydratedCompactUni[]> {
       if (countryUnis) return countryUnis;
@@ -433,24 +417,19 @@ const canonicalPath = safePage > 1
       }
       emptyBox?.classList.add('hidden');
       resetBtn?.classList.add('hidden');
-      const levelNotice = document.getElementById('country-uni-level-notice');
-      if (levelNotice) {
-        levelNotice.classList.add('hidden');
-        levelNotice.textContent = '';
-      }
       if (clearUrl && window.location.search) {
         window.history.replaceState({}, '', `${window.location.pathname}${window.location.hash}`);
       }
     }
 
     async function runFilter(resetToFirstPage = true) {
-      const q = (searchInput?.value || '').trim().toLowerCase();
-      const lvl = (levelSelect?.value || 'all').toLowerCase();
+      const seq = ++filterSeq;
+      const rawQ = (searchInput?.value || '').trim();
+      const normQ = normalizeSearchQuery(rawQ);
 
-      const hasActiveFilter = Boolean(q || lvl !== 'all');
-      resetBtn?.classList.toggle('hidden', !hasActiveFilter);
+      resetBtn?.classList.toggle('hidden', !normQ);
 
-      if (!hasActiveFilter) {
+      if (!normQ) {
         restoreSSRDefault(true);
         return;
       }
@@ -458,28 +437,18 @@ const canonicalPath = safePage > 1
       if (resetToFirstPage) filteredPage = 1;
 
       const list = await ensureCountryUnis();
-      const matches = list.filter((u) => {
-        const matchesQ =
-          !q ||
-          u.n.toLowerCase().includes(q) ||
-          u.ct.toLowerCase().includes(q);
-        const matchesL = lvl === 'all' || u.lv.some((l) => l.toLowerCase().includes(lvl));
-        return matchesQ && matchesL;
-      });
+      if (seq !== filterSeq) return;
+      const matches = searchAndRankInstitutions(list, rawQ);
 
       const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
       if (filteredPage > totalPages) filteredPage = totalPages;
 
       const startIdx = (filteredPage - 1) * pageSize;
       const slice = matches.slice(startIdx, startIdx + pageSize);
-      const activeLevelText =
-        lvl !== 'all' && levelSelect?.selectedOptions?.[0]
-          ? levelSelect.selectedOptions[0].textContent?.trim() || lvl
-          : '';
 
       const frag = document.createDocumentFragment();
       for (const uni of slice) {
-        frag.appendChild(buildUniversityCardElement(uni, activeLevelText));
+        frag.appendChild(buildUniversityCardElement(uni));
       }
       gridEl!.replaceChildren(frag);
 
@@ -495,31 +464,18 @@ const canonicalPath = safePage > 1
       }
 
       renderJsPagination(matches.length);
-      const levelNotice = document.getElementById('country-uni-level-notice');
-      if (levelNotice) {
-        if (lvl !== 'all' && matches.length < list.length) {
-          levelNotice.textContent = 'Showing institutions with recorded study levels. Other listed institutions may also offer this degree.';
-          levelNotice.classList.remove('hidden');
-        } else {
-          levelNotice.classList.add('hidden');
-          levelNotice.textContent = '';
-        }
-      }
 
       const nextParams = new URLSearchParams();
-      if (q) nextParams.set('q', (searchInput?.value || '').trim());
-      if (lvl !== 'all') nextParams.set('level', lvl);
+      if (rawQ) nextParams.set('q', rawQ);
       if (filteredPage > 1) nextParams.set('p', String(filteredPage));
       const newSearch = nextParams.toString() ? `?${nextParams.toString()}` : '';
       window.history.replaceState({}, '', `${window.location.pathname}${newSearch}`);
     }
 
     searchInput?.addEventListener('input', () => void runFilter(true));
-    levelSelect?.addEventListener('change', () => void runFilter(true));
 
     const handleReset = () => {
       if (searchInput) searchInput.value = '';
-      if (levelSelect) levelSelect.value = 'all';
       filteredPage = 1;
       restoreSSRDefault(true);
     };
@@ -530,14 +486,18 @@ const canonicalPath = safePage > 1
       searchInput?.focus();
     });
 
-    // Hydrate from URL query params only when user navigated/returned with active filter params
+    // Hydrate from URL query params; gracefully strip obsolete ?level= and ?subject=
     const initialParams = new URLSearchParams(window.location.search);
+    if (initialParams.has('level') || initialParams.has('subject')) {
+      initialParams.delete('level');
+      initialParams.delete('subject');
+      const cleaned = `${window.location.pathname}${initialParams.toString() ? `?${initialParams.toString()}` : ''}${window.location.hash}`;
+      try { window.history.replaceState({}, '', cleaned); } catch {}
+    }
     const qParam = initialParams.get('q');
-    const lvlParam = initialParams.get('level');
     const pParam = parseInt(initialParams.get('p') || '1', 10);
-    if (qParam || (lvlParam && lvlParam !== 'all')) {
-      if (searchInput && qParam) searchInput.value = qParam;
-      if (levelSelect && lvlParam) levelSelect.value = lvlParam.toLowerCase();
+    if (qParam) {
+      if (searchInput) searchInput.value = qParam;
       filteredPage = Number.isFinite(pParam) && pParam > 0 ? pParam : 1;
       void runFilter(false).then(() => restoreUniversityReturnState(gridEl));
     } else if (ssrPage > ssrTotalPages) {

@@ -21,65 +21,13 @@ const approvedCountries = [
 
 // Strictly approved PhD universities (7 universities)
 const approvedUniversities = [
-  // Latvia (2)
-  {
-    id: 'rtu',
-    name: 'Riga Technical University',
-    country: 'Latvia',
-    countrySlug: 'latvia',
-    city: 'Riga',
-    focus: 'Doctoral Engineering, Computer Science, Materials & Logistics',
-  },
-  {
-    id: 'turiba',
-    name: 'Turība University',
-    country: 'Latvia',
-    countrySlug: 'latvia',
-    city: 'Riga',
-    focus: 'Doctoral Business Administration, Management & Law',
-  },
-  // Lithuania (3)
-  {
-    id: 'vu',
-    name: 'Vilnius University (VU)',
-    country: 'Lithuania',
-    countrySlug: 'lithuania',
-    city: 'Vilnius',
-    focus: 'Historic National Research University, Physics, Life Sciences & Humanities',
-  },
-  {
-    id: 'ktu',
-    name: 'Kaunas University of Technology (KTU)',
-    country: 'Lithuania',
-    countrySlug: 'lithuania',
-    city: 'Kaunas',
-    focus: 'Doctoral Informatics, Chemical Technology, Electronics & Robotics',
-  },
-  {
-    id: 'vgtu',
-    name: 'Vilnius Gediminas Technical University (Vilnius Tech)',
-    country: 'Lithuania',
-    countrySlug: 'lithuania',
-    city: 'Vilnius',
-    focus: 'Doctoral Civil, Transport, Mechanical & Environmental Engineering',
-  },
-  // Portugal (2)
-  {
-    id: 'ulisboa',
-    name: 'University of Lisbon',
-    country: 'Portugal',
-    countrySlug: 'portugal',
-    city: 'Lisbon',
-    focus: 'Leading Portuguese Research University & FCT Doctoral Frameworks',
-  },
-  {
-    id: 'uporto',
-    name: 'University of Porto',
-    country: 'Portugal',
-    countrySlug: 'portugal',
-    city: 'Porto',
-    focus: 'Doctoral Engineering, Biomedical Sciences, Computer Science & Architecture',
-  },
+  { id: 'rtu', name: 'Riga Technical University', country: 'Latvia', countrySlug: 'latvia', city: 'Riga' },
+  { id: 'turiba', name: 'Turība University', country: 'Latvia', countrySlug: 'latvia', city: 'Riga' },
+  { id: 'vu', name: 'Vilnius University (VU)', country: 'Lithuania', countrySlug: 'lithuania', city: 'Vilnius' },
+  { id: 'ktu', name: 'Kaunas University of Technology (KTU)', country: 'Lithuania', countrySlug: 'lithuania', city: 'Kaunas' },
+  { id: 'vgtu', name: 'Vilnius Gediminas Technical University (Vilnius Tech)', country: 'Lithuania', countrySlug: 'lithuania', city: 'Vilnius' },
+  { id: 'ulisboa', name: 'University of Lisbon', country: 'Portugal', countrySlug: 'portugal', city: 'Lisbon' },
+  { id: 'uporto', name: 'University of Porto', country: 'Portugal', countrySlug: 'portugal', city: 'Porto' },
 ];
 ---
 
@@ -224,13 +172,8 @@ const approvedUniversities = [
                   </span>
 
                   <!-- University Name in Full -->
-                  <span class="block font-bold text-base text-brand-navy group-hover:text-brand-blue transition-colors mb-2 leading-snug break-words">
+                  <span class="block font-bold text-base text-brand-navy group-hover:text-brand-blue transition-colors leading-snug break-words">
                     {uni.name}
-                  </span>
-
-                  <!-- Focus Area / Details -->
-                  <span class="block text-xs text-brand-muted leading-relaxed font-normal">
-                    {uni.focus}
                   </span>
                 </span>
 
@@ -323,7 +266,7 @@ const approvedUniversities = [
 
         // Update heading
         if (headingEl) {
-          headingEl.textContent = `Universities in ${countryName} (${visibleCount})`;
+          headingEl.textContent = `Universities in ${countryName}`;
         }
 
         // Sync enquiry form country dropdown

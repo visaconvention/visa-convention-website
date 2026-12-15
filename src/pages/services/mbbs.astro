@@ -119,10 +119,10 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
-              Universities for Application Guidance
+              Choose a Destination
             </h2>
             <p class="text-xs sm:text-sm text-brand-muted mt-1">
-              Select a country to view medical faculties across Central Asia and Europe ({universities.length} institutions across {mbbsCountries.length} countries).
+              Select a country to view listed institutions ({universities.length} across {mbbsCountries.length} countries).
             </p>
           </div>
           <a
@@ -152,7 +152,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
                 <h3 class="text-base sm:text-lg font-bold text-brand-navy" id="mbbs-selected-country-heading">
-                  Guided Universities
+                  Universities
                 </h3>
               </div>
               <p class="text-xs text-brand-muted mt-0.5" id="mbbs-selected-country-subheading">
@@ -329,7 +329,7 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
 
         // Update heading
         if (headingEl) {
-          headingEl.textContent = `Medical Universities in ${countryName} (${visibleCount})`;
+          headingEl.textContent = `Universities in ${countryName}`;
         }
 
         // Sync enquiry form country dropdown

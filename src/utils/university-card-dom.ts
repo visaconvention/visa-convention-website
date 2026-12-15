@@ -4,7 +4,6 @@ import {
   type HydratedCompactUni,
   type CountryIndexMeta,
   hydrateCompactUni,
-  formatStudyLevelLabel,
 } from './university-index-shared';
 
 export type { HydratedCompactUni, CountryIndexMeta };
@@ -39,7 +38,7 @@ export async function fetchUniIndex(
   return cachedRawIndex.map((raw) => hydrateCompactUni(raw, countryMetaBySlug));
 }
 
-export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = ''): HTMLElement {
+export function buildUniversityCardElement(u: HydratedCompactUni): HTMLElement {
   const wrapper = document.createElement('div');
   wrapper.className = 'university-item min-w-0 self-start w-full';
 
@@ -57,13 +56,11 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
   const hasMeaningfulDetails = Boolean(
     showSpecificType ||
     u.ds ||
-    (u.lv && u.lv.length > 0) ||
     u.ws ||
     u.hd === 1 ||
     (u.ct && u.ct !== u.cn)
   );
-  const levelQuery = activeLevel ? `&level=${encodeURIComponent(activeLevel)}` : '';
-  const contactHref = `/contact/?service=study-visa&country=${encodeURIComponent(u.cs)}&university=${encodeURIComponent(u.n)}${levelQuery}`;
+  const contactHref = `/contact/?service=study-visa&country=${encodeURIComponent(u.cs)}&university=${encodeURIComponent(u.n)}`;
 
   if (!hasMeaningfulDetails) {
     const directA = document.createElement('a');
@@ -147,30 +144,6 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
     drawer.appendChild(descP);
   }
 
-  if (u.lv && u.lv.length > 0) {
-    const lvWrap = document.createElement('div');
-    lvWrap.className = 'flex flex-wrap gap-1.5 pt-1';
-    u.lv.forEach((lvl) => {
-      const badge = document.createElement('span');
-      badge.className =
-        'text-[10px] sm:text-[11px] font-medium bg-white text-slate-700 border border-slate-200 px-2 py-0.5 rounded';
-      badge.textContent = formatStudyLevelLabel(lvl);
-      lvWrap.appendChild(badge);
-    });
-    drawer.appendChild(lvWrap);
-  }
-
-  if (u.sb && u.sb.length > 0) {
-    const sbWrap = document.createElement('div');
-    sbWrap.className = 'text-xs text-brand-muted';
-    const sbLabel = document.createElement('span');
-    sbLabel.className = 'font-semibold text-brand-navy';
-    sbLabel.textContent = 'Disciplines: ';
-    sbWrap.appendChild(sbLabel);
-    sbWrap.appendChild(document.createTextNode(u.sb.join(', ')));
-    drawer.appendChild(sbWrap);
-  }
-
   const actionBar = document.createElement('div');
   actionBar.className =
     'pt-3 border-t border-brand-border/70 flex flex-wrap items-center justify-between gap-2.5 text-xs';
@@ -206,7 +179,7 @@ export function buildUniversityCardElement(u: HydratedCompactUni, activeLevel = 
     guidanceA.textContent = 'Get Guidance';
 
     const profileA = document.createElement('a');
-    profileA.href = `/universities/${encodeURIComponent(u.s)}/${activeLevel ? `?level=${encodeURIComponent(activeLevel)}` : ''}`;
+    profileA.href = `/universities/${encodeURIComponent(u.s)}/`;
     profileA.setAttribute('data-uni-profile-link', u.s || '');
     profileA.className =
       'font-bold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 group/link text-xs py-1 px-1';

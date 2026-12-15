@@ -32,16 +32,18 @@ const directoryCountriesCount = getDistinctCountries().length;
         <p class="vc-intro text-sm sm:text-base text-brand-muted leading-relaxed max-w-[62ch]">
           Choose a country to browse universities and request application guidance.
         </p>
-        <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-          <span class="font-bold text-brand-navy">Specialist Study Programmes:</span>
-          <a href="/services/mbbs/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-brand-border font-semibold text-brand-blue hover:border-brand-navy hover:text-brand-navy transition-colors">
-            <span>MBBS Abroad</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="/services/phd/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-brand-border font-semibold text-brand-blue hover:border-brand-navy hover:text-brand-navy transition-colors">
-            <span>PhD Abroad</span>
-            <span aria-hidden="true">→</span>
-          </a>
+        <div class="mt-4">
+          <p class="text-xs font-bold text-brand-navy mb-2">Specialist programmes</p>
+          <div class="grid grid-cols-2 gap-2.5 max-w-sm">
+            <a href="/services/mbbs/" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-brand-border text-xs sm:text-sm font-bold text-brand-blue hover:border-brand-navy hover:text-brand-navy transition-colors">
+              <span>MBBS Abroad</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="/services/phd/" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-brand-border text-xs sm:text-sm font-bold text-brand-blue hover:border-brand-navy hover:text-brand-navy transition-colors">
+              <span>PhD Abroad</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -218,7 +220,16 @@ const directoryCountriesCount = getDistinctCountries().length;
           const continent = card.getAttribute('data-continent') || '';
           const isFeatured = card.getAttribute('data-featured') === 'true';
 
-          const matchesQuery = !currentQuery || countryName.includes(currentQuery);
+          const matchesQuery = !currentQuery || (() => {
+            const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+            const qn = norm(currentQuery.replace(/\b([a-zA-Z])\.(?=[a-zA-Z]\b|\s|$)/g, '$1'));
+            const alias = { uk: 'united kingdom', gb: 'united kingdom', usa: 'united states', us: 'united states', uae: 'united arab emirates', czechia: 'czech republic' };
+            const nn = norm(countryName);
+            if (!qn) return true;
+            if (alias[qn]) return nn === alias[qn] || nn.includes(alias[qn]);
+            if (qn.length <= 3 && !qn.includes(' ')) return nn.split(' ').includes(qn);
+            return nn.includes(qn);
+          })();
           const matchesContinent = currentContinent === 'all' || continent === currentContinent;
           const matchesFeatured = !filterFeaturedOnly || isFeatured;
 

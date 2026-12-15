@@ -24,8 +24,18 @@ const whatsAppUrl = buildWhatsAppLink({
       as="h1"
       title="Contact Us"
       align="left"
-      class="mb-6 sm:mb-8"
+      class="mb-4 sm:mb-8"
     />
+
+    <div class="lg:hidden mb-5">
+      <a
+        href="#enquiry"
+        class="btn-primary w-full inline-flex items-center justify-center gap-2 min-h-[44px] text-sm font-bold"
+      >
+        <span>Send an enquiry</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
       <!-- Left Column: Office Information & Channels -->
@@ -152,7 +162,7 @@ const whatsAppUrl = buildWhatsAppLink({
       </div>
 
       <!-- Right Column: Interactive Multi-Service Enquiry Form -->
-      <div class="lg:col-span-7">
+      <div class="lg:col-span-7 scroll-mt-24" id="enquiry">
         <EnquiryForm
           title="Request a consultation"
           subtitle="Select a service and fill in your contact details."
