@@ -550,14 +550,37 @@ const whatsappNumber = siteConfig.whatsappNumber;
         form_timestamp: timestampInput ? timestampInput.value : Date.now().toString(),
       };
 
+      const attemptFingerprint = JSON.stringify({
+        service: serviceName,
+        fullName: nameVal,
+        phone: phoneVal,
+        message: payload.message,
+        departureCity: payload.departureCity,
+        destinationCity: payload.destinationCity,
+        departureDate: payload.departureDate,
+        returnDate: payload.returnDate,
+        passengers: payload.passengers,
+      });
+      if (form.__vcAttemptFp !== attemptFingerprint || !form.__vcIdemKey) {
+        form.__vcAttemptFp = attemptFingerprint;
+        form.__vcIdemKey = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+          ? crypto.randomUUID()
+          : `vc-srv-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
+      }
+      const idempotencyKey = form.__vcIdemKey;
+
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 15000);
 
       try {
         const response = await fetch('/api/enquiry', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload),
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Idempotency-Key': idempotencyKey,
+          },
+          body: JSON.stringify({ ...payload, idempotencyKey }),
           signal: controller.signal,
         });
 
@@ -602,6 +625,8 @@ const whatsappNumber = siteConfig.whatsappNumber;
               ? `Enquiry received for ${serviceName}. Reference ID ${leadId}.`
               : `Enquiry received for ${serviceName}.`;
           }
+          form.__vcAttemptFp = '';
+          form.__vcIdemKey = '';
           try { sessionStorage.removeItem('vc_minimal_draft:' + window.location.pathname); } catch (_) {}
         } else {
           throw new Error(result?.message || 'We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.');

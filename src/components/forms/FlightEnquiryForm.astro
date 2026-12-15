@@ -823,6 +823,29 @@ const travelServices = [
         if (submitText) submitText.textContent = 'Sending enquiry...';
       }
 
+      const attemptFingerprint = JSON.stringify({
+        service: selectedService,
+        tripType: payload.tripType,
+        departureCity,
+        destinationCity,
+        departureDate,
+        returnDate: payload.returnDate,
+        passengers,
+        travelClass,
+        passengerCategory,
+        fullName,
+        phone,
+        email: payload.email,
+        specialNotes: payload.specialNotes,
+      });
+      if ((form as any).__vcAttemptFp !== attemptFingerprint || !(form as any).__vcIdemKey) {
+        (form as any).__vcAttemptFp = attemptFingerprint;
+        (form as any).__vcIdemKey = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+          ? crypto.randomUUID()
+          : `vc-flt-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
+      }
+      const idempotencyKey = (form as any).__vcIdemKey as string;
+
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 15000);
       try {
@@ -831,8 +854,9 @@ const travelServices = [
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
+            'Idempotency-Key': idempotencyKey,
           },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, idempotencyKey }),
           signal: controller.signal,
         });
 
@@ -898,6 +922,8 @@ const travelServices = [
         }
 
         // Best-effort post-success bookkeeping (must never hide confirmed success)
+        (form as any).__vcAttemptFp = '';
+        (form as any).__vcIdemKey = '';
         try { sessionStorage.setItem(rateLimitKey, String(currentCount + 1)); } catch (_) {}
         try { sessionStorage.removeItem('vc_flight_draft'); } catch (_) {}
       } catch (err: any) {

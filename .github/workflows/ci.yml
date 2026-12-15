@@ -31,6 +31,9 @@ jobs:
       - name: Verify enquiry rules consistency
         run: node scripts/verify-enquiry-rules.mjs
 
+      - name: Run enquiry API idempotency & validation regression tests
+        run: node scripts/verify-enquiry-api.mjs
+
       - name: Build production site
         run: npm run build
 

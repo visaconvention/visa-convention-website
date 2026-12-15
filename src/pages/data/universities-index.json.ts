@@ -39,6 +39,12 @@ export const GET: APIRoute = async () => {
     if (uni.hasDetailedProfile) {
       record.hd = 1;
     }
+    if (Array.isArray(uni.aliases) && uni.aliases.length > 0) {
+      record.al = uni.aliases;
+    }
+    if (Array.isArray(uni.campusLocations) && uni.campusLocations.length > 1) {
+      record.cl = uni.campusLocations;
+    }
 
     return record;
   });

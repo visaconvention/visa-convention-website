@@ -104,11 +104,13 @@ export function buildUniversityCardElement(
 
   const showSpecificType = Boolean(u.it && u.it !== DEFAULT_INSTITUTION_TYPE);
   const hasCity = Boolean(u.ct && u.ct !== u.cn);
+  const hasMultiCampus = Boolean(Array.isArray(u.cl) && u.cl.length > 1);
   const hasMeaningfulDetails = Boolean(
     showSpecificType ||
     u.ds ||
     u.ws ||
-    u.hd === 1
+    u.hd === 1 ||
+    hasMultiCampus
   );
 
   const params = new URLSearchParams({
@@ -214,6 +216,30 @@ export function buildUniversityCardElement(
       typeP.className = 'text-xs font-medium text-slate-700';
       typeP.textContent = u.it;
       drawer.appendChild(typeP);
+    }
+
+    if (hasMultiCampus && Array.isArray(u.cl)) {
+      const campusWrap = document.createElement('div');
+      campusWrap.className = 'space-y-1.5';
+      campusWrap.setAttribute('aria-label', 'Choose a campus');
+      const label = document.createElement('p');
+      label.className = 'text-[11px] font-semibold text-brand-navy';
+      label.textContent = 'Campuses:';
+      campusWrap.appendChild(label);
+      const chips = document.createElement('div');
+      chips.className = 'flex flex-wrap gap-1.5';
+      for (const campus of u.cl) {
+        const cp = new URLSearchParams(params);
+        cp.set('campus', campus);
+        const ca = document.createElement('a');
+        ca.href = `/contact/?${cp.toString()}#enquiry`;
+        ca.className =
+          'inline-flex items-center px-2 py-1 rounded-md bg-white border border-brand-border text-[11px] font-semibold text-brand-blue hover:border-brand-blue hover:text-brand-navy transition-colors';
+        ca.textContent = `${campus} →`;
+        chips.appendChild(ca);
+      }
+      campusWrap.appendChild(chips);
+      drawer.appendChild(campusWrap);
     }
 
     if (u.ds) {

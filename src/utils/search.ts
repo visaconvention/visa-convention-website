@@ -39,6 +39,8 @@ export interface SearchableInstitution {
   cs: string;
   cn: string;
   ct: string;
+  al?: string[];
+  cl?: string[];
 }
 
 function getTokens(norm: string): string[] {
@@ -85,15 +87,22 @@ export function scoreInstitutionMatch(u: SearchableInstitution, rawQuery: string
   const qTokens = getTokens(q);
   const nameNorm = normalizeSearchText(u.n);
   const cityNorm = normalizeSearchText(u.ct);
+  const campusNormList = Array.isArray(u.cl) ? u.cl.map((c) => normalizeSearchText(c)).filter(Boolean) : [];
+  const aliasNormList = Array.isArray(u.al) ? u.al.map((a) => normalizeSearchText(a)).filter(Boolean) : [];
   const countryNorm = normalizeSearchText(u.cn);
   const slugNorm = normalizeSearchText(u.cs);
   const nameTokens = getTokens(nameNorm);
   const cityTokens = getTokens(cityNorm);
+  const campusTokens = campusNormList.flatMap((c) => getTokens(c));
+  const aliasTokens = aliasNormList.flatMap((a) => getTokens(a));
   const countryTokens = getTokens(countryNorm);
   const acronyms = extractAcronyms(u.n);
 
   // 1. Exact institution name
   if (nameNorm === q) return 1000;
+
+  // 1b. Exact former / merged / acronym alias match
+  if (aliasNormList.includes(q)) return 950;
 
   // 2. Exact acronym match (explicit parenthetical acronyms like "(VU)" rank above derived initials)
   if (!COUNTRY_ALIAS_TO_CANONICAL[q]) {
@@ -119,6 +128,7 @@ export function scoreInstitutionMatch(u: SearchableInstitution, rawQuery: string
       .filter(Boolean);
     if (cityParts.includes(q)) return 750;
   }
+  if (campusNormList.includes(q)) return 740;
 
   // Multi-word alias expansion inside query (e.g. "uk london")
   const isShort = q.length <= 3 && qTokens.length === 1;
@@ -128,11 +138,19 @@ export function scoreInstitutionMatch(u: SearchableInstitution, rawQuery: string
     if (nameTokens[0] === q) return 600;
   } else if (nameNorm.startsWith(q)) {
     return 600;
+  } else if (aliasNormList.some((a) => a.startsWith(q))) {
+    return 560;
   }
 
   // 4. Whole-word match(es) — every query token matches a whole token (or alias country)
   const allTokensWhole = qTokens.every((qt) => {
-    if (nameTokens.includes(qt) || cityTokens.includes(qt) || countryTokens.includes(qt)) return true;
+    if (
+      nameTokens.includes(qt) ||
+      cityTokens.includes(qt) ||
+      campusTokens.includes(qt) ||
+      aliasTokens.includes(qt) ||
+      countryTokens.includes(qt)
+    ) return true;
     const tAliases = COUNTRY_ALIAS_TO_CANONICAL[qt];
     if (tAliases && tAliases.some((a) => countryNorm === a || slugNorm === a)) return true;
     return acronyms.explicit.has(qt) || acronyms.initials.has(qt);
@@ -144,8 +162,8 @@ export function scoreInstitutionMatch(u: SearchableInstitution, rawQuery: string
     return 0;
   }
 
-  // 5. Partial substring match for longer queries (>= 4 chars) across name, city, country
-  const combined = `${nameNorm} ${cityNorm} ${countryNorm}`;
+  // 5. Partial substring match for longer queries (>= 4 chars) across name, city, aliases, campuses, country
+  const combined = `${nameNorm} ${cityNorm} ${campusNormList.join(' ')} ${aliasNormList.join(' ')} ${countryNorm}`;
   const allTokensPartial = qTokens.every((qt) => {
     if (qt.length <= 2) {
       return nameTokens.includes(qt) || cityTokens.includes(qt) || countryTokens.includes(qt);

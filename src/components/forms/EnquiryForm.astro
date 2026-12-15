@@ -597,6 +597,16 @@ const dropdownCountries = customCountries && customCountries.length > 0
 <script>
   import { trackEnquirySubmission, trackServiceSelect, trackCountrySelect } from '../../utils/analytics';
   import { SERVICE_DESTINATIONS, SERVICE_HEADINGS } from '../../../api/enquiry-rules.js';
+  import { LEGACY_INSTITUTION_REDIRECTS } from '../../../api/enquiry-institutions.js';
+
+  function createIdempotencyKey(): string {
+    try {
+      if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+      }
+    } catch {}
+    return `vc-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
+  }
 
   function ensureSelectOption(select: HTMLSelectElement | null, value: string, label?: string) {
     if (!select || !value) return;
@@ -633,6 +643,8 @@ const dropdownCountries = customCountries && customCountries.length > 0
     form.dataset.bound = 'true';
 
     let isSubmitting = false;
+    let lastAttemptFingerprint = '';
+    let lastAttemptIdempotencyKey = '';
     const defaultService = form.getAttribute('data-default-service') || '';
     const defaultHeading = form.getAttribute('data-default-heading') || 'Send an enquiry';
     const defaultButtonText = form.getAttribute('data-default-button-text') || 'Send enquiry';
@@ -706,6 +718,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
     const paramUniId = (urlParams.get('universityId') || urlParams.get('uniId') || '').trim().toLowerCase();
     const paramUni = urlParams.get('university') || urlParams.get('institution');
     const paramLevel = urlParams.get('level') || urlParams.get('degree');
+    const paramCampus = (urlParams.get('campus') || '').trim();
     const paramCategory = urlParams.get('category');
     const paramOccupation = urlParams.get('occupation');
     const messageField = document.getElementById('form-message') as HTMLTextAreaElement | null;
@@ -762,19 +775,42 @@ const dropdownCountries = customCountries && customCountries.length > 0
 
     // Resolve unambiguous institution identity from authoritative index ONLY when universityId is supplied
     let verifiedUniCity = '';
+    let verifiedUniCountry = '';
+    let activeCampus = paramCampus;
+    let inactiveUniNotice = '';
     if (paramUniId && (!initialService || studyServiceSet.has(initialService))) {
       fetch('/data/universities-index.json', { headers: { Accept: 'application/json' } })
         .then((r) => (r.ok ? r.json() : null))
         .then((list) => {
           if (!Array.isArray(list)) return;
-          const match = list.find((item: any) => String(item?.s || '').toLowerCase() === paramUniId);
-          if (!match) return;
+          let match = list.find((item: any) => String(item?.s || '').toLowerCase() === paramUniId);
+          if (!match) {
+            const redirectSlug = (LEGACY_INSTITUTION_REDIRECTS as Record<string, string>)[paramUniId];
+            if (redirectSlug) {
+              match = list.find((item: any) => String(item?.s || '').toLowerCase() === redirectSlug);
+              if (match) {
+                inactiveUniNotice = `Updated to ${String(match.n)}.`;
+              }
+            }
+          }
+          if (!match) {
+            // Clear stale/archived/held/unknown institution so form cannot submit an inactive slug
+            if (universityIdInput) universityIdInput.value = '';
+            if (universityInput) universityInput.value = '';
+            verifiedUniCity = '';
+            verifiedUniCountry = '';
+            activeCampus = '';
+            inactiveUniNotice = 'That institution option is not currently available for new enquiries. Please select an active destination or send a general enquiry.';
+            refreshContextBanner();
+            return;
+          }
           if (universityIdInput) universityIdInput.value = String(match.s);
           if (universityInput) universityInput.value = String(match.n);
           if (countrySelect && match.cs) {
             ensureSelectOption(countrySelect, String(match.cs));
           }
           verifiedUniCity = match.ct ? String(match.ct) : '';
+          verifiedUniCountry = match.cs ? String(match.cs).toLowerCase() : '';
           refreshContextBanner();
         })
         .catch(() => {});
@@ -784,6 +820,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
     const activeDegree = degreeInput?.value.trim() || '';
     const activeCountry = paramCountry || '';
 
+    if (activeCampus && messageField && !messageField.value.includes('Campus:')) {
+      messageField.value = `Campus: ${activeCampus}\n` + messageField.value;
+    }
     if (activeDegree && messageField && !messageField.value.includes('Degree Level:')) {
       messageField.value = `Degree Level: ${activeDegree}\n` + messageField.value;
     }
@@ -802,6 +841,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
         if (universityIdInput) universityIdInput.value = '';
         if (universityInput) universityInput.value = '';
         verifiedUniCity = '';
+        verifiedUniCountry = '';
+        activeCampus = '';
+        inactiveUniNotice = '';
         if (degreeInput) degreeInput.value = '';
         contextBanner.classList.add('hidden');
         return;
@@ -820,16 +862,17 @@ const dropdownCountries = customCountries && customCountries.length > 0
 
       const detailParts: string[] = [];
       if (curUni) {
-        const loc = [verifiedUniCity, displayCountry].filter(Boolean).join(', ');
+        const loc = [activeCampus || verifiedUniCity, displayCountry].filter(Boolean).join(', ');
         detailParts.push(loc ? `${curUni} — ${loc}` : curUni);
       } else if (displayCountry) {
         detailParts.push(displayCountry);
       }
+      if (inactiveUniNotice) detailParts.push(inactiveUniNotice);
       if (curDegree) detailParts.push(`Level: ${curDegree}`);
       if (paramCategory) detailParts.push(`Profile: ${paramCategory.replace(/-/g, ' ')}`);
       if (paramOccupation) detailParts.push(`Occupation: ${paramOccupation.replace(/-/g, ' ')}`);
 
-      const hasSelection = Boolean(displayCountry || curUni || curDegree || paramCategory || paramOccupation || paramService);
+      const hasSelection = Boolean(displayCountry || curUni || curDegree || inactiveUniNotice || paramCategory || paramOccupation || paramService);
       if (hasSelection && (detailParts.length > 0 || serviceLabel)) {
         if (contextBannerService) {
           contextBannerService.textContent = serviceLabel || 'Selected';
@@ -856,9 +899,13 @@ const dropdownCountries = customCountries && customCountries.length > 0
       if (universityIdInput) universityIdInput.value = '';
       if (universityInput) universityInput.value = '';
       verifiedUniCity = '';
+      verifiedUniCountry = '';
+      activeCampus = '';
+      inactiveUniNotice = '';
       if (degreeInput) degreeInput.value = '';
       if (messageField) {
         messageField.value = messageField.value
+          .replace(/^Campus:.*\n?/gm, '')
           .replace(/^Degree Level:.*\n?/gm, '')
           .replace(/\[Work Visa Occupation:.*?\]\s*/g, '')
           .trimStart();
@@ -892,6 +939,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
         if (universityIdInput) universityIdInput.value = '';
         if (universityInput) universityInput.value = '';
         verifiedUniCity = '';
+        verifiedUniCountry = '';
+        activeCampus = '';
+        inactiveUniNotice = '';
         if (degreeInput) degreeInput.value = '';
         contextBanner?.classList.add('hidden');
       } else {
@@ -909,6 +959,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
             if (universityIdInput) universityIdInput.value = '';
             if (universityInput) universityInput.value = '';
             verifiedUniCity = '';
+            verifiedUniCountry = '';
+            activeCampus = '';
+            inactiveUniNotice = '';
             if (degreeInput) degreeInput.value = '';
           }
           if (nextCountry !== prevCountry) {
@@ -957,6 +1010,19 @@ const dropdownCountries = customCountries && customCountries.length > 0
     serviceSelect?.addEventListener('change', () => syncServiceMode(true));
     countrySelect?.addEventListener('change', () => {
       if (countrySelect.value) trackCountrySelect(countrySelect.value);
+      // Clear stale institution context if user manually switches to a different country
+      if (
+        (universityIdInput?.value || universityInput?.value) &&
+        verifiedUniCountry &&
+        countrySelect.value.toLowerCase() !== verifiedUniCountry
+      ) {
+        if (universityIdInput) universityIdInput.value = '';
+        if (universityInput) universityInput.value = '';
+        verifiedUniCity = '';
+        verifiedUniCountry = '';
+        activeCampus = '';
+        inactiveUniNotice = '';
+      }
       const isTouristPageDefault = defaultService === 'tourist-visa' && serviceSelect?.value === 'tourist-visa';
       if (!isTouristPageDefault) {
         refreshContextBanner();
@@ -1025,6 +1091,11 @@ const dropdownCountries = customCountries && customCountries.length > 0
       if (universityIdInput) universityIdInput.value = '';
       if (universityInput) universityInput.value = '';
       verifiedUniCity = '';
+      verifiedUniCountry = '';
+      activeCampus = '';
+      inactiveUniNotice = '';
+      lastAttemptFingerprint = '';
+      lastAttemptIdempotencyKey = '';
       if (defaultService && serviceSelect) serviceSelect.value = defaultService;
       repopulateCountriesForService(serviceSelect?.value || defaultService || '', '');
       if (successBadge) {
@@ -1176,15 +1247,22 @@ const dropdownCountries = customCountries && customCountries.length > 0
       try {
         const renderTime = parseInt(timestampField?.value || '0', 10);
         const elapsedMs = Date.now() - renderTime;
+        const fingerprint = JSON.stringify(payload);
+        if (fingerprint !== lastAttemptFingerprint || !lastAttemptIdempotencyKey) {
+          lastAttemptFingerprint = fingerprint;
+          lastAttemptIdempotencyKey = createIdempotencyKey();
+        }
 
         const response = await fetch('/api/enquiry', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
+            'Idempotency-Key': lastAttemptIdempotencyKey,
           },
           body: JSON.stringify({
             ...payload,
+            idempotencyKey: lastAttemptIdempotencyKey,
             consentGiven: true,
             elapsedMs,
             submittedAt: new Date().toISOString(),
@@ -1244,6 +1322,8 @@ const dropdownCountries = customCountries && customCountries.length > 0
         }
 
         // Best-effort post-success bookkeeping (must never hide confirmed success or surface an error)
+        lastAttemptFingerprint = '';
+        lastAttemptIdempotencyKey = '';
         try { sessionStorage.setItem(rateLimitKey, String(currentCount + 1)); } catch (_) {}
         try { sessionStorage.removeItem('vc_enquiry_draft:' + window.location.pathname); } catch (_) {}
         try {

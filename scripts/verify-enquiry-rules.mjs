@@ -12,6 +12,10 @@ import {
   SERVICE_IDS,
   MINIMAL_ALLOWED_SERVICES,
 } from '../api/enquiry-rules.js';
+import {
+  ACTIVE_INSTITUTIONS_BY_SLUG,
+  INACTIVE_INSTITUTIONS_BY_SLUG,
+} from '../api/enquiry-institutions.js';
 
 let errors = 0;
 function check(label, cond, detail = '') {
@@ -67,6 +71,22 @@ check('All ServicePageLayout serviceName values allowed in API', missingMinimal.
 check('MBBS subset matches 11 destinations', MBBS_COUNTRIES.length === 11, `${MBBS_COUNTRIES.length}`);
 check('General covers union of Study + Tourist + Work', GENERAL_COUNTRIES.length >= TOURIST_COUNTRIES.length, `${GENERAL_COUNTRIES.length}`);
 check('All 8 core enquiry service IDs registered', SERVICE_IDS.length === 8, SERVICE_IDS.join(', '));
+
+// 6. Server-side enquiry-institutions.js matches universities.json 100%
+const pubBySlug = Object.fromEntries(
+  uniArr.filter((u) => (u.publicationStatus || 'published') === 'published').map((u) => [u.slug.toLowerCase(), u.countrySlug.toLowerCase()])
+);
+const inactiveBySlug = Object.fromEntries(
+  uniArr.filter((u) => (u.publicationStatus || 'published') !== 'published').map((u) => [u.slug.toLowerCase(), u.publicationStatus])
+);
+const activeKeys = Object.keys(ACTIVE_INSTITUTIONS_BY_SLUG).sort();
+const pubKeys = Object.keys(pubBySlug).sort();
+const activeCountryMismatches = activeKeys.filter((k) => ACTIVE_INSTITUTIONS_BY_SLUG[k].countrySlug !== pubBySlug[k]);
+const inactiveKeys = Object.keys(INACTIVE_INSTITUTIONS_BY_SLUG).sort();
+const expectedInactiveKeys = Object.keys(inactiveBySlug).sort();
+check('api/enquiry-institutions.js active slugs match published dataset', JSON.stringify(activeKeys) === JSON.stringify(pubKeys), `${activeKeys.length} active`);
+check('api/enquiry-institutions.js countrySlug matches source dataset', activeCountryMismatches.length === 0, activeCountryMismatches.slice(0, 5).join(', '));
+check('api/enquiry-institutions.js inactive slugs match draft/archived/hold dataset', JSON.stringify(inactiveKeys) === JSON.stringify(expectedInactiveKeys), `${inactiveKeys.length} inactive`);
 
 if (errors > 0) process.exit(1);
 console.log('ALL ENQUIRY RULES CONSISTENCY CHECKS PASSED.');

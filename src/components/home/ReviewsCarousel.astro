@@ -455,8 +455,9 @@ function getStarCount(rating?: number): number {
       if (activeIndex > maxStart) activeIndex = maxStart;
       updatePauseUI();
       updateIndicators();
-      updateMobileTrackHeight();
+      // Read scroll offset BEFORE writing track.style.height to avoid forced synchronous reflow
       const left = getSlideLeft(activeIndex);
+      updateMobileTrackHeight();
       track!.scrollTo({ left, behavior: 'auto' });
       restartAutoTimer();
     }

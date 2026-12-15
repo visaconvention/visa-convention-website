@@ -7,6 +7,8 @@ export interface RawCompactUni {
   ds?: string;
   ws?: string;
   hd?: number;
+  al?: string[];
+  cl?: string[];
 }
 
 export interface HydratedCompactUni {
@@ -21,6 +23,8 @@ export interface HydratedCompactUni {
   ds: string;
   ws?: string;
   hd?: number;
+  al?: string[];
+  cl?: string[];
 }
 
 export interface CountryIndexMeta {
@@ -96,5 +100,7 @@ export function hydrateCompactUni(
     ds: raw.ds || '',
     ...(raw.ws ? { ws: raw.ws } : {}),
     ...(raw.hd ? { hd: raw.hd } : {}),
+    ...(Array.isArray(raw.al) && raw.al.length ? { al: raw.al } : {}),
+    ...(Array.isArray(raw.cl) && raw.cl.length > 1 ? { cl: raw.cl } : {}),
   };
 }

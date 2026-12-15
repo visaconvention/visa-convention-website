@@ -3,7 +3,7 @@
  * Type-safe models for countries, universities, services, navigation, and inquiries.
  */
 
-export type PublicationStatus = 'draft' | 'published';
+export type PublicationStatus = 'draft' | 'published' | 'archived' | 'hold';
 
 export type Continent = 'North America' | 'Europe' | 'Asia' | 'Oceania' | 'South America' | 'Africa';
 
@@ -152,8 +152,13 @@ export interface University {
   coverImage?: string;                                 // Campus photograph path
   sourceLinks?: Array<{ label: string; url: string }> | string[]; // Official reference sources
   lastReviewed: string;                                // ISO date (YYYY-MM-DD)
-  publicationStatus: PublicationStatus;                // "published" | "draft"
+  publicationStatus: PublicationStatus;                // "published" | "draft" | "archived" | "hold"
   hasDetailedProfile?: boolean;                        // True if record contains full profile content (prevents thin pages)
+  aliases?: string[];                                  // Former, merged, or acronym search aliases
+  successorId?: string;                                // Canonical replacement record ID when archived/merged
+  successorSlug?: string;                              // Canonical replacement slug when archived/merged
+  statusReason?: string;                               // Internal non-public governance note
+  statusSource?: string;                               // Official reference URL for status change
 
   // Backward-compatibility properties:
   countryName: string;                                 // Display name of destination country

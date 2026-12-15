@@ -32,6 +32,11 @@ interface RawUniversityRecord {
   lastReviewed?: string;
   publicationStatus?: string;
   hasDetailedProfile?: boolean;
+  aliases?: string[];
+  successorId?: string;
+  successorSlug?: string;
+  statusReason?: string;
+  statusSource?: string;
   worldRanking?: string;
   averageTuition?: string;
   description?: string;
@@ -45,7 +50,10 @@ function normalizeUniversity(raw: RawUniversityRecord): University {
     ? raw.subjectAreas
     : (raw.popularDisciplines || []);
   const relationshipStatus: UniversityRelationship = 'listed_for_guidance';
-  const publicationStatus = (raw.publicationStatus === 'draft' ? 'draft' : 'published') as PublicationStatus;
+  const publicationStatus: PublicationStatus =
+    raw.publicationStatus === 'draft' || raw.publicationStatus === 'archived' || raw.publicationStatus === 'hold'
+      ? raw.publicationStatus
+      : 'published';
 
   return {
     id: raw.id,
@@ -71,6 +79,9 @@ function normalizeUniversity(raw: RawUniversityRecord): University {
     lastReviewed: raw.lastReviewed || '',
     publicationStatus,
     hasDetailedProfile: Boolean(raw.hasDetailedProfile),
+    ...(Array.isArray(raw.aliases) && raw.aliases.length ? { aliases: raw.aliases } : {}),
+    ...(raw.successorId ? { successorId: raw.successorId } : {}),
+    ...(raw.successorSlug ? { successorSlug: raw.successorSlug } : {}),
     worldRanking: raw.worldRanking || undefined,
     averageTuition: raw.averageTuition && raw.averageTuition !== 'Varies by programme' ? raw.averageTuition : '',
     description: !isBoilerplateDescription(raw.description)

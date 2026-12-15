@@ -73,11 +73,13 @@ const showSpecificType = Boolean(
   university.institutionType && university.institutionType !== DEFAULT_INSTITUTION_TYPE
 );
 const hasCity = Boolean(university.city && university.city !== university.countryName);
+const hasMultiCampus = Boolean(Array.isArray(university.campusLocations) && university.campusLocations.length > 1);
 const hasMeaningfulDetails = Boolean(
   showSpecificType ||
   (university.description && university.description.trim()) ||
   university.officialWebsite ||
-  university.hasDetailedProfile
+  university.hasDetailedProfile ||
+  hasMultiCampus
 );
 
 const uniId = `uni-${university.slug || university.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -179,6 +181,26 @@ const enquireLabel = `Enquire about ${university.name} in ${university.countryNa
     >
       {showSpecificType && (
         <p class="text-xs font-medium text-slate-700">{university.institutionType}</p>
+      )}
+
+      {hasMultiCampus && (
+        <div class="space-y-1.5" aria-label="Choose a campus">
+          <p class="text-[11px] font-semibold text-brand-navy">Campuses:</p>
+          <div class="flex flex-wrap gap-1.5">
+            {university.campusLocations!.map((campus) => {
+              const cp = new URLSearchParams(params);
+              cp.set('campus', campus);
+              return (
+                <a
+                  href={`/contact/?${cp.toString()}#enquiry`}
+                  class="inline-flex items-center px-2 py-1 rounded-md bg-white border border-brand-border text-[11px] font-semibold text-brand-blue hover:border-brand-blue hover:text-brand-navy transition-colors"
+                >
+                  {campus} →
+                </a>
+              );
+            })}
+          </div>
+        </div>
       )}
 
       {university.description && (

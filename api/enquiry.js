@@ -15,6 +15,66 @@ import {
   FLIGHT_ALLOWED_SERVICES,
   isCountryAllowedForService,
 } from './enquiry-rules.js';
+import {
+  ACTIVE_INSTITUTIONS_BY_SLUG,
+  INACTIVE_INSTITUTIONS_BY_SLUG,
+} from './enquiry-institutions.js';
+
+// Best-effort in-memory per-instance idempotency cache (15-minute TTL, bounded at 2,000 keys).
+// Covers duplicate submits and network retries hitting the same warm runtime instance.
+// The Idempotency-Key header is also forwarded downstream so a durable webhook sink/database
+// can enforce cross-instance deduplication across serverless cold starts.
+const IDEMPOTENCY_TTL_MS = 15 * 60 * 1000;
+const IDEMPOTENCY_MAX_ENTRIES = 2000;
+const IDEMPOTENCY_KEY_RE = /^[A-Za-z0-9_-]{16,128}$/;
+const idempotencyStore = new Map();
+const idempotencyInFlight = new Map();
+
+function pruneIdempotencyStore(now) {
+  if (idempotencyStore.size <= IDEMPOTENCY_MAX_ENTRIES) return;
+  for (const [k, entry] of idempotencyStore.entries()) {
+    if (!entry || now >= entry.expiresAt) idempotencyStore.delete(k);
+  }
+  while (idempotencyStore.size > IDEMPOTENCY_MAX_ENTRIES) {
+    const oldestKey = idempotencyStore.keys().next().value;
+    if (!oldestKey) break;
+    idempotencyStore.delete(oldestKey);
+  }
+}
+
+function hashPayloadForIdempotency(payload) {
+  const canonical = JSON.stringify({
+    submissionType: payload.submissionType,
+    service: payload.service,
+    fullName: payload.fullName,
+    organizationName: payload.organizationName,
+    contactPerson: payload.contactPerson,
+    phone: payload.phone,
+    email: payload.email,
+    targetCountry: payload.targetCountry,
+    targetUniversityId: payload.targetUniversityId,
+    targetUniversity: payload.targetUniversity,
+    targetDegreeLevel: payload.targetDegreeLevel,
+    proposedScope: payload.proposedScope,
+    notes: payload.notes,
+    departureCity: payload.departureCity,
+    destinationCity: payload.destinationCity,
+    departureDate: payload.departureDate,
+    returnDate: payload.returnDate,
+    tripType: payload.tripType,
+    passengers: payload.passengers ?? null,
+    travelClass: payload.travelClass,
+    passengerCategory: payload.passengerCategory,
+    specialNotes: payload.specialNotes,
+  });
+  return crypto.createHash('sha256').update(canonical).digest('hex');
+}
+
+export function __resetEnquiryCachesForTesting() {
+  idempotencyStore.clear();
+  idempotencyInFlight.clear();
+  ipRequestLog.clear();
+}
 
 // Best-effort in-memory per-IP rate limiting (sliding 10-minute window per instance)
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -144,7 +204,26 @@ export default async function handler(req, res) {
     }
 
     const service = sanitize(data.service, 100);
-    const targetCountry = sanitize(data.targetCountry, 80);
+    const targetCountry = sanitize(data.targetCountry, 80).toLowerCase();
+
+    // 1b. Optional Idempotency-Key validation (header or JSON body)
+    const rawHeaderKey = req?.headers?.['idempotency-key'] || req?.headers?.['Idempotency-Key'] || '';
+    const rawIdempotencyKey = typeof rawHeaderKey === 'string' && rawHeaderKey.trim()
+      ? rawHeaderKey.trim()
+      : (typeof data.idempotencyKey === 'string' ? data.idempotencyKey.trim() : '');
+    if (rawIdempotencyKey && !IDEMPOTENCY_KEY_RE.test(rawIdempotencyKey)) {
+      return res.status(422).json({
+        success: false,
+        code: 'INVALID_IDEMPOTENCY_KEY',
+        message: 'Invalid submission reference key. Please refresh the page and try again.',
+      });
+    }
+
+    let resolvedUniversity = null;
+    const isStudySvc = ['study-visa', 'mbbs', 'phd'].includes(service);
+    const rawUniSlug = isStudySvc
+      ? sanitize(data.targetUniversityId, 120).toLowerCase().replace(/[^a-z0-9-]/g, '')
+      : '';
 
     if (submissionType === 'business') {
       const org = sanitize(data.organizationName, 160);
@@ -299,6 +378,36 @@ export default async function handler(req, res) {
           message: 'The selected destination is not available for this service. Please choose a listed destination or Other Destination.',
         });
       }
+
+      if (rawUniSlug) {
+        if (Object.prototype.hasOwnProperty.call(INACTIVE_INSTITUTIONS_BY_SLUG, rawUniSlug)) {
+          const inactive = INACTIVE_INSTITUTIONS_BY_SLUG[rawUniSlug];
+          return res.status(422).json({
+            success: false,
+            code: 'INACTIVE_INSTITUTION',
+            ...(inactive?.successorSlug ? { successorSlug: inactive.successorSlug } : {}),
+            message: 'This institution is not currently available for new enquiries. Please select an active institution or submit a general enquiry without an institution selected.',
+          });
+        }
+        const activeMatch = Object.prototype.hasOwnProperty.call(ACTIVE_INSTITUTIONS_BY_SLUG, rawUniSlug)
+          ? ACTIVE_INSTITUTIONS_BY_SLUG[rawUniSlug]
+          : null;
+        if (!activeMatch) {
+          return res.status(422).json({
+            success: false,
+            code: 'UNKNOWN_INSTITUTION',
+            message: 'We could not verify the selected institution in our active directory. Please re-select it from the directory or clear the selection.',
+          });
+        }
+        if (targetCountry && targetCountry !== activeMatch.countrySlug) {
+          return res.status(422).json({
+            success: false,
+            code: 'INSTITUTION_COUNTRY_MISMATCH',
+            message: 'The selected institution does not match the selected destination country. Please re-select your destination and institution.',
+          });
+        }
+        resolvedUniversity = activeMatch;
+      }
     }
 
     // 3. Build sanitized payload with collision-resistant backend-generated reference
@@ -323,10 +432,14 @@ export default async function handler(req, res) {
       contactPerson: submissionType === 'business' ? sanitize(data.contactPerson, 120) : '',
       phone: sanitize(data.phone, 32),
       email: sanitize(data.email, 254),
-      targetCountry: submissionType === 'business' ? '' : targetCountry,
-      targetUniversityId: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitize(data.targetUniversityId, 120).toLowerCase().replace(/[^a-z0-9-]/g, '') : '',
-      targetUniversity: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitizeUniversityName(data.targetUniversity) : '',
-      targetDegreeLevel: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitize(data.targetDegreeLevel, 64) : '',
+      targetCountry: submissionType === 'business'
+        ? ''
+        : (resolvedUniversity ? resolvedUniversity.countrySlug : targetCountry),
+      targetUniversityId: isStudySvc ? (resolvedUniversity ? rawUniSlug : '') : '',
+      targetUniversity: isStudySvc
+        ? (resolvedUniversity ? resolvedUniversity.name : sanitizeUniversityName(data.targetUniversity))
+        : '',
+      targetDegreeLevel: isStudySvc ? sanitize(data.targetDegreeLevel, 64) : '',
       proposedScope: submissionType === 'business' ? sanitize(data.proposedScope, 2000) : '',
       notes: sanitize(data.notes) || sanitize(data.message),
       message: sanitize(data.message) || sanitize(data.notes),
@@ -341,84 +454,153 @@ export default async function handler(req, res) {
       travelClass: submissionType === 'flight' ? sanitize(data.travelClass, 32) : '',
       passengerCategory: submissionType === 'flight' ? sanitize(data.passengerCategory, 32) : '',
       specialNotes: submissionType === 'flight' ? sanitize(data.specialNotes, 2000) : '',
+      ...(rawIdempotencyKey ? { idempotencyKey: rawIdempotencyKey } : {}),
       receivedAt: timestamp,
     };
 
-    // 4. Support both documented webhook env vars (LEAD_WEBHOOK_URL and NOTIFICATION_WEBHOOK)
-    const webhookUrl = (process.env.NOTIFICATION_WEBHOOK || process.env.LEAD_WEBHOOK_URL || '').trim();
-    let webhookDelivered = false;
-    let webhookAttempted = false;
+    // 3b. Deduplicate retries / concurrent duplicates sharing the same Idempotency-Key
+    const payloadHash = rawIdempotencyKey ? hashPayloadForIdempotency(sanitizedLead) : '';
+    const nowMs = Date.now();
+    if (rawIdempotencyKey) {
+      const existing = idempotencyStore.get(rawIdempotencyKey);
+      if (existing && nowMs < existing.expiresAt) {
+        if (existing.payloadHash !== payloadHash) {
+          return res.status(409).json({
+            success: false,
+            code: 'IDEMPOTENCY_KEY_REUSED',
+            message: 'This submission reference was already used for a different enquiry. Please refresh and submit again.',
+          });
+        }
+        return res.status(200).json({ ...existing.body, deduplicated: true });
+      }
+      if (existing) idempotencyStore.delete(rawIdempotencyKey);
 
-    if (webhookUrl) {
-      webhookAttempted = true;
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 8000);
-        const webhookRes = await fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(sanitizedLead),
-          signal: controller.signal,
+      const inFlight = idempotencyInFlight.get(rawIdempotencyKey);
+      if (inFlight) {
+        if (inFlight.payloadHash !== payloadHash) {
+          return res.status(409).json({
+            success: false,
+            code: 'IDEMPOTENCY_KEY_REUSED',
+            message: 'This submission reference is already in progress for a different enquiry.',
+          });
+        }
+        const sharedResult = await inFlight.promise;
+        return res.status(sharedResult.status).json(
+          sharedResult.status === 200
+            ? { ...sharedResult.body, deduplicated: true }
+            : sharedResult.body
+        );
+      }
+    }
+
+    // 4. Forward to webhook (with Idempotency-Key header for durable cross-instance deduplication)
+    const executeDelivery = async () => {
+      const webhookUrl = (process.env.NOTIFICATION_WEBHOOK || process.env.LEAD_WEBHOOK_URL || '').trim();
+      let webhookDelivered = false;
+      let webhookAttempted = false;
+
+      if (webhookUrl) {
+        webhookAttempted = true;
+        try {
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 8000);
+          const webhookHeaders = { 'Content-Type': 'application/json' };
+          if (rawIdempotencyKey) webhookHeaders['Idempotency-Key'] = rawIdempotencyKey;
+          const webhookRes = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: webhookHeaders,
+            body: JSON.stringify(sanitizedLead),
+            signal: controller.signal,
+          });
+          clearTimeout(timeout);
+          if (webhookRes.ok) {
+            webhookDelivered = true;
+          } else {
+            console.error(`[Enquiry API] Webhook returned HTTP ${webhookRes.status} for ${leadId}.`);
+          }
+        } catch {
+          console.error(`[Enquiry API] Webhook request failed for ${leadId}.`);
+        }
+      }
+
+      // 5. Optional durable local disk fallback strictly in non-serverless local/self-hosted Node environments
+      let persistedLocally = false;
+      if (!process.env.VERCEL && !webhookDelivered) {
+        try {
+          const leadsFile = path.resolve('client-content/leads/enquiries.json');
+          if (fs.existsSync(leadsFile)) {
+            const currentLeads = JSON.parse(fs.readFileSync(leadsFile, 'utf8') || '[]');
+            currentLeads.push(sanitizedLead);
+            fs.writeFileSync(leadsFile, JSON.stringify(currentLeads, null, 2), 'utf8');
+            persistedLocally = true;
+          }
+        } catch {
+          console.warn(`[Enquiry API] Local lead persistence unavailable for ${leadId}.`);
+        }
+      }
+
+      // 6. Fail cleanly rather than confirming delivery when no persistent sink accepted the enquiry
+      if (webhookAttempted && !webhookDelivered) {
+        return {
+          status: 502,
+          body: {
+            success: false,
+            code: 'DELIVERY_FAILED',
+            deliveryStatus: 'delivery_failed',
+            message: 'We couldn’t send your enquiry right now. Your details are still on screen — please try again or contact us by phone or WhatsApp.',
+          },
+        };
+      }
+
+      if (!webhookDelivered && !persistedLocally) {
+        console.error(`[Enquiry API] CRITICAL: Delivery sink unconfigured or unavailable in runtime for ${leadId}.`);
+        return {
+          status: 503,
+          body: {
+            success: false,
+            code: 'DELIVERY_NOT_CONFIGURED',
+            deliveryStatus: 'delivery_unconfigured',
+            message: 'Online enquiry forwarding is currently unavailable. Please contact our Hanumangarh office directly on WhatsApp (+91 96803 95539) or telephone.',
+          },
+        };
+      }
+
+      console.log(`[Enquiry API] Accepted ${leadId} (${submissionType}, stage=${webhookDelivered ? 'webhook' : 'local'})`);
+      const body = {
+        success: true,
+        leadId,
+        service: sanitizedLead.service,
+        deliveryStage: webhookDelivered ? 'webhook_accepted' : 'local_disk_recorded',
+        deliveryStatus: webhookDelivered ? 'accepted_forwarded' : 'local_recorded',
+        message: webhookDelivered
+          ? 'Your enquiry has been accepted and forwarded to the Visa Convention team.'
+          : 'Your enquiry has been recorded in local storage.',
+      };
+      if (rawIdempotencyKey) {
+        idempotencyStore.set(rawIdempotencyKey, {
+          payloadHash,
+          body,
+          expiresAt: Date.now() + IDEMPOTENCY_TTL_MS,
         });
-        clearTimeout(timeout);
-        if (webhookRes.ok) {
-          webhookDelivered = true;
-        } else {
-          console.error(`[Enquiry API] Webhook returned HTTP ${webhookRes.status} for ${leadId}.`);
-        }
-      } catch {
-        console.error(`[Enquiry API] Webhook request failed for ${leadId}.`);
+        pruneIdempotencyStore(Date.now());
       }
-    }
+      return { status: 200, body };
+    };
 
-    // 5. Optional durable local disk fallback strictly in non-serverless local/self-hosted Node environments
-    let persistedLocally = false;
-    if (!process.env.VERCEL && !webhookDelivered) {
+    let deliveryResult;
+    if (rawIdempotencyKey) {
+      const promise = executeDelivery();
+      idempotencyInFlight.set(rawIdempotencyKey, { payloadHash, promise });
       try {
-        const leadsFile = path.resolve('client-content/leads/enquiries.json');
-        if (fs.existsSync(leadsFile)) {
-          const currentLeads = JSON.parse(fs.readFileSync(leadsFile, 'utf8') || '[]');
-          currentLeads.push(sanitizedLead);
-          fs.writeFileSync(leadsFile, JSON.stringify(currentLeads, null, 2), 'utf8');
-          persistedLocally = true;
-        }
-      } catch {
-        console.warn(`[Enquiry API] Local lead persistence unavailable for ${leadId}.`);
+        deliveryResult = await promise;
+      } finally {
+        idempotencyInFlight.delete(rawIdempotencyKey);
       }
+    } else {
+      deliveryResult = await executeDelivery();
     }
 
-    // 6. Fail cleanly rather than confirming delivery when no persistent sink accepted the enquiry
-    if (webhookAttempted && !webhookDelivered) {
-      return res.status(502).json({
-        success: false,
-        code: 'DELIVERY_FAILED',
-        deliveryStatus: 'delivery_failed',
-        message: 'We couldn’t send your enquiry right now. Your details are still on screen — please try again or contact us by phone or WhatsApp.',
-      });
-    }
-
-    if (!webhookDelivered && !persistedLocally) {
-      console.error(`[Enquiry API] CRITICAL: Delivery sink unconfigured or unavailable in runtime for ${leadId}.`);
-      return res.status(503).json({
-        success: false,
-        code: 'DELIVERY_NOT_CONFIGURED',
-        deliveryStatus: 'delivery_unconfigured',
-        message: 'Online enquiry forwarding is currently unavailable. Please contact our Hanumangarh office directly on WhatsApp (+91 96803 95539) or telephone.',
-      });
-    }
-
-    console.log(`[Enquiry API] Accepted ${leadId} (${submissionType}, stage=${webhookDelivered ? 'webhook' : 'local'})`);
-
-    return res.status(200).json({
-      success: true,
-      leadId,
-      service: sanitizedLead.service,
-      deliveryStage: webhookDelivered ? 'webhook_accepted' : 'local_disk_recorded',
-      deliveryStatus: webhookDelivered ? 'accepted_forwarded' : 'local_recorded',
-      message: webhookDelivered
-        ? 'Your enquiry has been accepted and forwarded to the Visa Convention team.'
-        : 'Your enquiry has been recorded in local storage.',
-    });
+    return res.status(deliveryResult.status).json(deliveryResult.body);
   } catch {
     console.error('[Enquiry API] Unexpected server error.');
     return res.status(500).json({

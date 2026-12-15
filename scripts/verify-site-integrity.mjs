@@ -38,12 +38,36 @@ for (const { name, re } of FORBIDDEN_UNI_PATTERNS) {
   check(`Dataset free of ${name}`, hits.length === 0, hits.map((h) => `${h.id} (${h.name})`).slice(0, 5).join(', '));
 }
 
-// Exact cleaned counts (974 published, 39 drafts = 1,013 total; drafted Campus Spain intermediary & closed Niagara College Toronto)
-check('Published university count matches cleaned dataset (974)', pubUnis.length === 974, `found ${pubUnis.length}`);
-check('Total university records match cleaned dataset (1013)', uniRaw.universities.length === 1013, `found ${uniRaw.universities.length}`);
+// Exact cleaned counts (957 published, 39 drafts, 11 archived, 7 hold = 1,014 total)
+check('Published university count matches cleaned dataset (957)', pubUnis.length === 957, `found ${pubUnis.length}`);
+check('Total university records match cleaned dataset (1014)', uniRaw.universities.length === 1014, `found ${uniRaw.universities.length}`);
 check('Campus Spain intermediary drafted', !pubUnis.some((u) => u.id === 'uni-campus-spain'));
 check('Closed Niagara College Toronto drafted', !pubUnis.some((u) => u.id === 'uni-niagara-college-toronto'));
+check('Suncrest College canonical merger published with blank city', Boolean(pubUnis.find((u) => u.id === 'uni-suncrest-college' && !u.city && u.officialWebsite === 'https://suncrestcollege.ca/')));
+check('Niagara College has multi-campus selector and blank single city', (() => {
+  const nc = pubUnis.find((u) => u.id === 'uni-niagara-college');
+  return Boolean(nc && !nc.city && Array.isArray(nc.campusLocations) && nc.campusLocations.includes('Welland') && nc.campusLocations.includes('Niagara-on-the-Lake'));
+})());
+check('ISC Paris uses www URL and blank multi-campus city', (() => {
+  const isc = pubUnis.find((u) => u.id === 'uni-isc-paris');
+  return Boolean(isc && !isc.city && isc.officialWebsite === 'https://www.iscparis.com/');
+})());
 check('Northeastern USA classified as Private Research University', pubUnis.find((u) => u.id === 'uni-northeastern-university-usa')?.institutionType === 'Private Research University');
+const priorityExcludedIds = [
+  'uni-fontbonne-university', 'uni-iowa-wesleyan-university', 'uni-brescia-university-college',
+  'uni-parkland-college', 'uni-cumberland-college-saskatchewan',
+  'uni-pacific-link-college', 'uni-international-european-university',
+  'uni-manitoba-institute-of-trades-and-technology-mitt',
+  'uni-academic-english-undergraduate', 'uni-omnes-education-ium', 'uni-te-pukenga-nzist',
+  'uni-queens-college', 'uni-umass-boston-umb',
+  'uni-university-of-north-carolina-at-greensboro-unc-greensboro',
+  'uni-rome-business-school-srl-rbs-italy',
+  'uni-cambridge-ruskin-international-college-cric-ta-aru-college',
+  'uni-plymouth-university-international-college',
+  'uni-birmingham-city-international-college',
+];
+const leakedPriority = pubUnis.filter((u) => priorityExcludedIds.includes(u.id));
+check('All 18 archived/held/consolidated priority records excluded from published list', leakedPriority.length === 0, leakedPriority.map((u) => u.id).join(', '));
 
 // Duplicate detection (same country + normalised name)
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -105,7 +129,12 @@ if (fs.existsSync('dist')) {
     }
     check('Public JSON omits tuition (tu), ranking (rk), studyLevels (lv), subjects (sb)', parsedIdx.every((r) => !('tu' in r) && !('rk' in r) && !('lv' in r) && !('sb' in r)));
     check('Public JSON contains no Medicine Hat MBBS or Presentation College', !/presentation college|collegesolved|gobritanya|english as second language program/i.test(rawIdx));
+    const idxSlugs = new Set(parsedIdx.map((r) => r.s));
+    const leakedIdxSlugs = ['fontbonne-university', 'iowa-wesleyan-university', 'brescia-university-college', 'parkland-college', 'cumberland-college-saskatchewan', 'pacific-link-college', 'international-european-university', 'manitoba-institute-of-trades-and-technology-mitt', 'academic-english-undergraduate', 'omnes-education-ium', 'te-pukenga-nzist', 'queens-college'].filter((s) => idxSlugs.has(s));
+    check('Public JSON excludes all archived/held priority slugs', leakedIdxSlugs.length === 0, leakedIdxSlugs.join(', '));
   }
+  check('Private audit CSV/JSON excluded from dist/', !fs.existsSync('dist/VC-974.csv') && !fs.existsSync('dist/VC-974-updated.csv') && !fs.existsSync('dist/VC-Antigravity.json'));
+  check('Private audit CSV/JSON excluded from public/', !fs.existsSync('public/VC-974.csv') && !fs.existsSync('public/VC-974-updated.csv') && !fs.existsSync('public/VC-Antigravity.json'));
 
   // Check Latvia HTML specifically
   const latviaHtml = fs.readFileSync('dist/study-abroad/latvia/index.html', 'utf8');
