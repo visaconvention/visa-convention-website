@@ -550,12 +550,20 @@ function getStarCount(rating?: number): number {
       restartAutoTimer();
     });
 
+    let didInitialAlign = false;
+    const ensureInitialAlign = () => {
+      if (didInitialAlign) return;
+      didInitialAlign = true;
+      alignAfterLayout();
+    };
+
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
           isInViewport = entries.some((entry) => entry.isIntersecting);
+          if (isInViewport) ensureInitialAlign();
         },
-        { threshold: 0.15 }
+        { rootMargin: '400px 0px', threshold: 0.01 }
       );
       io.observe(section);
     }
@@ -571,11 +579,15 @@ function getStarCount(rating?: number): number {
 
     if ('fonts' in document && document.fonts?.ready) {
       document.fonts.ready.then(() => {
-        alignAfterLayout();
+        if (didInitialAlign) alignAfterLayout();
       }).catch(() => {});
     }
 
-    alignAfterLayout();
+    if ('requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(ensureInitialAlign, { timeout: 1200 });
+    } else {
+      setTimeout(ensureInitialAlign, 200);
+    }
   }
 
   setupReviewsCarousel();

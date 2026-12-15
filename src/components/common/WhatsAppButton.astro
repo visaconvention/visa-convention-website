@@ -147,9 +147,9 @@ const whatsAppUrl = buildWhatsAppLink({ service, country, university });
     };
 
     if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(() => checkOverlap(), { timeout: 600 });
+      (window as any).requestIdleCallback(() => checkOverlap(), { timeout: 1500 });
     } else {
-      setTimeout(checkOverlap, 150);
+      setTimeout(checkOverlap, 350);
     }
     window.addEventListener('scroll', scheduleCheck, { passive: true });
     window.addEventListener('resize', scheduleCheck, { passive: true });
