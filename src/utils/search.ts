@@ -53,10 +53,10 @@ function extractAcronyms(rawName: string): { explicit: Set<string>; initials: Se
   const parenMatches = String(rawName || '').match(/\(([^)]+)\)/g) || [];
   for (const m of parenMatches) {
     const inner = normalizeSearchText(m);
-    if (inner && inner.length <= 12) {
+    if (inner && inner.length <= 16) {
       explicit.add(inner);
       const compact = inner.replace(/\s+/g, '');
-      if (compact.length <= 10) explicit.add(compact);
+      if (compact.length <= 14) explicit.add(compact);
     }
   }
   const stop = new Set(['of', 'and', 'the', 'in', 'at', 'for', 'to', 'de', 'la', 'des', 'et', 'du', 'fur', 'und']);
@@ -120,15 +120,46 @@ export function scoreInstitutionMatch(u: SearchableInstitution, rawQuery: string
   if (countryNorm === q || slugNorm === q) return 820;
 
   // 4. Exact verified city / campus match (splits multi-campus values like "Sydney & Brisbane")
+  const cityParts = cityNorm
+    ? String(u.ct || '')
+        .split(/\s*(?:,|&|\/|\band\b)\s*/i)
+        .map((p) => normalizeSearchText(p))
+        .filter(Boolean)
+    : [];
   if (cityNorm) {
     if (cityNorm === q) return 750;
-    const cityParts = String(u.ct || '')
-      .split(/\s*(?:,|&|\/|\band\b)\s*/i)
-      .map((p) => normalizeSearchText(p))
-      .filter(Boolean);
     if (cityParts.includes(q)) return 750;
   }
   if (campusNormList.includes(q)) return 740;
+
+  // 4b. Combined verified city/campus + country/alias match (e.g. "London UK", "London Canada")
+  if (qTokens.length >= 2) {
+    const matchesCountryOrAlias = (tok: string) => {
+      if (countryTokens.includes(tok) || slugNorm === tok) return true;
+      const tAliases = COUNTRY_ALIAS_TO_CANONICAL[tok];
+      return Boolean(tAliases && tAliases.some((a) => countryNorm === a || slugNorm === a));
+    };
+    const hasCountryTok = qTokens.some(matchesCountryOrAlias);
+    const nonCountryQuery = qTokens.filter((qt) => !matchesCountryOrAlias(qt)).join(' ');
+    if (hasCountryTok && nonCountryQuery) {
+      if (cityParts.includes(nonCountryQuery) || campusNormList.includes(nonCountryQuery)) {
+        return 790;
+      }
+      if (nameNorm.includes(nonCountryQuery) && qTokens.every((qt) => matchesCountryOrAlias(qt) || nameTokens.includes(qt) || aliasTokens.includes(qt))) {
+        return 770;
+      }
+    }
+    // Check two-word country names (e.g. "united kingdom", "united states", "new zealand")
+    const twoWordCountrySuffixes = ['united kingdom', 'united states', 'new zealand', 'south korea', 'czech republic', 'united arab emirates'];
+    for (const cName of twoWordCountrySuffixes) {
+      if (countryNorm === cName && q.endsWith(` ${cName}`)) {
+        const locPart = q.slice(0, -(cName.length + 1)).trim();
+        if (locPart && (cityParts.includes(locPart) || campusNormList.includes(locPart))) {
+          return 790;
+        }
+      }
+    }
+  }
 
   // Multi-word alias expansion inside query (e.g. "uk london")
   const isShort = q.length <= 3 && qTokens.length === 1;
@@ -186,7 +217,7 @@ export function searchAndRankInstitutions<T extends SearchableInstitution>(
     const score = scoreInstitutionMatch(list[i], q);
     if (score > 0) scored.push({ item: list[i], score, idx: i });
   }
-  scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
+  scored.sort((a, b) => b.score - a.score || a.item.n.localeCompare(b.item.n, 'en') || a.idx - b.idx);
   return scored.map((s) => s.item);
 }
 

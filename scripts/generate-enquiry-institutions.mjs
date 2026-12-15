@@ -20,10 +20,17 @@ for (const u of all) {
   if (!slug) continue;
   const status = u.publicationStatus || 'published';
   if (status === 'published') {
+    const campuses = Array.isArray(u.campusLocations)
+      ? u.campusLocations
+          .map((c) => String(c || '').trim())
+          .filter(Boolean)
+          .filter((c, i, arr) => arr.findIndex((x) => x.toLowerCase() === c.toLowerCase()) === i)
+      : [];
     active[slug] = {
       id: u.id,
       countrySlug: String(u.countrySlug || '').trim().toLowerCase(),
       name: u.name,
+      ...(campuses.length > 0 ? { campuses } : {}),
     };
   } else {
     inactive[slug] = {

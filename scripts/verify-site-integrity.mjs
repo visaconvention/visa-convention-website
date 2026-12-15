@@ -38,8 +38,8 @@ for (const { name, re } of FORBIDDEN_UNI_PATTERNS) {
   check(`Dataset free of ${name}`, hits.length === 0, hits.map((h) => `${h.id} (${h.name})`).slice(0, 5).join(', '));
 }
 
-// Exact cleaned counts (957 published, 39 drafts, 11 archived, 7 hold = 1,014 total)
-check('Published university count matches cleaned dataset (957)', pubUnis.length === 957, `found ${pubUnis.length}`);
+// Exact cleaned counts (954 published, 39 drafts, 13 archived, 8 hold = 1,014 total)
+check('Published university count matches cleaned dataset (954)', pubUnis.length === 954, `found ${pubUnis.length}`);
 check('Total university records match cleaned dataset (1014)', uniRaw.universities.length === 1014, `found ${uniRaw.universities.length}`);
 check('Campus Spain intermediary drafted', !pubUnis.some((u) => u.id === 'uni-campus-spain'));
 check('Closed Niagara College Toronto drafted', !pubUnis.some((u) => u.id === 'uni-niagara-college-toronto'));
@@ -66,8 +66,18 @@ const priorityExcludedIds = [
   'uni-plymouth-university-international-college',
   'uni-birmingham-city-international-college',
 ];
-const leakedPriority = pubUnis.filter((u) => priorityExcludedIds.includes(u.id));
-check('All 18 archived/held/consolidated priority records excluded from published list', leakedPriority.length === 0, leakedPriority.map((u) => u.id).join(', '));
+check('Great Plains College has verified multi-campus DLI selector', (() => {
+  const gpc = pubUnis.find((u) => u.id === 'uni-great-plains-college');
+  return Boolean(gpc && !gpc.city && Array.isArray(gpc.campusLocations) && gpc.campusLocations.includes('Swift Current') && gpc.campusLocations.includes('Kindersley') && gpc.campusLocations.includes('Warman'));
+})());
+check('Algebra Bernays University rename applied with former alias preserved', (() => {
+  const alg = pubUnis.find((u) => u.id === 'uni-algebra-university-college-croatia');
+  return Boolean(alg && alg.name === 'Algebra Bernays University' && Array.isArray(alg.aliases) && alg.aliases.includes('Algebra University College'));
+})());
+check('All 21 archived/held/consolidated priority records excluded from published list', (() => {
+  const ext = [...priorityExcludedIds, 'uni-loyalist-college-toronto', 'uni-st-clair-college-ace-acumen-academy-toronto', 'uni-cambridge-education-group-ceg-oncampus-usa'];
+  return pubUnis.filter((u) => ext.includes(u.id)).length === 0;
+})());
 
 // Duplicate detection (same country + normalised name)
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -130,11 +140,11 @@ if (fs.existsSync('dist')) {
     check('Public JSON omits tuition (tu), ranking (rk), studyLevels (lv), subjects (sb)', parsedIdx.every((r) => !('tu' in r) && !('rk' in r) && !('lv' in r) && !('sb' in r)));
     check('Public JSON contains no Medicine Hat MBBS or Presentation College', !/presentation college|collegesolved|gobritanya|english as second language program/i.test(rawIdx));
     const idxSlugs = new Set(parsedIdx.map((r) => r.s));
-    const leakedIdxSlugs = ['fontbonne-university', 'iowa-wesleyan-university', 'brescia-university-college', 'parkland-college', 'cumberland-college-saskatchewan', 'pacific-link-college', 'international-european-university', 'manitoba-institute-of-trades-and-technology-mitt', 'academic-english-undergraduate', 'omnes-education-ium', 'te-pukenga-nzist', 'queens-college'].filter((s) => idxSlugs.has(s));
+    const leakedIdxSlugs = ['fontbonne-university', 'iowa-wesleyan-university', 'brescia-university-college', 'parkland-college', 'cumberland-college-saskatchewan', 'pacific-link-college', 'international-european-university', 'manitoba-institute-of-trades-and-technology-mitt', 'academic-english-undergraduate', 'omnes-education-ium', 'te-pukenga-nzist', 'queens-college', 'loyalist-college-toronto', 'st-clair-college-ace-acumen-academy-toronto', 'cambridge-education-group-ceg-oncampus-usa'].filter((s) => idxSlugs.has(s));
     check('Public JSON excludes all archived/held priority slugs', leakedIdxSlugs.length === 0, leakedIdxSlugs.join(', '));
   }
-  check('Private audit CSV/JSON excluded from dist/', !fs.existsSync('dist/VC-974.csv') && !fs.existsSync('dist/VC-974-updated.csv') && !fs.existsSync('dist/VC-Antigravity.json'));
-  check('Private audit CSV/JSON excluded from public/', !fs.existsSync('public/VC-974.csv') && !fs.existsSync('public/VC-974-updated.csv') && !fs.existsSync('public/VC-Antigravity.json'));
+  check('Private audit CSV/JSON excluded from dist/', !fs.existsSync('dist/VC-974.csv') && !fs.existsSync('dist/VC-974-updated.csv') && !fs.existsSync('dist/VC-974-final-verified.csv') && !fs.existsSync('dist/VC-unresolved-institutions.csv') && !fs.existsSync('dist/VC-Antigravity.json'));
+  check('Private audit CSV/JSON excluded from public/', !fs.existsSync('public/VC-974.csv') && !fs.existsSync('public/VC-974-updated.csv') && !fs.existsSync('public/VC-974-final-verified.csv') && !fs.existsSync('public/VC-unresolved-institutions.csv') && !fs.existsSync('public/VC-Antigravity.json'));
 
   // Check Latvia HTML specifically
   const latviaHtml = fs.readFileSync('dist/study-abroad/latvia/index.html', 'utf8');
@@ -327,6 +337,39 @@ if (fs.existsSync('dist')) {
   const badRankingFiles = allHtml.filter((fp) => /top-ranked comprehensive research university|most international universities in North America|single-country quotas/i.test(fs.readFileSync(fp, 'utf8')));
   check('All built HTML files free of removed ranking/quota claims', badRankingFiles.length === 0, badRankingFiles.slice(0, 5).join(', '));
   check('Built HTML count logged', allHtml.length > 100, `count=${allHtml.length}`);
+  // Broken internal link & canonical URL verification across all built HTML files
+  const brokenLinks = [];
+  const badCanonicals = [];
+  for (const fp of allHtml) {
+    const html = fs.readFileSync(fp, 'utf8');
+    const relPage = path.relative('dist', fp).replace(/\\/g, '/');
+    if (relPage !== '404.html' && relPage !== 'design-system/index.html') {
+      const canon = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1] || '';
+      if (!canon || !canon.startsWith('https://visa-convention-website.vercel.app/')) {
+        badCanonicals.push(`${relPage}: ${canon || 'MISSING'}`);
+      }
+    }
+    for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
+      const target = decodeURIComponent(m[1]);
+      if (target === '/' || target.startsWith('/_astro/') || target.startsWith('/assets/')) continue;
+      if (/^\/(contact|universities|services|study-abroad|about|success-stories|privacy-policy|terms|partnerships)\/?/.test(target)) {
+        const clean = target.replace(/^\/+/, '').replace(/\/+$/, '');
+        const cand1 = path.join('dist', clean, 'index.html');
+        const cand2 = path.join('dist', clean);
+        if (!fs.existsSync(cand1) && !fs.existsSync(cand2)) {
+          brokenLinks.push(`${relPage} -> ${target}`);
+        }
+      }
+    }
+  }
+  check('Zero broken internal route links across built HTML', brokenLinks.length === 0, brokenLinks.slice(0, 8).join('; '));
+  check('All indexable pages declare approved canonical URL', badCanonicals.length === 0, badCanonicals.slice(0, 8).join('; '));
+  const tvHtmlCheck = fs.readFileSync('dist/services/tourist-visa/index.html', 'utf8');
+  const tvUniqueCnt = new Set([...tvHtmlCheck.matchAll(/data-dest-slug="([^"]+)"/g)].map((m) => m[1])).size;
+  const tvRegionalCnt = [...tvHtmlCheck.matchAll(/data-dest-slug="([^"]+)"/g)].length;
+  check('Tourist Visa preserves 96 unique destinations & 97 regional entries', tvUniqueCnt === 96 && tvRegionalCnt === 97, `unique=${tvUniqueCnt} regional=${tvRegionalCnt}`);
+  const homeRevCnt = (homeHtmlCheck.match(/data-review-slide/g) || []).length;
+  check('Homepage preserves all 6 review slides', homeRevCnt === 6, `found ${homeRevCnt}`);
   console.log(`Built HTML pages: ${allHtml.length} | Sitemap URLs: ${(sitemap.match(/<loc>/g) || []).length}`);
 }
 

@@ -391,22 +391,10 @@ const mbbsCountries = uniqueCountryNames.map((name) => {
             other.classList.toggle('bg-white', !isSelected);
           });
 
-          if (uniInput) {
-            uniInput.value = uniName;
-          }
-
-          if (countrySelect && countryName) {
-            const options = Array.from(countrySelect.options);
-            const match = options.find((opt) => opt.text.toLowerCase().includes(countryName.toLowerCase()));
-            if (match) {
-              countrySelect.value = match.value;
-            }
-          }
-
-          if (contextBanner && contextBannerText) {
-            contextBannerText.textContent = `Pre-selected: ${uniName} (${countryName})`;
-            contextBanner.classList.remove('hidden');
-          }
+          const countrySlug = card.getAttribute('data-country-slug') || '';
+          document.dispatchEvent(new CustomEvent('vc:set-enquiry-context', {
+            detail: { university: uniName, universityId: '', campus: '', countrySlug },
+          }));
 
           // Scroll to enquiry form respecting reduced motion
           const enquiryEl = document.getElementById('enquiry');

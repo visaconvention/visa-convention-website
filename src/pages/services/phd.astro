@@ -330,18 +330,9 @@ const approvedUniversities = [
             other.classList.toggle('bg-white', !isSelected);
           });
 
-          if (uniInput) {
-            uniInput.value = uniName;
-          }
-
-          if (countrySelect && countrySlug) {
-            countrySelect.value = countrySlug;
-          }
-
-          if (contextBanner && contextBannerText) {
-            contextBannerText.textContent = `Pre-selected: ${uniName} (${countryName})`;
-            contextBanner.classList.remove('hidden');
-          }
+          document.dispatchEvent(new CustomEvent('vc:set-enquiry-context', {
+            detail: { university: uniName, universityId: '', campus: '', countrySlug },
+          }));
 
           // Scroll to enquiry form respecting reduced motion
           const enquiryEl = document.getElementById('enquiry');

@@ -274,7 +274,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
         </div>
       </div>
 
-      <!-- Hidden fields preserving university and degree selection in dedicated application workflows & preselected context -->
+      <!-- Hidden fields preserving structured context separately from customer-written message -->
       <input
         type="hidden"
         id="form-university-id"
@@ -289,9 +289,27 @@ const dropdownCountries = customCountries && customCountries.length > 0
       />
       <input
         type="hidden"
+        id="form-campus"
+        name="target_campus"
+        value=""
+      />
+      <input
+        type="hidden"
         id="form-degree"
         name="target_degree_level"
         value={selectedDegreeLevel}
+      />
+      <input
+        type="hidden"
+        id="form-occupation"
+        name="target_occupation"
+        value=""
+      />
+      <input
+        type="hidden"
+        id="form-applicant-category"
+        name="applicant_category"
+        value=""
       />
 
       <!-- Message (Optional) with initial height 80-100px -->
@@ -488,7 +506,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
               sessionStorage.removeItem(DRAFT_KEY);
             } else if (parsed.data) {
               var saved = parsed.data;
-              if (saved['form-service']) {
+              var sp = new URLSearchParams(window.location.search);
+              var hasExplicitUrlContext = Boolean(sp.get('service') || sp.get('country') || sp.get('universityId') || sp.get('uniId') || sp.get('university') || sp.get('campus'));
+              if (saved['form-service'] && !hasExplicitUrlContext) {
                 var srvEl = document.getElementById('form-service');
                 if (srvEl && !srvEl.value) {
                   srvEl.value = saved['form-service'];
@@ -500,6 +520,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
               }
               fieldIds.forEach(function (id) {
                 if (id === 'form-service') return;
+                if (id === 'form-country' && hasExplicitUrlContext) return;
                 var el = document.getElementById(id);
                 if (el && !el.disabled && typeof saved[id] === 'string' && !el.value) {
                   if (id === 'form-country') {
@@ -626,7 +647,10 @@ const dropdownCountries = customCountries && customCountries.length > 0
     const countrySelect = document.getElementById('form-country') as HTMLSelectElement | null;
     const universityIdInput = document.getElementById('form-university-id') as HTMLInputElement | null;
     const universityInput = document.getElementById('form-university') as HTMLInputElement | null;
+    const campusInput = document.getElementById('form-campus') as HTMLInputElement | null;
     const degreeInput = document.getElementById('form-degree') as HTMLInputElement | null;
+    const occupationInput = document.getElementById('form-occupation') as HTMLInputElement | null;
+    const categoryInput = document.getElementById('form-applicant-category') as HTMLInputElement | null;
     const standardFields = document.getElementById('standard-candidate-fields');
     const businessFields = document.getElementById('business-partnership-fields');
     const timestampField = document.getElementById('form-render-timestamp') as HTMLInputElement | null;
@@ -719,14 +743,14 @@ const dropdownCountries = customCountries && customCountries.length > 0
     const paramUni = urlParams.get('university') || urlParams.get('institution');
     const paramLevel = urlParams.get('level') || urlParams.get('degree');
     const paramCampus = (urlParams.get('campus') || '').trim();
-    const paramCategory = urlParams.get('category');
-    const paramOccupation = urlParams.get('occupation');
-    const messageField = document.getElementById('form-message') as HTMLTextAreaElement | null;
+    const paramCategory = (urlParams.get('category') || '').trim();
+    const paramOccupation = (urlParams.get('occupation') || '').trim();
     const contextBanner = document.getElementById('enquiry-context-banner');
     const contextBannerService = document.getElementById('context-banner-service');
     const contextBannerText = document.getElementById('context-banner-text');
     const clearContextBtn = document.getElementById('clear-context-btn');
 
+    let hasUrlServiceContext = Boolean(paramService);
     if (paramService && serviceSelect) {
       const normalizedService =
         paramService === 'bachelors-abroad' || paramService === 'masters-abroad'
@@ -772,35 +796,94 @@ const dropdownCountries = customCountries && customCountries.length > 0
     if (paramLevel && degreeInput && (!initialService || studyServiceSet.has(initialService))) {
       degreeInput.value = paramLevel;
     }
+    if (paramCampus && campusInput && paramUniId && (!initialService || studyServiceSet.has(initialService))) {
+      campusInput.value = paramCampus;
+    }
+    if (paramCategory && categoryInput && (!initialService || studyServiceSet.has(initialService))) {
+      categoryInput.value = paramCategory.replace(/-/g, ' ');
+    }
+    if (paramOccupation && occupationInput && initialService === 'work-visa') {
+      occupationInput.value = paramOccupation.replace(/-/g, ' ');
+    }
 
-    // Resolve unambiguous institution identity from authoritative index ONLY when universityId is supplied
+    // Authoritative context state (guarded against delayed async index responses)
+    let uniResolveGen = 0;
     let verifiedUniCity = '';
     let verifiedUniCountry = '';
-    let activeCampus = paramCampus;
+    let verifiedUniCampuses: string[] = [];
     let inactiveUniNotice = '';
+
+    function clearUniversityContext(clearDegree = false) {
+      if (universityIdInput) universityIdInput.value = '';
+      if (universityInput) universityInput.value = '';
+      if (campusInput) campusInput.value = '';
+      if (clearDegree && degreeInput) degreeInput.value = '';
+      verifiedUniCity = '';
+      verifiedUniCountry = '';
+      verifiedUniCampuses = [];
+      inactiveUniNotice = '';
+    }
+
+    function syncUrlContextParams() {
+      try {
+        const nextUrl = new URL(window.location.href);
+        const sp = nextUrl.searchParams;
+        const contextKeys = ['service', 'country', 'university', 'institution', 'universityId', 'uniId', 'campus', 'level', 'degree', 'category', 'occupation'];
+        contextKeys.forEach((k) => sp.delete(k));
+        const curService = serviceSelect?.value || '';
+        const curCountry = countrySelect?.value || '';
+        const curUniId = universityIdInput?.value.trim() || '';
+        const curUni = universityInput?.value.trim() || '';
+        const curCampus = campusInput?.value.trim() || '';
+        const curDegree = degreeInput?.value.trim() || '';
+        const curOccupation = occupationInput?.value.trim() || '';
+        const curCategory = categoryInput?.value.trim() || '';
+
+        if (curService && curService !== defaultService) sp.set('service', curService);
+        if (curCountry && curCountry !== defaultCountry) sp.set('country', curCountry);
+        if (curUni) sp.set('university', curUni);
+        if (curUniId) sp.set('universityId', curUniId);
+        if (curCampus) sp.set('campus', curCampus);
+        if (curDegree) sp.set('level', curDegree);
+        if (curOccupation) sp.set('occupation', curOccupation);
+        if (curCategory) sp.set('category', curCategory);
+
+        const nextSearch = sp.toString();
+        const rel = `${nextUrl.pathname}${nextSearch ? `?${nextSearch}` : ''}${nextUrl.hash}`;
+        const curRel = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (rel !== curRel) {
+          window.history.replaceState(null, '', rel);
+        }
+      } catch (_) {}
+    }
+
+    const defaultCountry = form.getAttribute('data-default-country') || '';
+
+    // Resolve unambiguous institution identity & verified campus from authoritative index ONLY when universityId is supplied
     if (paramUniId && (!initialService || studyServiceSet.has(initialService))) {
+      const myGen = ++uniResolveGen;
       fetch('/data/universities-index.json', { headers: { Accept: 'application/json' } })
         .then((r) => (r.ok ? r.json() : null))
         .then((list) => {
+          if (myGen !== uniResolveGen) return;
           if (!Array.isArray(list)) return;
           let match = list.find((item: any) => String(item?.s || '').toLowerCase() === paramUniId);
+          let redirected = false;
           if (!match) {
             const redirectSlug = (LEGACY_INSTITUTION_REDIRECTS as Record<string, string>)[paramUniId];
             if (redirectSlug) {
               match = list.find((item: any) => String(item?.s || '').toLowerCase() === redirectSlug);
               if (match) {
+                redirected = true;
                 inactiveUniNotice = `Updated to ${String(match.n)}.`;
               }
             }
           }
           if (!match) {
-            // Clear stale/archived/held/unknown institution so form cannot submit an inactive slug
-            if (universityIdInput) universityIdInput.value = '';
-            if (universityInput) universityInput.value = '';
-            verifiedUniCity = '';
-            verifiedUniCountry = '';
-            activeCampus = '';
+            // Clear stale/archived/held/unknown institution & campus so form cannot submit invalid slugs
+            clearUniversityContext(false);
             inactiveUniNotice = 'That institution option is not currently available for new enquiries. Please select an active destination or send a general enquiry.';
+            syncUrlContextParams();
             refreshContextBanner();
             return;
           }
@@ -811,6 +894,28 @@ const dropdownCountries = customCountries && customCountries.length > 0
           }
           verifiedUniCity = match.ct ? String(match.ct) : '';
           verifiedUniCountry = match.cs ? String(match.cs).toLowerCase() : '';
+          verifiedUniCampuses = Array.isArray(match.cl)
+            ? match.cl.map((c: any) => String(c || '').trim()).filter(Boolean)
+            : [];
+
+          // Validate supplied campus against authoritative campus list for the resolved institution
+          const requestedCampus = campusInput?.value.trim() || paramCampus;
+          if (requestedCampus) {
+            const validCampus = verifiedUniCampuses.find(
+              (c) => c.toLowerCase() === requestedCampus.toLowerCase()
+            );
+            if (validCampus) {
+              if (campusInput) campusInput.value = validCampus;
+            } else {
+              if (campusInput) campusInput.value = '';
+              if (redirected) {
+                inactiveUniNotice = `Updated to ${String(match.n)}. Previous campus selection cleared.`;
+              } else {
+                inactiveUniNotice = `The requested campus is not listed for ${String(match.n)} and has been cleared.`;
+              }
+            }
+          }
+          syncUrlContextParams();
           refreshContextBanner();
         })
         .catch(() => {});
@@ -820,35 +925,18 @@ const dropdownCountries = customCountries && customCountries.length > 0
     const activeDegree = degreeInput?.value.trim() || '';
     const activeCountry = paramCountry || '';
 
-    if (activeCampus && messageField && !messageField.value.includes('Campus:')) {
-      messageField.value = `Campus: ${activeCampus}\n` + messageField.value;
-    }
-    if (activeDegree && messageField && !messageField.value.includes('Degree Level:')) {
-      messageField.value = `Degree Level: ${activeDegree}\n` + messageField.value;
-    }
-    if (paramCategory && messageField && !messageField.value.trim()) {
-      messageField.value = `Applicant Category: ${paramCategory.replace(/-/g, ' ')}\n`;
-    }
-    if (paramOccupation && messageField && !messageField.value.trim()) {
-      messageField.value = `Occupational Focus: ${paramOccupation.replace(/-/g, ' ')}\n`;
-    }
-
     function refreshContextBanner() {
       if (!contextBanner || !contextBannerText) return;
       const isBusiness = serviceSelect?.value === 'business-partnership';
       if (isBusiness) {
         if (countrySelect) countrySelect.value = '';
-        if (universityIdInput) universityIdInput.value = '';
-        if (universityInput) universityInput.value = '';
-        verifiedUniCity = '';
-        verifiedUniCountry = '';
-        activeCampus = '';
-        inactiveUniNotice = '';
-        if (degreeInput) degreeInput.value = '';
+        clearUniversityContext(true);
+        if (occupationInput) occupationInput.value = '';
+        if (categoryInput) categoryInput.value = '';
         contextBanner.classList.add('hidden');
         return;
       }
-      const displayService = serviceSelect?.value || paramService || '';
+      const displayService = serviceSelect?.value || '';
       const sOpt = serviceSelect?.selectedOptions?.[0];
       const serviceLabel = displayService
         ? (sOpt?.textContent?.trim() || displayService.replace(/-/g, ' '))
@@ -858,21 +946,24 @@ const dropdownCountries = customCountries && customCountries.length > 0
         ? (selectedCountryOpt?.textContent?.trim() || countrySelect.value.replace(/-/g, ' '))
         : '';
       const curUni = universityInput?.value.trim() || '';
+      const curCampus = campusInput?.value.trim() || '';
       const curDegree = degreeInput?.value.trim() || '';
+      const curOccupation = occupationInput?.value.trim() || '';
+      const curCategory = categoryInput?.value.trim() || '';
 
       const detailParts: string[] = [];
       if (curUni) {
-        const loc = [activeCampus || verifiedUniCity, displayCountry].filter(Boolean).join(', ');
+        const loc = [curCampus || verifiedUniCity, displayCountry].filter(Boolean).join(', ');
         detailParts.push(loc ? `${curUni} — ${loc}` : curUni);
       } else if (displayCountry) {
         detailParts.push(displayCountry);
       }
       if (inactiveUniNotice) detailParts.push(inactiveUniNotice);
       if (curDegree) detailParts.push(`Level: ${curDegree}`);
-      if (paramCategory) detailParts.push(`Profile: ${paramCategory.replace(/-/g, ' ')}`);
-      if (paramOccupation) detailParts.push(`Occupation: ${paramOccupation.replace(/-/g, ' ')}`);
+      if (curCategory) detailParts.push(`Profile: ${curCategory}`);
+      if (curOccupation) detailParts.push(`Occupation: ${curOccupation}`);
 
-      const hasSelection = Boolean(displayCountry || curUni || curDegree || inactiveUniNotice || paramCategory || paramOccupation || paramService);
+      const hasSelection = Boolean(displayCountry || curUni || curCampus || curDegree || inactiveUniNotice || curCategory || curOccupation || hasUrlServiceContext);
       if (hasSelection && (detailParts.length > 0 || serviceLabel)) {
         if (contextBannerService) {
           contextBannerService.textContent = serviceLabel || 'Selected';
@@ -884,35 +975,63 @@ const dropdownCountries = customCountries && customCountries.length > 0
       }
     }
 
-    if (paramService || activeCountry || activeUni || paramUniId || activeDegree || paramCategory || paramOccupation) {
+    if (paramService || activeCountry || activeUni || paramUniId || activeDegree || paramCampus || paramCategory || paramOccupation) {
       refreshContextBanner();
     }
 
     clearContextBtn?.addEventListener('click', () => {
+      uniResolveGen++;
+      hasUrlServiceContext = false;
       if (serviceSelect) {
         serviceSelect.value = defaultService || '';
       }
+      clearUniversityContext(true);
+      if (occupationInput) occupationInput.value = '';
+      if (categoryInput) categoryInput.value = '';
       if (countrySelect) {
         countrySelect.value = '';
         countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
       }
-      if (universityIdInput) universityIdInput.value = '';
-      if (universityInput) universityInput.value = '';
-      verifiedUniCity = '';
-      verifiedUniCountry = '';
-      activeCampus = '';
-      inactiveUniNotice = '';
-      if (degreeInput) degreeInput.value = '';
-      if (messageField) {
-        messageField.value = messageField.value
-          .replace(/^Campus:.*\n?/gm, '')
-          .replace(/^Degree Level:.*\n?/gm, '')
-          .replace(/\[Work Visa Occupation:.*?\]\s*/g, '')
-          .trimStart();
-      }
+      // Note: customer-written #form-message, name, phone, and email are strictly preserved!
+      syncUrlContextParams();
       contextBanner?.classList.add('hidden');
       document.dispatchEvent(new CustomEvent('vc:enquiry-context-cleared'));
       syncServiceMode(false);
+    });
+
+    // Structured context updates from page-level selectors (MBBS, PhD, Work Visa occupations)
+    document.addEventListener('vc:set-enquiry-context', (evt: Event) => {
+      const detail = (evt as CustomEvent)?.detail || {};
+      uniResolveGen++;
+      if (detail.countrySlug && countrySelect) {
+        ensureSelectOption(countrySelect, String(detail.countrySlug));
+      }
+      if ('universityId' in detail && universityIdInput) {
+        universityIdInput.value = detail.universityId ? String(detail.universityId) : '';
+      }
+      if ('university' in detail && universityInput) {
+        universityInput.value = detail.university ? String(detail.university) : '';
+        verifiedUniCountry = detail.countrySlug
+          ? String(detail.countrySlug).toLowerCase()
+          : (countrySelect?.value ? countrySelect.value.toLowerCase() : '');
+        verifiedUniCity = detail.city ? String(detail.city) : '';
+        verifiedUniCampuses = Array.isArray(detail.campuses) ? detail.campuses : [];
+        inactiveUniNotice = '';
+      }
+      if ('campus' in detail && campusInput) {
+        campusInput.value = detail.campus ? String(detail.campus) : '';
+      }
+      if ('degree' in detail && degreeInput) {
+        degreeInput.value = detail.degree ? String(detail.degree) : '';
+      }
+      if ('occupation' in detail && occupationInput) {
+        occupationInput.value = detail.occupation ? String(detail.occupation) : '';
+      }
+      if ('applicantCategory' in detail && categoryInput) {
+        categoryInput.value = detail.applicantCategory ? String(detail.applicantCategory) : '';
+      }
+      syncUrlContextParams();
+      refreshContextBanner();
     });
 
     // Single authoritative service-change synchroniser across all EnquiryForm pages
@@ -935,14 +1054,13 @@ const dropdownCountries = customCountries && customCountries.length > 0
           'form-phone:form-phone-error',
           'form-email:form-email-error',
         ]);
+        uniResolveGen++;
+        hasUrlServiceContext = false;
         if (countrySelect) countrySelect.value = '';
-        if (universityIdInput) universityIdInput.value = '';
-        if (universityInput) universityInput.value = '';
-        verifiedUniCity = '';
-        verifiedUniCountry = '';
-        activeCampus = '';
-        inactiveUniNotice = '';
-        if (degreeInput) degreeInput.value = '';
+        clearUniversityContext(true);
+        if (occupationInput) occupationInput.value = '';
+        if (categoryInput) categoryInput.value = '';
+        if (switchedService) syncUrlContextParams();
         contextBanner?.classList.add('hidden');
       } else {
         clearBranchErrors([
@@ -953,17 +1071,20 @@ const dropdownCountries = customCountries && customCountries.length > 0
           'form-business-scope:form-business-scope-error',
         ]);
         if (switchedService) {
+          uniResolveGen++;
+          hasUrlServiceContext = false;
           const prevCountry = countrySelect?.value || '';
           const nextCountry = repopulateCountriesForService(currentService, prevCountry);
           if (!studyServiceSet.has(currentService)) {
-            if (universityIdInput) universityIdInput.value = '';
-            if (universityInput) universityInput.value = '';
-            verifiedUniCity = '';
-            verifiedUniCountry = '';
-            activeCampus = '';
-            inactiveUniNotice = '';
-            if (degreeInput) degreeInput.value = '';
+            clearUniversityContext(true);
+            if (categoryInput) categoryInput.value = '';
+          } else if (nextCountry !== prevCountry) {
+            clearUniversityContext(false);
           }
+          if (currentService !== 'work-visa' && occupationInput) {
+            occupationInput.value = '';
+          }
+          syncUrlContextParams();
           if (nextCountry !== prevCountry) {
             contextBanner?.classList.add('hidden');
           }
@@ -1010,19 +1131,15 @@ const dropdownCountries = customCountries && customCountries.length > 0
     serviceSelect?.addEventListener('change', () => syncServiceMode(true));
     countrySelect?.addEventListener('change', () => {
       if (countrySelect.value) trackCountrySelect(countrySelect.value);
-      // Clear stale institution context if user manually switches to a different country
-      if (
-        (universityIdInput?.value || universityInput?.value) &&
-        verifiedUniCountry &&
-        countrySelect.value.toLowerCase() !== verifiedUniCountry
-      ) {
-        if (universityIdInput) universityIdInput.value = '';
-        if (universityInput) universityInput.value = '';
-        verifiedUniCity = '';
-        verifiedUniCountry = '';
-        activeCampus = '';
-        inactiveUniNotice = '';
+      const nextC = countrySelect.value.toLowerCase();
+      // Cancel any in-flight index resolution and clear incompatible institution & campus context
+      if (universityIdInput?.value || universityInput?.value || campusInput?.value || inactiveUniNotice) {
+        if (!verifiedUniCountry || nextC !== verifiedUniCountry) {
+          uniResolveGen++;
+          clearUniversityContext(false);
+        }
       }
+      syncUrlContextParams();
       const isTouristPageDefault = defaultService === 'tourist-visa' && serviceSelect?.value === 'tourist-visa';
       if (!isTouristPageDefault) {
         refreshContextBanner();
@@ -1087,17 +1204,17 @@ const dropdownCountries = customCountries && customCountries.length > 0
 
     // Reset another request
     submitAnotherBtn?.addEventListener('click', () => {
+      uniResolveGen++;
+      hasUrlServiceContext = false;
       form.reset();
-      if (universityIdInput) universityIdInput.value = '';
-      if (universityInput) universityInput.value = '';
-      verifiedUniCity = '';
-      verifiedUniCountry = '';
-      activeCampus = '';
-      inactiveUniNotice = '';
+      clearUniversityContext(true);
+      if (occupationInput) occupationInput.value = '';
+      if (categoryInput) categoryInput.value = '';
       lastAttemptFingerprint = '';
       lastAttemptIdempotencyKey = '';
       if (defaultService && serviceSelect) serviceSelect.value = defaultService;
       repopulateCountriesForService(serviceSelect?.value || defaultService || '', '');
+      syncUrlContextParams();
       if (successBadge) {
         successBadge.textContent = '';
         successBadge.classList.add('hidden');
@@ -1174,7 +1291,10 @@ const dropdownCountries = customCountries && customCountries.length > 0
         const country = (document.getElementById('form-country') as HTMLSelectElement)?.value;
         const universityId = universityIdInput?.value.trim() || '';
         const university = (document.getElementById('form-university') as HTMLInputElement)?.value.trim();
+        const campus = campusInput?.value.trim() || '';
         const degreeLevel = (document.getElementById('form-degree') as HTMLInputElement)?.value.trim();
+        const occupation = occupationInput?.value.trim() || '';
+        const applicantCategory = categoryInput?.value.trim() || '';
         const notes = (document.getElementById('form-message') as HTMLTextAreaElement)?.value.trim();
 
         const phoneDigits = phone ? phone.replace(/[^0-9]/g, '').length : 0;
@@ -1194,7 +1314,10 @@ const dropdownCountries = customCountries && customCountries.length > 0
           targetCountry: country || undefined,
           targetUniversityId: universityId || undefined,
           targetUniversity: university || undefined,
+          targetCampus: campus || undefined,
           targetDegreeLevel: degreeLevel || undefined,
+          occupation: occupation || undefined,
+          applicantCategory: applicantCategory || undefined,
           notes: notes || undefined,
         };
       }

@@ -172,6 +172,9 @@ try {
     'omnes-education-ium',
     'te-pukenga-nzist',
     'queens-college',
+    'loyalist-college-toronto',
+    'st-clair-college-ace-acumen-academy-toronto',
+    'cambridge-education-group-ceg-oncampus-usa',
   ]) {
     r = await invoke({
       submissionType: 'student', service: 'study-visa', fullName: 'Test User', phone: '+919999999999',
@@ -215,7 +218,142 @@ try {
   });
   check('Generic study enquiry accepted', r.statusCode === 200 && received.length === 4);
 
-  // 14. Flight & Minimal forms support idempotency too
+  // 14. Structured campus validation (authoritative server-side checks)
+  received.length = 0;
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Campus Valid', phone: '+919999999999',
+    targetCountry: 'canada', targetUniversityId: 'niagara-college', targetCampus: 'Welland',
+    notes: 'Interested in autumn intake.', consentGiven: true,
+  });
+  check('Valid Niagara College + Canada + Welland accepted with clean notes & composedMessage',
+    r.statusCode === 200 &&
+    received.length === 1 &&
+    received[0].body.targetCampus === 'Welland' &&
+    received[0].body.notes === 'Interested in autumn intake.' &&
+    /Campus: Welland/.test(received[0].body.composedMessage)
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Campus Valid 2', phone: '+919999999999',
+    targetCountry: 'canada', targetUniversityId: 'niagara-college', targetCampus: 'niagara-on-the-lake',
+    consentGiven: true,
+  });
+  check('Valid Niagara College + Canada + Niagara-on-the-Lake canonicalized',
+    r.statusCode === 200 && received.length === 2 && received[1].body.targetCampus === 'Niagara-on-the-Lake'
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Campus Valid 3', phone: '+919999999999',
+    targetCountry: 'canada', targetUniversityId: 'niagara-college',
+    consentGiven: true,
+  });
+  check('Valid Niagara College without campus still accepted',
+    r.statusCode === 200 && received.length === 3 && received[2].body.targetCampus === ''
+  );
+
+  received.length = 0;
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Mismatch', phone: '+919999999999',
+    targetCountry: 'usa', targetUniversityId: 'niagara-college', targetCampus: 'Welland',
+    consentGiven: true,
+  });
+  check('Invalid Niagara College + United States + Welland rejected with 422',
+    r.statusCode === 422 && r.body?.code === 'INSTITUTION_COUNTRY_MISMATCH' && received.length === 0
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Mismatch', phone: '+919999999999',
+    targetCountry: 'canada', targetUniversityId: 'niagara-college', targetCampus: 'Vilnius',
+    consentGiven: true,
+  });
+  check('Invalid Niagara College + Canada + Vilnius rejected with 422',
+    r.statusCode === 422 && r.body?.code === 'INVALID_CAMPUS' && received.length === 0
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Mismatch', phone: '+919999999999',
+    targetCountry: 'lithuania', targetUniversityId: 'smk-college-of-applied-sciences', targetCampus: 'Welland',
+    consentGiven: true,
+  });
+  check('Invalid SMK + Lithuania + Welland rejected with 422',
+    r.statusCode === 422 && r.body?.code === 'INVALID_CAMPUS' && received.length === 0
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Valid SMK', phone: '+919999999999',
+    targetCountry: 'lithuania', targetUniversityId: 'smk-college-of-applied-sciences', targetCampus: 'Klaipėda',
+    consentGiven: true,
+  });
+  check('Valid SMK + Lithuania + Klaipėda accepted',
+    r.statusCode === 200 && received.length === 1 && received[0].body.targetCampus === 'Klaipėda'
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Valid MRU', phone: '+919999999999',
+    targetCountry: 'lithuania', targetUniversityId: 'mykolas-romeris-university', targetCampus: 'Kaunas',
+    consentGiven: true,
+  });
+  check('Valid MRU + Lithuania + Kaunas accepted',
+    r.statusCode === 200 && received.length === 2 && received[1].body.targetCampus === 'Kaunas'
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Valid GPC', phone: '+919999999999',
+    targetCountry: 'canada', targetUniversityId: 'great-plains-college', targetCampus: 'Kindersley',
+    consentGiven: true,
+  });
+  check('Valid Great Plains College + Canada + Kindersley accepted',
+    r.statusCode === 200 && received.length === 3 && received[2].body.targetCampus === 'Kindersley'
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Bad GPC', phone: '+919999999999',
+    targetCountry: 'canada', targetUniversityId: 'great-plains-college', targetCampus: 'Macklin',
+    consentGiven: true,
+  });
+  check('Invalid Great Plains College + Macklin rejected with 422',
+    r.statusCode === 422 && r.body?.code === 'INVALID_CAMPUS' && received.length === 3
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'tourist-visa', fullName: 'Wrong Service', phone: '+919999999999',
+    targetCountry: 'canada', targetCampus: 'Welland', consentGiven: true,
+  });
+  check('Tourist Visa with targetCampus rejected with 422 INCOMPATIBLE_CAMPUS',
+    r.statusCode === 422 && r.body?.code === 'INCOMPATIBLE_CAMPUS' && received.length === 3
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'No Uni', phone: '+919999999999',
+    targetCountry: 'canada', targetCampus: 'Welland', consentGiven: true,
+  });
+  check('Campus without targetUniversityId rejected with 422 CAMPUS_REQUIRES_INSTITUTION',
+    r.statusCode === 422 && r.body?.code === 'CAMPUS_REQUIRES_INSTITUTION' && received.length === 3
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Campus Idem', phone: '+919999999999',
+    targetCountry: 'canada', targetUniversityId: 'niagara-college', targetCampus: 'Welland',
+    consentGiven: true, idempotencyKey: 'campus-idem-key-0004',
+  });
+  const rDiffCampus = await invoke({
+    submissionType: 'student', service: 'study-visa', fullName: 'Campus Idem', phone: '+919999999999',
+    targetCountry: 'canada', targetUniversityId: 'niagara-college', targetCampus: 'Niagara-on-the-Lake',
+    consentGiven: true, idempotencyKey: 'campus-idem-key-0004',
+  });
+  check('Reused Idempotency-Key with different campus returns 409',
+    r.statusCode === 200 && rDiffCampus.statusCode === 409 && rDiffCampus.body?.code === 'IDEMPOTENCY_KEY_REUSED'
+  );
+
+  r = await invoke({
+    submissionType: 'student', service: 'work-visa', fullName: 'Work User', phone: '+919999999999',
+    targetCountry: 'poland', occupation: 'Welding Technician', notes: 'Have experience certificate.', consentGiven: true,
+  });
+  check('Structured work-visa occupation preserved separately from notes',
+    r.statusCode === 200 && received.at(-1).body.occupation === 'Welding Technician' && received.at(-1).body.notes === 'Have experience certificate.' && /Occupation: Welding Technician/.test(received.at(-1).body.composedMessage)
+  );
+
+  // 15. Flight & Minimal forms support idempotency too
   received.length = 0;
   const flt = {
     submissionType: 'flight', service: 'reservation-hold', tripType: 'one-way',

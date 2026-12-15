@@ -88,5 +88,17 @@ check('api/enquiry-institutions.js active slugs match published dataset', JSON.s
 check('api/enquiry-institutions.js countrySlug matches source dataset', activeCountryMismatches.length === 0, activeCountryMismatches.slice(0, 5).join(', '));
 check('api/enquiry-institutions.js inactive slugs match draft/archived/hold dataset', JSON.stringify(inactiveKeys) === JSON.stringify(expectedInactiveKeys), `${inactiveKeys.length} inactive`);
 
+const campusMismatches = [];
+for (const u of uniArr) {
+  if ((u.publicationStatus || 'published') !== 'published') continue;
+  const slug = u.slug.toLowerCase();
+  const expectedCampuses = Array.isArray(u.campusLocations) ? u.campusLocations.map((c) => String(c).trim()).filter(Boolean) : [];
+  const actualCampuses = ACTIVE_INSTITUTIONS_BY_SLUG[slug]?.campuses || [];
+  if (JSON.stringify(expectedCampuses) !== JSON.stringify(actualCampuses)) {
+    campusMismatches.push(slug);
+  }
+}
+check('api/enquiry-institutions.js campusLists match published dataset', campusMismatches.length === 0, campusMismatches.slice(0, 5).join(', '));
+
 if (errors > 0) process.exit(1);
 console.log('ALL ENQUIRY RULES CONSISTENCY CHECKS PASSED.');

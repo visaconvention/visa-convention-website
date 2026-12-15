@@ -54,7 +54,10 @@ function hashPayloadForIdempotency(payload) {
     targetCountry: payload.targetCountry,
     targetUniversityId: payload.targetUniversityId,
     targetUniversity: payload.targetUniversity,
+    targetCampus: payload.targetCampus,
     targetDegreeLevel: payload.targetDegreeLevel,
+    occupation: payload.occupation,
+    applicantCategory: payload.applicantCategory,
     proposedScope: payload.proposedScope,
     notes: payload.notes,
     departureCity: payload.departureCity,
@@ -220,10 +223,29 @@ export default async function handler(req, res) {
     }
 
     let resolvedUniversity = null;
+    let resolvedCampus = '';
     const isStudySvc = ['study-visa', 'mbbs', 'phd'].includes(service);
     const rawUniSlug = isStudySvc
       ? sanitize(data.targetUniversityId, 120).toLowerCase().replace(/[^a-z0-9-]/g, '')
       : '';
+    const rawCampus = sanitize(data.targetCampus, 100);
+    const rawOccupation = service === 'work-visa' ? sanitize(data.occupation, 160) : '';
+    const rawApplicantCategory = isStudySvc ? sanitize(data.applicantCategory, 100) : '';
+
+    if (rawCampus && submissionType !== 'student') {
+      return res.status(422).json({
+        success: false,
+        code: 'INCOMPATIBLE_CAMPUS',
+        message: 'Campus selection is only valid for study enquiries.',
+      });
+    }
+    if (rawCampus && !isStudySvc) {
+      return res.status(422).json({
+        success: false,
+        code: 'INCOMPATIBLE_CAMPUS',
+        message: 'Campus selection is not applicable to the selected service. Please clear the campus selection and try again.',
+      });
+    }
 
     if (submissionType === 'business') {
       const org = sanitize(data.organizationName, 160);
@@ -407,6 +429,27 @@ export default async function handler(req, res) {
           });
         }
         resolvedUniversity = activeMatch;
+        if (rawCampus) {
+          const validCampuses = Array.isArray(activeMatch.campuses) ? activeMatch.campuses : [];
+          const campusMatch = validCampuses.find((c) => c.toLowerCase() === rawCampus.toLowerCase());
+          if (!campusMatch) {
+            return res.status(422).json({
+              success: false,
+              code: 'INVALID_CAMPUS',
+              ...(validCampuses.length > 0 ? { allowedCampuses: validCampuses } : {}),
+              message: validCampuses.length > 0
+                ? `The selected campus does not belong to ${activeMatch.name}. Valid campuses: ${validCampuses.join(', ')}.`
+                : `No verified campus list is recorded for ${activeMatch.name}. Please submit without a specific campus selected.`,
+            });
+          }
+          resolvedCampus = campusMatch;
+        }
+      } else if (rawCampus) {
+        return res.status(422).json({
+          success: false,
+          code: 'CAMPUS_REQUIRES_INSTITUTION',
+          message: 'Please select an active institution for the chosen campus, or clear the campus selection.',
+        });
       }
     }
 
@@ -423,6 +466,27 @@ export default async function handler(req, res) {
     const leadId = `${leadPrefix}-${uniqueToken}`;
     const timestamp = new Date().toISOString();
 
+    const customerNotes = sanitize(data.notes) || sanitize(data.message);
+    const contextParts = [];
+    if (service) contextParts.push(`Service: ${service}`);
+    const resolvedCountry = submissionType === 'business'
+      ? ''
+      : (resolvedUniversity ? resolvedUniversity.countrySlug : targetCountry);
+    if (resolvedCountry) contextParts.push(`Country: ${resolvedCountry}`);
+    const resolvedUniName = isStudySvc
+      ? (resolvedUniversity ? resolvedUniversity.name : sanitizeUniversityName(data.targetUniversity))
+      : '';
+    if (resolvedUniName) contextParts.push(`Institution: ${resolvedUniName}`);
+    if (isStudySvc && resolvedCampus) contextParts.push(`Campus: ${resolvedCampus}`);
+    const resolvedDegree = isStudySvc ? sanitize(data.targetDegreeLevel, 64) : '';
+    if (resolvedDegree) contextParts.push(`Degree Level: ${resolvedDegree}`);
+    if (rawOccupation) contextParts.push(`Occupation: ${rawOccupation}`);
+    if (rawApplicantCategory) contextParts.push(`Applicant Category: ${rawApplicantCategory}`);
+    const contextSummary = contextParts.join(' | ');
+    const composedMessage = contextSummary
+      ? (customerNotes ? `[${contextSummary}]\n\n${customerNotes}` : `[${contextSummary}]`)
+      : customerNotes;
+
     const sanitizedLead = {
       leadId,
       submissionType,
@@ -432,17 +496,18 @@ export default async function handler(req, res) {
       contactPerson: submissionType === 'business' ? sanitize(data.contactPerson, 120) : '',
       phone: sanitize(data.phone, 32),
       email: sanitize(data.email, 254),
-      targetCountry: submissionType === 'business'
-        ? ''
-        : (resolvedUniversity ? resolvedUniversity.countrySlug : targetCountry),
+      targetCountry: resolvedCountry,
       targetUniversityId: isStudySvc ? (resolvedUniversity ? rawUniSlug : '') : '',
-      targetUniversity: isStudySvc
-        ? (resolvedUniversity ? resolvedUniversity.name : sanitizeUniversityName(data.targetUniversity))
-        : '',
-      targetDegreeLevel: isStudySvc ? sanitize(data.targetDegreeLevel, 64) : '',
+      targetUniversity: resolvedUniName,
+      targetCampus: isStudySvc ? resolvedCampus : '',
+      targetDegreeLevel: resolvedDegree,
+      occupation: rawOccupation,
+      applicantCategory: rawApplicantCategory,
       proposedScope: submissionType === 'business' ? sanitize(data.proposedScope, 2000) : '',
-      notes: sanitize(data.notes) || sanitize(data.message),
-      message: sanitize(data.message) || sanitize(data.notes),
+      notes: customerNotes,
+      message: customerNotes,
+      contextSummary,
+      composedMessage,
       departureCity: (submissionType === 'flight' || submissionType === 'service' || submissionType === 'minimal') ? sanitize(data.departureCity, 100) : '',
       destinationCity: (submissionType === 'flight' || submissionType === 'service' || submissionType === 'minimal') ? sanitize(data.destinationCity, 100) : '',
       departureDate: (submissionType === 'flight' || submissionType === 'service' || submissionType === 'minimal') ? sanitize(data.departureDate, 32) : '',
@@ -498,6 +563,8 @@ export default async function handler(req, res) {
       const webhookUrl = (process.env.NOTIFICATION_WEBHOOK || process.env.LEAD_WEBHOOK_URL || '').trim();
       let webhookDelivered = false;
       let webhookAttempted = false;
+      let finalLeadId = leadId;
+      let upstreamDeduplicated = false;
 
       if (webhookUrl) {
         webhookAttempted = true;
@@ -515,6 +582,23 @@ export default async function handler(req, res) {
           clearTimeout(timeout);
           if (webhookRes.ok) {
             webhookDelivered = true;
+            try {
+              const ct = String(webhookRes.headers?.get?.('content-type') || '');
+              if (ct.includes('application/json')) {
+                const ack = await webhookRes.json();
+                const upstreamLeadId = typeof ack?.storedLeadId === 'string'
+                  ? ack.storedLeadId.trim()
+                  : (typeof ack?.leadId === 'string' ? ack.leadId.trim() : '');
+                if (/^VC-(?:LEAD|FLT|B2B|SRV)-[A-Z0-9]{6,16}$/.test(upstreamLeadId)) {
+                  finalLeadId = upstreamLeadId;
+                }
+                if (ack?.deduplicatedAtReceiver === true || ack?.deduplicated === true) {
+                  upstreamDeduplicated = true;
+                }
+              }
+            } catch {
+              // Empty or non-JSON 2xx acknowledgement is fully valid
+            }
           } else {
             console.error(`[Enquiry API] Webhook returned HTTP ${webhookRes.status} for ${leadId}.`);
           }
@@ -565,13 +649,14 @@ export default async function handler(req, res) {
         };
       }
 
-      console.log(`[Enquiry API] Accepted ${leadId} (${submissionType}, stage=${webhookDelivered ? 'webhook' : 'local'})`);
+      console.log(`[Enquiry API] Accepted ${finalLeadId} (${submissionType}, stage=${webhookDelivered ? 'webhook' : 'local'})`);
       const body = {
         success: true,
-        leadId,
+        leadId: finalLeadId,
         service: sanitizedLead.service,
         deliveryStage: webhookDelivered ? 'webhook_accepted' : 'local_disk_recorded',
         deliveryStatus: webhookDelivered ? 'accepted_forwarded' : 'local_recorded',
+        ...(upstreamDeduplicated ? { deduplicated: true } : {}),
         message: webhookDelivered
           ? 'Your enquiry has been accepted and forwarded to the Visa Convention team.'
           : 'Your enquiry has been recorded in local storage.',

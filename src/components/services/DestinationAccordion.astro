@@ -445,9 +445,6 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
           });
 
           const countrySelect = document.getElementById('form-country') as HTMLSelectElement | null;
-          const messageField = document.getElementById('form-message') as HTMLTextAreaElement | null;
-          const contextBanner = document.getElementById('enquiry-context-banner');
-          const contextBannerText = document.getElementById('context-banner-text');
 
           if (countrySelect && slug) {
             const exists = Array.from(countrySelect.options).some((opt) => opt.value === slug);
@@ -459,15 +456,6 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
             }
             countrySelect.value = slug;
             countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-
-          if (contextBanner && contextBannerText) {
-            const serviceLabel = service === 'work' ? 'Work Visa' : 'Tourist Visa';
-            const occMatch = messageField?.value.match(/\[Work Visa Occupation:\s*([^\]]+)\]/);
-            const parts = [serviceLabel, name];
-            if (occMatch?.[1]) parts.push(occMatch[1].trim());
-            contextBannerText.textContent = `Your Selection: ${parts.join(' • ')}`;
-            contextBanner.classList.remove('hidden');
           }
 
           // Respect reduced motion when scrolling to enquiry form
@@ -484,23 +472,11 @@ const totalDestinations = groups.reduce((acc, g) => acc + g.items.length, 0);
       const syncFromDropdown = () => {
         const cs = document.getElementById('form-country') as HTMLSelectElement | null;
         const val = cs?.value || '';
-        const cb = document.getElementById('enquiry-context-banner');
-        const cbt = document.getElementById('context-banner-text');
-        let matchedName = '';
         selectBtns.forEach((b) => {
           const isMatch = Boolean(val) && b.getAttribute('data-slug') === val;
-          if (isMatch) matchedName = b.getAttribute('data-name') || '';
           b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
           b.closest('.dest-country-item')?.classList.toggle('bg-[#EAF4FF]/40', isMatch);
         });
-        if (cb && cbt) {
-          if (matchedName) {
-            cbt.textContent = `Your Selection: ${containerService === 'work' ? 'Work Visa' : 'Tourist Visa'} • ${matchedName}`;
-            cb.classList.remove('hidden');
-          } else if (!val) {
-            cb.classList.add('hidden');
-          }
-        }
       };
       document.getElementById('form-country')?.addEventListener('change', syncFromDropdown);
       document.addEventListener('vc:enquiry-context-cleared', () => {

@@ -151,10 +151,6 @@ const { occupations } = Astro.props;
     selectBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const title = btn.getAttribute('data-occ-title') || '';
-        const messageField = document.getElementById('form-message') as HTMLTextAreaElement | null;
-        const countrySelect = document.getElementById('form-country') as HTMLSelectElement | null;
-        const contextBanner = document.getElementById('enquiry-context-banner');
-        const contextBannerText = document.getElementById('context-banner-text');
 
         selectBtns.forEach((b) => {
           const isMatch = b === btn;
@@ -164,23 +160,9 @@ const { occupations } = Astro.props;
           b.closest('.occ-item')?.classList.toggle('border-brand-navy', isMatch);
         });
 
-        if (title && messageField) {
-          const prefix = `[Work Visa Occupation: ${title}] `;
-          if (!messageField.value.includes(prefix)) {
-            messageField.value = prefix + messageField.value.replace(/\[Work Visa Occupation:.*?\]\s*/g, '');
-          }
-        }
-
-        if (contextBanner && contextBannerText) {
-          const selectedCountryName = countrySelect?.value
-            ? countrySelect.selectedOptions?.[0]?.textContent?.trim() || countrySelect.value
-            : '';
-          const parts = ['WORK VISA'];
-          if (selectedCountryName) parts.push(selectedCountryName.toUpperCase());
-          if (title) parts.push(title.toUpperCase());
-          contextBannerText.textContent = `Enquiring for: ${parts.join(' • ')}`;
-          contextBanner.classList.remove('hidden');
-        }
+        document.dispatchEvent(new CustomEvent('vc:set-enquiry-context', {
+          detail: { occupation: title },
+        }));
 
         const enquirySection = document.getElementById('enquiry');
         if (enquirySection) {
