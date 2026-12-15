@@ -30,9 +30,9 @@ export const siteConfig = {
   whatsappDisplay: '+91 96803 95539',
   email: 'visaconvention064@gmail.com',
   admissionsEmail: 'visaconvention064@gmail.com',
-  officeAddress: 'Shop No.115, Durga Market, Street No.04, Behind Bus Stand, Durga Colony, Hanumangarh Junction, Rajasthan – 335512, India',
+  officeAddress: 'Shop No. 115, Durga Market, Street No. 04, Behind Bus Stand, Durga Colony, Hanumangarh Junction, Rajasthan – 335512, India',
   addressLines: [
-    'Shop No.115, Durga Market, Street No.04',
+    'Shop No. 115, Durga Market, Street No. 04',
     'Behind Bus Stand, Durga Colony',
     'Hanumangarh Junction, Rajasthan – 335512, India',
   ],
@@ -40,7 +40,7 @@ export const siteConfig = {
   businessHours: 'Monday – Saturday: 9:30 AM – 6:30 PM IST (Sunday Closed)',
   socialLinks: {
     instagram: 'https://www.instagram.com/visaconvention/',
-    facebook: 'https://www.facebook.com/share/19vMnsSWV6/?mibextid=wwXIfr',
+    facebook: 'https://www.facebook.com/people/Visa-Convention/100088831248426/',
     youtube: 'https://www.youtube.com/@VisaConvention',
     googleMaps: 'https://maps.google.com/?q=Visa+Convention,+Shop+No.115,+Durga+Market,+Street+No.04,+Behind+Bus+Stand,+Durga+Colony,+Hanumangarh+Junction,+Rajasthan+335512',
   },
@@ -56,7 +56,7 @@ export const siteConfig = {
     {
       id: 'facebook',
       name: 'Facebook',
-      url: 'https://www.facebook.com/share/19vMnsSWV6/?mibextid=wwXIfr',
+      url: 'https://www.facebook.com/people/Visa-Convention/100088831248426/',
       ariaLabel: 'Connect with Visa Convention on Facebook (opens in a new tab)',
     },
     {
@@ -94,7 +94,7 @@ export const siteConfig = {
         { label: "Bachelor's & Master's Abroad", href: '/study-abroad/' },
         { label: 'MBBS Abroad', href: '/services/mbbs/' },
         { label: 'PhD Abroad', href: '/services/phd/' },
-        { label: 'Study Visa Guidance', href: '/services/study-visa/' },
+        { label: 'Study Visa Assistance', href: '/services/study-visa/' },
         { label: 'University Directory', href: '/universities/' },
       ],
     },

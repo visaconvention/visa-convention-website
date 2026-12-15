@@ -38,9 +38,12 @@ for (const { name, re } of FORBIDDEN_UNI_PATTERNS) {
   check(`Dataset free of ${name}`, hits.length === 0, hits.map((h) => `${h.id} (${h.name})`).slice(0, 5).join(', '));
 }
 
-// Exact cleaned counts (976 published, 37 drafts = 1,013 total)
-check('Published university count matches cleaned dataset (976)', pubUnis.length === 976, `found ${pubUnis.length}`);
+// Exact cleaned counts (974 published, 39 drafts = 1,013 total; drafted Campus Spain intermediary & closed Niagara College Toronto)
+check('Published university count matches cleaned dataset (974)', pubUnis.length === 974, `found ${pubUnis.length}`);
 check('Total university records match cleaned dataset (1013)', uniRaw.universities.length === 1013, `found ${uniRaw.universities.length}`);
+check('Campus Spain intermediary drafted', !pubUnis.some((u) => u.id === 'uni-campus-spain'));
+check('Closed Niagara College Toronto drafted', !pubUnis.some((u) => u.id === 'uni-niagara-college-toronto'));
+check('Northeastern USA classified as Private Research University', pubUnis.find((u) => u.id === 'uni-northeastern-university-usa')?.institutionType === 'Private Research University');
 
 // Duplicate detection (same country + normalised name)
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -278,6 +281,14 @@ if (fs.existsSync('dist')) {
     const envEx = fs.readFileSync('.env.example', 'utf8');
     check('.env.example uses approved production origin', !/visaconvention\.com/i.test(envEx) && envEx.includes('https://visa-convention-website.vercel.app'));
   }
+
+  // Verify discrete carousel (no continuous marquee/clone) & raw HTTP errors removed from forms
+  const homeHtmlCheck = fs.readFileSync('dist/index.html', 'utf8');
+  check('Homepage carousel has zero marquee clone groups', !homeHtmlCheck.includes('marquee-group-clone') && !homeHtmlCheck.includes('marquee-rtl'));
+  check('Homepage & contact use formatted Shop No. 115 / Street No. 04', homeHtmlCheck.includes('Shop No. 115') && homeHtmlCheck.includes('Street No. 04'));
+  const contactHtmlCheck = fs.readFileSync('dist/contact/index.html', 'utf8');
+  check('Contact form scripts free of raw Server returned HTTP text', !contactHtmlCheck.includes('Server returned HTTP'));
+  check('Global university cards carry destination country + universityId', uniDirHtml.includes('universityId=') && uniDirHtml.includes('Enquire about '));
   const proposedHtmlFiles = allHtml.filter((fp) => /proposed-artwork|-proposed\.jpg/i.test(fs.readFileSync(fp, 'utf8')));
   check('All built HTML files free of proposed artwork refs', proposedHtmlFiles.length === 0, proposedHtmlFiles.slice(0, 5).join(', '));
   const badRankingFiles = allHtml.filter((fp) => /top-ranked comprehensive research university|most international universities in North America|single-country quotas/i.test(fs.readFileSync(fp, 'utf8')));

@@ -279,6 +279,12 @@ const dropdownCountries = customCountries && customCountries.length > 0
       <!-- Hidden fields preserving university and degree selection in dedicated application workflows & preselected context -->
       <input
         type="hidden"
+        id="form-university-id"
+        name="target_university_id"
+        value=""
+      />
+      <input
+        type="hidden"
         id="form-university"
         name="target_university"
         value={selectedUniversity}
@@ -610,6 +616,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
     const form = document.getElementById('visa-enquiry-form') as HTMLFormElement | null;
     const serviceSelect = document.getElementById('form-service') as HTMLSelectElement | null;
     const countrySelect = document.getElementById('form-country') as HTMLSelectElement | null;
+    const universityIdInput = document.getElementById('form-university-id') as HTMLInputElement | null;
     const universityInput = document.getElementById('form-university') as HTMLInputElement | null;
     const degreeInput = document.getElementById('form-degree') as HTMLInputElement | null;
     const standardFields = document.getElementById('standard-candidate-fields');
@@ -698,6 +705,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
     const urlParams = new URLSearchParams(window.location.search);
     const paramService = urlParams.get('service');
     const paramCountry = urlParams.get('country');
+    const paramUniId = (urlParams.get('universityId') || urlParams.get('uniId') || '').trim().toLowerCase();
     const paramUni = urlParams.get('university') || urlParams.get('institution');
     const paramLevel = urlParams.get('level') || urlParams.get('degree');
     const paramCategory = urlParams.get('category');
@@ -740,6 +748,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
         .trim();
     }
 
+    if (paramUniId && universityIdInput && (!initialService || studyServiceSet.has(initialService))) {
+      universityIdInput.value = paramUniId;
+    }
     if (paramUni && universityInput && (!initialService || studyServiceSet.has(initialService))) {
       universityInput.value = cleanLegacyUniversityParam(paramUni);
     }
@@ -748,6 +759,26 @@ const dropdownCountries = customCountries && customCountries.length > 0
     }
     if (paramLevel && degreeInput && (!initialService || studyServiceSet.has(initialService))) {
       degreeInput.value = paramLevel;
+    }
+
+    // Resolve unambiguous institution identity from authoritative index ONLY when universityId is supplied
+    let verifiedUniCity = '';
+    if (paramUniId && (!initialService || studyServiceSet.has(initialService))) {
+      fetch('/data/universities-index.json', { headers: { Accept: 'application/json' } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((list) => {
+          if (!Array.isArray(list)) return;
+          const match = list.find((item: any) => String(item?.s || '').toLowerCase() === paramUniId);
+          if (!match) return;
+          if (universityIdInput) universityIdInput.value = String(match.s);
+          if (universityInput) universityInput.value = String(match.n);
+          if (countrySelect && match.cs) {
+            ensureSelectOption(countrySelect, String(match.cs));
+          }
+          verifiedUniCity = match.ct ? String(match.ct) : '';
+          refreshContextBanner();
+        })
+        .catch(() => {});
     }
 
     const activeUni = universityInput?.value.trim() || '';
@@ -769,7 +800,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
       const isBusiness = serviceSelect?.value === 'business-partnership';
       if (isBusiness) {
         if (countrySelect) countrySelect.value = '';
+        if (universityIdInput) universityIdInput.value = '';
         if (universityInput) universityInput.value = '';
+        verifiedUniCity = '';
         if (degreeInput) degreeInput.value = '';
         contextBanner.classList.add('hidden');
         return;
@@ -787,7 +820,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
         parts.push((sOpt?.textContent?.trim() || displayService.replace(/-/g, ' ')));
       }
       if (displayCountry) parts.push(displayCountry);
-      if (curUni) parts.push(curUni);
+      if (curUni) parts.push(verifiedUniCity ? `${curUni} (${verifiedUniCity})` : curUni);
       if (curDegree) parts.push(`Level: ${curDegree}`);
       if (paramCategory) parts.push(`Profile: ${paramCategory.replace(/-/g, ' ')}`);
       if (paramOccupation) parts.push(`Occupation: ${paramOccupation.replace(/-/g, ' ')}`);
@@ -800,7 +833,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
       }
     }
 
-    if (paramService || activeCountry || activeUni || activeDegree || paramCategory || paramOccupation) {
+    if (paramService || activeCountry || activeUni || paramUniId || activeDegree || paramCategory || paramOccupation) {
       refreshContextBanner();
     }
 
@@ -812,7 +845,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
         countrySelect.value = '';
         countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
       }
+      if (universityIdInput) universityIdInput.value = '';
       if (universityInput) universityInput.value = '';
+      verifiedUniCity = '';
       if (degreeInput) degreeInput.value = '';
       if (messageField) {
         messageField.value = messageField.value
@@ -846,7 +881,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
           'form-email:form-email-error',
         ]);
         if (countrySelect) countrySelect.value = '';
+        if (universityIdInput) universityIdInput.value = '';
         if (universityInput) universityInput.value = '';
+        verifiedUniCity = '';
         if (degreeInput) degreeInput.value = '';
         contextBanner?.classList.add('hidden');
       } else {
@@ -861,7 +898,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
           const prevCountry = countrySelect?.value || '';
           const nextCountry = repopulateCountriesForService(currentService, prevCountry);
           if (!studyServiceSet.has(currentService)) {
+            if (universityIdInput) universityIdInput.value = '';
             if (universityInput) universityInput.value = '';
+            verifiedUniCity = '';
             if (degreeInput) degreeInput.value = '';
           }
           if (nextCountry !== prevCountry) {
@@ -975,6 +1014,9 @@ const dropdownCountries = customCountries && customCountries.length > 0
     // Reset another request
     submitAnotherBtn?.addEventListener('click', () => {
       form.reset();
+      if (universityIdInput) universityIdInput.value = '';
+      if (universityInput) universityInput.value = '';
+      verifiedUniCity = '';
       if (defaultService && serviceSelect) serviceSelect.value = defaultService;
       repopulateCountriesForService(serviceSelect?.value || defaultService || '', '');
       if (successBadge) {
@@ -985,6 +1027,19 @@ const dropdownCountries = customCountries && customCountries.length > 0
       if (successView) successView.classList.add('hidden');
       if (errorBanner) errorBanner.classList.add('hidden');
       if (contextBanner) contextBanner.classList.add('hidden');
+      if (announcer) announcer.textContent = '';
+      clearBranchErrors([
+        'form-service:form-service-error',
+        'form-full-name:form-name-error',
+        'form-phone:form-phone-error',
+        'form-email:form-email-error',
+        'form-consent:form-consent-error',
+        'form-business-org:form-business-org-error',
+        'form-business-contact:form-business-contact-error',
+        'form-business-email:form-business-email-error',
+        'form-business-phone:form-business-phone-error',
+        'form-business-scope:form-business-scope-error',
+      ]);
       if (timestampField) timestampField.value = Date.now().toString();
       syncServiceMode(false);
       document.dispatchEvent(new CustomEvent('vc:enquiry-context-cleared'));
@@ -996,6 +1051,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
       e.preventDefault();
       if (isSubmitting) return;
       if (errorBanner) errorBanner.classList.add('hidden');
+      if (announcer) announcer.textContent = '';
 
       const isBusiness = serviceSelect?.value === 'business-partnership';
       let hasErrors = false;
@@ -1037,6 +1093,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
         const phone = (document.getElementById('form-phone') as HTMLInputElement)?.value.trim();
         const email = (document.getElementById('form-email') as HTMLInputElement)?.value.trim();
         const country = (document.getElementById('form-country') as HTMLSelectElement)?.value;
+        const universityId = universityIdInput?.value.trim() || '';
         const university = (document.getElementById('form-university') as HTMLInputElement)?.value.trim();
         const degreeLevel = (document.getElementById('form-degree') as HTMLInputElement)?.value.trim();
         const notes = (document.getElementById('form-message') as HTMLTextAreaElement)?.value.trim();
@@ -1056,6 +1113,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
           phone,
           email: email || undefined,
           targetCountry: country || undefined,
+          targetUniversityId: universityId || undefined,
           targetUniversity: university || undefined,
           targetDegreeLevel: degreeLevel || undefined,
           notes: notes || undefined,
@@ -1129,20 +1187,34 @@ const dropdownCountries = customCountries && customCountries.length > 0
         const data = await response.json().catch(() => null);
 
         if (!response.ok) {
-          throw new Error(data?.message || `Server returned HTTP ${response.status}`);
+          console.error('Enquiry HTTP status:', response.status);
+          throw new Error(data?.message || 'We couldn’t send your enquiry right now. Please try again or contact us by phone or WhatsApp.');
         }
 
         if (!data || !data.success) {
-          throw new Error(data?.message || 'Delivery rejected by server.');
+          throw new Error(data?.message || 'We couldn’t confirm receipt of your enquiry. Please try again or contact us by phone or WhatsApp.');
         }
 
         // Show success immediately once backend confirms receipt (strictly display genuine backend-issued leadId)
         errorBanner?.classList.add('hidden');
+        if (errorMessage) errorMessage.textContent = '';
+        clearBranchErrors([
+          'form-service:form-service-error',
+          'form-full-name:form-name-error',
+          'form-phone:form-phone-error',
+          'form-email:form-email-error',
+          'form-consent:form-consent-error',
+          'form-business-org:form-business-org-error',
+          'form-business-contact:form-business-contact-error',
+          'form-business-email:form-business-email-error',
+          'form-business-phone:form-business-phone-error',
+          'form-business-scope:form-business-scope-error',
+        ]);
         form.classList.add('hidden');
         if (contextBanner) contextBanner.classList.add('hidden');
+        const verifiedLeadId = typeof data.leadId === 'string' ? data.leadId.trim() : '';
         if (successView) {
           successView.classList.remove('hidden');
-          const verifiedLeadId = typeof data.leadId === 'string' ? data.leadId.trim() : '';
           if (successBadge) {
             if (verifiedLeadId) {
               successBadge.textContent = `Reference ID: ${verifiedLeadId}`;
@@ -1156,6 +1228,11 @@ const dropdownCountries = customCountries && customCountries.length > 0
             successView.setAttribute('tabindex', '-1');
             successView.focus();
           } catch (_) {}
+        }
+        if (announcer) {
+          announcer.textContent = verifiedLeadId
+            ? `Enquiry received. Reference ID ${verifiedLeadId}.`
+            : 'Enquiry received.';
         }
 
         // Best-effort post-success bookkeeping (must never hide confirmed success or surface an error)

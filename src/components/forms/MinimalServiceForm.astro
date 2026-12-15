@@ -404,6 +404,14 @@ const whatsappNumber = siteConfig.whatsappNumber;
 
     let isSubmitting = false;
 
+    const getLocalTodayIso = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+    if (depDateInput) {
+      depDateInput.min = getLocalTodayIso();
+    }
+
     const setFieldVisualError = (input, errorEl, hasError) => {
       if (input) {
         input.setAttribute('aria-invalid', hasError ? 'true' : 'false');
@@ -440,6 +448,8 @@ const whatsappNumber = siteConfig.whatsappNumber;
       if (isSubmitting) return;
 
       errorBanner?.classList.add('hidden');
+      if (errorMessage) errorMessage.textContent = '';
+      if (announcer) announcer.textContent = '';
 
       let firstInvalid = null;
       const nameVal = nameInput ? nameInput.value.trim() : '';
@@ -467,12 +477,29 @@ const whatsappNumber = siteConfig.whatsappNumber;
         setFieldVisualError(consentInput, consentError, false);
       }
 
+      const depCityVal = depCityInput ? depCityInput.value.trim() : '';
+      const destCityVal = destCityInput ? destCityInput.value.trim() : '';
       const depDateVal = depDateInput ? depDateInput.value.trim() : '';
       const retDateVal = retDateInput ? retDateInput.value.trim() : '';
-      if (depDateVal && retDateVal && retDateVal < depDateVal) {
+      const localToday = getLocalTodayIso();
+      if (depCityVal && destCityVal && depCityVal.toLowerCase() === destCityVal.toLowerCase()) {
+        setFieldVisualError(destCityInput, retDateError, true);
+        if (retDateError) retDateError.textContent = 'Destination city must be different from departure city.';
+        if (!firstInvalid) firstInvalid = destCityInput;
+      } else if (depDateVal && (!/^\d{4}-\d{2}-\d{2}$/.test(depDateVal) || depDateVal < localToday)) {
+        setFieldVisualError(destCityInput, null, false);
+        setFieldVisualError(depDateInput, retDateError, true);
+        if (retDateError) retDateError.textContent = 'Departure date must be today or a future date.';
+        if (!firstInvalid) firstInvalid = depDateInput;
+      } else if (depDateVal && retDateVal && (!/^\d{4}-\d{2}-\d{2}$/.test(retDateVal) || retDateVal < depDateVal)) {
+        setFieldVisualError(destCityInput, null, false);
+        setFieldVisualError(depDateInput, null, false);
         setFieldVisualError(retDateInput, retDateError, true);
+        if (retDateError) retDateError.textContent = 'Return date must be on or after the departure date.';
         if (!firstInvalid) firstInvalid = retDateInput;
       } else {
+        setFieldVisualError(destCityInput, null, false);
+        setFieldVisualError(depDateInput, null, false);
         setFieldVisualError(retDateInput, retDateError, false);
       }
 
@@ -551,6 +578,14 @@ const whatsappNumber = siteConfig.whatsappNumber;
             waConfirmLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
           }
 
+          errorBanner?.classList.add('hidden');
+          if (errorMessage) errorMessage.textContent = '';
+          setFieldVisualError(nameInput, nameError, false);
+          setFieldVisualError(phoneInput, phoneError, false);
+          setFieldVisualError(consentInput, consentError, false);
+          setFieldVisualError(depDateInput, null, false);
+          setFieldVisualError(retDateInput, retDateError, false);
+          setFieldVisualError(passengersInput, passengersError, false);
           form.classList.add('hidden');
           if (successView) {
             successView.classList.remove('hidden');
@@ -560,7 +595,11 @@ const whatsappNumber = siteConfig.whatsappNumber;
               successView.focus();
             } catch (_) {}
           }
-          if (announcer) announcer.textContent = `Enquiry received for ${serviceName}.`;
+          if (announcer) {
+            announcer.textContent = leadId
+              ? `Enquiry received for ${serviceName}. Reference ID ${leadId}.`
+              : `Enquiry received for ${serviceName}.`;
+          }
           try { sessionStorage.removeItem('vc_minimal_draft:' + window.location.pathname); } catch (_) {}
         } else {
           throw new Error(result?.message || 'We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.');
@@ -593,9 +632,12 @@ const whatsappNumber = siteConfig.whatsappNumber;
       form.classList.remove('hidden');
       successView?.classList.add('hidden');
       errorBanner?.classList.add('hidden');
+      if (errorMessage) errorMessage.textContent = '';
+      if (announcer) announcer.textContent = '';
       setFieldVisualError(nameInput, nameError, false);
       setFieldVisualError(phoneInput, phoneError, false);
       setFieldVisualError(consentInput, consentError, false);
+      setFieldVisualError(depDateInput, null, false);
       setFieldVisualError(retDateInput, retDateError, false);
       setFieldVisualError(passengersInput, passengersError, false);
       if (timestampInput) timestampInput.value = Date.now().toString();

@@ -189,7 +189,7 @@ const canonicalPath = safePage > 1
             data-page-size={COUNTRY_UNI_PAGE_SIZE}
           >
             {pageUniversities.map((uni) => (
-              <UniversityCard university={uni} />
+              <UniversityCard university={uni} showCountry={false} />
             ))}
           </div>
 
@@ -448,7 +448,7 @@ const canonicalPath = safePage > 1
 
       const frag = document.createDocumentFragment();
       for (const uni of slice) {
-        frag.appendChild(buildUniversityCardElement(uni));
+        frag.appendChild(buildUniversityCardElement(uni, { showCountry: false }));
       }
       gridEl!.replaceChildren(frag);
 

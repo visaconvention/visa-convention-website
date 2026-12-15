@@ -204,12 +204,33 @@ export default async function handler(req, res) {
       }
 
       if (tripType === 'round-trip' && data.returnDate) {
-        const depTime = new Date(departureDate).getTime();
-        const retTime = new Date(sanitize(data.returnDate, 32)).getTime();
-        if (Number.isFinite(depTime) && Number.isFinite(retTime) && retTime < depTime) {
+        const depStr = sanitize(departureDate, 10);
+        const retStr = sanitize(data.returnDate, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(depStr) && /^\d{4}-\d{2}-\d{2}$/.test(retStr) && retStr < depStr) {
           return res.status(422).json({
             success: false,
             message: 'Return date cannot be earlier than departure date.',
+          });
+        }
+      }
+      if (departureCity.toLowerCase() === destinationCity.toLowerCase()) {
+        return res.status(422).json({
+          success: false,
+          message: 'Departure and destination locations must be different.',
+        });
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(departureDate)) {
+        return res.status(422).json({
+          success: false,
+          message: 'Please enter a valid departure date.',
+        });
+      }
+      if (data.passengers !== undefined && data.passengers !== '') {
+        const pax = Number(data.passengers);
+        if (!Number.isInteger(pax) || pax < 1 || pax > 9) {
+          return res.status(422).json({
+            success: false,
+            message: 'Number of passengers must be between 1 and 9.',
           });
         }
       }
@@ -303,6 +324,7 @@ export default async function handler(req, res) {
       phone: sanitize(data.phone, 32),
       email: sanitize(data.email, 254),
       targetCountry: submissionType === 'business' ? '' : targetCountry,
+      targetUniversityId: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitize(data.targetUniversityId, 120).toLowerCase().replace(/[^a-z0-9-]/g, '') : '',
       targetUniversity: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitizeUniversityName(data.targetUniversity) : '',
       targetDegreeLevel: ['study-visa', 'mbbs', 'phd'].includes(service) ? sanitize(data.targetDegreeLevel, 64) : '',
       proposedScope: submissionType === 'business' ? sanitize(data.proposedScope, 2000) : '',

@@ -4,10 +4,6 @@ import { allOutcomesReviews } from '../../data/client-reviews';
 
 const reviews = homepageReviews;
 const totalReviewsCount = allOutcomesReviews.length;
-const marqueeGroups = [
-  { id: 'marquee-group-primary', isClone: false },
-  { id: 'marquee-group-clone', isClone: true },
-] as const;
 const starPath =
   'M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z';
 
@@ -19,41 +15,39 @@ function getStarCount(rating?: number): number {
 
 <section
   id="reviews-section"
-  class="py-12 sm:py-16 bg-white border-t border-brand-border relative overflow-hidden"
+  class="py-10 sm:py-14 bg-white border-t border-brand-border relative"
   aria-label="Client Reviews and Outcomes"
 >
   <div class="site-container">
     <!-- Section Heading & Controls Header -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 text-left gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 sm:mb-7 text-left gap-3.5">
       <div>
         <h2 class="reveal-on-scroll text-2xl sm:text-4xl font-extrabold text-brand-navy tracking-tight leading-tight text-balance">
           What Our Clients Say
         </h2>
       </div>
 
-      <!-- Controls: Pause/Resume Toggle + Directional Nudges -->
-      <div id="reviews-controls" class="flex items-center flex-wrap gap-2.5 self-start md:self-end">
-        <!-- Visible Pause / Resume Control -->
+      <!-- Controls: Pause/Resume (desktop auto-advance only) + Discrete Prev/Next -->
+      <div id="reviews-controls" class="flex items-center flex-wrap gap-2 self-start sm:self-end">
         <button
           type="button"
           id="reviews-pause-toggle-btn"
-          class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] text-xs font-bold shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
-          aria-label="Pause client reviews auto-scroll"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] text-xs font-bold shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
+          aria-label="Pause automatic review rotation"
           aria-pressed="false"
         >
           <span id="reviews-pause-icon" class="text-brand-blue" aria-hidden="true">
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+              <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
             </svg>
           </span>
           <span id="reviews-pause-label">Pause</span>
         </button>
 
-        <!-- Manual Nudge Controls -->
-        <div class="flex items-center gap-1.5" role="group" aria-label="Manual review navigation">
+        <div class="flex items-center gap-1.5" role="group" aria-label="Review slide navigation">
           <button
             type="button"
-            id="reviews-nudge-left-btn"
+            id="reviews-prev-btn"
             class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
             aria-label="Previous review"
           >
@@ -63,7 +57,7 @@ function getStarCount(rating?: number): number {
           </button>
           <button
             type="button"
-            id="reviews-nudge-right-btn"
+            id="reviews-next-btn"
             class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl border border-brand-border bg-white text-brand-navy hover:bg-brand-bg hover:border-brand-navy flex items-center justify-center transition-[background-color,border-color,color,transform] duration-[140ms] active:scale-[0.985] shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-brand-blue cursor-pointer"
             aria-label="Next review"
           >
@@ -74,122 +68,121 @@ function getStarCount(rating?: number): number {
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Full-Bleed Continuous Right-to-Left Marquee Viewport -->
-  <div
-    id="reviews-marquee-viewport"
-    class="marquee-viewport relative w-full overflow-hidden py-4 select-none"
-    tabindex="0"
-    role="region"
-    aria-roledescription="carousel"
-    aria-label="Client Reviews Continuous Carousel"
-  >
-    <!-- Subtle Edge Gradient Masks for Smooth Ingress / Egress -->
-    <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-r from-white to-transparent z-10" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" aria-hidden="true"></div>
-
-    <!-- The Infinite Marquee Wrapper -->
+    <!-- Snap-Aligned Discrete Slide Carousel (Zero clones, zero edge masks, zero clipping) -->
     <div
-      id="reviews-marquee-wrapper"
-      class="marquee-track-wrapper flex gap-6 items-stretch overflow-hidden touch-pan-y"
-      data-paused="false"
+      id="reviews-carousel-region"
+      class="relative"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Client Reviews"
     >
-      {/* Primary accessible set + identical clone set hidden from screen readers and tab order */}
-      {marqueeGroups.map((group) => (
-        <div
-          class="marquee-group flex gap-6 shrink-0 py-2 items-stretch"
-          id={group.id}
-          aria-hidden={group.isClone ? 'true' : undefined}
-        >
-          {reviews.map((review, index) => {
-            const starCount = getStarCount(review.rating);
-            return (
-              <article
-                class={`review-card shrink-0 w-[292px] sm:w-[340px] md:w-[380px] rounded-2xl bg-white border border-brand-border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-[border-color,box-shadow] duration-[140ms] hover:border-brand-blue shadow-2xs text-left group${group.isClone ? ' pointer-events-auto' : ''}`}
-                tabindex={group.isClone ? -1 : 0}
-                aria-label={group.isClone ? undefined : `Review ${index + 1} of ${reviews.length}: ${review.author} for ${review.destinationCountry}`}
-              >
-                <div>
-                  <!-- Card Header: Decorative Quote Icon (or Conditional Rating Stars) & Flag + Bold Destination Label -->
-                  <div class="flex items-center justify-between gap-3 mb-3.5">
-                    {starCount > 0 ? (
-                      <div class="flex items-center gap-0.5 text-amber-500" aria-label={group.isClone ? undefined : `${starCount} out of 5 stars`}>
-                        {Array.from({ length: starCount }).map(() => (
-                          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d={starPath}/></svg>
-                        ))}
-                      </div>
-                    ) : (
-                      <div class="text-brand-red shrink-0" aria-hidden="true">
-                        <svg class="w-5 h-5 opacity-85" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                        </svg>
-                      </div>
-                    )}
-
-                    <!-- Destination Flag (Decorative) & Bold Country Label -->
-                    <span class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-bg text-brand-navy border border-brand-border shadow-2xs shrink-0">
-                      <img
-                        src={`/assets/flags/${review.flagCode.toLowerCase()}.svg`}
-                        alt=""
-                        aria-hidden="true"
-                        width="18"
-                        height="13"
-                        class="w-[18px] h-[13px] rounded-[2px] object-cover shrink-0 border border-slate-300/70"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span class="font-bold text-brand-navy">{review.destinationCountry}</span>
-                    </span>
-                  </div>
-
-                  {starCount > 0 && (
-                    <div class="text-brand-red mb-3" aria-hidden="true">
+      <div
+        id="reviews-track"
+        class="reviews-track"
+        tabindex="0"
+        aria-label="Client review slides"
+      >
+        {reviews.map((review, index) => {
+          const starCount = getStarCount(review.rating);
+          return (
+            <article
+              class="review-card rounded-2xl bg-white border border-brand-border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-[border-color,box-shadow] duration-[140ms] hover:border-brand-blue shadow-2xs text-left"
+              data-review-slide
+              data-review-index={index}
+              aria-roledescription="slide"
+              aria-label={`Review ${index + 1} of ${reviews.length}: ${review.author} for ${review.destinationCountry}`}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-3.5">
+                  {starCount > 0 ? (
+                    <div class="flex items-center gap-0.5 text-amber-500" aria-label={`${starCount} out of 5 stars`}>
+                      {Array.from({ length: starCount }).map(() => (
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d={starPath} /></svg>
+                      ))}
+                    </div>
+                  ) : (
+                    <div class="text-brand-red shrink-0" aria-hidden="true">
                       <svg class="w-5 h-5 opacity-85" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                       </svg>
                     </div>
                   )}
 
-                  <!-- Full Client Review Quotation (Never Clamped or Truncated) -->
-                  <p class="text-brand-text text-[13px] sm:text-sm leading-relaxed italic">
-                    "{review.quote}"
-                  </p>
+                  <span class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-bg text-brand-navy border border-brand-border shadow-2xs shrink-0">
+                    <img
+                      src={`/assets/flags/${review.flagCode.toLowerCase()}.svg`}
+                      alt=""
+                      aria-hidden="true"
+                      width="18"
+                      height="13"
+                      class="w-[18px] h-[13px] rounded-[2px] object-cover shrink-0 border border-slate-300/70"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="font-bold text-brand-navy">{review.destinationCountry}</span>
+                  </span>
                 </div>
 
-                <!-- Aligned Footer with Subtle Divider & Reviewer Attribution -->
-                <div class="pt-3.5 border-t border-brand-border/70 flex items-center justify-between gap-2">
-                  <div class="min-w-0 w-full">
-                    <div class="min-h-5 leading-5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
-                      <span class="text-xs sm:text-sm leading-5 font-bold text-brand-navy shrink-0">{review.author}</span>
-                      {review.hometown && (
-                        <span class="text-[11px] leading-5 font-normal text-brand-muted break-words">({review.hometown})</span>
-                      )}
-                    </div>
-                    {review.institutionName && (
-                      <div class="text-[11px] text-brand-muted truncate mt-0.5 font-medium" title={review.institutionName}>
-                        {review.institutionName}
-                      </div>
+                {starCount > 0 && (
+                  <div class="text-brand-red mb-3" aria-hidden="true">
+                    <svg class="w-5 h-5 opacity-85" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                    </svg>
+                  </div>
+                )}
+
+                <p class="text-brand-text text-[13px] sm:text-sm leading-relaxed italic break-words">
+                  &ldquo;{review.quote}&rdquo;
+                </p>
+              </div>
+
+              <div class="pt-3.5 border-t border-brand-border/70 flex items-end justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="min-h-5 leading-5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
+                    <span class="text-xs sm:text-sm leading-5 font-bold text-brand-navy">{review.author}</span>
+                    {review.hometown && (
+                      <span class="text-[11px] leading-5 font-normal text-brand-muted break-words">({review.hometown})</span>
                     )}
                   </div>
-
-                  {review.verified && (
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-brand-navy border border-brand-border shrink-0">
-                      Client Review
-                    </span>
+                  {review.institutionName && (
+                    <div class="text-[11px] text-brand-muted mt-0.5 font-medium break-words">
+                      {review.institutionName}
+                    </div>
                   )}
                 </div>
-              </article>
-            );
-          })}
-        </div>
-      ))}
-    </div>
-  </div>
 
-  <div class="site-container">
-    <!-- Consolidated Reviews Archive Navigation Link -->
-    <div class="mt-4 sm:mt-5 flex items-center justify-center sm:justify-end text-xs">
+                {review.verified && (
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-brand-navy border border-brand-border shrink-0">
+                    Client Review
+                  </span>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Position Indicator + Reviews Archive Link -->
+    <div class="mt-4 sm:mt-5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2" aria-live="polite">
+        <span id="reviews-position-label" class="text-xs font-medium text-brand-muted tabular-nums">
+          1 of {reviews.length}
+        </span>
+        <div id="reviews-dots" class="flex items-center gap-1.5" role="group" aria-label="Choose review slide">
+          {reviews.map((review, idx) => (
+            <button
+              type="button"
+              class={`reviews-dot w-2.5 h-2.5 rounded-full transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 ${idx === 0 ? 'bg-brand-navy' : 'bg-slate-300 hover:bg-slate-400'}`}
+              data-review-dot={idx}
+              aria-label={`Show review ${idx + 1}: ${review.author}`}
+              aria-current={idx === 0 ? 'true' : 'false'}
+            />
+          ))}
+        </div>
+      </div>
+
       <a
         href="/success-stories/"
         class="inline-flex items-center gap-1 min-h-[44px] px-2 font-bold text-brand-blue hover:text-brand-navy hover:underline"
@@ -201,301 +194,350 @@ function getStarCount(rating?: number): number {
 </section>
 
 <style>
-  /* ========================================================================= */
-  /* CONTINUOUS RIGHT-TO-LEFT MARQUEE ANIMATION                                */
-  /* ========================================================================= */
-  /*
-   * Right-to-Left Translation:
-   * Moves continuously from 0 to calc(-100% - 1.5rem).
-   * Group 1 starts at 0 at 0% keyframe.
-   * Group 1 reaches calc(-100% - 1.5rem) at 100% keyframe.
-   * Group 2 (identical clone situated 1.5rem to the right of Group 1) reaches 0 at 100% keyframe.
-   * Loop wraps seamlessly with 0ms visual snap or jump.
-   *
-   * Speed calculation:
-   * Desktop (380px cards): (6 * 380 + 6 * 24) = 2424px / 85s = 28.5 px/s (target: 20–30 px/s)
-   * Tablet (340px cards): (6 * 340 + 6 * 24) = 2184px / 85s = 25.7 px/s (target: 20–30 px/s)
-   * Mobile (292px cards): (6 * 292 + 6 * 24) = 1896px / 85s = 22.3 px/s (target: 20–30 px/s)
-   */
-  .marquee-group {
+  .reviews-track {
+    --reviews-gap: 1rem;
     display: flex;
-    gap: 1.5rem;
-    flex-shrink: 0;
-    animation: marquee-rtl 85s linear infinite;
-    will-change: transform;
+    gap: var(--reviews-gap);
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.25rem 0 0.5rem;
+    margin: 0;
   }
 
-  @keyframes marquee-rtl {
-    0% {
-      transform: translate3d(0, 0, 0);
-    }
-    100% {
-      transform: translate3d(calc(-100% - 1.5rem), 0, 0);
-    }
+  .reviews-track::-webkit-scrollbar {
+    display: none;
   }
 
-  /* Explicit Pause Button / Interaction / Control Pause state */
-  .marquee-track-wrapper[data-paused="true"] .marquee-group,
-  #reviews-section[data-controls-active="true"] .marquee-group {
-    animation-play-state: paused !important;
-  }
-
-  /* Keyboard Focus Pause: when a card or link inside is focused via Tab key (never overridden on scroll) */
-  .marquee-track-wrapper:focus-within .marquee-group {
-    animation-play-state: paused !important;
-  }
-
-  /* Hover pause applies on fine pointer devices directly over cards or controls */
-  @media (hover: hover) and (pointer: fine) {
-    .marquee-track-wrapper:not(.is-page-scrolling):not([data-paused="true"]):hover .marquee-group {
-      animation-play-state: paused;
-    }
-  }
-
-  /* Accessible Card Hover Elevation (spatially stable while reading) */
+  /* Strict complete-card geometry: 1 card on mobile, 2 on tablet, 3 on desktop */
   .review-card {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    box-sizing: border-box;
     transition: box-shadow var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
   }
-  @media (hover: hover) and (pointer: fine) {
-    .review-card:hover {
-      box-shadow: 0 12px 28px -6px rgba(16, 42, 83, 0.12), 0 8px 10px -6px rgba(16, 42, 83, 0.08);
+
+  @media (min-width: 640px) {
+    .reviews-track {
+      --reviews-gap: 1.25rem;
+    }
+    .review-card {
+      flex: 0 0 calc((100% - var(--reviews-gap)) / 2);
     }
   }
 
-  /* Reduced Motion Alternative: Accessible Static Horizontal Scroll */
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-group {
-      animation: none !important;
-    }
-    .marquee-track-wrapper {
-      overflow-x: auto !important;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
+  @media (min-width: 1024px) {
+    .reviews-track {
+      --reviews-gap: 1.5rem;
     }
     .review-card {
-      scroll-snap-align: start;
+      flex: 0 0 calc((100% - 2 * var(--reviews-gap)) / 3);
     }
-    #marquee-group-clone {
-      display: none !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .review-card:hover {
+      box-shadow: 0 10px 24px -8px rgba(16, 42, 83, 0.12), 0 4px 8px -4px rgba(16, 42, 83, 0.06);
     }
   }
 </style>
 
 <script>
-  function setupMovingReviews() {
+  function setupReviewsCarousel() {
     const section = document.getElementById('reviews-section') as HTMLElement | null;
-    const wrapper = document.getElementById('reviews-marquee-wrapper') as HTMLElement | null;
-    const pauseBtn = document.getElementById('reviews-pause-toggle-btn');
+    const track = document.getElementById('reviews-track') as HTMLElement | null;
+    const pauseBtn = document.getElementById('reviews-pause-toggle-btn') as HTMLButtonElement | null;
     const pauseLabel = document.getElementById('reviews-pause-label');
     const pauseIcon = document.getElementById('reviews-pause-icon');
-    const nudgeLeftBtn = document.getElementById('reviews-nudge-left-btn');
-    const nudgeRightBtn = document.getElementById('reviews-nudge-right-btn');
-    const viewport = document.getElementById('reviews-marquee-viewport');
+    const prevBtn = document.getElementById('reviews-prev-btn') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('reviews-next-btn') as HTMLButtonElement | null;
+    const posLabel = document.getElementById('reviews-position-label');
+    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-review-dot]'));
+    const slides = track ? Array.from(track.querySelectorAll<HTMLElement>('[data-review-slide]')) : [];
 
-    if (!wrapper || !section) return;
+    if (!section || !track || slides.length === 0 || track.dataset.bound === 'true') return;
+    track.dataset.bound = 'true';
 
-    // 1. Page Scroll Detection — CRITICAL: ensure motion NEVER stops during vertical page scroll
-    let scrollTimeout: ReturnType<typeof setTimeout> | null = null;
-    window.addEventListener('scroll', () => {
-      wrapper.classList.add('is-page-scrolling');
-      if (scrollTimeout) clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        wrapper.classList.remove('is-page-scrolling');
-      }, 150);
-    }, { passive: true });
-
-    // 3. Visible Pause / Resume Control (with persistent session preference)
+    const total = slides.length;
     const PAUSE_PREF_KEY = 'vc_reviews_user_paused';
+    const AUTO_INTERVAL_MS = 6500;
+    const prefersReducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktopAutoMq = window.matchMedia('(min-width: 640px)');
+
+    let activeIndex = 0;
     let isUserPaused = false;
+    let isHovered = false;
+    let isFocused = false;
+    let isTouching = false;
+    let isInViewport = true;
+    let isSelectingText = false;
+    let autoTimer: ReturnType<typeof setInterval> | null = null;
+    let scrollSyncTimer: ReturnType<typeof setTimeout> | null = null;
+    let isProgrammaticScroll = false;
+    let programmaticTimer: ReturnType<typeof setTimeout> | null = null;
+
     try {
       isUserPaused = sessionStorage.getItem(PAUSE_PREF_KEY) === 'true';
     } catch (_) {}
 
-    function updatePauseState(paused: boolean, persist = true) {
-      isUserPaused = paused;
-      if (persist) {
-        try {
-          sessionStorage.setItem(PAUSE_PREF_KEY, paused ? 'true' : 'false');
-        } catch (_) {}
-      }
-      wrapper?.setAttribute('data-paused', paused ? 'true' : 'false');
-      if (pauseBtn) {
-        pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        pauseBtn.setAttribute('aria-label', paused ? 'Resume client reviews auto-scroll' : 'Pause client reviews auto-scroll');
-      }
-      if (pauseLabel) {
-        pauseLabel.textContent = paused ? 'Resume' : 'Pause';
-      }
+    function getVisibleCount(): number {
+      const w = window.innerWidth;
+      if (w >= 1024) return 3;
+      if (w >= 640) return 2;
+      return 1;
+    }
+
+    function getMaxStartIndex(): number {
+      return Math.max(0, total - getVisibleCount());
+    }
+
+    function isAutoAllowed(): boolean {
+      return desktopAutoMq.matches && !prefersReducedMq.matches && getMaxStartIndex() > 0;
+    }
+
+    function updatePauseUI() {
+      if (!pauseBtn) return;
+      const showPause = isAutoAllowed();
+      pauseBtn.classList.toggle('hidden', !showPause);
+      pauseBtn.classList.toggle('inline-flex', showPause);
+      pauseBtn.setAttribute('aria-pressed', isUserPaused ? 'true' : 'false');
+      pauseBtn.setAttribute(
+        'aria-label',
+        isUserPaused ? 'Resume automatic review rotation' : 'Pause automatic review rotation'
+      );
+      if (pauseLabel) pauseLabel.textContent = isUserPaused ? 'Resume' : 'Pause';
       if (pauseIcon) {
-        if (paused) {
-          // Play Icon (triangle)
-          pauseIcon.innerHTML = `
-            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-          `;
-        } else {
-          // Pause Icon (two vertical bars)
-          pauseIcon.innerHTML = `
-            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
-            </svg>
-          `;
-        }
+        pauseIcon.innerHTML = isUserPaused
+          ? '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+          : '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>';
       }
     }
 
-    // Apply initial persistent user pause preference on load / return visits
-    if (isUserPaused) {
-      updatePauseState(true, false);
+    function updateIndicators() {
+      const visible = getVisibleCount();
+      const maxStart = getMaxStartIndex();
+      const clamped = Math.min(Math.max(0, activeIndex), maxStart);
+      if (posLabel) {
+        if (visible === 1) {
+          posLabel.textContent = `${clamped + 1} of ${total}`;
+        } else {
+          posLabel.textContent = `${clamped + 1}–${Math.min(total, clamped + visible)} of ${total}`;
+        }
+      }
+      dots.forEach((dot, idx) => {
+        const disabled = idx > maxStart;
+        dot.classList.toggle('hidden', disabled);
+        const isCurrent = idx === clamped;
+        dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+        dot.classList.toggle('bg-brand-navy', isCurrent);
+        dot.classList.toggle('bg-slate-300', !isCurrent);
+        dot.classList.toggle('hover:bg-slate-400', !isCurrent);
+      });
     }
 
-    // Pause temporarily while pointer or keyboard focus is inside controls row
-    const controlsRow = document.getElementById('reviews-controls');
-    if (controlsRow) {
-      controlsRow.addEventListener('mouseenter', () => {
-        section.setAttribute('data-controls-active', 'true');
-      });
-      controlsRow.addEventListener('mouseleave', () => {
-        if (!controlsRow.matches(':focus-within')) {
-          section.removeAttribute('data-controls-active');
-        }
-      });
-      controlsRow.addEventListener('focusin', () => {
-        section.setAttribute('data-controls-active', 'true');
-      });
-      controlsRow.addEventListener('focusout', (e) => {
-        const nextFocus = e.relatedTarget as Node | null;
-        if (!nextFocus || !controlsRow.contains(nextFocus)) {
-          section.removeAttribute('data-controls-active');
-        }
-      });
+    function getSlideLeft(idx: number): number {
+      const slide = slides[idx];
+      if (!slide) return 0;
+      const trackRect = track!.getBoundingClientRect();
+      const slideRect = slide.getBoundingClientRect();
+      return Math.max(0, Math.round(track!.scrollLeft + (slideRect.left - trackRect.left)));
     }
+
+    function goToSlide(targetIdx: number, smooth = true) {
+      const maxStart = getMaxStartIndex();
+      let nextIdx = targetIdx;
+      if (nextIdx > maxStart) nextIdx = 0;
+      if (nextIdx < 0) nextIdx = maxStart;
+      activeIndex = nextIdx;
+
+      const left = getSlideLeft(activeIndex);
+      const useSmooth = smooth && !prefersReducedMq.matches;
+      isProgrammaticScroll = true;
+      if (programmaticTimer) clearTimeout(programmaticTimer);
+      programmaticTimer = setTimeout(() => {
+        isProgrammaticScroll = false;
+      }, useSmooth ? 420 : 80);
+
+      track!.scrollTo({ left, behavior: useSmooth ? 'smooth' : 'auto' });
+      updateIndicators();
+    }
+
+    function syncActiveFromScroll() {
+      if (isProgrammaticScroll || !track) return;
+      const trackLeft = track.getBoundingClientRect().left;
+      let nearestIdx = 0;
+      let nearestDist = Infinity;
+      const maxStart = getMaxStartIndex();
+      for (let i = 0; i <= maxStart; i++) {
+        const dist = Math.abs(slides[i].getBoundingClientRect().left - trackLeft);
+        if (dist < nearestDist) {
+          nearestDist = dist;
+          nearestIdx = i;
+        }
+      }
+      if (nearestIdx !== activeIndex) {
+        activeIndex = nearestIdx;
+        updateIndicators();
+      }
+    }
+
+    function shouldAutoTick(): boolean {
+      return (
+        isAutoAllowed() &&
+        !isUserPaused &&
+        !isHovered &&
+        !isFocused &&
+        !isTouching &&
+        !isSelectingText &&
+        isInViewport &&
+        !document.hidden
+      );
+    }
+
+    function restartAutoTimer() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      if (!isAutoAllowed()) return;
+      autoTimer = setInterval(() => {
+        if (shouldAutoTick()) {
+          goToSlide(activeIndex + 1, true);
+        }
+      }, AUTO_INTERVAL_MS);
+    }
+
+    function alignAfterLayout() {
+      const maxStart = getMaxStartIndex();
+      if (activeIndex > maxStart) activeIndex = maxStart;
+      updatePauseUI();
+      updateIndicators();
+      const left = getSlideLeft(activeIndex);
+      track!.scrollTo({ left, behavior: 'auto' });
+      restartAutoTimer();
+    }
+
+    // Controls
+    prevBtn?.addEventListener('click', () => {
+      goToSlide(activeIndex - 1, true);
+      restartAutoTimer();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      goToSlide(activeIndex + 1, true);
+      restartAutoTimer();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-review-dot') || '0', 10);
+        if (Number.isFinite(idx)) {
+          goToSlide(idx, true);
+          restartAutoTimer();
+        }
+      });
+    });
 
     pauseBtn?.addEventListener('click', () => {
-      const nextPaused = !isUserPaused;
-      updatePauseState(nextPaused, true);
-      if (!nextPaused) {
-        // When explicitly clicking Resume, resume playback immediately even while pointer/focus rests on the button
-        section.removeAttribute('data-controls-active');
+      isUserPaused = !isUserPaused;
+      try {
+        sessionStorage.setItem(PAUSE_PREF_KEY, isUserPaused ? 'true' : 'false');
+      } catch (_) {}
+      updatePauseUI();
+      restartAutoTimer();
+    });
+
+    // Keyboard navigation when track has focus
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(activeIndex - 1, true);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToSlide(activeIndex + 1, true);
       }
     });
 
-    // 4. Manual Nudge Buttons (Smooth directional offset)
-    let autoResumeTimeout: ReturnType<typeof setTimeout> | null = null;
+    // Sync active index cleanly when user swipes horizontally
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (scrollSyncTimer) clearTimeout(scrollSyncTimer);
+        scrollSyncTimer = setTimeout(syncActiveFromScroll, 90);
+      },
+      { passive: true }
+    );
 
-    function handleNudge(direction: 'left' | 'right') {
-      if (!wrapper) return;
-      wrapper.setAttribute('data-paused', 'true');
+    // Smart auto-pause triggers (never interferes with vertical scrolling)
+    section.addEventListener('mouseenter', () => {
+      isHovered = true;
+    });
+    section.addEventListener('mouseleave', () => {
+      isHovered = false;
+    });
+    section.addEventListener('focusin', () => {
+      isFocused = true;
+    });
+    section.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (!next || !section.contains(next)) isFocused = false;
+    });
+    track.addEventListener('touchstart', () => {
+      isTouching = true;
+    }, { passive: true });
+    track.addEventListener('touchend', () => {
+      isTouching = false;
+    }, { passive: true });
+    track.addEventListener('touchcancel', () => {
+      isTouching = false;
+    }, { passive: true });
 
-      const step = 360;
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const cloneGroup = document.getElementById('marquee-group-clone');
-      const cloneVisible = cloneGroup && getComputedStyle(cloneGroup).display !== 'none';
-      const maxScroll = Math.max(0, wrapper.scrollWidth - wrapper.clientWidth);
+    document.addEventListener('selectionchange', () => {
+      const sel = window.getSelection();
+      isSelectingText = Boolean(
+        sel && !sel.isCollapsed && sel.anchorNode && section.contains(sel.anchorNode)
+      );
+    });
 
-      if (direction === 'left' && wrapper.scrollLeft <= 12) {
-        if (cloneVisible && cloneGroup) {
-          wrapper.scrollLeft = cloneGroup.offsetLeft;
-          wrapper.scrollBy({ left: -step, behavior: prefersReduced ? 'auto' : 'smooth' });
-        } else {
-          wrapper.scrollTo({ left: maxScroll, behavior: prefersReduced ? 'auto' : 'smooth' });
-        }
-      } else if (direction === 'right' && wrapper.scrollLeft >= maxScroll - 12) {
-        wrapper.scrollLeft = 0;
-        wrapper.scrollBy({ left: step, behavior: prefersReduced ? 'auto' : 'smooth' });
-      } else {
-        const scrollAmount = direction === 'left' ? -step : step;
-        wrapper.scrollBy({ left: scrollAmount, behavior: prefersReduced ? 'auto' : 'smooth' });
-      }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      restartAutoTimer();
+    });
 
-      // Auto-resume after 4 seconds only if user hasn't explicitly locked pause
-      if (!isUserPaused) {
-        if (autoResumeTimeout) clearTimeout(autoResumeTimeout);
-        autoResumeTimeout = setTimeout(() => {
-          if (!isUserPaused) {
-            wrapper?.setAttribute('data-paused', 'false');
-          }
-        }, 4000);
-      }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          isInViewport = entries.some((entry) => entry.isIntersecting);
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(section);
     }
 
-    nudgeLeftBtn?.addEventListener('click', () => handleNudge('left'));
-    nudgeRightBtn?.addEventListener('click', () => handleNudge('right'));
-
-    // 5. Keyboard Arrow Key Navigation
-    viewport?.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') {
-        handleNudge('left');
-      } else if (e.key === 'ArrowRight') {
-        handleNudge('right');
-      } else if (e.key === ' ' || e.key === 'Enter') {
-        if (document.activeElement === pauseBtn) return;
-        e.preventDefault();
-        updatePauseState(!isUserPaused);
-      }
-    });
-
-    // 6. Direct Card Click / Tap Pause for Reading
-    const allCards = wrapper.querySelectorAll('.review-card');
-    allCards.forEach((card) => {
-      card.addEventListener('click', () => {
-        if (!isUserPaused) {
-          wrapper?.setAttribute('data-paused', 'true');
-          if (autoResumeTimeout) clearTimeout(autoResumeTimeout);
-          autoResumeTimeout = setTimeout(() => {
-            if (!isUserPaused) {
-              wrapper?.setAttribute('data-paused', 'false');
-            }
-          }, 4500);
-        }
-      });
-    });
-
-    // 7. Touch swipe handling for mobile
-    // CRITICAL: Do NOT pause on vertical thumb scroll!
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let isHorizontalGesture = false;
-
-    wrapper.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      isHorizontalGesture = false;
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+    window.addEventListener('resize', () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(alignAfterLayout, 120);
     }, { passive: true });
 
-    wrapper.addEventListener('touchmove', (e) => {
-      const currentX = e.touches[0].clientX;
-      const currentY = e.touches[0].clientY;
-      const diffX = Math.abs(currentX - touchStartX);
-      const diffY = Math.abs(currentY - touchStartY);
+    prefersReducedMq.addEventListener?.('change', alignAfterLayout);
+    desktopAutoMq.addEventListener?.('change', alignAfterLayout);
 
-      if (diffX > diffY && diffX > 15) {
-        isHorizontalGesture = true;
-        // Pause marquee while user actively swipes horizontally
-        wrapper?.setAttribute('data-paused', 'true');
-      }
-    }, { passive: true });
+    if ('fonts' in document && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        alignAfterLayout();
+      }).catch(() => {});
+    }
 
-    wrapper.addEventListener('touchend', (e) => {
-      if (!isHorizontalGesture) return; // User was scrolling vertically; DO NOT TOUCH ANIMATION!
-
-      const touchEndX = e.changedTouches[0].clientX;
-      const diffX = touchStartX - touchEndX;
-      if (Math.abs(diffX) > 35) {
-        handleNudge(diffX > 0 ? 'right' : 'left');
-      } else if (!isUserPaused) {
-        if (autoResumeTimeout) clearTimeout(autoResumeTimeout);
-        autoResumeTimeout = setTimeout(() => {
-          if (!isUserPaused) {
-            wrapper?.setAttribute('data-paused', 'false');
-          }
-        }, 3000);
-      }
-    }, { passive: true });
+    alignAfterLayout();
   }
 
-  // Initialize on load and Astro page transitions
-  setupMovingReviews();
-  document.addEventListener('astro:page-load', setupMovingReviews);
+  setupReviewsCarousel();
+  document.addEventListener('astro:page-load', setupReviewsCarousel);
 </script>

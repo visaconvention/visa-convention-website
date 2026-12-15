@@ -95,7 +95,13 @@ export function scoreInstitutionMatch(u: SearchableInstitution, rawQuery: string
   // 1. Exact institution name
   if (nameNorm === q) return 1000;
 
-  // 2. Exact country alias match (strict: "uk" -> United Kingdom only, never University of Kansas initials)
+  // 2. Exact acronym match (explicit parenthetical acronyms like "(VU)" rank above derived initials)
+  if (!COUNTRY_ALIAS_TO_CANONICAL[q]) {
+    if (acronyms.explicit.has(q)) return 920;
+    if (acronyms.initials.has(q)) return 880;
+  }
+
+  // 3. Exact country alias match (strict: "uk" -> United Kingdom only, never Duke / University of Kansas)
   const aliasTargets = COUNTRY_ALIAS_TO_CANONICAL[q];
   if (aliasTargets) {
     return aliasTargets.some((t) => countryNorm === t || slugNorm === t) ? 850 : 0;
@@ -104,17 +110,20 @@ export function scoreInstitutionMatch(u: SearchableInstitution, rawQuery: string
   // Exact country name / slug
   if (countryNorm === q || slugNorm === q) return 820;
 
-  // Exact acronym match (explicit parenthetical acronyms like "(VU)" rank above derived initials)
-  if (acronyms.explicit.has(q)) return 820;
-  if (acronyms.initials.has(q)) return 780;
-
-  // Exact city match
-  if (cityNorm && cityNorm === q) return 750;
+  // 4. Exact verified city / campus match (splits multi-campus values like "Sydney & Brisbane")
+  if (cityNorm) {
+    if (cityNorm === q) return 750;
+    const cityParts = String(u.ct || '')
+      .split(/\s*(?:,|&|\/|\band\b)\s*/i)
+      .map((p) => normalizeSearchText(p))
+      .filter(Boolean);
+    if (cityParts.includes(q)) return 750;
+  }
 
   // Multi-word alias expansion inside query (e.g. "uk london")
   const isShort = q.length <= 3 && qTokens.length === 1;
 
-  // 3. Institution name starts with query
+  // 5. Institution name starts with query
   if (isShort) {
     if (nameTokens[0] === q) return 600;
   } else if (nameNorm.startsWith(q)) {

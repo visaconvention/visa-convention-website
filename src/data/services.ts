@@ -4,7 +4,7 @@ export const servicesData: Service[] = [
   {
     id: 'study-visa',
     slug: 'study-visa',
-    title: 'Study Visa Guidance',
+    title: 'Study Visa Assistance',
     subtitle: 'Strategic Admissions & Visa Filing Across 37 Destination Guides',
     shortDescription: 'Comprehensive guidance from university course selection and SOP crafting to financial documentation and mock visa interviews.',
     iconName: 'GraduationCap',

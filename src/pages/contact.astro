@@ -80,7 +80,7 @@ const whatsAppUrl = buildWhatsAppLink({
             <p class="text-sm text-brand-navy font-semibold">
               {siteConfig.businessHours}
             </p>
-            <span class="block text-xs text-brand-muted">Walk-ins welcomed; advance appointment recommended</span>
+            <span class="block text-xs text-brand-muted">Walk-ins are welcome. We recommend booking an appointment.</span>
           </div>
 
           <!-- Phone & WhatsApp Direct Links -->
@@ -189,6 +189,25 @@ const whatsAppUrl = buildWhatsAppLink({
     });
   }
 
+  function scrollToContextualEnquiry() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const hasContext = ['service', 'country', 'university', 'universityId', 'uniId', 'institution', 'category', 'occupation']
+        .some((k) => Boolean(params.get(k)));
+      if (!hasContext && window.location.hash !== '#enquiry') return;
+      const target = document.getElementById('enquiry');
+      if (!target) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      });
+    } catch (_) {}
+  }
+
   setupContactTracking();
-  document.addEventListener('astro:page-load', setupContactTracking);
+  scrollToContextualEnquiry();
+  document.addEventListener('astro:page-load', () => {
+    setupContactTracking();
+    scrollToContextualEnquiry();
+  });
 </script>

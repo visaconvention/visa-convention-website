@@ -15,6 +15,7 @@ export interface HydratedCompactUni {
   cs: string;
   cn: string;
   co: string;
+  fc?: string;
   ct: string;
   it: string;
   ds: string;
@@ -25,6 +26,7 @@ export interface HydratedCompactUni {
 export interface CountryIndexMeta {
   name: string;
   continent: string;
+  flagCode?: string;
 }
 
 export const DEFAULT_CITY = '';
@@ -88,6 +90,7 @@ export function hydrateCompactUni(
     cs: raw.cs,
     cn: meta.name,
     co: meta.continent,
+    ...(meta.flagCode ? { fc: meta.flagCode } : {}),
     ct: raw.ct || '',
     it: raw.it || DEFAULT_INSTITUTION_TYPE,
     ds: raw.ds || '',

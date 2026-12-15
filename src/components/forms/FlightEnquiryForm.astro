@@ -234,9 +234,14 @@ const travelServices = [
           name="passengers"
           min="1"
           max="9"
+          step="1"
           value="1"
+          aria-describedby="flight-passengers-error"
           class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
         />
+        <p id="flight-passengers-error" class="hidden text-xs text-brand-red font-medium mt-1">
+          Enter a whole number between 1 and 9.
+        </p>
       </div>
 
       <div>
@@ -472,15 +477,26 @@ const travelServices = [
     // Departure date input
     const departureDateInput = document.getElementById('flight-departure-date') as HTMLInputElement | null;
 
-    if (!form) return;
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    let isSubmitting = false;
+
+    const getLocalTodayIso = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    const getSubmitLabelForService = (srv?: string) =>
+      srv === 'confirmed-ticket' ? 'Request confirmed ticket' : 'Request flight reservation';
 
     // Stamp render timestamp
     if (timestampField) {
       timestampField.value = Date.now().toString();
     }
 
-    // Set minimum date to today
-    const today = new Date().toISOString().split('T')[0];
+    // Set minimum date to local calendar today (avoids UTC off-by-one)
+    const today = getLocalTodayIso();
     if (departureDateInput) {
       departureDateInput.min = today;
     }
@@ -549,8 +565,17 @@ const travelServices = [
           parentCard.classList.remove('border-brand-border', 'bg-white');
           parentCard.classList.add('border-brand-blue', 'bg-blue-50/40', 'shadow-2xs', 'ring-1', 'ring-brand-blue/30');
         }
+        if (submitText && !isSubmitting) {
+          submitText.textContent = getSubmitLabelForService(radio.value);
+        }
       });
     });
+
+    // Set initial submit button text to match default checked radio
+    const initChecked = form.querySelector<HTMLInputElement>('input[name="service"]:checked');
+    if (submitText && initChecked) {
+      submitText.textContent = getSubmitLabelForService(initChecked.value);
+    }
 
     // Auto-select service option based on URL parameters (e.g. ?service=reservation-hold or ?service=confirmed-ticket)
     function syncServiceFromUrl() {
@@ -613,12 +638,31 @@ const travelServices = [
       return isError;
     }
 
+    const clearAllFlightErrors = () => {
+      [
+        ['flight-service-error', 'flight-service-error'],
+        ['flight-departure-city', 'flight-departure-city-error'],
+        ['flight-destination-city', 'flight-destination-city-error'],
+        ['flight-departure-date', 'flight-departure-date-error'],
+        ['flight-return-date', 'flight-return-date-error'],
+        ['flight-passengers', 'flight-passengers-error'],
+        ['flight-full-name', 'flight-full-name-error'],
+        ['flight-phone', 'flight-phone-error'],
+        ['flight-email', 'flight-email-error'],
+        ['flight-consent', 'flight-consent-error'],
+      ].forEach(([f, e]) => setFieldError(f, e, false));
+    };
+
     // Form Submission Controller
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
       if (errorBanner) errorBanner.classList.add('hidden');
+      if (errorMessage) errorMessage.textContent = '';
+      if (announcer) announcer.textContent = '';
 
       let hasErrors = false;
+      const localToday = getLocalTodayIso();
 
       // 1. Service check
       const selectedService = form.querySelector<HTMLInputElement>('input[name="service"]:checked')?.value;
@@ -626,23 +670,75 @@ const travelServices = [
         hasErrors = true;
       }
 
-      // 2. Route inputs
+      // 2. Route inputs (cannot be empty or identical)
       const departureCity = (document.getElementById('flight-departure-city') as HTMLInputElement)?.value.trim();
       const destinationCity = (document.getElementById('flight-destination-city') as HTMLInputElement)?.value.trim();
-      if (setFieldError('flight-departure-city', 'flight-departure-city-error', !departureCity)) hasErrors = true;
-      if (setFieldError('flight-destination-city', 'flight-destination-city-error', !destinationCity)) hasErrors = true;
-
-      // 3. Departure Date
-      const departureDate = (document.getElementById('flight-departure-date') as HTMLInputElement)?.value;
-      if (setFieldError('flight-departure-date', 'flight-departure-date-error', !departureDate)) hasErrors = true;
-
-      // 4. Return Date (only if Round-Trip)
-      const isRoundTrip = tripRoundInput?.checked ?? true;
-      const returnDate = (document.getElementById('flight-return-date') as HTMLInputElement)?.value;
-      if (isRoundTrip) {
-        const returnInvalid = !returnDate || Boolean(departureDate && returnDate < departureDate);
-        if (setFieldError('flight-return-date', 'flight-return-date-error', returnInvalid)) hasErrors = true;
+      const depCityErrEl = document.getElementById('flight-departure-city-error');
+      const destCityErrEl = document.getElementById('flight-destination-city-error');
+      if (!departureCity) {
+        if (depCityErrEl) depCityErrEl.textContent = 'Please enter departure city or airport.';
+        setFieldError('flight-departure-city', 'flight-departure-city-error', true);
+        hasErrors = true;
+      } else {
+        setFieldError('flight-departure-city', 'flight-departure-city-error', false);
       }
+      if (!destinationCity) {
+        if (destCityErrEl) destCityErrEl.textContent = 'Please enter destination city or airport.';
+        setFieldError('flight-destination-city', 'flight-destination-city-error', true);
+        hasErrors = true;
+      } else if (departureCity && departureCity.toLowerCase() === destinationCity.toLowerCase()) {
+        if (destCityErrEl) destCityErrEl.textContent = 'Destination must be different from departure location.';
+        setFieldError('flight-destination-city', 'flight-destination-city-error', true);
+        hasErrors = true;
+      } else {
+        setFieldError('flight-destination-city', 'flight-destination-city-error', false);
+      }
+
+      // 3. Departure Date (valid calendar YYYY-MM-DD and not in the past locally)
+      const departureDate = (document.getElementById('flight-departure-date') as HTMLInputElement)?.value.trim();
+      const depDateErrEl = document.getElementById('flight-departure-date-error');
+      const depDateInvalid = !departureDate || !/^\d{4}-\d{2}-\d{2}$/.test(departureDate) || departureDate < localToday;
+      if (depDateInvalid) {
+        if (depDateErrEl) {
+          depDateErrEl.textContent = !departureDate
+            ? 'Please select a departure date.'
+            : 'Departure date must be today or a future date.';
+        }
+        setFieldError('flight-departure-date', 'flight-departure-date-error', true);
+        hasErrors = true;
+      } else {
+        setFieldError('flight-departure-date', 'flight-departure-date-error', false);
+      }
+
+      // 4. Return Date (only if Round-Trip; same-day return allowed)
+      const isRoundTrip = tripRoundInput?.checked ?? true;
+      const returnDate = (document.getElementById('flight-return-date') as HTMLInputElement)?.value.trim();
+      const retDateErrEl = document.getElementById('flight-return-date-error');
+      if (isRoundTrip) {
+        const returnInvalid =
+          !returnDate ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(returnDate) ||
+          Boolean(departureDate && /^\d{4}-\d{2}-\d{2}$/.test(departureDate) && returnDate < departureDate);
+        if (returnInvalid) {
+          if (retDateErrEl) {
+            retDateErrEl.textContent = !returnDate
+              ? 'Please select a return date for a round-trip journey.'
+              : 'Return date must be on or after the departure date.';
+          }
+          setFieldError('flight-return-date', 'flight-return-date-error', true);
+          hasErrors = true;
+        } else {
+          setFieldError('flight-return-date', 'flight-return-date-error', false);
+        }
+      } else {
+        setFieldError('flight-return-date', 'flight-return-date-error', false);
+      }
+
+      // 5. Passengers (integer 1-9)
+      const paxRaw = (document.getElementById('flight-passengers') as HTMLInputElement)?.value.trim() || '';
+      const paxNum = Number(paxRaw);
+      const paxInvalid = !paxRaw || !Number.isInteger(paxNum) || paxNum < 1 || paxNum > 9;
+      if (setFieldError('flight-passengers', 'flight-passengers-error', paxInvalid)) hasErrors = true;
 
       // 5. Contact Inputs
       const fullName = (document.getElementById('flight-full-name') as HTMLInputElement)?.value.trim();
@@ -718,6 +814,7 @@ const travelServices = [
       };
 
       // 10. Disable submit button & show loading state
+      isSubmitting = true;
       if (submitBtn) {
         submitBtn.disabled = true;
         if (submitText) submitText.textContent = 'Sending enquiry...';
@@ -738,7 +835,8 @@ const travelServices = [
 
         const data = await response.json().catch(() => null);
         if (!response.ok) {
-          throw new Error(data?.message || `Server returned HTTP ${response.status}`);
+          console.error('Flight enquiry HTTP status:', response.status);
+          throw new Error(data?.message || 'We couldn’t send your enquiry right now. Please try again or contact us by phone or WhatsApp.');
         }
 
         if (!data || !data.success) {
@@ -747,10 +845,12 @@ const travelServices = [
 
         // Update Success View immediately once backend confirms receipt
         errorBanner?.classList.add('hidden');
+        if (errorMessage) errorMessage.textContent = '';
+        clearAllFlightErrors();
         form.classList.add('hidden');
+        const verifiedLeadId = typeof data.leadId === 'string' ? data.leadId.trim() : '';
         if (successView) {
           successView.classList.remove('hidden');
-          const verifiedLeadId = typeof data.leadId === 'string' ? data.leadId.trim() : '';
           if (successBadge) {
             if (verifiedLeadId) {
               successBadge.textContent = `Reference ID: ${verifiedLeadId}`;
@@ -783,8 +883,15 @@ const travelServices = [
           }
 
           try {
-            successView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            successView.setAttribute('tabindex', '-1');
+            successView.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+            successView.focus();
           } catch (_) {}
+        }
+        if (announcer) {
+          announcer.textContent = verifiedLeadId
+            ? `Enquiry received. Reference ID ${verifiedLeadId}.`
+            : 'Enquiry received.';
         }
 
         // Best-effort post-success bookkeeping (must never hide confirmed success)
@@ -804,9 +911,11 @@ const travelServices = [
         }
       } finally {
         clearTimeout(timeoutId);
+        isSubmitting = false;
         if (submitBtn) {
           submitBtn.disabled = false;
-          if (submitText) submitText.textContent = 'Request flight reservation';
+          const activeSrv = form.querySelector<HTMLInputElement>('input[name="service"]:checked')?.value;
+          if (submitText) submitText.textContent = getSubmitLabelForService(activeSrv);
         }
       }
     });
@@ -867,9 +976,15 @@ const travelServices = [
     // Reset button
     submitAnotherBtn?.addEventListener('click', () => {
       form.reset();
+      clearAllFlightErrors();
+      if (errorBanner) errorBanner.classList.add('hidden');
+      if (errorMessage) errorMessage.textContent = '';
+      if (announcer) announcer.textContent = '';
       form.classList.remove('hidden');
       successView?.classList.add('hidden');
       updateTripTypeUI(true);
+      const activeSrv = form.querySelector<HTMLInputElement>('input[name="service"]:checked')?.value;
+      if (submitText) submitText.textContent = getSubmitLabelForService(activeSrv);
       if (timestampField) timestampField.value = Date.now().toString();
     });
   }

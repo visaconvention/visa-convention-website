@@ -12,7 +12,14 @@ const PAGE_SIZE = 24;
 const universities = getAllUniversities();
 const countriesWithCounts = getDistinctCountries();
 const countryMetaMap = Object.fromEntries(
-  getAllCountries().map((c) => [c.slug, { name: c.name, continent: (c.continent || '').toLowerCase() }])
+  getAllCountries().map((c) => [
+    c.slug,
+    {
+      name: c.name,
+      continent: (c.continent || '').toLowerCase(),
+      flagCode: (c.flagCode || '').toLowerCase(),
+    },
+  ])
 );
 
 const totalUniversitiesCount = universities.length;

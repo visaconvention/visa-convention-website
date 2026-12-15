@@ -182,49 +182,63 @@ const pageDescription = isDetailed && detailed?.metaDescription
         <!-- SECTION 2: Supported Countries / Destination Highlights -->
         {detailed?.supportedCountries && detailed.supportedCountries.length > 0 && (
           <section>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-4">
-              Browse Study Destinations
-            </h2>
-            <div class="space-y-3">
+            <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
+                Study Destinations
+              </h2>
+              <a
+                href="/study-abroad/"
+                class="text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-navy hover:underline inline-flex items-center gap-1"
+              >
+                <span>Explore All Study Destinations</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
               {detailed.supportedCountries.map((dest) => {
                 const cMeta = dest.slug ? publishedCountriesBySlug.get(dest.slug) : undefined;
                 const flagPath = cMeta?.flagSvg || (cMeta?.isoCode ? `/assets/flags/${cMeta.isoCode.toLowerCase()}.svg` : '');
-                return (
-                <div class="p-4 rounded-xl bg-white border border-brand-border shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="flex items-center gap-3">
+                const hasLink = Boolean(dest.slug && publishedCountrySlugs.has(dest.slug));
+                return hasLink ? (
+                  <a
+                    href={`/study-abroad/${dest.slug}/`}
+                    class="min-h-[48px] px-3.5 py-2.5 rounded-xl bg-white border border-brand-border shadow-2xs hover:border-brand-navy/60 hover:bg-brand-bg/50 transition-[border-color,background-color] duration-[140ms] flex items-center justify-between gap-2.5 focus-visible:outline-2 focus-visible:outline-brand-blue focus-visible:outline-offset-2 group"
+                  >
+                    <span class="flex items-center gap-2.5 min-w-0">
+                      {flagPath && (
+                        <img
+                          src={flagPath}
+                          alt=""
+                          aria-hidden="true"
+                          width="20"
+                          height="15"
+                          loading="lazy"
+                          decoding="async"
+                          class="w-5 h-[15px] rounded-[2px] object-cover border border-slate-300/70 shrink-0"
+                        />
+                      )}
+                      <span class="font-bold text-brand-navy text-sm truncate group-hover:text-brand-blue transition-colors">
+                        {dest.name}
+                      </span>
+                    </span>
+                    <span aria-hidden="true" class="text-brand-blue font-bold text-sm shrink-0 group-hover:translate-x-[2px] transition-transform duration-[140ms]">→</span>
+                  </a>
+                ) : (
+                  <div class="min-h-[48px] px-3.5 py-2.5 rounded-xl bg-white border border-brand-border shadow-2xs flex items-center gap-2.5">
                     {flagPath && (
                       <img
                         src={flagPath}
                         alt=""
                         aria-hidden="true"
-                        width="24"
-                        height="18"
+                        width="20"
+                        height="15"
                         loading="lazy"
                         decoding="async"
-                        class="w-6 h-[18px] rounded-[3px] object-cover border border-slate-200 shrink-0"
+                        class="w-5 h-[15px] rounded-[2px] object-cover border border-slate-300/70 shrink-0"
                       />
                     )}
-                    <div>
-                      <h3 class="font-bold text-brand-navy text-sm sm:text-base">{dest.name}</h3>
-                      <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">{dest.highlight}</p>
-                    </div>
+                    <span class="font-bold text-brand-navy text-sm truncate">{dest.name}</span>
                   </div>
-                  {dest.slug && publishedCountrySlugs.has(dest.slug) ? (
-                    <a
-                      href={`/study-abroad/${dest.slug}/`}
-                      class="text-xs font-bold text-brand-blue hover:text-brand-red self-start sm:self-center flex-shrink-0 flex items-center gap-1 transition-colors"
-                    >
-                      <span>Browse Universities</span>
-                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </a>
-                  ) : (
-                    <span class="text-3xs font-semibold px-2.5 py-1 rounded-md bg-brand-bg text-brand-navy border border-brand-border self-start sm:self-center flex-shrink-0">
-                      Advisory Stream
-                    </span>
-                  )}
-                </div>
                 );
               })}
             </div>

@@ -10,7 +10,10 @@ import { getAllUniversities, getDistinctCountries } from '../../data/universitie
 const countries = getPublishedCountries();
 const continents = getContinents();
 const totalUniversities = getAllUniversities().length;
-const directoryCountriesCount = getDistinctCountries().length;
+const directoryCountries = getDistinctCountries();
+const directoryCountriesCount = directoryCountries.length;
+const guideSlugs = new Set(countries.map((c) => c.slug));
+const extraDirectoryCountries = directoryCountries.filter((d) => !guideSlugs.has(d.slug));
 ---
 
 <BaseLayout
@@ -98,13 +101,6 @@ const directoryCountriesCount = getDistinctCountries().length;
                 </button>
               );
             })}
-            <button
-              type="button"
-              data-featured="true"
-              class="featured-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-white border border-brand-red/40 text-brand-red hover:bg-brand-red/10 shadow-2xs cursor-pointer"
-            >
-              Featured Only
-            </button>
           </div>
         </div>
 
@@ -133,6 +129,21 @@ const directoryCountriesCount = getDistinctCountries().length;
             <CountryCard country={country} />
           ))}
         </div>
+
+        {extraDirectoryCountries.length > 0 && (
+          <div class="mt-4 p-3.5 sm:p-4 rounded-xl bg-white border border-brand-border text-xs sm:text-sm text-brand-muted flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span class="font-semibold text-brand-navy">More directory countries:</span>
+            {extraDirectoryCountries.map((d) => (
+              <a
+                href={`/universities/?country=${encodeURIComponent(d.slug)}`}
+                class="inline-flex items-center gap-1 font-bold text-brand-blue hover:text-brand-navy hover:underline"
+              >
+                <span>{d.name} ({d.count})</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
       <!-- Right Column (~30%): Compact Bachelor's / Master's Assessment Form -->
@@ -162,7 +173,6 @@ const directoryCountriesCount = getDistinctCountries().length;
 
       const searchInput = document.getElementById('country-search-input');
       const continentButtons = document.querySelectorAll('.continent-btn');
-      const featuredBtn = document.querySelector('.featured-btn');
       const cards = document.querySelectorAll('[data-country-card]');
       const visibleCountEl = document.getElementById('visible-count');
       const noResultsState = document.getElementById('no-results-state');
@@ -171,7 +181,6 @@ const directoryCountriesCount = getDistinctCountries().length;
 
       let currentContinent = 'all';
       let currentQuery = '';
-      let filterFeaturedOnly = false;
 
       function syncButtonsUI() {
         continentButtons.forEach((b) => {
@@ -185,29 +194,26 @@ const directoryCountriesCount = getDistinctCountries().length;
             b.classList.remove('bg-white', 'text-brand-navy');
           }
         });
-        if (featuredBtn) {
-          featuredBtn.setAttribute('aria-pressed', filterFeaturedOnly ? 'true' : 'false');
-          featuredBtn.classList.toggle('bg-brand-red', filterFeaturedOnly);
-          featuredBtn.classList.toggle('text-white', filterFeaturedOnly);
-          featuredBtn.classList.toggle('bg-white', !filterFeaturedOnly);
-          featuredBtn.classList.toggle('text-brand-red', !filterFeaturedOnly);
-        }
       }
 
       function syncUrlState() {
         const params = new URLSearchParams();
         if (currentQuery) params.set('q', currentQuery);
         if (currentContinent && currentContinent !== 'all') params.set('continent', currentContinent);
-        if (filterFeaturedOnly) params.set('featured', '1');
         const nextUrl = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}`;
         window.history.replaceState({}, '', nextUrl);
       }
 
       function readUrlState() {
         const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('featured')) {
+          urlParams.delete('featured');
+          try {
+            window.history.replaceState({}, '', `${window.location.pathname}${urlParams.toString() ? `?${urlParams.toString()}` : ''}`);
+          } catch (_) {}
+        }
         currentContinent = (urlParams.get('continent') || 'all').toLowerCase();
         currentQuery = (urlParams.get('q') || '').trim().toLowerCase();
-        filterFeaturedOnly = urlParams.get('featured') === '1';
         if (searchInput) searchInput.value = urlParams.get('q') || '';
         syncButtonsUI();
       }
@@ -218,7 +224,6 @@ const directoryCountriesCount = getDistinctCountries().length;
         cards.forEach((card) => {
           const countryName = card.getAttribute('data-country-name') || '';
           const continent = card.getAttribute('data-continent') || '';
-          const isFeatured = card.getAttribute('data-featured') === 'true';
 
           const matchesQuery = !currentQuery || (() => {
             const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -231,9 +236,8 @@ const directoryCountriesCount = getDistinctCountries().length;
             return nn.includes(qn);
           })();
           const matchesContinent = currentContinent === 'all' || continent === currentContinent;
-          const matchesFeatured = !filterFeaturedOnly || isFeatured;
 
-          if (matchesQuery && matchesContinent && matchesFeatured) {
+          if (matchesQuery && matchesContinent) {
             card.classList.remove('hidden');
             card.style.display = '';
             visibleCount++;
@@ -262,7 +266,6 @@ const directoryCountriesCount = getDistinctCountries().length;
         if (searchInput) searchInput.value = '';
         currentQuery = '';
         currentContinent = 'all';
-        filterFeaturedOnly = false;
         syncButtonsUI();
         updateGrid(true);
         searchInput?.focus();
@@ -281,13 +284,6 @@ const directoryCountriesCount = getDistinctCountries().length;
           syncButtonsUI();
           updateGrid(true);
         });
-      });
-
-      // Featured button toggle
-      featuredBtn?.addEventListener('click', () => {
-        filterFeaturedOnly = !filterFeaturedOnly;
-        syncButtonsUI();
-        updateGrid(true);
       });
 
       // Reset action button on empty state
