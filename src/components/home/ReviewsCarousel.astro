@@ -132,7 +132,7 @@ function getStarCount(rating?: number): number {
                   </div>
                 )}
 
-                <p class="text-brand-text text-[13px] sm:text-sm leading-relaxed italic break-words">
+                <p class="text-brand-text text-[15px] sm:text-sm leading-relaxed italic break-words">
                   &ldquo;{review.quote}&rdquo;
                 </p>
               </div>
@@ -140,9 +140,9 @@ function getStarCount(rating?: number): number {
               <div class="pt-3.5 border-t border-brand-border/70 flex items-end justify-between gap-2">
                 <div class="min-w-0 flex-1">
                   <div class="min-h-5 leading-5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
-                    <span class="text-xs sm:text-sm leading-5 font-bold text-brand-navy">{review.author}</span>
+                    <span class="text-sm leading-5 font-bold text-brand-navy">{review.author}</span>
                     {review.hometown && (
-                      <span class="text-[11px] leading-5 font-normal text-brand-muted break-words">({review.hometown})</span>
+                      <span class="text-xs leading-5 font-normal text-brand-muted break-words">({review.hometown})</span>
                     )}
                   </div>
                   {review.institutionName && (
@@ -203,7 +203,7 @@ function getStarCount(rating?: number): number {
     --reviews-gap: 1rem;
     display: flex;
     gap: var(--reviews-gap);
-    align-items: stretch;
+    align-items: flex-start;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
@@ -212,6 +212,7 @@ function getStarCount(rating?: number): number {
     scrollbar-width: none;
     padding: 0.25rem 0 0.5rem;
     margin: 0;
+    transition: height 180ms var(--motion-ease);
   }
 
   .reviews-track::-webkit-scrollbar {
@@ -231,9 +232,17 @@ function getStarCount(rating?: number): number {
   @media (min-width: 640px) {
     .reviews-track {
       --reviews-gap: 1.25rem;
+      align-items: stretch;
+      transition: none;
     }
     .review-card {
       flex: 0 0 calc((100% - var(--reviews-gap)) / 2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reviews-track {
+      transition: none;
     }
   }
 
@@ -349,6 +358,24 @@ function getStarCount(rating?: number): number {
       });
     }
 
+    function updateMobileTrackHeight() {
+      if (!track) return;
+      if (desktopAutoMq.matches) {
+        track.style.height = '';
+        return;
+      }
+      const activeSlide = slides[activeIndex];
+      if (!activeSlide) return;
+      const styles = getComputedStyle(track);
+      const padTop = parseFloat(styles.paddingTop) || 0;
+      const padBottom = parseFloat(styles.paddingBottom) || 0;
+      const isBorderBox = styles.boxSizing === 'border-box';
+      const cardH = Math.ceil(activeSlide.getBoundingClientRect().height);
+      if (cardH > 0) {
+        track.style.height = `${cardH + (isBorderBox ? padTop + padBottom : 0)}px`;
+      }
+    }
+
     function getSlideLeft(idx: number): number {
       const slide = slides[idx];
       if (!slide) return 0;
@@ -374,6 +401,7 @@ function getStarCount(rating?: number): number {
 
       track!.scrollTo({ left, behavior: useSmooth ? 'smooth' : 'auto' });
       updateIndicators();
+      updateMobileTrackHeight();
     }
 
     function syncActiveFromScroll() {
@@ -392,6 +420,7 @@ function getStarCount(rating?: number): number {
       if (nearestIdx !== activeIndex) {
         activeIndex = nearestIdx;
         updateIndicators();
+        updateMobileTrackHeight();
       }
     }
 
@@ -426,6 +455,7 @@ function getStarCount(rating?: number): number {
       if (activeIndex > maxStart) activeIndex = maxStart;
       updatePauseUI();
       updateIndicators();
+      updateMobileTrackHeight();
       const left = getSlideLeft(activeIndex);
       track!.scrollTo({ left, behavior: 'auto' });
       restartAutoTimer();
@@ -481,6 +511,7 @@ function getStarCount(rating?: number): number {
       },
       { passive: true }
     );
+    track.addEventListener('scrollend', syncActiveFromScroll, { passive: true });
 
     // Smart auto-pause triggers (never interferes with vertical scrolling)
     section.addEventListener('mouseenter', () => {

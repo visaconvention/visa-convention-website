@@ -5,7 +5,7 @@ interface Props {
 }
 
 const {
-  placeholder = 'Search universities by name, city, course, or discipline...',
+  placeholder = 'Search by university, college or city',
   class: className = '',
 } = Astro.props;
 ---
@@ -21,7 +21,7 @@ const {
       type="search"
       id="university-search-input"
       placeholder={placeholder}
-      class="w-full pl-11 pr-4 py-3.5 bg-white rounded-xl border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-brand-blue focus:border-brand-blue shadow-xs transition-all"
+      class="w-full pl-11 pr-4 py-3.5 bg-white rounded-xl border border-brand-border text-base sm:text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-brand-blue focus:border-brand-blue shadow-xs transition-all"
       aria-label="Search universities"
     />
   </div>

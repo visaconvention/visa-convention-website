@@ -118,25 +118,20 @@ const dropdownCountries = customCountries && customCountries.length > 0
     </div>
   </div>
 
-  <!-- Enquiry Context Banner (Pre-selection confirmation) -->
-  <div id="enquiry-context-banner" class="hidden mb-4 p-3.5 rounded-xl bg-brand-bg border border-brand-blue/30 text-xs text-brand-navy flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5">
-      <span class="w-6 h-6 rounded-lg bg-brand-blue text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-        ✓
+  <!-- Enquiry Context Banner (Compact pre-selection summary) -->
+  <div id="enquiry-context-banner" class="hidden mb-3.5 px-3 py-2.5 rounded-xl bg-brand-bg border border-brand-blue/30 text-brand-navy flex items-start justify-between gap-2.5">
+    <div class="min-w-0 flex-1 space-y-0.5">
+      <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-blue" id="context-banner-service">
+        Selected
       </span>
-      <div>
-        <span class="font-bold block text-brand-navy" id="context-banner-text">
-          Your Selection
-        </span>
-        <span class="text-[11px] text-brand-muted">
-          Your selected option has been applied below.
-        </span>
-      </div>
+      <span class="block text-sm font-bold text-brand-navy leading-snug break-words" id="context-banner-text">
+        Your Selection
+      </span>
     </div>
     <button
       type="button"
       id="clear-context-btn"
-      class="text-[11px] font-bold text-brand-red hover:underline flex-shrink-0"
+      class="text-xs font-bold text-brand-red hover:underline flex-shrink-0 py-1 px-1 min-h-[36px] cursor-pointer whitespace-nowrap"
     >
       Clear Selection
     </button>
@@ -174,7 +169,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
         aria-required="true"
         aria-invalid="false"
         aria-describedby="form-service-error"
-        class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+        class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-base sm:text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
       >
         <option value="">Select a Service Category...</option>
         {serviceOptions.map((s) => (
@@ -201,12 +196,13 @@ const dropdownCountries = customCountries && customCountries.length > 0
             type="text"
             id="form-full-name"
             name="full_name"
+            autocomplete="name"
             required
             aria-required="true"
             aria-invalid="false"
             aria-describedby="form-name-error"
             placeholder="Enter your full name"
-            class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+            class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-base sm:text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           />
           <p id="form-name-error" class="hidden text-xs text-brand-red font-medium mt-1">
             Please enter your full name.
@@ -222,12 +218,13 @@ const dropdownCountries = customCountries && customCountries.length > 0
             type="tel"
             id="form-phone"
             name="phone"
+            autocomplete="tel"
             required
             aria-required="true"
             aria-invalid="false"
             aria-describedby="form-phone-error"
             placeholder="Enter your phone number"
-            class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+            class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-base sm:text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           />
           <p id="form-phone-error" class="hidden text-xs text-brand-red font-medium mt-1">
             Please enter a valid phone number.
@@ -245,11 +242,12 @@ const dropdownCountries = customCountries && customCountries.length > 0
             type="email"
             id="form-email"
             name="email"
+            autocomplete="email"
             aria-required="false"
             aria-invalid="false"
             aria-describedby="form-email-error"
             placeholder="Enter your email address"
-            class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+            class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-base sm:text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           />
           <p id="form-email-error" class="hidden text-xs text-brand-red font-medium mt-1">
             Please enter a valid email address.
@@ -263,7 +261,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
           <select
             id="form-country"
             name="target_country"
-            class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
+            class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-brand-bg/60 border border-brand-border text-base sm:text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all min-h-[44px] h-[44px] sm:h-[46px]"
           >
             <option value="">Select Country...</option>
             {dropdownCountries.map((c: { slug: string; name: string }) => (
@@ -307,7 +305,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
           rows="3"
           aria-describedby="form-message-hint"
           placeholder="Enter your message"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-base sm:text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
         ></textarea>
         <p id="form-message-hint" class="text-[11px] text-brand-muted mt-1 leading-relaxed">
           Please do not include passport numbers, Aadhaar details or financial documents in your enquiry.
@@ -399,7 +397,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
           rows="3"
           aria-describedby="form-business-scope-hint form-business-scope-error"
           placeholder="Describe your organisation, regional presence, and enquiry details…"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg/60 border border-brand-border text-base sm:text-sm text-brand-navy placeholder:text-brand-muted placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue focus:bg-white transition-all h-[88px] min-h-[80px] max-h-[160px] resize-y"
         ></textarea>
         <p id="form-business-scope-hint" class="text-[11px] text-brand-muted mt-1 leading-relaxed">
           Please do not include passport numbers, Aadhaar details or financial documents in your enquiry.
@@ -712,6 +710,7 @@ const dropdownCountries = customCountries && customCountries.length > 0
     const paramOccupation = urlParams.get('occupation');
     const messageField = document.getElementById('form-message') as HTMLTextAreaElement | null;
     const contextBanner = document.getElementById('enquiry-context-banner');
+    const contextBannerService = document.getElementById('context-banner-service');
     const contextBannerText = document.getElementById('context-banner-text');
     const clearContextBtn = document.getElementById('clear-context-btn');
 
@@ -808,25 +807,34 @@ const dropdownCountries = customCountries && customCountries.length > 0
         return;
       }
       const displayService = serviceSelect?.value || paramService || '';
+      const sOpt = serviceSelect?.selectedOptions?.[0];
+      const serviceLabel = displayService
+        ? (sOpt?.textContent?.trim() || displayService.replace(/-/g, ' '))
+        : '';
       const selectedCountryOpt = countrySelect?.selectedOptions?.[0];
       const displayCountry = countrySelect?.value
         ? (selectedCountryOpt?.textContent?.trim() || countrySelect.value.replace(/-/g, ' '))
         : '';
       const curUni = universityInput?.value.trim() || '';
       const curDegree = degreeInput?.value.trim() || '';
-      const parts: string[] = [];
-      if (displayService && (displayCountry || curUni || curDegree || paramCategory || paramOccupation || paramService)) {
-        const sOpt = serviceSelect?.selectedOptions?.[0];
-        parts.push((sOpt?.textContent?.trim() || displayService.replace(/-/g, ' ')));
-      }
-      if (displayCountry) parts.push(displayCountry);
-      if (curUni) parts.push(verifiedUniCity ? `${curUni} (${verifiedUniCity})` : curUni);
-      if (curDegree) parts.push(`Level: ${curDegree}`);
-      if (paramCategory) parts.push(`Profile: ${paramCategory.replace(/-/g, ' ')}`);
-      if (paramOccupation) parts.push(`Occupation: ${paramOccupation.replace(/-/g, ' ')}`);
 
-      if (parts.length > 0 && (displayCountry || curUni || curDegree || paramCategory || paramOccupation || paramService)) {
-        contextBannerText.textContent = `Your Selection: ${parts.join(' • ')}`;
+      const detailParts: string[] = [];
+      if (curUni) {
+        const loc = [verifiedUniCity, displayCountry].filter(Boolean).join(', ');
+        detailParts.push(loc ? `${curUni} — ${loc}` : curUni);
+      } else if (displayCountry) {
+        detailParts.push(displayCountry);
+      }
+      if (curDegree) detailParts.push(`Level: ${curDegree}`);
+      if (paramCategory) detailParts.push(`Profile: ${paramCategory.replace(/-/g, ' ')}`);
+      if (paramOccupation) detailParts.push(`Occupation: ${paramOccupation.replace(/-/g, ' ')}`);
+
+      const hasSelection = Boolean(displayCountry || curUni || curDegree || paramCategory || paramOccupation || paramService);
+      if (hasSelection && (detailParts.length > 0 || serviceLabel)) {
+        if (contextBannerService) {
+          contextBannerService.textContent = serviceLabel || 'Selected';
+        }
+        contextBannerText.textContent = detailParts.length > 0 ? detailParts.join(' · ') : serviceLabel;
         contextBanner.classList.remove('hidden');
       } else {
         contextBanner.classList.add('hidden');

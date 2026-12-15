@@ -289,6 +289,10 @@ if (fs.existsSync('dist')) {
   const contactHtmlCheck = fs.readFileSync('dist/contact/index.html', 'utf8');
   check('Contact form scripts free of raw Server returned HTTP text', !contactHtmlCheck.includes('Server returned HTTP'));
   check('Global university cards carry destination country + universityId', uniDirHtml.includes('universityId=') && uniDirHtml.includes('Enquire about '));
+  check('Generic Canada Northeastern record does not use Vancouver-only URL', !String(pubUnis.find((u) => u.id === 'uni-northeastern-university')?.officialWebsite || '').includes('vancouver.'));
+  check('CI workflow exists', fs.existsSync('.github/workflows/ci.yml'));
+  check('vercel.json configures CSP report-only header', fs.readFileSync('vercel.json', 'utf8').includes('Content-Security-Policy-Report-Only'));
+  check('Built university directory free of subject/level filters', !/id="(?:filter-subject|filter-degree|country-uni-level)"/.test(uniDirHtml));
   const proposedHtmlFiles = allHtml.filter((fp) => /proposed-artwork|-proposed\.jpg/i.test(fs.readFileSync(fp, 'utf8')));
   check('All built HTML files free of proposed artwork refs', proposedHtmlFiles.length === 0, proposedHtmlFiles.slice(0, 5).join(', '));
   const badRankingFiles = allHtml.filter((fp) => /top-ranked comprehensive research university|most international universities in North America|single-country quotas/i.test(fs.readFileSync(fp, 'utf8')));
