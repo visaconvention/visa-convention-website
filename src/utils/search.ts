@@ -95,10 +95,10 @@ export function scoreInstitutionMatch(u: SearchableInstitution, rawQuery: string
   // 1. Exact institution name
   if (nameNorm === q) return 1000;
 
-  // 2. Exact country alias match (e.g. UK -> United Kingdom, USA -> United States)
+  // 2. Exact country alias match (strict: "uk" -> United Kingdom only, never University of Kansas initials)
   const aliasTargets = COUNTRY_ALIAS_TO_CANONICAL[q];
   if (aliasTargets) {
-    if (aliasTargets.some((t) => countryNorm === t || slugNorm === t)) return 850;
+    return aliasTargets.some((t) => countryNorm === t || slugNorm === t) ? 850 : 0;
   }
 
   // Exact country name / slug

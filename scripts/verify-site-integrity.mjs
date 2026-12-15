@@ -248,6 +248,36 @@ if (fs.existsSync('dist')) {
   const allHtml = walk('dist');
   const badDomainFiles = allHtml.filter((fp) => /visaconvention\.com/i.test(fs.readFileSync(fp, 'utf8')));
   check('All built HTML files free of visaconvention.com', badDomainFiles.length === 0, badDomainFiles.slice(0, 5).join(', '));
+
+  // Automated ALL-39-country count reconciliation across source JSON, public JSON, and rendered #filter-country dropdown
+  if (fs.existsSync(indexJsonPath)) {
+    const idxData = JSON.parse(fs.readFileSync(indexJsonPath, 'utf8'));
+    const pubByCountry = new Map();
+    const idxByCountry = new Map();
+    for (const u of pubUnis) pubByCountry.set(u.countrySlug, (pubByCountry.get(u.countrySlug) || 0) + 1);
+    for (const r of idxData) idxByCountry.set(r.cs, (idxByCountry.get(r.cs) || 0) + 1);
+    const selectMatch = uniDirHtml.match(/<select[^>]*id="filter-country"[^>]*>([\s\S]*?)<\/select>/i);
+    const optByCountry = new Map();
+    if (selectMatch) {
+      for (const m of selectMatch[1].matchAll(/<option value="([^"]+)"[^>]*>[\s\S]*?\((\d+)\)\s*<\/option>/gi)) {
+        if (m[1] !== 'all') optByCountry.set(m[1], Number(m[2]));
+      }
+    }
+    const mismatches = [];
+    for (const slug of new Set([...pubByCountry.keys(), ...idxByCountry.keys(), ...optByCountry.keys()])) {
+      const p = pubByCountry.get(slug) || 0;
+      const ix = idxByCountry.get(slug) || 0;
+      const op = optByCountry.get(slug) || 0;
+      if (p !== ix || p !== op) mismatches.push(`${slug}: pub=${p} idx=${ix} opt=${op}`);
+    }
+    check(`All ${pubByCountry.size} country counts reconcile across source, JSON, and dropdown`, mismatches.length === 0, mismatches.slice(0, 5).join('; '));
+  }
+
+  // Verify .env.example uses approved origin
+  if (fs.existsSync('.env.example')) {
+    const envEx = fs.readFileSync('.env.example', 'utf8');
+    check('.env.example uses approved production origin', !/visaconvention\.com/i.test(envEx) && envEx.includes('https://visa-convention-website.vercel.app'));
+  }
   const proposedHtmlFiles = allHtml.filter((fp) => /proposed-artwork|-proposed\.jpg/i.test(fs.readFileSync(fp, 'utf8')));
   check('All built HTML files free of proposed artwork refs', proposedHtmlFiles.length === 0, proposedHtmlFiles.slice(0, 5).join(', '));
   const badRankingFiles = allHtml.filter((fp) => /top-ranked comprehensive research university|most international universities in North America|single-country quotas/i.test(fs.readFileSync(fp, 'utf8')));
